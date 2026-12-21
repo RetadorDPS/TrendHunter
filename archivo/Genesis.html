@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GÉNESIS · Estación 01</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#153344,#07121c 68%);color:#eaf3f7;font:16px/1.55 system-ui;margin:auto;max-width:980px;padding:5vw 4vw;min-height:100vh}
+header,section,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,small{font:12px monospace;letter-spacing:1.6px;color:#84e1ce}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.04em;margin:36px 0 2px}p,summary{color:#b4cad8}article,main{background:#0d202f;border:1px solid #264153;border-radius:16px;padding:17px}article{flex:1;min-width:145px}strong{display:block;font-size:26px}main{margin:18px 0}button,select{background:#173449;color:white;padding:11px;border:1px solid #426374;border-radius:10px;font:inherit;cursor:pointer}button:first-child{background:#92edce;color:#052320}canvas{width:100%;height:265px}pre{overflow:auto}footer{margin-top:24px}summary{cursor:pointer}
+</style>
+<header><b>◉　GÉNESIS　 /　 01</b><span>LABORATORIO LOCAL · 1D</span></header>
+<h1>¿Hasta dónde asciende?</h1>
+<p>El equipo automático repite tres ensayos al cambiar la carga. Compara el efecto del aire y del empuje con la misma gravedad.</p>
+<label>Propelente inicial　<select id="fuel"><option value="1">1 kg</option><option value="2" selected>2 kg</option><option value="3">3 kg</option><option value="4">4 kg</option></select></label>
+<main><small>ALTITUD (m)　 /　 TIEMPO (s)</small><canvas aria-label="Altitudes calculadas por ensayo"></canvas><section id="cards"></section></main>
+<b>Cuaderno del equipo · reglas programadas</b><p id="note"></p>
+<details><summary>Parámetros, unidades y límites</summary><p>Masa seca 10 kg · flujo 0,5 kg/s · empuje 180 N o 80 N · gravedad 9,81 m/s² · Cd × área 0,08 m² · densidad inicial 1,225 o 0 kg/m³. Corte al agotar el propelente. Ascenso vertical hasta el primer apogeo. Sin viento, rotación, guiado ni órbitas. Valores ilustrativos, sin validación experimental.</p></details>
+<footer><button id="save">Exportar resultados JSON</button><small>MODELO 0.1 · SIN CONEXIÓN</small></footer>
+<script>
+'use strict';
+// Modelo educativo 1D. SI. Empuje constante durante el consumo.
+function vuelo(p,dt=0.02){
+  const {seca,carga,flujo,empuje,cdA,rho}=p;
+  if (![seca,carga,flujo,empuje,cdA,rho,dt].every(Number.isFinite) ||
+      seca<=0 || carga<0 || flujo<=0 || empuje<0 || cdA<0 || rho<0 ||
+      dt<0.001 || dt>0.1) throw Error('Parámetros fuera del dominio');
+  const g=9.81, fin=carga/flujo, serie=[];
+  let h=0,v=0,t=0,salio=false,max=0;
+  for(let i=0;i<200000;i++){
+    const combustible=Math.max(0,carga-flujo*t);
+    if(i%10===0)serie.push({t,h,v,combustible});
+    const motor=t<fin, paso=motor?Math.min(dt,fin-t):dt;
+    const masa=seca+(motor?Math.max(0,combustible-flujo*paso/2):0);
+    const aire=rho*Math.exp(-h/8500);
+    const a=((motor?empuje:0)-0.5*aire*cdA*v*Math.abs(v))/masa-g;
+    const nueva=v+a*paso;
+    if(!salio && nueva<=0 && !motor)
+      return {estado:'Sin despegue',max,t,serie};
+    if(salio && nueva<=0){
+      const d=-v/a;
+      max=h+v*d/2;
+      serie.push({t:t+d,h:max,v:0,combustible:Math.max(0,carga-flujo*(t+d))});
+      return {estado:'Apogeo',max,t:t+d,serie};
+    }
+    if(nueva>0){salio=true;h+=(v+nueva)*paso/2;v=nueva;}
+    t=motor&&paso===fin-t?fin:t+paso;
+    if(!Number.isFinite(h)||h>10000)throw Error('Fuera del límite didáctico de 10 km');
+  }
+  throw Error('Presupuesto de cálculo agotado');
+}
+function estudio(carga=2){
+  const base={seca:10,carga,flujo:0.5,empuje:180,cdA:0.08,rho:1.225};
+  return [base,{...base,rho:0},{...base,empuje:80}].map((p,i)=>{
+    const r=vuelo(p),control=vuelo(p,0.01);
+    return {nombre:['Con aire','Vacío ideal','Empuje bajo'][i],p,...r,
+      diferencia_m:Math.abs(r.max-control.max),coincide:r.estado===control.estado};
+  });
+}
+if(typeof module!=='undefined')module.exports={vuelo,estudio};
+</script>
+<script>
+const $=q=>document.querySelector(q),colors=['#8ef3d0','#f4be77','#ff92a7'];
+let rows;
+function run(){
+ rows=estudio(Number($('#fuel').value));
+ $('#cards').innerHTML=rows.map((r,i)=>'<article style="color:'+colors[i]+'">'+r.nombre+'<strong>'+r.max.toFixed(2)+' m</strong>'+r.estado+'</article>').join('');
+ const [a,b]=rows;
+ $('#note').textContent='Física · El aire reduce el apogeo en '+(b.max-a.max).toFixed(2)+' m. Ingeniería · Incluso al final, 80 N quedan por debajo de los 98,1 N de peso en seco. Revisión · Al reducir el paso de 20 a 10 ms, la mayor diferencia fue de '+Math.max(...rows.map(r=>r.diferencia_m)).toFixed(3)+' m.';
+ draw()
+}
+function draw(){
+ const c=$('canvas'),x=c.getContext('2d'),w=c.clientWidth;
+ c.width=w*2;c.height=530;x.scale(2,2);x.font='12px monospace';
+ const H=Math.ceil(rows[1].max/20)*20,T=Math.ceil(rows[1].t),X=t=>44+t/T*(w-65),Y=h=>227-200*h/H;
+ for(let i=0;i<=4;i++){
+ x.fillStyle='#aac1d1';x.fillText(H*i/4,3,Y(H*i/4)+4);x.fillText((T*i/4).toFixed(1),X(T*i/4)-12,252);
+ x.fillStyle='#284153';x.fillRect(44,Y(H*i/4),w-65,1)}
+ rows.forEach((r,i)=>{x.beginPath();x.strokeStyle=colors[i];x.lineWidth=2.5;
+ r.serie.forEach(s=>x.lineTo(X(s.t),Y(s.h)));x.stroke();x.fillStyle=colors[i];x.beginPath();x.arc(X(r.t),Y(r.max),4,0,7);x.fill()})
+}
+$('#fuel').onchange=run;window.onresize=draw;
+$('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({modelo:'0.1',SI:true,dt:0.02,control:0.01,rows})],{type:'application/json'}));a.download='genesis-01.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};run()
+</script></html>
