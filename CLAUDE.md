@@ -1,0 +1,21 @@
+# GÉNESIS · Encargo a Claude Code · G-03
+
+Trabaja exclusivamente en main de RetadorDPS/TrendHunter. Lee AGENTS.md, CONTINUIDAD.md, README.md y estacion/ antes de editar. La misión G-02 ya tiene una implementación local por reglas. Ejecuta node test.js y node estacion/test.js con Node 24. Conserva el ZIP, el historial y la estación 01. Sin cambios en la otra rama, despliegues, servicios de pago, credenciales ni conexiones a otros proyectos.
+
+## Propósito
+
+Ayudar a la humanidad mediante resultados útiles, reproducibles y abiertos a refutación. La calidad visual es secundaria. Una hipótesis o una predicción nunca se etiquetan como descubrimiento confirmado. Si faltan datos, registrar la carencia. Una fecha futura simulada no aporta conocimientos nuevos por sí sola.
+
+## Tu entrega independiente · laboratorio térmico
+
+Construye en termica/ una segunda investigación que permita comparar estrategias pasivas para conservar calor en un depósito de agua. Pregunta cuantitativa inicial — ¿cuánto cambia la energía perdida en ocho horas al modificar solo el aislamiento? Trabaja en código y pruebas, además de documentación. No edites estacion/ ni motor.js. Sincroniza main antes de publicar y no sobrescribas trabajo concurrente.
+
+1. Documenta el balance energético, unidades SI, condiciones de frontera, supuestos, límites y criterios de aceptación previos. Usa fuentes técnicas públicas verificadas con URL, fecha, versión y condiciones de uso para las propiedades de los materiales. Separa valores ilustrativos y medidos.
+2. Implementa un modelo concentrado de enfriamiento con ambiente constante y capacidad térmica positiva. Compara la integración numérica con la solución analítica, refina el paso y comprueba el balance de energía. Incluye equilibrio, aislamiento ideal, ambiente más cálido y entradas inválidas. Declara cuándo falla la aproximación de temperatura uniforme.
+3. Diseña una campaña acotada con hipótesis previa, control, réplicas, sensibilidad a parámetros y motivos de parada. Conserva errores y resultados negativos. Busca una serie experimental pública independiente compatible y documenta procedencia y tolerancias antes de comparar. Si no existe una adecuada, entrega el importador y deja visible «sin validación externa». Nunca uses datos simulados como observaciones.
+4. Entrega termica/index.html en español, sin dependencias de pago, con gráfica, tabla, exportación JSON y depósito paramétrico que refleje las dimensiones calculadas. Incluye termica/test.js y termica/README.md. Mantén el cálculo separado de la pantalla y expón una función pura para futuras campañas. Verifica móvil y escritorio si tienes navegador.
+5. Registra pruebas ejecutadas, límites y archivos modificados en termica/CONTINUIDAD.md. Deja un ejemplo reproducible de consola. No cambies la navegación global, la integración se hará después.
+
+## Reparto
+
+Codex mantiene el coordinador SQLite, la estación 02, la vista del campus y la integración futura. Pendientes allí quedan cámara y oclusión, permisos de agentes, inventario físico, validación externa de vuelo y cola multidisciplinar. Los científicos visibles son representaciones y los roles actuales son reglas. No hay un servicio de IA activo.

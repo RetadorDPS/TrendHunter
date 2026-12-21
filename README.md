@@ -15,3 +15,21 @@ Paso de 20 ms con aceleración constante por intervalo, masa central, resistenci
 [Contexto y equipo](CONTINUIDAD.md) · [Próxima misión](AGENTS.md) · [ZIP original](archivo/Genesis.zip) · [Historial portátil](archivo/Genesis.bundle)
 
 Comprobar el archivo histórico con `sha256sum -c SHA256SUMS`. La interfaz activa está en index.html.
+
+## Estación 02 · primera campaña autónoma
+
+[Descargar la versión de un solo archivo](https://raw.githubusercontent.com/RetadorDPS/TrendHunter/main/estacion/Genesis-02.html) y abrirla en un navegador con JavaScript. Si se muestra el código, guardar como Genesis-02.html. Pulsa **Iniciar campaña**. En este modo usa una sola pestaña y mantenla abierta. El navegador puede suspenderla. Exporta el historial antes de salir. Si el almacenamiento está bloqueado, solo habrá memoria temporal.
+
+Para cerrar la pestaña sin perder el proceso, con Node 24 desde la raíz ejecuta:
+
+```sh
+node test.js
+node estacion/test.js
+node estacion/servidor.js
+```
+
+Abre http://127.0.0.1:8787 en ese equipo. Inicia una campaña. Mantén el ordenador despierto y la terminal activa. Ctrl+C interrumpe el proceso. Repite el comando del servidor para recuperar el último registro confirmado en ~/.genesis/campanas.sqlite. Pausar conserva la cola, detener cierra esa campaña y permite iniciar otra sin borrar el historial. El navegador y SQLite tienen archivos separados. Servidor exclusivo para uso local. No exponer a internet.
+
+La matriz ejecuta ocho vuelos, un control negativo y tres refinamientos. Elige una fila y reproduce su serie. La cámara de seguimiento sigue el ascenso. El control de 80 N permanece en tierra. El tiempo entre ensayos facilita la inspección y no representa tiempo de cálculo. La escena usa perspectiva y geometría ilustrativa con oclusión aproximada. Los personajes son estáticos. No hay IA conectada ni observaciones físicas reales.
+
+Para contrastar un historial exportado ejecuta `node estacion/verificar.js genesis-campanas.json`. La comparación exacta puede detectar diferencias de redondeo entre plataformas. Comprueba resultados y series, no autenticidad. Para regenerar el HTML tras cambios ejecuta `node estacion/compilar.js`. [Trabajo para Claude](CLAUDE.md).

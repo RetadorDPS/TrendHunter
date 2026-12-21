@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNESIS · Campo de pruebas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:20px;background:#08151e;color:#edf6fb;font:15px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}b,small,label{font:600 12px monospace;letter-spacing:1px;color:#8ce5ce}header b{font-size:19px;letter-spacing:4px}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:8px 0 16px}h2{font-size:18px;margin:0 0 12px}p{color:#bed1dc;margin:10px 0}main{display:grid;grid-template-columns:1.8fr 1fr;gap:14px}article,aside,details{min-width:0;background:#102432;border:1px solid #244150;border-radius:16px;overflow:hidden}aside,details,.pad{padding:16px}button,select{cursor:pointer;background:#193749;border:1px solid #365566;color:white;border-radius:9px;padding:10px;font:inherit;min-height:44px;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button:enabled:hover{border-color:#90edd2}.primary{background:#96efd4;color:#082732;font-weight:650}canvas{width:100%;height:clamp(290px,44vh,490px);display:block;touch-action:none}figure{position:relative;margin:0}output{position:absolute;left:12px;top:12px;background:#08151eca;padding:8px 12px;border-radius:8px;font:14px monospace;pointer-events:none}progress,input{width:100%;accent-color:#86edd0}#rows{max-height:248px;overflow:auto;margin-top:12px}#rows button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #294655;font:14px monospace}#rows button[aria-pressed=true]{color:#ffdc95;background:#253e4a}details{margin-top:14px}summary{cursor:pointer}#report{color:#ffdc95}li{margin:8px 0}#warning{color:#ffc49c}#moves button{touch-action:none;user-select:none;min-width:44px}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}button,select{font-size:14px}.pad,aside{padding:12px}}
+</style>
+<header><b>◈ GÉNESIS</b><small id="mode"></small></header>
+<small>ESTACIÓN 02　/　MECÁNICA</small><h1>¿Cuánta altura se pierde por el aire?</h1>
+<nav id="actions"><button class="primary" data-a="nueva">Iniciar campaña</button><button data-a="pausar">Pausar</button><button data-a="reanudar">Reanudar</button><button data-a="detener">Detener</button><button id="save">Exportar historial</button></nav>
+<p id="warning" role="alert"></p>
+<main><article><figure><canvas aria-label="Campo tridimensional de pruebas"></canvas><output id="hud"></output></figure>
+<div class="pad"><div class="line"><select id="cam" aria-label="Cámara"><option>Plataforma</option><option>Seguimiento</option><option>Caminar</option><option>Laboratorio</option></select><button id="play">Reproducir</button><select id="speed" aria-label="Velocidad"><option>1×</option><option>0.25×</option><option>4×</option></select></div>
+<input type="range" min="0" max="1000" value="0" id="time" aria-label="Tiempo de vuelo">
+<nav id="moves"><button data-k="a">←</button><button data-k="w">↑</button><button data-k="s">↓</button><button data-k="d">→</button><button data-k="q">↶</button><button data-k="e">↷</button></nav>
+<p>Arrastra para mirar. Camina con las flechas o WASD. Q y E giran la cámara.</p>
+<small id="flight"></small><p id="spec"></p>
+</div></article>
+<aside><small id="status"></small><progress max="12" value="0"></progress>
+<h2>Cuaderno de campaña</h2><p id="hyp"></p><p id="decision"></p><p id="report"></p>
+<small>ENSAYOS　/　SELECCIONA PARA REVISAR</small><div id="rows"></div></aside></main>
+<details open><summary>Equipo y decisiones</summary><div id="team"></div><ol id="log"></ol></details>
+<details><summary>Alcance científico y memoria</summary><p>Predicciones educativas del motor 0.1. Ascenso vertical hasta la primera cima, gravedad 9,81 m/s², atmósfera exponencial, límite 10 km. Sin descenso, guiado ni validación experimental. La geometría del vehículo es ilustrativa. El gráfico 3D interpola la telemetría y no interviene en los cálculos.</p><p>La campaña compara vacío y aire a igual carga. Varían la masa inicial y la duración del empuje entre cargas. El refinamiento mide sensibilidad numérica en condiciones seleccionadas. No mide la incertidumbre física. Los roles siguen reglas programadas.</p><p id="criteria"></p></details>
+<script src="../motor.js"></script><script src="campana.js"></script><script src="vista.js"></script>
+</html>
