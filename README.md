@@ -33,3 +33,9 @@ Abre http://127.0.0.1:8787 en ese equipo. Inicia una campaña. Mantén el ordena
 La matriz ejecuta ocho vuelos, un control negativo y tres refinamientos. Elige una fila y reproduce su serie. La cámara de seguimiento sigue el ascenso. El control de 80 N permanece en tierra. El tiempo entre ensayos facilita la inspección y no representa tiempo de cálculo. La escena usa perspectiva y geometría ilustrativa con oclusión aproximada. Los personajes son estáticos. No hay IA conectada ni observaciones físicas reales.
 
 Para contrastar un historial exportado ejecuta `node estacion/verificar.js genesis-campanas.json`. La comparación exacta puede detectar diferencias de redondeo entre plataformas. Comprueba resultados y series, no autenticidad. Para regenerar el HTML tras cambios ejecuta `node estacion/compilar.js`. [Trabajo para Claude](CLAUDE.md).
+
+## Prototipo integrado · energía y vuelo
+
+[Genesis-03.html](Genesis-03.html) reúne ambos laboratorios en un archivo para descargar y abrir en el navegador. Si GitHub muestra código, usa **Download raw file**. Selecciona Energía o Vuelo 3D. La versión portátil requiere mantener la pestaña abierta para la campaña de vuelo. El servidor SQLite de la estación 02 sigue disponible por separado.
+
+El laboratorio de Faraday compara tres escenarios, acepta series CSV de generación y demanda y calcula el mínimo de almacenamiento en pasos de 0,1 kWh para el intervalo estudiado. Exporta el informe antes de salir. [Ecuaciones, límites y verificación](energia/README.md). Este módulo es independiente del laboratorio térmico asignado a Claude.

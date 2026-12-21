@@ -1,0 +1,592 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GÉNESIS · Laboratorios</title>
+<style>body{margin:0;background:#08151e;color:white;font:16px system-ui}nav{height:56px;display:flex;gap:8px;align-items:center;justify-content:center;border-bottom:1px solid #264657}button{background:#142f40;border:0;border-radius:8px;padding:12px;color:white;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#082732;background:#96efd4}iframe{width:100%;height:calc(100vh - 57px);height:calc(100dvh - 57px);border:0;display:block}iframe[hidden]{display:none}</style>
+<nav><button aria-pressed="true">Energía</button><button aria-pressed="false">Vuelo 3D</button></nav>
+<iframe title="Energía" srcdoc="<!doctype html><html lang=&quot;es&quot;><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;>
+<title>GÉNESIS · Autonomía eléctrica</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1180px;background:#08151e;color:#edf6fb;font:15px/1.5 system-ui}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:10px 0 16px}h2{font-size:18px;margin:6px 0}small,b{font:600 12px monospace;letter-spacing:1px;color:#8ce5ce}p{color:#bfd2db;margin:8px 0}main{display:grid;grid-template-columns:310px 1fr;gap:14px}form,article,details{min-width:0;background:#102432;padding:16px;border:1px solid #264657;border-radius:16px}label{display:block;color:#ccdae1;font-size:14px}input,button,select{font:inherit;border:1px solid #416176;border-radius:9px;padding:10px;background:#142f40;color:white;min-height:44px;max-width:100%}input{width:100%;margin:4px 0 10px}button,select,summary{cursor:pointer}button{margin:4px 0}.go{background:#96efd4;color:#082732;font-weight:700;width:100%}nav,.stats{display:flex;gap:8px;flex-wrap:wrap}.stats div{flex:1;min-width:112px;background:#091b27;padding:12px;border-radius:10px}.stats strong{display:block;font-size:22px}#msg,#result{color:#ffda91}canvas{width:100%;height:230px;display:block}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid #284353}td:first-child,th:first-child{text-align:left}details{margin-top:12px}#cursor{accent-color:#96efd4;min-height:20px}#source,code{overflow-wrap:anywhere}button:disabled{opacity:.5}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}form{display:grid;grid-template-columns:1fr 1fr;gap:6px}form>*{grid-column:span 2}form label.num{grid-column:span 1}article{padding:11px}}
+</style>
+<small>GÉNESIS　/　FARADAY　·　ENERGÍA</small>
+<h1>¿Cuánto aguanta la batería sin red?</h1>
+<p>Compara una instalación aislada con tres niveles de generación. Cada fila representa una hora completa.</p>
+<main><form id=&quot;form&quot;>
+<label class=&quot;num&quot;>Capacidad útil (kWh)<input id=&quot;capacidad&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; max=&quot;1000000&quot; required></label>
+<label class=&quot;num&quot;>Potencia máx. (kW)<input id=&quot;potencia&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; max=&quot;1000000&quot; required></label>
+<label class=&quot;num&quot;>Carga inicial (%)<input id=&quot;inicial&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; max=&quot;100&quot; required></label>
+<label class=&quot;num&quot;>Eficiencia por sentido (%)<input id=&quot;eficiencia&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;1&quot; max=&quot;100&quot; required></label>
+<label>Serie horaria opcional<input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;.csv,text/csv&quot;></label>
+<label>Procedencia de la serie<input id=&quot;fuente&quot; required maxlength=&quot;250&quot;></label>
+<button class=&quot;go&quot;>Ejecutar investigación</button>
+<nav><button type=&quot;button&quot; id=&quot;reset&quot;>Ejemplo 72 h</button><button type=&quot;button&quot; id=&quot;sample&quot;>Plantilla CSV</button></nav>
+<p id=&quot;msg&quot; role=&quot;alert&quot;></p></form>
+<article id=&quot;output&quot;>
+<small id=&quot;source&quot;></small>
+<h2 id=&quot;result&quot;></h2>
+<div class=&quot;stats&quot;><div><small>PRIMER FALLO</small><strong id=&quot;first&quot;></strong></div><div><small>DÉFICIT</small><strong id=&quot;loss&quot;></strong></div><div><small>MÍNIMO</small><strong id=&quot;minimum&quot;></strong></div></div>
+<p id=&quot;reason&quot;></p>
+<small>ENERGÍA ALMACENADA · kWh　/　ROJO = DÉFICIT</small>
+<canvas aria-label=&quot;Energía almacenada por hora y periodos con demanda sin cubrir&quot;></canvas>
+<input type=&quot;range&quot; id=&quot;cursor&quot; min=&quot;0&quot; value=&quot;0&quot; aria-label=&quot;Hora de inspección&quot;>
+<p id=&quot;hour&quot;></p>
+<table><thead><tr><th>Generación</th><th>Horas con fallo</th><th>Faltan kWh</th><th>Mín. kWh</th></tr></thead><tbody></tbody></table>
+<p id=&quot;audit&quot;></p><nav><button id=&quot;apply&quot;>Probar el mínimo</button><button id=&quot;export&quot;>Informe JSON</button><button id=&quot;csv&quot;>Serie CSV</button></nav>
+</article></main>
+<details open><summary>Cómo interpretar los resultados</summary>
+<p>La hipótesis es que ninguna hora deja más de 10⁻⁸ kWh sin cubrir. La primera hora es la 0. La capacidad mínima se busca en pasos de 0,1 kWh hasta 1 000 000 kWh, manteniendo el porcentaje inicial, la potencia y la eficiencia. Aumentar capacidad también aumenta la energía inicial si el porcentaje es positivo.</p>
+<p>Se usa primero la generación directa. La batería absorbe el excedente o cubre el faltante. El límite de potencia se aplica a ambos sentidos en el bus. Una eficiencia del 95 % por sentido da un 90,25 % de ida y vuelta. Las variaciones de ±20 % son escenarios, no intervalos estadísticos.</p>
+<p>Solo se analiza el periodo indicado, sin exigir recuperar la carga inicial. No se resuelven picos dentro de la hora, envejecimiento, temperatura o fallos de equipos. Es un análisis exploratorio sin validación experimental externa.</p></details>
+<details><summary>Importar tus datos</summary><p>CSV UTF-8 de hasta 1 MB, sin huecos, entre 1 y 8760 filas. Cabecera exacta <code>hora,generacion_kWh,demanda_kWh</code>. Primera fila de ejemplo <code>0,0.2,0.65</code>. Usa punto decimal, energía no negativa y horas consecutivas desde cero. Indica el origen y la fecha. Todo se calcula en este dispositivo.</p></details>
+<script>
+'use strict'
+// kWh en intervalos consecutivos de una hora. Potencias medias en el bus.
+const VERSION='balance-1.0'
+const MAX=1000000,EPS=1e-8
+function exigir(ok,msg){if(!ok)throw new Error(msg)}
+function numero(v,min,max,nombre){
+  exigir(Number.isFinite(v)&amp;&amp;v>=min&amp;&amp;v<=max,nombre+' fuera de intervalo ['+min+', '+max+']')
+}
+function validar(p){
+  numero(p.capacidad,0,MAX,'Capacidad')
+  numero(p.potencia,0,MAX,'Potencia')
+  numero(p.inicial,0,100,'Carga inicial')
+  numero(p.eficiencia,1,100,'Eficiencia por sentido')
+  exigir(typeof p.fuente==='string'&amp;&amp;p.fuente.trim().length>0&amp;&amp;p.fuente.length<=250,'Indica la procedencia de la serie')
+  exigir(Array.isArray(p.horas)&amp;&amp;p.horas.length>=1&amp;&amp;p.horas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  p.horas.forEach(([g,d],i)=>{
+    numero(g,0,MAX,'Generación h '+i)
+    numero(d,0,MAX,'Demanda h '+i)
+  })
+}
+function leerCSV(s){
+  const [header,...lineas]=s.trim().split(/\r?\n/)
+  exigir(header.trim()==='hora,generacion_kWh,demanda_kWh','Cabecera incorrecta')
+  exigir(lineas.length>0&amp;&amp;lineas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  return lineas.map((l,i)=>{
+    const a=l.split(',').map(x=>x.trim())
+    exigir(a.length===3&amp;&amp;a[0]===String(i)&amp;&amp;a.slice(1).every(x=>/^\d+(\.\d+)?$/.test(x)),'Fila inválida o no consecutiva en línea '+(i+2))
+    const par=a.slice(1).map(Number)
+    par.forEach(v=>numero(v,0,MAX,'Energía h '+i))
+    return par
+  })
+}
+function ejemplo(){
+  const sol=[0,0,0,0,0,0,.2,.6,1.4,2.1,2.6,3,3.2,3,2.5,2,1.2,.5,.1,0,0,0,0,0]
+  return {capacidad:12,potencia:3,inicial:90,eficiencia:95,
+    fuente:'Sintética · 72 h, segundo día con generación reducida',
+    horas:Array.from({length:72},(_,i)=>[sol[i%24]*(i>=24&amp;&amp;i<48?.35:1),i%24>=8&amp;&amp;i%24<20?1.1:.65])}
+}
+function simularBalance(p,factor=1,guardar=true){
+  validar(p);numero(factor,0,2,'Factor')
+  const eta=p.eficiencia/100,C=p.capacidad,P=p.potencia
+  let bateria=C*(p.inicial/100)
+  const r={factor,inicio:bateria,produccion:0,demanda:0,deficit:0,vertido:0,perdidas:0,primera:null,horasFallo:0,serie:[]}
+  for(let i=0;i<p.horas.length;i++){
+    const [base,d]=p.horas[i],g=base*factor
+    const entrada=Math.min(Math.max(0,g-d),P,Math.max(0,C-bateria)/eta)
+    const salida=Math.min(Math.max(0,d-g),P,bateria*eta)
+    const perdida=entrada*(1-eta)+salida*(1/eta-1)
+    const falta=Math.max(0,d-g-salida),sobrante=Math.max(0,g-d-entrada)
+    bateria=Math.max(0,Math.min(C,bateria+entrada*eta-salida/eta))
+    if(falta>EPS){r.primera??=i;r.horasFallo++}
+    r.produccion+=g;r.demanda+=d;r.deficit+=falta;r.vertido+=sobrante;r.perdidas+=perdida
+    if(guardar)r.serie.push({hora:i,g,d,bateria,entrada,salida,falta,sobrante,perdida})
+  }
+  r.final=bateria
+  r.residuo=r.inicio+r.produccion-r.final-(r.demanda-r.deficit)-r.vertido-r.perdidas
+  exigir(Math.abs(r.residuo)<=1e-8*Math.max(1,r.inicio+r.produccion+r.demanda),'Balance incoherente')
+  return r
+}
+// Con condiciones fijas, aumentar C nunca disminuye el saldo absoluto disponible.
+// Búsqueda discreta en décimas de kWh, limitada al intervalo admitido.
+function dimensionar(p,factor){
+  const intentos=[]
+  function prueba(n){
+    const capacidad=n/10
+    const r=simularBalance({...p,capacidad},factor,false)
+    intentos.push({capacidad,deficit:r.deficit,primera:r.primera})
+    return r.primera===null
+  }
+  if(prueba(0))return {minimo:0,intentos}
+  if(p.horas.some(([g,d])=>d-g*factor>p.potencia+EPS))
+    return {minimo:null,causa:'La potencia de descarga es insuficiente.',intentos}
+  let a=0,b=MAX*10
+  if(!prueba(b))return {minimo:null,causa:'Sin solución hasta un millón de kWh con esta carga inicial y esta serie.',intentos}
+  while(b-a>1){
+    const m=Math.floor((a+b)/2)
+    if(prueba(m))b=m
+    else a=m
+  }
+  return {minimo:b/10,intentos}
+}
+function investigar(p){
+  validar(p)
+  const hipotesis='Ninguna hora tendrá déficit superior a 0,00000001 kWh en la serie base.'
+  const casos=[1,.8,1.2].map(factor=>{
+    const balance=simularBalance(p,factor)
+    return {balance,...dimensionar(p,factor)}
+  })
+  return {version:VERSION,hipotesis,parametros:p,casos,
+    conclusion:casos[0].balance.primera===null?'Compatible con la serie base':'Hipótesis refutada en la serie base'}
+}
+if(typeof module==='object')module.exports={leerCSV,ejemplo,simularBalance,investigar,dimensionar}
+
+</script><script>
+'use strict'
+const el=id=>document.getElementById(id)
+const escribir=(id,v)=>el(id).textContent=v
+const campos=['capacidad','potencia','inicial','eficiencia']
+const fmt=n=>n.toLocaleString('es-ES',{maximumFractionDigits:3})
+let horas,informe,lectura=0
+function invalidar(){
+  informe=null;el('output').hidden=true
+  escribir('msg','Ejecuta de nuevo para calcular con estos datos.')
+}
+function ejemploUI(){
+  const p=ejemplo();lectura++;horas=p.horas;el('file').value=''
+  for(const k of [...campos,'fuente'])el(k).value=p[k]
+  ejecutar()
+}
+function ejecutar(){
+  invalidar()
+  try{
+    if(!horas)throw Error('Selecciona un CSV válido o recupera el ejemplo.')
+    const p={horas,fuente:el('fuente').value}
+    for(const k of campos)p[k]=el(k).valueAsNumber
+    informe=investigar(p)
+    const {balance:r,minimo,causa}=informe.casos[0]
+    escribir('msg','');el('output').hidden=false
+    escribir('source',p.fuente+' · '+horas.length+' h')
+    escribir('result',informe.conclusion)
+    escribir('first',r.primera===null?'Ninguno':'Hora '+r.primera)
+    escribir('loss',fmt(r.deficit)+' kWh')
+    escribir('minimum',minimo===null?'Sin solución':fmt(minimo)+' kWh')
+    escribir('reason',causa||'Capacidad para este periodo con carga inicial del '+fmt(p.inicial)+' %.')
+    el('apply').disabled=minimo===null
+    const tabla=document.querySelector('tbody');tabla.replaceChildren()
+    for(const {balance:b,minimo:m} of informe.casos){
+      const tr=tabla.insertRow()
+      for(const v of [Math.round(b.factor*100)+' %',b.horasFallo,fmt(b.deficit),m===null?'—':fmt(m)])tr.insertCell().textContent=v
+    }
+    escribir('audit','Pérdidas de batería '+fmt(r.perdidas)+' kWh · Excedente '+fmt(r.vertido)+' kWh · Residuo del balance '+r.residuo.toExponential(2)+' kWh.')
+    el('cursor').max=horas.length-1;el('cursor').value=r.primera??0
+    dibujar()
+  }catch(e){escribir('msg',e.message)}
+}
+function dibujar(){
+  if(!informe)return
+  const r=informe.casos[0].balance,n=r.serie.length,i=+el('cursor').value,h=r.serie[i]
+  escribir('hour','Hora '+i+' · Generación '+fmt(h.g)+' · Demanda '+fmt(h.d)+' · Saldo final '+fmt(h.bateria)+' · Déficit '+fmt(h.falta)+' kWh')
+  const c=document.querySelector('canvas'),x=c.getContext('2d'),w=c.clientWidth,H=c.clientHeight
+  c.width=w*2;c.height=H*2;x.scale(2,2)
+  const max=Math.max(.1,informe.parametros.capacidad),X=j=>52+(w-64)*j/n,Y=v=>H-24-(H-44)*v/max
+  x.font='11px monospace'
+  for(let k=0;k<=4;k++){
+    const v=max*k/4
+    x.fillStyle='#bdd4e0';x.fillText(fmt(v),1,Y(v)+4,48)
+    x.fillStyle='#2d4857';x.fillRect(52,Y(v),w-64,1)
+  }
+  x.fillStyle='#fa8777'
+  for(const a of r.serie)if(a.falta>1e-8)x.fillRect(X(a.hora),H-20,Math.max(1,X(1)-X(0)),5)
+  x.strokeStyle='#87efd0';x.lineWidth=2;x.beginPath();x.moveTo(X(0),Y(r.inicio))
+  for(const a of r.serie)x.lineTo(X(a.hora+1),Y(a.bateria))
+  x.stroke();x.fillStyle='#ffd28c';x.fillRect(X(i+1)-1,12,2,H-33)
+}
+function guardar(nombre,data,tipo){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:tipo}));a.download=nombre;a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+el('form').oninput=invalidar
+el('form').onsubmit=e=>{e.preventDefault();ejecutar()}
+el('file').onchange=async()=>{
+  invalidar();horas=null
+  const id=++lectura,f=el('file').files[0]
+  try{
+    if(!f||f.size>1000000)throw Error('Selecciona un archivo de hasta 1 MB.')
+    const texto=await f.text()
+    if(id!==lectura)return
+    horas=leerCSV(texto);el('fuente').value='';escribir('msg',horas.length+' horas cargadas. Indica la procedencia.')
+  }catch(e){if(id===lectura)escribir('msg',e.message)}
+}
+el('reset').onclick=ejemploUI
+el('apply').onclick=()=>{el('capacidad').value=informe.casos[0].minimo;ejecutar()}
+el('sample').onclick=()=>guardar('plantilla.csv','hora,generacion_kWh,demanda_kWh\n'+ejemplo().horas.map(([g,d],i)=>[i,+g.toFixed(5),d].join(',')).join('\n'),'text/csv')
+el('export').onclick=()=>guardar('balance.json',JSON.stringify(informe),'application/json')
+el('csv').onclick=()=>{
+  const filas=informe.casos[0].balance.serie
+  guardar('serie.csv','hora,generacion_kWh,demanda_kWh,bateria_final_kWh,entrada_kWh,salida_kWh,deficit_kWh,excedente_kWh,perdida_kWh\n'+filas.map(a=>Object.values(a).join(',')).join('\n'),'text/csv')
+}
+el('cursor').oninput=dibujar
+window.onresize=dibujar
+ejemploUI()
+
+</script></html>
+"></iframe>
+<iframe hidden title="Vuelo 3D" data-html="<!doctype html><html lang=&quot;es&quot;><meta charset=&quot;utf-8&quot;><meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;>
+<title>GÉNESIS · Campo de pruebas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:20px;background:#08151e;color:#edf6fb;font:15px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}b,small,label{font:600 12px monospace;letter-spacing:1px;color:#8ce5ce}header b{font-size:19px;letter-spacing:4px}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:8px 0 16px}h2{font-size:18px;margin:0 0 12px}p{color:#bed1dc;margin:10px 0}main{display:grid;grid-template-columns:1.8fr 1fr;gap:14px}article,aside,details{min-width:0;background:#102432;border:1px solid #244150;border-radius:16px;overflow:hidden}aside,details,.pad{padding:16px}button,select{cursor:pointer;background:#193749;border:1px solid #365566;color:white;border-radius:9px;padding:10px;font:inherit;min-height:44px;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button:enabled:hover{border-color:#90edd2}.primary{background:#96efd4;color:#082732;font-weight:650}canvas{width:100%;height:clamp(290px,44vh,490px);display:block;touch-action:none}figure{position:relative;margin:0}output{position:absolute;left:12px;top:12px;background:#08151eca;padding:8px 12px;border-radius:8px;font:14px monospace;pointer-events:none}progress,input{width:100%;accent-color:#86edd0}#rows{max-height:248px;overflow:auto;margin-top:12px}#rows button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #294655;font:14px monospace}#rows button[aria-pressed=true]{color:#ffdc95;background:#253e4a}details{margin-top:14px}summary{cursor:pointer}#report{color:#ffdc95}li{margin:8px 0}#warning{color:#ffc49c}#moves button{touch-action:none;user-select:none;min-width:44px}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}button,select{font-size:14px}.pad,aside{padding:12px}}
+</style>
+<header><b>◈ GÉNESIS</b><small id=&quot;mode&quot;></small></header>
+<small>ESTACIÓN 02　/　MECÁNICA</small><h1>¿Cuánta altura se pierde por el aire?</h1>
+<nav id=&quot;actions&quot;><button class=&quot;primary&quot; data-a=&quot;nueva&quot;>Iniciar campaña</button><button data-a=&quot;pausar&quot;>Pausar</button><button data-a=&quot;reanudar&quot;>Reanudar</button><button data-a=&quot;detener&quot;>Detener</button><button id=&quot;save&quot;>Exportar historial</button></nav>
+<p id=&quot;warning&quot; role=&quot;alert&quot;></p>
+<main><article><figure><canvas aria-label=&quot;Campo tridimensional de pruebas&quot;></canvas><output id=&quot;hud&quot;></output></figure>
+<div class=&quot;pad&quot;><div class=&quot;line&quot;><select id=&quot;cam&quot; aria-label=&quot;Cámara&quot;><option>Plataforma</option><option>Seguimiento</option><option>Caminar</option><option>Laboratorio</option></select><button id=&quot;play&quot;>Reproducir</button><select id=&quot;speed&quot; aria-label=&quot;Velocidad&quot;><option>1×</option><option>0.25×</option><option>4×</option></select></div>
+<input type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot; id=&quot;time&quot; aria-label=&quot;Tiempo de vuelo&quot;>
+<nav id=&quot;moves&quot;><button data-k=&quot;a&quot;>←</button><button data-k=&quot;w&quot;>↑</button><button data-k=&quot;s&quot;>↓</button><button data-k=&quot;d&quot;>→</button><button data-k=&quot;q&quot;>↶</button><button data-k=&quot;e&quot;>↷</button></nav>
+<p>Arrastra para mirar. Camina con las flechas o WASD. Q y E giran la cámara.</p>
+<small id=&quot;flight&quot;></small><p id=&quot;spec&quot;></p>
+</div></article>
+<aside><small id=&quot;status&quot;></small><progress max=&quot;12&quot; value=&quot;0&quot;></progress>
+<h2>Cuaderno de campaña</h2><p id=&quot;hyp&quot;></p><p id=&quot;decision&quot;></p><p id=&quot;report&quot;></p>
+<small>ENSAYOS　/　SELECCIONA PARA REVISAR</small><div id=&quot;rows&quot;></div></aside></main>
+<details open><summary>Equipo y decisiones</summary><div id=&quot;team&quot;></div><ol id=&quot;log&quot;></ol></details>
+<details><summary>Alcance científico y memoria</summary><p>Predicciones educativas del motor 0.1. Ascenso vertical hasta la primera cima, gravedad 9,81 m/s², atmósfera exponencial, límite 10 km. Sin descenso, guiado ni validación experimental. La geometría del vehículo es ilustrativa. El gráfico 3D interpola la telemetría y no interviene en los cálculos.</p><p>La campaña compara vacío y aire a igual carga. Varían la masa inicial y la duración del empuje entre cargas. El refinamiento mide sensibilidad numérica en condiciones seleccionadas. No mide la incertidumbre física. Los roles siguen reglas programadas.</p><p id=&quot;criteria&quot;></p></details>
+<script>
+'use strict';
+// Modelo educativo 1D. SI. Empuje constante durante el consumo.
+function vuelo(p,dt=0.02){
+  const {seca,carga,flujo,empuje,cdA,rho}=p;
+  if (![seca,carga,flujo,empuje,cdA,rho,dt].every(Number.isFinite) ||
+      seca<=0 || carga<0 || flujo<=0 || empuje<0 || cdA<0 || rho<0 ||
+      dt<0.001 || dt>0.1) throw Error('Parámetros fuera del dominio');
+  const g=9.81, fin=carga/flujo, serie=[];
+  let h=0,v=0,t=0,salio=false,max=0;
+  for(let i=0;i<200000;i++){
+    const combustible=Math.max(0,carga-flujo*t);
+    if(i%10===0)serie.push({t,h,v,combustible});
+    const motor=t<fin, paso=motor?Math.min(dt,fin-t):dt;
+    const masa=seca+(motor?Math.max(0,combustible-flujo*paso/2):0);
+    const aire=rho*Math.exp(-h/8500);
+    const a=((motor?empuje:0)-0.5*aire*cdA*v*Math.abs(v))/masa-g;
+    const nueva=v+a*paso;
+    if(!salio &amp;&amp; nueva<=0 &amp;&amp; !motor)
+      return {estado:'Sin despegue',max,t,serie};
+    if(salio &amp;&amp; nueva<=0){
+      const d=-v/a;
+      max=h+v*d/2;
+      serie.push({t:t+d,h:max,v:0,combustible:Math.max(0,carga-flujo*(t+d))});
+      return {estado:'Apogeo',max,t:t+d,serie};
+    }
+    if(nueva>0){salio=true;h+=(v+nueva)*paso/2;v=nueva;}
+    t=motor&amp;&amp;paso===fin-t?fin:t+paso;
+    if(!Number.isFinite(h)||h>10000)throw Error('Fuera del límite didáctico de 10 km');
+  }
+  throw Error('Presupuesto de cálculo agotado');
+}
+function estudio(carga=2){
+  const base={seca:10,carga,flujo:0.5,empuje:180,cdA:0.08,rho:1.225};
+  return [base,{...base,rho:0},{...base,empuje:80}].map((p,i)=>{
+    const r=vuelo(p),control=vuelo(p,0.01);
+    return {nombre:['Con aire','Vacío ideal','Empuje bajo'][i],p,...r,
+      diferencia_m:Math.abs(r.max-control.max),coincide:r.estado===control.estado};
+  });
+}
+if(typeof module!=='undefined')module.exports={vuelo,estudio};
+
+</script><script>
+'use strict'
+const simular = typeof module==='object' ? require('../motor').vuelo : vuelo
+const ahora = ()=>new Date().toISOString()
+function nueva(){
+  const cola=[]
+  for(const carga of [1,2,3,4])
+    for(const aire of [true,false]) cola.push({carga,aire,dt:.02})
+  cola.push({carga:2,aire:true,bajo:true,dt:.02})
+  return {id:crypto.randomUUID(),inicio:ahora(),estado:'activa',motor:'motor.js 0.1',
+    fuente:'Estación 01 · parámetros ilustrativos SI, sin calibración externa',
+    pregunta:'¿Cómo cambia la diferencia de apogeo entre vacío y aire?',
+    hipotesis:'La diferencia crece estrictamente entre cargas consecutivas de 1 a 4 kg.',
+    criterio:'Mismo estado y cambio menor de 0,2 m al refinar el paso en los extremos. Control de 80 N sin despegue. Error en vacío inferior a 1 mm.',
+    limite:12,euros:0,cola,ensayos:[],decisiones:['Atlas registró la hipótesis antes del primer cálculo.']}
+}
+function diferencias(c){
+  const e=c.ensayos,d=[]
+  for(let i=0;i<8 &amp;&amp; i+1<e.length;i+=2)d.push(e[i+1].max-e[i].max)
+  return d
+}
+// Integral cerrada para despegue inmediato en vacío y gravedad constante.
+function exacta({seca,carga,flujo,empuje}){
+  const T=carga/flujo,k=empuje/flujo,L=Math.log1p(carga/seca),g=9.81
+  const v=k*L-g*T
+  return k*(T-seca*L/flujo)-g*T*T/2+v*v/(2*g)
+}
+function avanzar(c){
+  if(c.estado!=='activa')return
+  const e=c.ensayos
+  const {carga,aire,bajo,dt,original}=c.cola.shift()
+  const p={seca:10,carga,flujo:.5,empuje:bajo?80:180,cdA:.08,rho:aire?1.225:0}
+  const t=performance.now()
+  const r=simular(p,dt)
+  const fila={n:e.length+1,fecha:ahora(),p,dt,...r,ms:performance.now()-t,
+    nombre:bajo?'Control 80 N':aire?'Aire':'Vacío'}
+  if(!aire){
+    fila.analitica_m=exacta(p)
+    fila.error_m=Math.abs(r.max-fila.analitica_m)
+  }
+  if(original){
+    const ref=e[original-1]
+    fila.original=original
+    fila.cambio=Math.abs(ref.max-r.max)
+    fila.ok=ref.estado===r.estado &amp;&amp; fila.cambio<.2
+    c.decisiones.push('Euler repitió #'+original+' con '+dt*1000+' ms. Cambio de '+fila.cambio.toFixed(5)+' m.')
+  }
+  e.push(fila)
+  if(e.length===9){
+    for(const original of [1,7])c.cola.push({original,carga:e[original-1].p.carga,aire:true,dt:.01})
+    c.decisiones.push('Vega registró '+r.estado+' con 80 N. El peso mínimo es 98,1 N. Revisar ambos extremos con aire.')
+  }
+  if(e.length===11){
+    const peor=e[9].cambio>=e[10].cambio?e[9]:e[10]
+    c.cola.push({original:peor.n,carga:peor.p.carga,aire:true,dt:.005})
+    c.decisiones.push('Sócrates eligió '+peor.p.carga+' kg por la mayor discrepancia. Repetir a 5 ms.')
+  }
+  if(!c.cola.length || e.length>=c.limite){
+    const d=diferencias(c),i=d.findIndex((v,i)=>i &amp;&amp; v<=d[i-1])
+    const error=Math.max(...e.filter(r=>r.p.rho===0).map(r=>r.error_m))
+    c.decisiones.push('Newton comparó los cuatro vuelos en vacío con la solución analítica. Error máximo de '+(error*1000).toFixed(4)+' mm.')
+    const ok=error<.001 &amp;&amp; e[8].estado==='Sin despegue' &amp;&amp; e.slice(9).every(x=>x.ok)
+    c.informe=!ok?'Inconcluso por fallo de control.':i<0?'Las cuatro cargas respaldan la hipótesis en este modelo.':
+      'Hipótesis contradicha entre '+i+' y '+(i+1)+' kg.'
+    c.informe+=' Diferencias en metros por carga ascendente — '+d.map(x=>x.toFixed(3)).join(' · ')+'. Sensibilidad numérica parcial. Incertidumbre física desconocida.'
+    c.estado='completa'
+    c.motivo=c.cola.length?'Presupuesto agotado':'Matriz y controles completos'
+    c.fin=ahora()
+  }
+}
+function ordenar(c,accion){
+  if(accion==='nueva' &amp;&amp; (!c||['completa','detenida'].includes(c.estado)))return nueva()
+  if(!c)throw Error('Sin campaña')
+  if(accion==='pausar'&amp;&amp;c.estado==='activa')c.estado='pausada'
+  else if(accion==='reanudar'&amp;&amp;c.estado==='pausada')c.estado='activa'
+  else if(accion==='detener'&amp;&amp;['pausada','activa'].includes(c.estado)){
+    c.estado='detenida';c.fin=ahora();c.motivo='Detenida por dirección'
+  }else throw Error('Transición inválida')
+  c.decisiones.push(ahora()+' · '+accion)
+  return c
+}
+if(typeof module==='object')module.exports={nueva,avanzar,ordenar,diferencias}
+
+</script><script>
+'use strict'
+const $=s=>document.querySelector(s)
+const local=location.protocol==='file:' || location.hostname!=='127.0.0.1' || location.pathname!=='/'
+const key='genesis-campanas-02'
+let memoria='[]',persistente=true
+function historial(){
+  try{if(persistente)return JSON.parse(localStorage.getItem(key)||'[]')}
+  catch(e){if(e instanceof SyntaxError)throw e;persistente=false}
+  return JSON.parse(memoria)
+}
+function guardar(h){
+  memoria=JSON.stringify(h)
+  try{if(persistente)localStorage.setItem(key,memoria)}catch{persistente=false}
+  if(!persistente)$('#mode').textContent='SOLO MEMORIA · EXPORTA ANTES DE SALIR'
+}
+let actualCamp,seleccion,tiempo=0,enMarcha=false,ocupado=false
+const preview=()=>({n:0,nombre:'Vista previa',...estudio(2)[0]})
+function elegir(r){
+  seleccion=r;tiempo=0;enMarcha=false
+  $('#play').textContent='Reproducir'
+  $('#flight').textContent=(r.n?'#'+r.n+' · '+r.nombre:'Vista previa · 2 kg')+' / '+r.estado+' · '+r.max.toFixed(2)+' m'
+  $('#spec').textContent=r.p.carga+' kg de propelente · '+r.p.seca+' kg en seco · '+r.p.empuje+' N · '+r.p.flujo+' kg/s · ρ₀ '+r.p.rho+' kg/m³ · CdA '+r.p.cdA+' m² · paso '+(r.dt||.02)*1000+' ms'
+  for(const b of $('#rows').children)b.setAttribute('aria-pressed',+b.dataset.n===r.n)
+}
+function mostrar(c){
+  if(actualCamp &amp;&amp; c &amp;&amp; c.id===actualCamp.id &amp;&amp; c.estado===actualCamp.estado &amp;&amp; c.ensayos.length===actualCamp.ensayos.length)return
+  const cambio=c?.id!==actualCamp?.id
+  actualCamp=c
+  const e=c?.ensayos||[],estado=c?.estado||'lista'
+  for(const b of document.querySelectorAll('[data-a]'))b.disabled=!({nueva:['lista','detenida','completa'],pausar:['activa'],reanudar:['pausada'],detener:['activa','pausada']})[b.dataset.a].includes(estado)
+  $('#save').disabled=!c
+  $('#status').textContent=estado.toUpperCase()+' · '+e.length+'/12 · 0 €'
+  $('progress').value=e.length
+  $('#hyp').textContent=c?.hipotesis||'Compara cuatro cargas en aire y vacío. El equipo repetirá el caso con mayor discrepancia entre los controles.'
+  $('#decision').textContent=c?.decisiones.at(-1)||'Inicia la campaña para registrar la hipótesis.'
+  $('#report').textContent=[c?.motivo,c?.informe].filter(Boolean).join('. ')
+  $('#criteria').textContent=c?.criterio||''
+  $('#rows').replaceChildren()
+  for(const r of [...e].reverse()){
+    const b=document.createElement('button')
+    b.dataset.n=r.n
+    b.textContent='#'+r.n+' '+r.nombre+' · '+r.p.carga+' kg · '+(r.estado==='Apogeo'?r.max.toFixed(2)+' m':'Sin despegue')+' · '+r.dt*1000+' ms'
+    b.onclick=()=>elegir(r)
+    b.setAttribute('aria-pressed',r.n===seleccion?.n)
+    $('#rows').append(b)
+  }
+  if(!seleccion||cambio||(!seleccion.n&amp;&amp;e.length&amp;&amp;!enMarcha))elegir(e.at(-1)||preview())
+  $('#team').replaceChildren()
+  for(const [rol,tarea] of Object.entries({Atlas:'Dirección · '+estado,Newton:'Física · SI, altura máxima de 10 km',Vega:'Operaciones · '+e.length+' ensayos registrados',Euler:'Cálculo · '+diferencias(c||{ensayos:[]}).length+' pares comparados',Sócrates:'Revisión · '+e.filter(r=>r.original).length+' réplicas',Minerva:'Archivo · '+(c?.id||'en espera')})){
+    const p=document.createElement('p');p.textContent=rol+' — '+tarea;$('#team').append(p)
+  }
+  $('#log').replaceChildren()
+  for(const s of c?.decisiones||[]){const li=document.createElement('li');li.textContent=s;$('#log').append(li)}
+}
+async function actualizar(a){
+  if(ocupado&amp;&amp;!a)return
+  if(ocupado){setTimeout(()=>actualizar(a),100);return}
+  ocupado=true
+  try{
+    if(local){
+      const h=historial()
+      let c=h.at(-1)
+      if(a){c=ordenar(c,a);if(a==='nueva')h.push(c)}
+      else if(c?.estado==='activa')avanzar(c)
+      if(c &amp;&amp; (a||c.estado==='activa'||c.estado!==actualCamp?.estado))guardar(h)
+      mostrar(c)
+    }else{
+      const res=await fetch('/'+(a||'estado'),a?{method:'POST',headers:{'X-Genesis':'1'}}:{})
+      if(!res.ok)throw Error('Revisa el estado del servidor')
+      mostrar(await res.json())
+    }
+    $('#warning').textContent=''
+  }catch(err){$('#warning').textContent='No se pudo sincronizar. '+err.message}
+  finally{ocupado=false}
+}
+$('#mode').textContent=local?'LOCAL · MANTÉN ESTA PESTAÑA ABIERTA':'SQLITE · PROCESO INDEPENDIENTE'
+for(const b of document.querySelectorAll('[data-a]'))b.onclick=()=>actualizar(b.dataset.a)
+$('#save').onclick=async()=>{
+  const data=local?historial():await (await fetch('/archivo')).json()
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  a.download='genesis-campanas.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+mostrar(null);actualizar();setInterval(()=>actualizar(),local?1200:500)
+
+// Proyección en perspectiva en metros. Las caras se recortan en el plano cercano.
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),cam=$('#cam')
+let X=5,Y=1.65,Z=-17,yaw=-.28,pitch=.12,drag,prev=0
+const keys=new Set()
+function caminar(){cam.selectedIndex=2;Y=1.65}
+function tecla(k){if('wasdqe'.includes(k)&amp;&amp;k.length===1){caminar();keys.add(k)}}
+window.onkeydown=e=>tecla(e.key.toLowerCase())
+window.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onblur=()=>keys.clear()
+for(const b of document.querySelectorAll('[data-k]')){
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);tecla(b.dataset.k)}
+  b.onlostpointercapture=()=>keys.delete(b.dataset.k)
+}
+canvas.onpointerdown=e=>{caminar();drag=e;canvas.setPointerCapture(e.pointerId)}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onpointermove=e=>{
+  if(!drag)return
+  yaw-=(e.clientX-drag.clientX)*.006
+  pitch=Math.max(-1.3,Math.min(1.55,pitch+(e.clientY-drag.clientY)*.006));drag=e
+}
+cam.onchange=()=>{
+  if(cam.selectedIndex===3){X=-10;Z=1;Y=1.65;yaw=0;pitch=0}
+  else if(cam.selectedIndex===2)caminar()
+  else {X=5;Y=1.65;Z=-17;yaw=-.28;pitch=.12}
+}
+$('#play').onclick=()=>{
+  if(tiempo>=seleccion.t)tiempo=0
+  enMarcha=!enMarcha
+  if(enMarcha&amp;&amp;cam.selectedIndex===0)cam.selectedIndex=1
+  $('#play').textContent=enMarcha?'Pausar vuelo':'Reproducir'
+}
+$('#time').oninput=e=>{tiempo=seleccion.t*e.target.value/1000;enMarcha=false;$('#play').textContent='Reproducir'}
+function muestra(r,t){
+  const b=r.serie.findIndex(s=>s.t>=t)
+  if(b<1)return b===0?r.serie[0]:r.serie.at(-1)
+  const l=r.serie[b-1],u=r.serie[b],f=(t-l.t)/(u.t-l.t)
+  return {h:l.h+f*(u.h-l.h),v:l.v+f*(u.v-l.v)}
+}
+const paredes=[[-14,2,.2,9],[-6,2,.2,9],[-10,6.5,8,.2],[-12.6,-2.5,2.8,.2],[-7.4,-2.5,2.8,.2]]
+function frame(now){
+  const dt=Math.min(.1,(now-prev)/1000);prev=now
+  if(enMarcha){
+    tiempo=Math.min(seleccion.t,tiempo+dt*parseFloat($('#speed').value))
+    if(tiempo===seleccion.t){enMarcha=false;$('#play').textContent='Repetir'}
+  }
+  $('#time').value=1000*tiempo/seleccion.t
+  const {h,v}=muestra(seleccion,tiempo)
+  $('#hud').textContent=tiempo.toFixed(2)+' s　'+h.toFixed(2)+' m　'+v.toFixed(1)+' m/s'
+  const {sin,cos}=Math
+  if(cam.selectedIndex===1)pitch=Math.atan2(h+.4,17.72)
+  const step=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
+  yaw+=dt*1.6*step('e','q')
+  const x=X+dt*4*(step('w','s')*sin(yaw)+step('d','a')*cos(yaw))
+  const z=Z+dt*4*(step('w','s')*cos(yaw)-step('d','a')*sin(yaw))
+  if(Math.abs(x)<32&amp;&amp;Math.abs(z)<32&amp;&amp;!paredes.some(([a,b,w,d])=>Math.abs(x-a)<w/2+.24&amp;&amp;Math.abs(z-b)<d/2+.24)){X=x;Z=z}
+  const W=canvas.clientWidth,H=canvas.clientHeight,s=Math.min(devicePixelRatio,1.6),f=Math.min(W,H)*.95
+  if(canvas.width!==Math.round(W*s)||canvas.height!==Math.round(H*s)){canvas.width=Math.round(W*s);canvas.height=Math.round(H*s)}
+  ctx.setTransform(s,0,0,s,0,0)
+  const sky=ctx.createLinearGradient(0,0,0,H)
+  sky.addColorStop(0,'#24507b');sky.addColorStop(1,'#bedfe5');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H)
+  ctx.fillStyle='#426264';ctx.fillRect(0,H/2+f*Math.tan(pitch),W,H*10)
+  const faces=[]
+  function punto(x,y,z){
+    const dx=x-X,dz=z-Z,dy=y-Y,d=dx*sin(yaw)+dz*cos(yaw)
+    return [dx*cos(yaw)-dz*sin(yaw),dy*cos(pitch)-d*sin(pitch),d*cos(pitch)+dy*sin(pitch)]
+  }
+  function cara(points,color){
+    const pts=[]
+    for(let i=0;i<points.length;i++){
+      const a=points[i],b=points[(i+1)%points.length]
+      if(a[2]>=.05)pts.push(a)
+      if((a[2]>=.05)!==(b[2]>=.05))pts.push(a.map((v,j)=>v+(b[j]-v)*(.05-a[2])/(b[2]-a[2])))
+    }
+    if(pts.length>2)faces.push({pts,color,depth:pts.reduce((a,b)=>a+b[2],0)/pts.length})
+  }
+  function box(x,y,z,w,l,d,c,k=c,top=c){
+    const a=Array.from({length:8},(_,i)=>punto(x+(i&amp;1?w:-w)/2,y+(i&amp;2?l:0),z+(i&amp;4?d:-d)/2))
+    const side=(ids,col)=>cara(ids.map(i=>a[i]),col)
+    if(Z<z-d/2)side([0,1,3,2],c)
+    if(Z>z+d/2)side([4,5,7,6],c)
+    if(X>x+w/2)side([1,5,7,3],k)
+    if(X<x-w/2)side([0,4,6,2],k)
+    if(Y>y+l)side([2,3,7,6],top)
+    if(Y<y)side([0,1,5,4],k)
+  }
+  for(let i=-6;i<=6;i++){
+    box(i*4,0,0,.03,.004,56,'#668181')
+    box(0,0,i*4,56,.004,.03,'#668181')
+  }
+  for(let i=-6;i<7;i++){
+    box(i*7,0,37,6,2+Math.abs(i*13%7),5,'#527787','#396075')
+  }
+  for(const [x,z,w,d] of paredes)box(x,0,z,w,4,d,'#dee3db','#a3bcc1')
+  box(-10,4,2,8.5,.4,9.5,'#15455a','#1b3341')
+  box(-10,3,-2.55,3,.9,.28,'#278b87')
+  box(-10,0,4,4,.9,1,'#243b4c','#657d87','#debe91')
+  box(-10,.9,4,1.5,.9,.12,'#173649')
+  for(let i=0;i<4;i++)box(-10.52+i*.33,1,3.91,.2,.1+i*.16,.04,'#65ead0')
+  function persona(x,z){
+    for(const a of [-.13,.13])box(x+a,0,z,.19,.78,.28,'#163646')
+    box(x,.65,z,.57,.8,.36,'#eff7f0','#98bec8')
+    box(x,1.45,z,.38,.38,.38,'#bc896d','#965f46')
+    box(x,1.76,z,.4,.13,.42,'#293948')
+    box(x+.13,1.18,z-.2,.12,.16,.03,'#27ad9e')
+  }
+  persona(-11.5,3);persona(-4,-4);persona(5,2)
+  box(0,0,0,6,.12,6,'#354657','#203546','#84969b')
+  for(const x of [-2,2])box(x,.12,0,.14,.02,5,'#ffb856')
+  box(0,h+.12,0,.46,2,.46,'#f6f7e9','#bfcdd5')
+  box(0,h+2.12,0,.4,.38,.4,'#ff804e','#ca5340')
+  box(0,h+.4,0,.47,.23,.47,'#245068')
+  for(const x of [-.31,.31])box(x,h+.12,0,.17,.48,.25,'#f58b52')
+  faces.sort((a,b)=>b.depth-a.depth)
+  for(const {pts,color} of faces){
+    ctx.fillStyle=color;ctx.beginPath()
+    for(const [x,y,z] of pts)ctx.lineTo(W/2+f*x/z,H/2-f*y/z)
+    ctx.closePath();ctx.fill()
+  }
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+
+</script>
+</html>
+"></iframe>
+<script>
+const framesLab=document.querySelectorAll('iframe'), botones=document.querySelectorAll('button')
+botones.forEach((b,i)=>b.onclick=()=>{
+  framesLab.forEach((frame,j)=>{
+    frame.hidden=i!==j
+    botones[j].setAttribute('aria-pressed',String(i===j))
+    if(i===j&&frame.dataset.html){frame.srcdoc=frame.dataset.html;delete frame.dataset.html}
+    else if(i===j)frame.contentWindow.dispatchEvent(new Event('resize'))
+  })
+})
+</script></html>
