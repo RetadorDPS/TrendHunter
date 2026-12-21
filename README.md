@@ -1,4 +1,16 @@
-# GÉNESIS · Estación 01
+# GÉNESIS · Centro de investigación 04
+
+[Descargar Genesis-04.html](https://github.com/RetadorDPS/TrendHunter/raw/refs/heads/main/Genesis-04.html) · [Estudio reproducible](resiliencia/README.md) · [Próximo experimento](resiliencia/PROXIMO.md)
+
+Guarda el HTML completo y ábrelo en el navegador. Incluye Estudios, Energía y Vuelo 3D. La pantalla inicial muestra resultados precalculados. **Repetir estudio** ejecuta el protocolo. **Cambiar datos** permite cargar un CSV de PVGIS o una serie propia de generación y demanda.
+
+Para dejar el proceso trabajando al cerrar el navegador, desde la raíz con Node 24 ejecuta `node estacion/servidor.js` y abre http://127.0.0.1:8787/centro en el mismo equipo. El servidor y el equipo deben permanecer activos. No hace falta instalar paquetes. No se conectan API de pago ni agentes de IA.
+
+Pruebas anteriores y actuales con `node resiliencia/probar.js`. Las versiones anteriores se conservan y la misión térmica de [Claude](CLAUDE.md) sigue separada.
+
+---
+
+## GÉNESIS · Estación 01
 
 Proyecto independiente de Daniel. Comienza en AGENTS.md. Abre index.html con motor.js al lado. Sin servidor, claves, red ni dependencias. Ejecuta node test.js para repetir las pruebas. resultados.json contiene los ensayos iniciales. archivo/Genesis.html es una copia autónoma de la interfaz distribuida aparte.
 

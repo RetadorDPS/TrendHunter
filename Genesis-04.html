@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNESIS · Centro de investigación</title>
+<style>
+:root{color-scheme:dark;--t:#edf6f6;--sub:#aac2cd;--m:#8ce5ce;--line:#284050;--panel:#102430;--gold:#ffce85;--coral:#ff9284}
+*{box-sizing:border-box}body{margin:0;background:#08151e;color:var(--t);font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}body,select,button,input{font-family:system-ui}
+[hidden]{display:none!important}header,nav,.row,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{height:64px;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 max(calc((100vw - 1180px)/2),16px)}
+header b{letter-spacing:4px;color:var(--m);font-size:18px}button,input,select{min-width:0;max-width:100%;font-size:14px;border:1px solid #385366;color:var(--t);border-radius:9px;background:#142e3d;padding:10px 12px;min-height:44px}button,select,summary{cursor:pointer}button:disabled{opacity:.42;cursor:default}
+button:hover:enabled,summary:hover{color:white;border-color:var(--m)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ffd488;outline-offset:2px}
+.primary,.primary:hover:enabled,nav button[aria-pressed=true]{color:#072833;background:var(--m);font-weight:650}nav button{background:transparent;border-color:transparent}
+main{max-width:1212px;padding:24px 16px 48px;margin:auto}h1{font-size:clamp(25px,3.8vw,40px);line-height:1.13;margin:9px 0 12px;letter-spacing:-.03em}h2{font-size:19px;margin:6px 0 10px}p{color:var(--sub);margin:7px 0 12px;overflow-wrap:anywhere}
+small,.tag{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.8px;color:var(--m)}
+.hero{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+#estado{color:var(--gold)}article,details,.notice{padding:18px;background:var(--panel);border-radius:16px;border:1px solid var(--line);min-width:0}
+details{margin:12px 0}summary{font-weight:600}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.metrics article{background:linear-gradient(130deg,#142e3d,#0c212d)}
+.metrics strong{display:block;font-size:clamp(20px,3vw,34px);line-height:1.3;margin:4px 0}
+.metrics p{font-size:14px;margin:0}
+#flag{border-color:#74583b;background:#2c261f;margin:12px 0}#flag strong,#alerta{color:var(--gold)}
+#flag p{color:#ebdac4;margin-bottom:0}.under{font-size:13px;color:var(--sub)}a{color:var(--m)}
+#matrix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:14px 0}
+#matrix.little{grid-template-columns:1fr 1fr}#matrix button{padding:7px 4px;line-height:1.4;font-variant-numeric:tabular-nums;background:#183847}
+#matrix button.test{border-color:#d6ad70}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--m)}
+#matrix b{display:block;font-size:14px}
+#matrix i{display:block;border-radius:4px;background:#102633;margin:6px 2px 2px;height:7px;overflow:hidden}
+#matrix i span{display:block;height:100%;background:var(--coral)}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}td,th{border-bottom:1px solid var(--line);padding:10px 4px}td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--sub);font-weight:500}tr.electa td:first-child{color:var(--m)}
+label{display:block;color:var(--sub);font-size:14px}form label input,form label select{width:100%;display:block;margin:4px 0 10px}
+.fields{display:grid;gap:4px 12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.col2{grid-column:span 2}input[type=range]{width:100%;padding:0;margin:0;accent-color:var(--m)}
+#trace{width:100%;height:210px;display:block;margin:8px 0}
+.key{display:inline-block;width:11px;height:11px;margin:0 6px 0 8px;border-radius:3px}
+#timeline{max-height:340px;overflow:auto;padding-left:24px;margin:10px 0}li{padding:5px 0;color:var(--sub)}li b{color:var(--t)}
+#history{max-width:340px}progress{width:100%;accent-color:var(--m)}
+iframe{width:100%;border:none;display:block;height:calc(100vh - 65px);height:calc(100dvh - 65px)}
+#alerta{margin:0}#meta{margin-bottom:6px}.hidewide{display:none}
+@media(max-width:940px){.grid{grid-template-columns:1fr}#matrix{grid-template-columns:repeat(6,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:0 8px;height:56px;gap:0}header b{font-size:13px;letter-spacing:1px}nav{gap:1px}nav button{padding:7px;font-size:13px}iframe{height:calc(100dvh - 57px)}main{padding:16px 10px}.metrics{gap:6px;grid-template-columns:1fr 1fr}.metrics article:last-child{grid-column:span 2}.metrics article{padding:12px}.metrics small{font-size:11px;letter-spacing:0}.metrics p{font-size:13px}#matrix{grid-template-columns:repeat(4,1fr)}#history{width:100%}article,details,.notice{padding:13px}th,td{font-size:13px}#matrix button{min-width:0}#matrix.little{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){header b{display:none}.actions button{padding:7px}}
+</style>
+<body>
+<header><b>◈ GÉNESIS</b><nav><button aria-pressed="true" id="centro">Estudios</button><button id="energia" aria-pressed="false">Energía</button><button id="vuelo" aria-pressed="false">Vuelo 3D</button></nav></header>
+<main id="lab">
+<div class="hero"><div><small>04　/　AUTONOMÍA ELÉCTRICA</small>
+<h1 id="titulo">¿Cuánto tiempo resistiría un corte?</h1></div>
+<div class="actions"><button id="config">Cambiar datos</button><button id="run" class="primary">Repetir estudio</button></div></div>
+<p id="meta"></p><p id="credito" class="under"></p>
+<details id="settings"><summary>Configurar un estudio nuevo</summary>
+<form id="inputs">
+<div class="fields">
+<label class="col2">Perfil de entrada<select id="tipo"><option value="referencia">PVGIS · 45° N, 8° E</option><option value="tmy">Mi CSV meteorológico de PVGIS</option><option value="csv">Mi CSV de generación y demanda</option></select></label>
+<label>Duración (h)<input id="duracion" type="number" step="1" min="1" max="168" required></label>
+<label>Batería útil (kWh)<input id="capacidad" type="number" min="0" max="800000" step="any" required></label>
+<label>Potencia (kW)<input id="potencia" type="number" min="0" max="1000000" step="any" required></label>
+<label>Carga inicial (%)<input id="inicial" type="number" min="0" max="100" step="any" required></label>
+<label class="col2">Eficiencia por sentido (%)<input id="eficiencia" type="number" min="1" max="100" step="any" required></label>
+</div>
+<div id="solar" class="fields">
+<label>Área horizontal (m²)<input id="area" type="number" min="0" max="100000" step="any" required></label>
+<label>Rendimiento neto (%)<input id="rendimiento" type="number" min="0" max="100" step="any" required></label>
+<label>08–20 UTC (kW)<input id="dia" type="number" min="0" max="1000000" step="any" required></label>
+<label>Resto del día (kW)<input id="noche" type="number" min="0" max="1000000" step="any" required></label>
+</div>
+<div id="carga" hidden><label>Archivo CSV de hasta 2 MB<input type="file" id="file" accept=".csv,text/csv"></label>
+<label id="labelOrigen">Procedencia y fecha de la serie<input type="text" id="fuente" maxlength="160"></label>
+<p id="ayuda"></p></div>
+<p>Se conserva la carga inicial porcentual al aumentar la capacidad. Los cortes se evalúan por separado. Sin conexión externa. El historial y el JSON pueden contener tus series completas.</p>
+<div class="row"><button id="start" type="submit" class="primary">Iniciar investigación</button><button type="button" id="example">Restaurar parámetros de ejemplo</button><button type="button" id="template">Plantilla CSV</button></div></form></details>
+<div class="row"><small id="estado" aria-live="polite"></small><button id="toggle" hidden>Pausar</button><button id="stop" hidden>Detener</button><button id="json">Informe JSON</button></div>
+<p id="alerta" role="alert"></p>
+<div id="working" hidden><progress></progress><p id="event"></p></div>
+<div id="results">
+<div class="metrics">
+<article><small>INICIOS DISTINTOS</small><strong id="n"></strong><p id="split"></p></article>
+<article><small>FALLOS EN PRUEBA</small><strong id="fail"></strong><p id="ratio"></p></article>
+<article><small>MÍNIMO EN DISEÑO</small><strong id="minimum"></strong><p id="support"></p></article>
+</div>
+<div class="grid">
+<article><small>01　/　DOS OBJETIVOS</small><h2>¿Qué cambio ayudó más?</h2>
+<p id="elegida"></p>
+<table><thead><tr><th>Configuración</th><th>Fallos en<br>diseño</th><th>Fallos en<br>prueba</th><th>Déficit medio<br>prueba · kWh</th></tr></thead><tbody id="compare"></tbody></table>
+<p id="trade"></p><span class="under">Promedio por corte, incluidos los que no fallan. Son cambios físicos distintos. No se comparan costes.</span></article>
+<article><small>02　/　CONTROL DE CALIDAD</small><h2 id="verdict"></h2>
+<p id="contra"></p>
+<div class="notice" id="flag" hidden><strong id="finding"></strong><p id="sensitivity"></p></div>
+<p id="next"></p>
+</article>
+<article class="wide"><div class="hero"><div><small>03　/　REPRODUCCIÓN</small><h2>Explora los cortes hora a hora</h2></div>
+<select id="caso" aria-label="Configuración que se va a reproducir"></select></div>
+<p>Selecciona un bloque para ver su primer inicio o el de mayor déficit. Las barras indican la fracción de inicios con fallo. El borde dorado señala la prueba reservada.</p>
+<div id="matrix"></div>
+<div class="hero"><b id="when"></b><button id="hourly">Exportar corte CSV</button></div>
+<label>Desliza para cambiar el inicio dentro del bloque<input id="inicio" type="range" min="0" step="1" value="0"></label>
+<div class="row under"><span><i class="key" style="background:#8ce5ce"></i>Energía almacenada (kWh)</span><span><i class="key" style="background:#ff9284"></i>Hora con déficit</span></div>
+<canvas id="trace" role="img" aria-label="Evolución de la energía almacenada y horas con demanda sin cubrir"></canvas>
+<p id="balance"></p></article></div>
+</div>
+<details id="medidas"><summary>Contrastar con mediciones de una batería</summary>
+<p id="explicar"></p>
+<div id="datosMedidos" hidden>
+<p>Comprueba que la instalación estuvo sin red ni otras fuentes durante el tramo reservado, que mediste la energía útil al final de cada hora y que el porcentaje inicial coincide con el de la campaña al comenzar ese tramo. Se compara la base completa de forma continua, sin reinicios.</p>
+<label>Tolerancia máxima de error absoluto (kWh) <input type="number" id="tolerancia" step="any" min="0" placeholder="Fijar antes de medir"></label>
+<p class="under">Elige el margen según la incertidumbre de tus instrumentos y el objetivo del estudio. Si lo cambias después de ver los errores, necesitarás otra serie independiente.</p>
+<div class="row"><button id="fijar">Fijar criterio y guardar predicción</button><button id="cancelar" hidden>Descartar contraste</button></div>
+<div id="leerMedidas" hidden><p>CSV de hasta 1 MB con cabecera <code>hora,bateria_final_kWh</code>. Usa los índices absolutos de la serie, sin huecos. No reutilices los valores predichos como observaciones.</p>
+<label>Instrumento, fecha y procedencia <input id="instrumento" maxlength="200"></label>
+<label>CSV independiente <input type="file" id="observado" accept=".csv,text/csv"></label>
+<button id="comparar">Comparar</button>
+<p id="resultadoMedido"></p><button id="saveMedidas" hidden>Informe con mediciones</button>
+</div><p role="alert" id="errorMedido"></p>
+<p class="under">El contraste se realiza solo en memoria. Descarga el informe antes de salir o cambiar de campaña. Incluye la serie completa.</p>
+</div></details>
+<details id="log"><summary>Cuaderno de los investigadores · reglas programadas</summary><p id="resumen"></p><ol id="timeline"></ol></details>
+<details><summary>Hipótesis, datos y límites</summary><p id="criterio"></p><p id="supply"></p>
+<p>Se cubre primero la demanda directa. La batería absorbe excedentes o entrega energía hasta su límite de potencia en el bus. Cada hora con más de 10⁻⁸ kWh sin cubrir cuenta como un fallo del corte. Se conservan las pérdidas por carga y descarga. El estudio termina al concluir la ventana, sin exigir recuperar la carga inicial.</p>
+<p>Las ventanas se solapan. Sus fracciones no estiman la probabilidad real de un apagón. Sin modelar picos subhorarios, degradación, fallos de equipos o reservas operativas. Las decisiones son exploratorias y requieren validación física independiente.</p>
+<p id="ref"></p><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener noreferrer">Abrir PVGIS del JRC para obtener otro perfil TMY</a>
+</details>
+<div class="row"><small>ARCHIVO</small><select id="history" aria-label="Campañas guardadas"></select><button id="refresh">Actualizar</button></div>
+<p class="under" id="modo"></p>
+</main>
+<iframe hidden title="Energía" id="panelEnergia" data-html="&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;GÉNESIS · Autonomía eléctrica&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1180px;background:#08151e;color:#edf6fb;font:15px/1.5 system-ui}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:10px 0 16px}h2{font-size:18px;margin:6px 0}small,b{font:600 12px monospace;letter-spacing:1px;color:#8ce5ce}p{color:#bfd2db;margin:8px 0}main{display:grid;grid-template-columns:310px 1fr;gap:14px}form,article,details{min-width:0;background:#102432;padding:16px;border:1px solid #264657;border-radius:16px}label{display:block;color:#ccdae1;font-size:14px}input,button,select{font:inherit;border:1px solid #416176;border-radius:9px;padding:10px;background:#142f40;color:white;min-height:44px;max-width:100%}input{width:100%;margin:4px 0 10px}button,select,summary{cursor:pointer}button{margin:4px 0}.go{background:#96efd4;color:#082732;font-weight:700;width:100%}nav,.stats{display:flex;gap:8px;flex-wrap:wrap}.stats div{flex:1;min-width:112px;background:#091b27;padding:12px;border-radius:10px}.stats strong{display:block;font-size:22px}#msg,#result{color:#ffda91}canvas{width:100%;height:230px;display:block}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid #284353}td:first-child,th:first-child{text-align:left}details{margin-top:12px}#cursor{accent-color:#96efd4;min-height:20px}#source,code{overflow-wrap:anywhere}button:disabled{opacity:.5}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}form{display:grid;grid-template-columns:1fr 1fr;gap:6px}form&gt;*{grid-column:span 2}form label.num{grid-column:span 1}article{padding:11px}}
+&lt;/style&gt;
+&lt;small&gt;GÉNESIS　/　FARADAY　·　ENERGÍA&lt;/small&gt;
+&lt;h1&gt;¿Cuánto aguanta la batería sin red?&lt;/h1&gt;
+&lt;p&gt;Compara una instalación aislada con tres niveles de generación. Cada fila representa una hora completa.&lt;/p&gt;
+&lt;main&gt;&lt;form id=&quot;form&quot;&gt;
+&lt;label class=&quot;num&quot;&gt;Capacidad útil (kWh)&lt;input id=&quot;capacidad&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; max=&quot;1000000&quot; required&gt;&lt;/label&gt;
+&lt;label class=&quot;num&quot;&gt;Potencia máx. (kW)&lt;input id=&quot;potencia&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; max=&quot;1000000&quot; required&gt;&lt;/label&gt;
+&lt;label class=&quot;num&quot;&gt;Carga inicial (%)&lt;input id=&quot;inicial&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; max=&quot;100&quot; required&gt;&lt;/label&gt;
+&lt;label class=&quot;num&quot;&gt;Eficiencia por sentido (%)&lt;input id=&quot;eficiencia&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;1&quot; max=&quot;100&quot; required&gt;&lt;/label&gt;
+&lt;label&gt;Serie horaria opcional&lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;.csv,text/csv&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Procedencia de la serie&lt;input id=&quot;fuente&quot; required maxlength=&quot;250&quot;&gt;&lt;/label&gt;
+&lt;button class=&quot;go&quot;&gt;Ejecutar investigación&lt;/button&gt;
+&lt;nav&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Ejemplo 72 h&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;sample&quot;&gt;Plantilla CSV&lt;/button&gt;&lt;/nav&gt;
+&lt;p id=&quot;msg&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;article id=&quot;output&quot;&gt;
+&lt;small id=&quot;source&quot;&gt;&lt;/small&gt;
+&lt;h2 id=&quot;result&quot;&gt;&lt;/h2&gt;
+&lt;div class=&quot;stats&quot;&gt;&lt;div&gt;&lt;small&gt;PRIMER FALLO&lt;/small&gt;&lt;strong id=&quot;first&quot;&gt;&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;&lt;small&gt;DÉFICIT&lt;/small&gt;&lt;strong id=&quot;loss&quot;&gt;&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;&lt;small&gt;MÍNIMO&lt;/small&gt;&lt;strong id=&quot;minimum&quot;&gt;&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p id=&quot;reason&quot;&gt;&lt;/p&gt;
+&lt;small&gt;ENERGÍA ALMACENADA · kWh　/　ROJO = DÉFICIT&lt;/small&gt;
+&lt;canvas aria-label=&quot;Energía almacenada por hora y periodos con demanda sin cubrir&quot;&gt;&lt;/canvas&gt;
+&lt;input type=&quot;range&quot; id=&quot;cursor&quot; min=&quot;0&quot; value=&quot;0&quot; aria-label=&quot;Hora de inspección&quot;&gt;
+&lt;p id=&quot;hour&quot;&gt;&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Generación&lt;/th&gt;&lt;th&gt;Horas con fallo&lt;/th&gt;&lt;th&gt;Faltan kWh&lt;/th&gt;&lt;th&gt;Mín. kWh&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p id=&quot;audit&quot;&gt;&lt;/p&gt;&lt;nav&gt;&lt;button id=&quot;apply&quot;&gt;Probar el mínimo&lt;/button&gt;&lt;button id=&quot;export&quot;&gt;Informe JSON&lt;/button&gt;&lt;button id=&quot;csv&quot;&gt;Serie CSV&lt;/button&gt;&lt;/nav&gt;
+&lt;/article&gt;&lt;/main&gt;
+&lt;details open&gt;&lt;summary&gt;Cómo interpretar los resultados&lt;/summary&gt;
+&lt;p&gt;La hipótesis es que ninguna hora deja más de 10⁻⁸ kWh sin cubrir. La primera hora es la 0. La capacidad mínima se busca en pasos de 0,1 kWh hasta 1 000 000 kWh, manteniendo el porcentaje inicial, la potencia y la eficiencia. Aumentar capacidad también aumenta la energía inicial si el porcentaje es positivo.&lt;/p&gt;
+&lt;p&gt;Se usa primero la generación directa. La batería absorbe el excedente o cubre el faltante. El límite de potencia se aplica a ambos sentidos en el bus. Una eficiencia del 95 % por sentido da un 90,25 % de ida y vuelta. Las variaciones de ±20 % son escenarios, no intervalos estadísticos.&lt;/p&gt;
+&lt;p&gt;Solo se analiza el periodo indicado, sin exigir recuperar la carga inicial. No se resuelven picos dentro de la hora, envejecimiento, temperatura o fallos de equipos. Es un análisis exploratorio sin validación experimental externa.&lt;/p&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Importar tus datos&lt;/summary&gt;&lt;p&gt;CSV UTF-8 de hasta 1 MB, sin huecos, entre 1 y 8760 filas. Cabecera exacta &lt;code&gt;hora,generacion_kWh,demanda_kWh&lt;/code&gt;. Primera fila de ejemplo &lt;code&gt;0,0.2,0.65&lt;/code&gt;. Usa punto decimal, energía no negativa y horas consecutivas desde cero. Indica el origen y la fecha. Todo se calcula en este dispositivo.&lt;/p&gt;&lt;/details&gt;
+&lt;script&gt;
+'use strict'
+// kWh en intervalos consecutivos de una hora. Potencias medias en el bus.
+const VERSION='balance-1.0'
+const MAX=1000000,EPS=1e-8
+function exigir(ok,msg){if(!ok)throw new Error(msg)}
+function numero(v,min,max,nombre){
+  exigir(Number.isFinite(v)&amp;&amp;v&gt;=min&amp;&amp;v&lt;=max,nombre+' fuera de intervalo ['+min+', '+max+']')
+}
+function validar(p){
+  numero(p.capacidad,0,MAX,'Capacidad')
+  numero(p.potencia,0,MAX,'Potencia')
+  numero(p.inicial,0,100,'Carga inicial')
+  numero(p.eficiencia,1,100,'Eficiencia por sentido')
+  exigir(typeof p.fuente==='string'&amp;&amp;p.fuente.trim().length&gt;0&amp;&amp;p.fuente.length&lt;=250,'Indica la procedencia de la serie')
+  exigir(Array.isArray(p.horas)&amp;&amp;p.horas.length&gt;=1&amp;&amp;p.horas.length&lt;=8760,'Se necesitan de 1 a 8760 horas')
+  p.horas.forEach(([g,d],i)=&gt;{
+    numero(g,0,MAX,'Generación h '+i)
+    numero(d,0,MAX,'Demanda h '+i)
+  })
+}
+function leerCSV(s){
+  const [header,...lineas]=s.trim().split(/\r?\n/)
+  exigir(header.trim()==='hora,generacion_kWh,demanda_kWh','Cabecera incorrecta')
+  exigir(lineas.length&gt;0&amp;&amp;lineas.length&lt;=8760,'Se necesitan de 1 a 8760 horas')
+  return lineas.map((l,i)=&gt;{
+    const a=l.split(',').map(x=&gt;x.trim())
+    exigir(a.length===3&amp;&amp;a[0]===String(i)&amp;&amp;a.slice(1).every(x=&gt;/^\d+(\.\d+)?$/.test(x)),'Fila inválida o no consecutiva en línea '+(i+2))
+    const par=a.slice(1).map(Number)
+    par.forEach(v=&gt;numero(v,0,MAX,'Energía h '+i))
+    return par
+  })
+}
+function ejemplo(){
+  const sol=[0,0,0,0,0,0,.2,.6,1.4,2.1,2.6,3,3.2,3,2.5,2,1.2,.5,.1,0,0,0,0,0]
+  return {capacidad:12,potencia:3,inicial:90,eficiencia:95,
+    fuente:'Sintética · 72 h, segundo día con generación reducida',
+    horas:Array.from({length:72},(_,i)=&gt;[sol[i%24]*(i&gt;=24&amp;&amp;i&lt;48?.35:1),i%24&gt;=8&amp;&amp;i%24&lt;20?1.1:.65])}
+}
+function simularBalance(p,factor=1,guardar=true){
+  validar(p);numero(factor,0,2,'Factor')
+  const eta=p.eficiencia/100,C=p.capacidad,P=p.potencia
+  let bateria=C*(p.inicial/100)
+  const r={factor,inicio:bateria,produccion:0,demanda:0,deficit:0,vertido:0,perdidas:0,primera:null,horasFallo:0,serie:[]}
+  for(let i=0;i&lt;p.horas.length;i++){
+    const [base,d]=p.horas[i],g=base*factor
+    const entrada=Math.min(Math.max(0,g-d),P,Math.max(0,C-bateria)/eta)
+    const salida=Math.min(Math.max(0,d-g),P,bateria*eta)
+    const perdida=entrada*(1-eta)+salida*(1/eta-1)
+    const falta=Math.max(0,d-g-salida),sobrante=Math.max(0,g-d-entrada)
+    bateria=Math.max(0,Math.min(C,bateria+entrada*eta-salida/eta))
+    if(falta&gt;EPS){r.primera??=i;r.horasFallo++}
+    r.produccion+=g;r.demanda+=d;r.deficit+=falta;r.vertido+=sobrante;r.perdidas+=perdida
+    if(guardar)r.serie.push({hora:i,g,d,bateria,entrada,salida,falta,sobrante,perdida})
+  }
+  r.final=bateria
+  r.residuo=r.inicio+r.produccion-r.final-(r.demanda-r.deficit)-r.vertido-r.perdidas
+  exigir(Math.abs(r.residuo)&lt;=1e-8*Math.max(1,r.inicio+r.produccion+r.demanda),'Balance incoherente')
+  return r
+}
+// Con condiciones fijas, aumentar C nunca disminuye el saldo absoluto disponible.
+// Búsqueda discreta en décimas de kWh, limitada al intervalo admitido.
+function dimensionar(p,factor){
+  const intentos=[]
+  function prueba(n){
+    const capacidad=n/10
+    const r=simularBalance({...p,capacidad},factor,false)
+    intentos.push({capacidad,deficit:r.deficit,primera:r.primera})
+    return r.primera===null
+  }
+  if(prueba(0))return {minimo:0,intentos}
+  if(p.horas.some(([g,d])=&gt;d-g*factor&gt;p.potencia+EPS))
+    return {minimo:null,causa:'La potencia de descarga es insuficiente.',intentos}
+  let a=0,b=MAX*10
+  if(!prueba(b))return {minimo:null,causa:'Sin solución hasta un millón de kWh con esta carga inicial y esta serie.',intentos}
+  while(b-a&gt;1){
+    const m=Math.floor((a+b)/2)
+    if(prueba(m))b=m
+    else a=m
+  }
+  return {minimo:b/10,intentos}
+}
+function investigar(p){
+  validar(p)
+  const hipotesis='Ninguna hora tendrá déficit superior a 0,00000001 kWh en la serie base.'
+  const casos=[1,.8,1.2].map(factor=&gt;{
+    const balance=simularBalance(p,factor)
+    return {balance,...dimensionar(p,factor)}
+  })
+  return {version:VERSION,hipotesis,parametros:p,casos,
+    conclusion:casos[0].balance.primera===null?'Compatible con la serie base':'Hipótesis refutada en la serie base'}
+}
+if(typeof module==='object')module.exports={leerCSV,ejemplo,simularBalance,investigar,dimensionar}
+
+&lt;/script&gt;&lt;script&gt;
+'use strict'
+const el=id=&gt;document.getElementById(id)
+const escribir=(id,v)=&gt;el(id).textContent=v
+const campos=['capacidad','potencia','inicial','eficiencia']
+const fmt=n=&gt;n.toLocaleString('es-ES',{maximumFractionDigits:3})
+let horas,informe,lectura=0
+function invalidar(){
+  informe=null;el('output').hidden=true
+  escribir('msg','Ejecuta de nuevo para calcular con estos datos.')
+}
+function ejemploUI(){
+  const p=ejemplo();lectura++;horas=p.horas;el('file').value=''
+  for(const k of [...campos,'fuente'])el(k).value=p[k]
+  ejecutar()
+}
+function ejecutar(){
+  invalidar()
+  try{
+    if(!horas)throw Error('Selecciona un CSV válido o recupera el ejemplo.')
+    const p={horas,fuente:el('fuente').value}
+    for(const k of campos)p[k]=el(k).valueAsNumber
+    informe=investigar(p)
+    const {balance:r,minimo,causa}=informe.casos[0]
+    escribir('msg','');el('output').hidden=false
+    escribir('source',p.fuente+' · '+horas.length+' h')
+    escribir('result',informe.conclusion)
+    escribir('first',r.primera===null?'Ninguno':'Hora '+r.primera)
+    escribir('loss',fmt(r.deficit)+' kWh')
+    escribir('minimum',minimo===null?'Sin solución':fmt(minimo)+' kWh')
+    escribir('reason',causa||'Capacidad para este periodo con carga inicial del '+fmt(p.inicial)+' %.')
+    el('apply').disabled=minimo===null
+    const tabla=document.querySelector('tbody');tabla.replaceChildren()
+    for(const {balance:b,minimo:m} of informe.casos){
+      const tr=tabla.insertRow()
+      for(const v of [Math.round(b.factor*100)+' %',b.horasFallo,fmt(b.deficit),m===null?'—':fmt(m)])tr.insertCell().textContent=v
+    }
+    escribir('audit','Pérdidas de batería '+fmt(r.perdidas)+' kWh · Excedente '+fmt(r.vertido)+' kWh · Residuo del balance '+r.residuo.toExponential(2)+' kWh.')
+    el('cursor').max=horas.length-1;el('cursor').value=r.primera??0
+    dibujar()
+  }catch(e){escribir('msg',e.message)}
+}
+function dibujar(){
+  if(!informe)return
+  const r=informe.casos[0].balance,n=r.serie.length,i=+el('cursor').value,h=r.serie[i]
+  escribir('hour','Hora '+i+' · Generación '+fmt(h.g)+' · Demanda '+fmt(h.d)+' · Saldo final '+fmt(h.bateria)+' · Déficit '+fmt(h.falta)+' kWh')
+  const c=document.querySelector('canvas'),x=c.getContext('2d'),w=c.clientWidth,H=c.clientHeight
+  c.width=w*2;c.height=H*2;x.scale(2,2)
+  const max=Math.max(.1,informe.parametros.capacidad),X=j=&gt;52+(w-64)*j/n,Y=v=&gt;H-24-(H-44)*v/max
+  x.font='11px monospace'
+  for(let k=0;k&lt;=4;k++){
+    const v=max*k/4
+    x.fillStyle='#bdd4e0';x.fillText(fmt(v),1,Y(v)+4,48)
+    x.fillStyle='#2d4857';x.fillRect(52,Y(v),w-64,1)
+  }
+  x.fillStyle='#fa8777'
+  for(const a of r.serie)if(a.falta&gt;1e-8)x.fillRect(X(a.hora),H-20,Math.max(1,X(1)-X(0)),5)
+  x.strokeStyle='#87efd0';x.lineWidth=2;x.beginPath();x.moveTo(X(0),Y(r.inicio))
+  for(const a of r.serie)x.lineTo(X(a.hora+1),Y(a.bateria))
+  x.stroke();x.fillStyle='#ffd28c';x.fillRect(X(i+1)-1,12,2,H-33)
+}
+function guardar(nombre,data,tipo){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:tipo}));a.download=nombre;a.click()
+  setTimeout(()=&gt;URL.revokeObjectURL(a.href),2000)
+}
+el('form').oninput=invalidar
+el('form').onsubmit=e=&gt;{e.preventDefault();ejecutar()}
+el('file').onchange=async()=&gt;{
+  invalidar();horas=null
+  const id=++lectura,f=el('file').files[0]
+  try{
+    if(!f||f.size&gt;1000000)throw Error('Selecciona un archivo de hasta 1 MB.')
+    const texto=await f.text()
+    if(id!==lectura)return
+    horas=leerCSV(texto);el('fuente').value='';escribir('msg',horas.length+' horas cargadas. Indica la procedencia.')
+  }catch(e){if(id===lectura)escribir('msg',e.message)}
+}
+el('reset').onclick=ejemploUI
+el('apply').onclick=()=&gt;{el('capacidad').value=informe.casos[0].minimo;ejecutar()}
+el('sample').onclick=()=&gt;guardar('plantilla.csv','hora,generacion_kWh,demanda_kWh\n'+ejemplo().horas.map(([g,d],i)=&gt;[i,+g.toFixed(5),d].join(',')).join('\n'),'text/csv')
+el('export').onclick=()=&gt;guardar('balance.json',JSON.stringify(informe),'application/json')
+el('csv').onclick=()=&gt;{
+  const filas=informe.casos[0].balance.serie
+  guardar('serie.csv','hora,generacion_kWh,demanda_kWh,bateria_final_kWh,entrada_kWh,salida_kWh,deficit_kWh,excedente_kWh,perdida_kWh\n'+filas.map(a=&gt;Object.values(a).join(',')).join('\n'),'text/csv')
+}
+el('cursor').oninput=dibujar
+window.onresize=dibujar
+ejemploUI()
+
+&lt;/script&gt;&lt;/html&gt;
+"></iframe>
+<iframe hidden title="Vuelo" id="panelVuelo" data-html="&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;GÉNESIS · Campo de pruebas&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:20px;background:#08151e;color:#edf6fb;font:15px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}b,small,label{font:600 12px monospace;letter-spacing:1px;color:#8ce5ce}header b{font-size:19px;letter-spacing:4px}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:8px 0 16px}h2{font-size:18px;margin:0 0 12px}p{color:#bed1dc;margin:10px 0}main{display:grid;grid-template-columns:1.8fr 1fr;gap:14px}article,aside,details{min-width:0;background:#102432;border:1px solid #244150;border-radius:16px;overflow:hidden}aside,details,.pad{padding:16px}button,select{cursor:pointer;background:#193749;border:1px solid #365566;color:white;border-radius:9px;padding:10px;font:inherit;min-height:44px;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button:enabled:hover{border-color:#90edd2}.primary{background:#96efd4;color:#082732;font-weight:650}canvas{width:100%;height:clamp(290px,44vh,490px);display:block;touch-action:none}figure{position:relative;margin:0}output{position:absolute;left:12px;top:12px;background:#08151eca;padding:8px 12px;border-radius:8px;font:14px monospace;pointer-events:none}progress,input{width:100%;accent-color:#86edd0}#rows{max-height:248px;overflow:auto;margin-top:12px}#rows button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #294655;font:14px monospace}#rows button[aria-pressed=true]{color:#ffdc95;background:#253e4a}details{margin-top:14px}summary{cursor:pointer}#report{color:#ffdc95}li{margin:8px 0}#warning{color:#ffc49c}#moves button{touch-action:none;user-select:none;min-width:44px}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}button,select{font-size:14px}.pad,aside{padding:12px}}
+&lt;/style&gt;
+&lt;header&gt;&lt;b&gt;◈ GÉNESIS&lt;/b&gt;&lt;small id=&quot;mode&quot;&gt;&lt;/small&gt;&lt;/header&gt;
+&lt;small&gt;ESTACIÓN 02　/　MECÁNICA&lt;/small&gt;&lt;h1&gt;¿Cuánta altura se pierde por el aire?&lt;/h1&gt;
+&lt;nav id=&quot;actions&quot;&gt;&lt;button class=&quot;primary&quot; data-a=&quot;nueva&quot;&gt;Iniciar campaña&lt;/button&gt;&lt;button data-a=&quot;pausar&quot;&gt;Pausar&lt;/button&gt;&lt;button data-a=&quot;reanudar&quot;&gt;Reanudar&lt;/button&gt;&lt;button data-a=&quot;detener&quot;&gt;Detener&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;Exportar historial&lt;/button&gt;&lt;/nav&gt;
+&lt;p id=&quot;warning&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+&lt;main&gt;&lt;article&gt;&lt;figure&gt;&lt;canvas aria-label=&quot;Campo tridimensional de pruebas&quot;&gt;&lt;/canvas&gt;&lt;output id=&quot;hud&quot;&gt;&lt;/output&gt;&lt;/figure&gt;
+&lt;div class=&quot;pad&quot;&gt;&lt;div class=&quot;line&quot;&gt;&lt;select id=&quot;cam&quot; aria-label=&quot;Cámara&quot;&gt;&lt;option&gt;Plataforma&lt;/option&gt;&lt;option&gt;Seguimiento&lt;/option&gt;&lt;option&gt;Caminar&lt;/option&gt;&lt;option&gt;Laboratorio&lt;/option&gt;&lt;/select&gt;&lt;button id=&quot;play&quot;&gt;Reproducir&lt;/button&gt;&lt;select id=&quot;speed&quot; aria-label=&quot;Velocidad&quot;&gt;&lt;option&gt;1×&lt;/option&gt;&lt;option&gt;0.25×&lt;/option&gt;&lt;option&gt;4×&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;1000&quot; value=&quot;0&quot; id=&quot;time&quot; aria-label=&quot;Tiempo de vuelo&quot;&gt;
+&lt;nav id=&quot;moves&quot;&gt;&lt;button data-k=&quot;a&quot;&gt;←&lt;/button&gt;&lt;button data-k=&quot;w&quot;&gt;↑&lt;/button&gt;&lt;button data-k=&quot;s&quot;&gt;↓&lt;/button&gt;&lt;button data-k=&quot;d&quot;&gt;→&lt;/button&gt;&lt;button data-k=&quot;q&quot;&gt;↶&lt;/button&gt;&lt;button data-k=&quot;e&quot;&gt;↷&lt;/button&gt;&lt;/nav&gt;
+&lt;p&gt;Arrastra para mirar. Camina con las flechas o WASD. Q y E giran la cámara.&lt;/p&gt;
+&lt;small id=&quot;flight&quot;&gt;&lt;/small&gt;&lt;p id=&quot;spec&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;/article&gt;
+&lt;aside&gt;&lt;small id=&quot;status&quot;&gt;&lt;/small&gt;&lt;progress max=&quot;12&quot; value=&quot;0&quot;&gt;&lt;/progress&gt;
+&lt;h2&gt;Cuaderno de campaña&lt;/h2&gt;&lt;p id=&quot;hyp&quot;&gt;&lt;/p&gt;&lt;p id=&quot;decision&quot;&gt;&lt;/p&gt;&lt;p id=&quot;report&quot;&gt;&lt;/p&gt;
+&lt;small&gt;ENSAYOS　/　SELECCIONA PARA REVISAR&lt;/small&gt;&lt;div id=&quot;rows&quot;&gt;&lt;/div&gt;&lt;/aside&gt;&lt;/main&gt;
+&lt;details open&gt;&lt;summary&gt;Equipo y decisiones&lt;/summary&gt;&lt;div id=&quot;team&quot;&gt;&lt;/div&gt;&lt;ol id=&quot;log&quot;&gt;&lt;/ol&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;Alcance científico y memoria&lt;/summary&gt;&lt;p&gt;Predicciones educativas del motor 0.1. Ascenso vertical hasta la primera cima, gravedad 9,81 m/s², atmósfera exponencial, límite 10 km. Sin descenso, guiado ni validación experimental. La geometría del vehículo es ilustrativa. El gráfico 3D interpola la telemetría y no interviene en los cálculos.&lt;/p&gt;&lt;p&gt;La campaña compara vacío y aire a igual carga. Varían la masa inicial y la duración del empuje entre cargas. El refinamiento mide sensibilidad numérica en condiciones seleccionadas. No mide la incertidumbre física. Los roles siguen reglas programadas.&lt;/p&gt;&lt;p id=&quot;criteria&quot;&gt;&lt;/p&gt;&lt;/details&gt;
+&lt;script&gt;
+'use strict';
+// Modelo educativo 1D. SI. Empuje constante durante el consumo.
+function vuelo(p,dt=0.02){
+  const {seca,carga,flujo,empuje,cdA,rho}=p;
+  if (![seca,carga,flujo,empuje,cdA,rho,dt].every(Number.isFinite) ||
+      seca&lt;=0 || carga&lt;0 || flujo&lt;=0 || empuje&lt;0 || cdA&lt;0 || rho&lt;0 ||
+      dt&lt;0.001 || dt&gt;0.1) throw Error('Parámetros fuera del dominio');
+  const g=9.81, fin=carga/flujo, serie=[];
+  let h=0,v=0,t=0,salio=false,max=0;
+  for(let i=0;i&lt;200000;i++){
+    const combustible=Math.max(0,carga-flujo*t);
+    if(i%10===0)serie.push({t,h,v,combustible});
+    const motor=t&lt;fin, paso=motor?Math.min(dt,fin-t):dt;
+    const masa=seca+(motor?Math.max(0,combustible-flujo*paso/2):0);
+    const aire=rho*Math.exp(-h/8500);
+    const a=((motor?empuje:0)-0.5*aire*cdA*v*Math.abs(v))/masa-g;
+    const nueva=v+a*paso;
+    if(!salio &amp;&amp; nueva&lt;=0 &amp;&amp; !motor)
+      return {estado:'Sin despegue',max,t,serie};
+    if(salio &amp;&amp; nueva&lt;=0){
+      const d=-v/a;
+      max=h+v*d/2;
+      serie.push({t:t+d,h:max,v:0,combustible:Math.max(0,carga-flujo*(t+d))});
+      return {estado:'Apogeo',max,t:t+d,serie};
+    }
+    if(nueva&gt;0){salio=true;h+=(v+nueva)*paso/2;v=nueva;}
+    t=motor&amp;&amp;paso===fin-t?fin:t+paso;
+    if(!Number.isFinite(h)||h&gt;10000)throw Error('Fuera del límite didáctico de 10 km');
+  }
+  throw Error('Presupuesto de cálculo agotado');
+}
+function estudio(carga=2){
+  const base={seca:10,carga,flujo:0.5,empuje:180,cdA:0.08,rho:1.225};
+  return [base,{...base,rho:0},{...base,empuje:80}].map((p,i)=&gt;{
+    const r=vuelo(p),control=vuelo(p,0.01);
+    return {nombre:['Con aire','Vacío ideal','Empuje bajo'][i],p,...r,
+      diferencia_m:Math.abs(r.max-control.max),coincide:r.estado===control.estado};
+  });
+}
+if(typeof module!=='undefined')module.exports={vuelo,estudio};
+
+&lt;/script&gt;&lt;script&gt;
+'use strict'
+const simular = typeof module==='object' ? require('../motor').vuelo : vuelo
+const ahora = ()=&gt;new Date().toISOString()
+function nueva(){
+  const cola=[]
+  for(const carga of [1,2,3,4])
+    for(const aire of [true,false]) cola.push({carga,aire,dt:.02})
+  cola.push({carga:2,aire:true,bajo:true,dt:.02})
+  return {id:crypto.randomUUID(),inicio:ahora(),estado:'activa',motor:'motor.js 0.1',
+    fuente:'Estación 01 · parámetros ilustrativos SI, sin calibración externa',
+    pregunta:'¿Cómo cambia la diferencia de apogeo entre vacío y aire?',
+    hipotesis:'La diferencia crece estrictamente entre cargas consecutivas de 1 a 4 kg.',
+    criterio:'Mismo estado y cambio menor de 0,2 m al refinar el paso en los extremos. Control de 80 N sin despegue. Error en vacío inferior a 1 mm.',
+    limite:12,euros:0,cola,ensayos:[],decisiones:['Atlas registró la hipótesis antes del primer cálculo.']}
+}
+function diferencias(c){
+  const e=c.ensayos,d=[]
+  for(let i=0;i&lt;8 &amp;&amp; i+1&lt;e.length;i+=2)d.push(e[i+1].max-e[i].max)
+  return d
+}
+// Integral cerrada para despegue inmediato en vacío y gravedad constante.
+function exacta({seca,carga,flujo,empuje}){
+  const T=carga/flujo,k=empuje/flujo,L=Math.log1p(carga/seca),g=9.81
+  const v=k*L-g*T
+  return k*(T-seca*L/flujo)-g*T*T/2+v*v/(2*g)
+}
+function avanzar(c){
+  if(c.estado!=='activa')return
+  const e=c.ensayos
+  const {carga,aire,bajo,dt,original}=c.cola.shift()
+  const p={seca:10,carga,flujo:.5,empuje:bajo?80:180,cdA:.08,rho:aire?1.225:0}
+  const t=performance.now()
+  const r=simular(p,dt)
+  const fila={n:e.length+1,fecha:ahora(),p,dt,...r,ms:performance.now()-t,
+    nombre:bajo?'Control 80 N':aire?'Aire':'Vacío'}
+  if(!aire){
+    fila.analitica_m=exacta(p)
+    fila.error_m=Math.abs(r.max-fila.analitica_m)
+  }
+  if(original){
+    const ref=e[original-1]
+    fila.original=original
+    fila.cambio=Math.abs(ref.max-r.max)
+    fila.ok=ref.estado===r.estado &amp;&amp; fila.cambio&lt;.2
+    c.decisiones.push('Euler repitió #'+original+' con '+dt*1000+' ms. Cambio de '+fila.cambio.toFixed(5)+' m.')
+  }
+  e.push(fila)
+  if(e.length===9){
+    for(const original of [1,7])c.cola.push({original,carga:e[original-1].p.carga,aire:true,dt:.01})
+    c.decisiones.push('Vega registró '+r.estado+' con 80 N. El peso mínimo es 98,1 N. Revisar ambos extremos con aire.')
+  }
+  if(e.length===11){
+    const peor=e[9].cambio&gt;=e[10].cambio?e[9]:e[10]
+    c.cola.push({original:peor.n,carga:peor.p.carga,aire:true,dt:.005})
+    c.decisiones.push('Sócrates eligió '+peor.p.carga+' kg por la mayor discrepancia. Repetir a 5 ms.')
+  }
+  if(!c.cola.length || e.length&gt;=c.limite){
+    const d=diferencias(c),i=d.findIndex((v,i)=&gt;i &amp;&amp; v&lt;=d[i-1])
+    const error=Math.max(...e.filter(r=&gt;r.p.rho===0).map(r=&gt;r.error_m))
+    c.decisiones.push('Newton comparó los cuatro vuelos en vacío con la solución analítica. Error máximo de '+(error*1000).toFixed(4)+' mm.')
+    const ok=error&lt;.001 &amp;&amp; e[8].estado==='Sin despegue' &amp;&amp; e.slice(9).every(x=&gt;x.ok)
+    c.informe=!ok?'Inconcluso por fallo de control.':i&lt;0?'Las cuatro cargas respaldan la hipótesis en este modelo.':
+      'Hipótesis contradicha entre '+i+' y '+(i+1)+' kg.'
+    c.informe+=' Diferencias en metros por carga ascendente — '+d.map(x=&gt;x.toFixed(3)).join(' · ')+'. Sensibilidad numérica parcial. Incertidumbre física desconocida.'
+    c.estado='completa'
+    c.motivo=c.cola.length?'Presupuesto agotado':'Matriz y controles completos'
+    c.fin=ahora()
+  }
+}
+function ordenar(c,accion){
+  if(accion==='nueva' &amp;&amp; (!c||['completa','detenida'].includes(c.estado)))return nueva()
+  if(!c)throw Error('Sin campaña')
+  if(accion==='pausar'&amp;&amp;c.estado==='activa')c.estado='pausada'
+  else if(accion==='reanudar'&amp;&amp;c.estado==='pausada')c.estado='activa'
+  else if(accion==='detener'&amp;&amp;['pausada','activa'].includes(c.estado)){
+    c.estado='detenida';c.fin=ahora();c.motivo='Detenida por dirección'
+  }else throw Error('Transición inválida')
+  c.decisiones.push(ahora()+' · '+accion)
+  return c
+}
+if(typeof module==='object')module.exports={nueva,avanzar,ordenar,diferencias}
+
+&lt;/script&gt;&lt;script&gt;
+'use strict'
+const $=s=&gt;document.querySelector(s)
+const local=location.protocol==='file:' || location.hostname!=='127.0.0.1' || location.pathname!=='/'
+const key='genesis-campanas-02'
+let memoria='[]',persistente=true
+function historial(){
+  try{if(persistente)return JSON.parse(localStorage.getItem(key)||'[]')}
+  catch(e){if(e instanceof SyntaxError)throw e;persistente=false}
+  return JSON.parse(memoria)
+}
+function guardar(h){
+  memoria=JSON.stringify(h)
+  try{if(persistente)localStorage.setItem(key,memoria)}catch{persistente=false}
+  if(!persistente)$('#mode').textContent='SOLO MEMORIA · EXPORTA ANTES DE SALIR'
+}
+let actualCamp,seleccion,tiempo=0,enMarcha=false,ocupado=false
+const preview=()=&gt;({n:0,nombre:'Vista previa',...estudio(2)[0]})
+function elegir(r){
+  seleccion=r;tiempo=0;enMarcha=false
+  $('#play').textContent='Reproducir'
+  $('#flight').textContent=(r.n?'#'+r.n+' · '+r.nombre:'Vista previa · 2 kg')+' / '+r.estado+' · '+r.max.toFixed(2)+' m'
+  $('#spec').textContent=r.p.carga+' kg de propelente · '+r.p.seca+' kg en seco · '+r.p.empuje+' N · '+r.p.flujo+' kg/s · ρ₀ '+r.p.rho+' kg/m³ · CdA '+r.p.cdA+' m² · paso '+(r.dt||.02)*1000+' ms'
+  for(const b of $('#rows').children)b.setAttribute('aria-pressed',+b.dataset.n===r.n)
+}
+function mostrar(c){
+  if(actualCamp &amp;&amp; c &amp;&amp; c.id===actualCamp.id &amp;&amp; c.estado===actualCamp.estado &amp;&amp; c.ensayos.length===actualCamp.ensayos.length)return
+  const cambio=c?.id!==actualCamp?.id
+  actualCamp=c
+  const e=c?.ensayos||[],estado=c?.estado||'lista'
+  for(const b of document.querySelectorAll('[data-a]'))b.disabled=!({nueva:['lista','detenida','completa'],pausar:['activa'],reanudar:['pausada'],detener:['activa','pausada']})[b.dataset.a].includes(estado)
+  $('#save').disabled=!c
+  $('#status').textContent=estado.toUpperCase()+' · '+e.length+'/12 · 0 €'
+  $('progress').value=e.length
+  $('#hyp').textContent=c?.hipotesis||'Compara cuatro cargas en aire y vacío. El equipo repetirá el caso con mayor discrepancia entre los controles.'
+  $('#decision').textContent=c?.decisiones.at(-1)||'Inicia la campaña para registrar la hipótesis.'
+  $('#report').textContent=[c?.motivo,c?.informe].filter(Boolean).join('. ')
+  $('#criteria').textContent=c?.criterio||''
+  $('#rows').replaceChildren()
+  for(const r of [...e].reverse()){
+    const b=document.createElement('button')
+    b.dataset.n=r.n
+    b.textContent='#'+r.n+' '+r.nombre+' · '+r.p.carga+' kg · '+(r.estado==='Apogeo'?r.max.toFixed(2)+' m':'Sin despegue')+' · '+r.dt*1000+' ms'
+    b.onclick=()=&gt;elegir(r)
+    b.setAttribute('aria-pressed',r.n===seleccion?.n)
+    $('#rows').append(b)
+  }
+  if(!seleccion||cambio||(!seleccion.n&amp;&amp;e.length&amp;&amp;!enMarcha))elegir(e.at(-1)||preview())
+  $('#team').replaceChildren()
+  for(const [rol,tarea] of Object.entries({Atlas:'Dirección · '+estado,Newton:'Física · SI, altura máxima de 10 km',Vega:'Operaciones · '+e.length+' ensayos registrados',Euler:'Cálculo · '+diferencias(c||{ensayos:[]}).length+' pares comparados',Sócrates:'Revisión · '+e.filter(r=&gt;r.original).length+' réplicas',Minerva:'Archivo · '+(c?.id||'en espera')})){
+    const p=document.createElement('p');p.textContent=rol+' — '+tarea;$('#team').append(p)
+  }
+  $('#log').replaceChildren()
+  for(const s of c?.decisiones||[]){const li=document.createElement('li');li.textContent=s;$('#log').append(li)}
+}
+async function actualizar(a){
+  if(ocupado&amp;&amp;!a)return
+  if(ocupado){setTimeout(()=&gt;actualizar(a),100);return}
+  ocupado=true
+  try{
+    if(local){
+      const h=historial()
+      let c=h.at(-1)
+      if(a){c=ordenar(c,a);if(a==='nueva')h.push(c)}
+      else if(c?.estado==='activa')avanzar(c)
+      if(c &amp;&amp; (a||c.estado==='activa'||c.estado!==actualCamp?.estado))guardar(h)
+      mostrar(c)
+    }else{
+      const res=await fetch('/'+(a||'estado'),a?{method:'POST',headers:{'X-Genesis':'1'}}:{})
+      if(!res.ok)throw Error('Revisa el estado del servidor')
+      mostrar(await res.json())
+    }
+    $('#warning').textContent=''
+  }catch(err){$('#warning').textContent='No se pudo sincronizar. '+err.message}
+  finally{ocupado=false}
+}
+$('#mode').textContent=local?'LOCAL · MANTÉN ESTA PESTAÑA ABIERTA':'SQLITE · PROCESO INDEPENDIENTE'
+for(const b of document.querySelectorAll('[data-a]'))b.onclick=()=&gt;actualizar(b.dataset.a)
+$('#save').onclick=async()=&gt;{
+  const data=local?historial():await (await fetch('/archivo')).json()
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  a.download='genesis-campanas.json';a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)
+}
+mostrar(null);actualizar();setInterval(()=&gt;actualizar(),local?1200:500)
+
+// Proyección en perspectiva en metros. Las caras se recortan en el plano cercano.
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),cam=$('#cam')
+let X=5,Y=1.65,Z=-17,yaw=-.28,pitch=.12,drag,prev=0
+const keys=new Set()
+function caminar(){cam.selectedIndex=2;Y=1.65}
+function tecla(k){if('wasdqe'.includes(k)&amp;&amp;k.length===1){caminar();keys.add(k)}}
+window.onkeydown=e=&gt;tecla(e.key.toLowerCase())
+window.onkeyup=e=&gt;keys.delete(e.key.toLowerCase())
+window.onblur=()=&gt;keys.clear()
+for(const b of document.querySelectorAll('[data-k]')){
+  b.onpointerdown=e=&gt;{b.setPointerCapture(e.pointerId);tecla(b.dataset.k)}
+  b.onlostpointercapture=()=&gt;keys.delete(b.dataset.k)
+}
+canvas.onpointerdown=e=&gt;{caminar();drag=e;canvas.setPointerCapture(e.pointerId)}
+canvas.onlostpointercapture=()=&gt;drag=null
+canvas.onpointermove=e=&gt;{
+  if(!drag)return
+  yaw-=(e.clientX-drag.clientX)*.006
+  pitch=Math.max(-1.3,Math.min(1.55,pitch+(e.clientY-drag.clientY)*.006));drag=e
+}
+cam.onchange=()=&gt;{
+  if(cam.selectedIndex===3){X=-10;Z=1;Y=1.65;yaw=0;pitch=0}
+  else if(cam.selectedIndex===2)caminar()
+  else {X=5;Y=1.65;Z=-17;yaw=-.28;pitch=.12}
+}
+$('#play').onclick=()=&gt;{
+  if(tiempo&gt;=seleccion.t)tiempo=0
+  enMarcha=!enMarcha
+  if(enMarcha&amp;&amp;cam.selectedIndex===0)cam.selectedIndex=1
+  $('#play').textContent=enMarcha?'Pausar vuelo':'Reproducir'
+}
+$('#time').oninput=e=&gt;{tiempo=seleccion.t*e.target.value/1000;enMarcha=false;$('#play').textContent='Reproducir'}
+function muestra(r,t){
+  const b=r.serie.findIndex(s=&gt;s.t&gt;=t)
+  if(b&lt;1)return b===0?r.serie[0]:r.serie.at(-1)
+  const l=r.serie[b-1],u=r.serie[b],f=(t-l.t)/(u.t-l.t)
+  return {h:l.h+f*(u.h-l.h),v:l.v+f*(u.v-l.v)}
+}
+const paredes=[[-14,2,.2,9],[-6,2,.2,9],[-10,6.5,8,.2],[-12.6,-2.5,2.8,.2],[-7.4,-2.5,2.8,.2]]
+function frame(now){
+  const dt=Math.min(.1,(now-prev)/1000);prev=now
+  if(enMarcha){
+    tiempo=Math.min(seleccion.t,tiempo+dt*parseFloat($('#speed').value))
+    if(tiempo===seleccion.t){enMarcha=false;$('#play').textContent='Repetir'}
+  }
+  $('#time').value=1000*tiempo/seleccion.t
+  const {h,v}=muestra(seleccion,tiempo)
+  $('#hud').textContent=tiempo.toFixed(2)+' s　'+h.toFixed(2)+' m　'+v.toFixed(1)+' m/s'
+  const {sin,cos}=Math
+  if(cam.selectedIndex===1)pitch=Math.atan2(h+.4,17.72)
+  const step=(a,b)=&gt;Number(keys.has(a))-Number(keys.has(b))
+  yaw+=dt*1.6*step('e','q')
+  const x=X+dt*4*(step('w','s')*sin(yaw)+step('d','a')*cos(yaw))
+  const z=Z+dt*4*(step('w','s')*cos(yaw)-step('d','a')*sin(yaw))
+  if(Math.abs(x)&lt;32&amp;&amp;Math.abs(z)&lt;32&amp;&amp;!paredes.some(([a,b,w,d])=&gt;Math.abs(x-a)&lt;w/2+.24&amp;&amp;Math.abs(z-b)&lt;d/2+.24)){X=x;Z=z}
+  const W=canvas.clientWidth,H=canvas.clientHeight,s=Math.min(devicePixelRatio,1.6),f=Math.min(W,H)*.95
+  if(canvas.width!==Math.round(W*s)||canvas.height!==Math.round(H*s)){canvas.width=Math.round(W*s);canvas.height=Math.round(H*s)}
+  ctx.setTransform(s,0,0,s,0,0)
+  const sky=ctx.createLinearGradient(0,0,0,H)
+  sky.addColorStop(0,'#24507b');sky.addColorStop(1,'#bedfe5');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H)
+  ctx.fillStyle='#426264';ctx.fillRect(0,H/2+f*Math.tan(pitch),W,H*10)
+  const faces=[]
+  function punto(x,y,z){
+    const dx=x-X,dz=z-Z,dy=y-Y,d=dx*sin(yaw)+dz*cos(yaw)
+    return [dx*cos(yaw)-dz*sin(yaw),dy*cos(pitch)-d*sin(pitch),d*cos(pitch)+dy*sin(pitch)]
+  }
+  function cara(points,color){
+    const pts=[]
+    for(let i=0;i&lt;points.length;i++){
+      const a=points[i],b=points[(i+1)%points.length]
+      if(a[2]&gt;=.05)pts.push(a)
+      if((a[2]&gt;=.05)!==(b[2]&gt;=.05))pts.push(a.map((v,j)=&gt;v+(b[j]-v)*(.05-a[2])/(b[2]-a[2])))
+    }
+    if(pts.length&gt;2)faces.push({pts,color,depth:pts.reduce((a,b)=&gt;a+b[2],0)/pts.length})
+  }
+  function box(x,y,z,w,l,d,c,k=c,top=c){
+    const a=Array.from({length:8},(_,i)=&gt;punto(x+(i&amp;1?w:-w)/2,y+(i&amp;2?l:0),z+(i&amp;4?d:-d)/2))
+    const side=(ids,col)=&gt;cara(ids.map(i=&gt;a[i]),col)
+    if(Z&lt;z-d/2)side([0,1,3,2],c)
+    if(Z&gt;z+d/2)side([4,5,7,6],c)
+    if(X&gt;x+w/2)side([1,5,7,3],k)
+    if(X&lt;x-w/2)side([0,4,6,2],k)
+    if(Y&gt;y+l)side([2,3,7,6],top)
+    if(Y&lt;y)side([0,1,5,4],k)
+  }
+  for(let i=-6;i&lt;=6;i++){
+    box(i*4,0,0,.03,.004,56,'#668181')
+    box(0,0,i*4,56,.004,.03,'#668181')
+  }
+  for(let i=-6;i&lt;7;i++){
+    box(i*7,0,37,6,2+Math.abs(i*13%7),5,'#527787','#396075')
+  }
+  for(const [x,z,w,d] of paredes)box(x,0,z,w,4,d,'#dee3db','#a3bcc1')
+  box(-10,4,2,8.5,.4,9.5,'#15455a','#1b3341')
+  box(-10,3,-2.55,3,.9,.28,'#278b87')
+  box(-10,0,4,4,.9,1,'#243b4c','#657d87','#debe91')
+  box(-10,.9,4,1.5,.9,.12,'#173649')
+  for(let i=0;i&lt;4;i++)box(-10.52+i*.33,1,3.91,.2,.1+i*.16,.04,'#65ead0')
+  function persona(x,z){
+    for(const a of [-.13,.13])box(x+a,0,z,.19,.78,.28,'#163646')
+    box(x,.65,z,.57,.8,.36,'#eff7f0','#98bec8')
+    box(x,1.45,z,.38,.38,.38,'#bc896d','#965f46')
+    box(x,1.76,z,.4,.13,.42,'#293948')
+    box(x+.13,1.18,z-.2,.12,.16,.03,'#27ad9e')
+  }
+  persona(-11.5,3);persona(-4,-4);persona(5,2)
+  box(0,0,0,6,.12,6,'#354657','#203546','#84969b')
+  for(const x of [-2,2])box(x,.12,0,.14,.02,5,'#ffb856')
+  box(0,h+.12,0,.46,2,.46,'#f6f7e9','#bfcdd5')
+  box(0,h+2.12,0,.4,.38,.4,'#ff804e','#ca5340')
+  box(0,h+.4,0,.47,.23,.47,'#245068')
+  for(const x of [-.31,.31])box(x,h+.12,0,.17,.48,.25,'#f58b52')
+  faces.sort((a,b)=&gt;b.depth-a.depth)
+  for(const {pts,color} of faces){
+    ctx.fillStyle=color;ctx.beginPath()
+    for(const [x,y,z] of pts)ctx.lineTo(W/2+f*x/z,H/2-f*y/z)
+    ctx.closePath();ctx.fill()
+  }
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+
+&lt;/script&gt;
+&lt;/html&gt;
+"></iframe>
+<script>
+'use strict'
+// kWh en intervalos consecutivos de una hora. Potencias medias en el bus.
+const VERSION='balance-1.0'
+const MAX=1000000,EPS=1e-8
+function exigir(ok,msg){if(!ok)throw new Error(msg)}
+function numero(v,min,max,nombre){
+  exigir(Number.isFinite(v)&&v>=min&&v<=max,nombre+' fuera de intervalo ['+min+', '+max+']')
+}
+function validar(p){
+  numero(p.capacidad,0,MAX,'Capacidad')
+  numero(p.potencia,0,MAX,'Potencia')
+  numero(p.inicial,0,100,'Carga inicial')
+  numero(p.eficiencia,1,100,'Eficiencia por sentido')
+  exigir(typeof p.fuente==='string'&&p.fuente.trim().length>0&&p.fuente.length<=250,'Indica la procedencia de la serie')
+  exigir(Array.isArray(p.horas)&&p.horas.length>=1&&p.horas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  p.horas.forEach(([g,d],i)=>{
+    numero(g,0,MAX,'Generación h '+i)
+    numero(d,0,MAX,'Demanda h '+i)
+  })
+}
+function leerCSV(s){
+  const [header,...lineas]=s.trim().split(/\r?\n/)
+  exigir(header.trim()==='hora,generacion_kWh,demanda_kWh','Cabecera incorrecta')
+  exigir(lineas.length>0&&lineas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  return lineas.map((l,i)=>{
+    const a=l.split(',').map(x=>x.trim())
+    exigir(a.length===3&&a[0]===String(i)&&a.slice(1).every(x=>/^\d+(\.\d+)?$/.test(x)),'Fila inválida o no consecutiva en línea '+(i+2))
+    const par=a.slice(1).map(Number)
+    par.forEach(v=>numero(v,0,MAX,'Energía h '+i))
+    return par
+  })
+}
+function ejemplo(){
+  const sol=[0,0,0,0,0,0,.2,.6,1.4,2.1,2.6,3,3.2,3,2.5,2,1.2,.5,.1,0,0,0,0,0]
+  return {capacidad:12,potencia:3,inicial:90,eficiencia:95,
+    fuente:'Sintética · 72 h, segundo día con generación reducida',
+    horas:Array.from({length:72},(_,i)=>[sol[i%24]*(i>=24&&i<48?.35:1),i%24>=8&&i%24<20?1.1:.65])}
+}
+function simularBalance(p,factor=1,guardar=true){
+  validar(p);numero(factor,0,2,'Factor')
+  const eta=p.eficiencia/100,C=p.capacidad,P=p.potencia
+  let bateria=C*(p.inicial/100)
+  const r={factor,inicio:bateria,produccion:0,demanda:0,deficit:0,vertido:0,perdidas:0,primera:null,horasFallo:0,serie:[]}
+  for(let i=0;i<p.horas.length;i++){
+    const [base,d]=p.horas[i],g=base*factor
+    const entrada=Math.min(Math.max(0,g-d),P,Math.max(0,C-bateria)/eta)
+    const salida=Math.min(Math.max(0,d-g),P,bateria*eta)
+    const perdida=entrada*(1-eta)+salida*(1/eta-1)
+    const falta=Math.max(0,d-g-salida),sobrante=Math.max(0,g-d-entrada)
+    bateria=Math.max(0,Math.min(C,bateria+entrada*eta-salida/eta))
+    if(falta>EPS){r.primera??=i;r.horasFallo++}
+    r.produccion+=g;r.demanda+=d;r.deficit+=falta;r.vertido+=sobrante;r.perdidas+=perdida
+    if(guardar)r.serie.push({hora:i,g,d,bateria,entrada,salida,falta,sobrante,perdida})
+  }
+  r.final=bateria
+  r.residuo=r.inicio+r.produccion-r.final-(r.demanda-r.deficit)-r.vertido-r.perdidas
+  exigir(Math.abs(r.residuo)<=1e-8*Math.max(1,r.inicio+r.produccion+r.demanda),'Balance incoherente')
+  return r
+}
+// Con condiciones fijas, aumentar C nunca disminuye el saldo absoluto disponible.
+// Búsqueda discreta en décimas de kWh, limitada al intervalo admitido.
+function dimensionar(p,factor){
+  const intentos=[]
+  function prueba(n){
+    const capacidad=n/10
+    const r=simularBalance({...p,capacidad},factor,false)
+    intentos.push({capacidad,deficit:r.deficit,primera:r.primera})
+    return r.primera===null
+  }
+  if(prueba(0))return {minimo:0,intentos}
+  if(p.horas.some(([g,d])=>d-g*factor>p.potencia+EPS))
+    return {minimo:null,causa:'La potencia de descarga es insuficiente.',intentos}
+  let a=0,b=MAX*10
+  if(!prueba(b))return {minimo:null,causa:'Sin solución hasta un millón de kWh con esta carga inicial y esta serie.',intentos}
+  while(b-a>1){
+    const m=Math.floor((a+b)/2)
+    if(prueba(m))b=m
+    else a=m
+  }
+  return {minimo:b/10,intentos}
+}
+function investigar(p){
+  validar(p)
+  const hipotesis='Ninguna hora tendrá déficit superior a 0,00000001 kWh en la serie base.'
+  const casos=[1,.8,1.2].map(factor=>{
+    const balance=simularBalance(p,factor)
+    return {balance,...dimensionar(p,factor)}
+  })
+  return {version:VERSION,hipotesis,parametros:p,casos,
+    conclusion:casos[0].balance.primera===null?'Compatible con la serie base':'Hipótesis refutada en la serie base'}
+}
+if(typeof module==='object')module.exports={leerCSV,ejemplo,simularBalance,investigar,dimensionar}
+
+</script>
+<script>
+'use strict'
+const Origen = (() => {
+  const autor = 'Datos y cálculos basados en PVGIS — © Unión Europea, Centro Común de Investigación (JRC).'
+  const archivo = 'https://github.com/pvlib/pvlib-python/blob/ebdc82bd1b5bf2d176cb3fc3b2b8e05030d01a5e/tests/data/tmy_45.000_8.000_2005_2023.csv'
+  const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+  const dias = [31,28,31,30,31,30,31,31,30,31,30,31]
+  const inicio = dias.map((_,m)=>dias.slice(0,m).reduce((a,d)=>a+24*d,0))
+  function exigir(b,m){if(!b)throw Error(m)}
+  const dos = n=>String(n).padStart(2,'0')
+  function fecha(i){
+    const m=inicio.findLastIndex(h=>h<=i)
+    return {m,d:1+Math.floor((i-inicio[m])/24),h:i%24}
+  }
+  function instante(p,i){
+    if(p.tipo==='csv')return 'Hora '+i
+    const {m,d,h}=fecha(i)
+    return dos(d)+' '+meses[m]+' '+p.datos.anios[m]+' · '+dos(h)+':00 UTC'
+  }
+  // PVGIS TMY CSV de 365 días. Rechazar desplazamientos y huecos, nunca rellenarlos.
+  function leerTMY(texto){
+    const lineas=texto.trim().split(/\r?\n/).map(x=>x.trim())
+    const pos=lineas.findIndex(x=>x.startsWith('time(UTC),'))
+    const cab=lineas[pos]?.split(',')||[]
+    const col=cab.indexOf('G(h)')
+    exigir(pos>0&&col>0,'Se requiere el CSV horario TMY de PVGIS con time(UTC) y G(h).')
+    function coord(e){
+      const linea=lineas.slice(0,pos).find(x=>x.startsWith(e+' (decimal degrees):'))
+      const n=linea?.split(':')[1].trim()
+      exigir(n&&Number.isFinite(Number(n)),'Falta la coordenada '+e)
+      return Number(n)
+    }
+    const datos={lat:coord('Latitude'),lon:coord('Longitude'),anios:[],ghi:[]}
+    const filas=lineas.slice(pos+1).join('\n').split(/\n\s*\n/)[0].split('\n')
+    exigir(filas.length===8760,'Se requieren 8760 horas consecutivas sin el 29 de febrero.')
+    filas.forEach((s,i)=>{
+      const a=s.split(','),{m,d,h}=fecha(i)
+      exigir(/^\d{8}:\d{4}$/.test(a[0])&&a[0].slice(4)===dos(m+1)+dos(d)+':'+dos(h)+'00','Hora TMY inválida en fila '+(i+1))
+      const anio=Number(a[0].slice(0,4))
+      datos.anios[m]??=anio
+      exigir(datos.anios[m]===anio,'Cambio de año dentro de un mes')
+      exigir(a.length===cab.length&&/^\d+(\.\d+)?$/.test(a[col]),'Dato G(h) ausente o inválido en h '+i)
+      datos.ghi.push(Number(a[col]))
+    })
+    comprobarTMY(datos)
+    return datos
+  }
+  function comprobarTMY(d){
+    exigir(d&&Number.isFinite(d.lat)&&Number.isFinite(d.lon)&&Math.abs(d.lat)<=90&&Math.abs(d.lon)<=180,'Coordenadas inválidas')
+    exigir(Array.isArray(d.anios)&&d.anios.length===12&&d.anios.every(y=>Number.isInteger(y)&&y>=1900&&y<2200),'Años no válidos')
+    exigir(Array.isArray(d.ghi)&&d.ghi.length===8760&&d.ghi.every(g=>Number.isFinite(g)&&g>=0&&g<=2000),'Irradiancia horizontal inválida')
+  }
+  return {autor,archivo,meses,dias,inicio,instante,exigir,leerTMY,comprobarTMY}
+})()
+if(typeof module==='object')module.exports=Origen
+
+</script>
+<script>const perfilTMY={"lat":45,"lon":8,"anios":[2018,2007,2009,2013,2008,2006,2011,2010,2020,2006,2007,2016],"ghi":[0,0,0,0,0,0,0,0,32,149,165,140,133,79,80,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,107,244,336,379,364,309,204,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,220,272,130,324,233,145,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,108,236,323,363,354,297,211,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,38,85,39,89,32,47,38,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,65,60,144,63,32,31,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,21,93,42,44,57,55,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25,121,36,66,43,45,43,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,108,51,128,150,177,95,37,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42,95,140,155,205,159,141,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,74,148,144,168,269,290,226,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67,141,207,263,365,325,223,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,123,258,353,399,395,338,233,35,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,89,132,152,217,186,195,146,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,71,149,147,349,198,125,62,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,81,225,288,335,362,295,242,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,270,370,364,370,258,245,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,136,269,362,403,412,358,250,117,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,138,275,373,416,418,362,261,124,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,130,270,337,310,227,132,253,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,140,279,376,424,424,369,265,130,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,145,266,370,399,321,315,268,132,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,142,268,376,399,416,372,271,138,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,133,264,369,386,295,334,269,135,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,54,45,53,119,145,169,140,65,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,23,57,50,42,51,37,29,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,53,32,148,238,439,297,244,154,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,158,297,405,460,459,404,304,164,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,127,255,393,450,458,403,301,164,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,162,293,394,464,459,396,309,171,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,69,104,135,107,117,104,105,74,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,121,247,405,464,454,413,311,171,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,94,155,215,393,466,410,304,168,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,152,280,417,466,436,401,305,186,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,121,249,404,477,488,427,323,183,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25,133,208,245,284,411,431,323,186,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,91,242,344,452,249,178,215,125,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,47,63,188,64,74,107,60,48,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,111,168,258,185,291,134,96,91,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,165,316,447,508,509,456,333,171,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,75,55,100,203,247,118,247,117,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,80,149,309,526,533,470,367,223,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,31,100,150,212,227,89,80,52,76,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,230,380,498,549,554,490,383,207,74,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,122,317,225,303,109,75,160,96,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,73,231,380,463,541,542,493,387,245,77,0,0,0,0,0,0,0,0,0,0,0,0,0,0,70,235,383,502,552,565,501,390,240,78,0,0,0,0,0,0,0,0,0,0,0,0,0,0,59,201,327,469,482,365,332,214,125,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33,93,92,216,155,165,116,204,139,71,0,0,0,0,0,0,0,0,0,0,0,0,0,0,58,155,246,348,565,563,511,407,263,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,82,246,403,522,578,589,526,418,272,101,0,0,0,0,0,0,0,0,0,0,0,0,0,0,46,101,142,103,145,240,145,162,59,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,119,231,322,514,552,432,365,269,103,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37,213,335,379,468,471,291,266,163,66,0,0,0,0,0,0,0,0,0,0,0,0,0,0,79,91,195,175,197,68,210,339,206,111,0,0,0,0,0,0,0,0,0,0,0,0,0,0,35,51,95,48,63,94,108,91,100,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,70,168,252,562,614,489,552,449,148,92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,127,305,453,572,618,618,558,458,316,139,0,0,0,0,0,0,0,0,0,0,0,0,0,0,89,149,367,103,335,566,559,453,307,134,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,109,102,103,102,92,64,72,41,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,131,106,138,208,439,470,336,206,87,0,0,0,0,0,0,0,0,0,0,0,0,0,0,56,80,91,0,388,283,392,292,204,81,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,125,135,114,132,106,126,83,32,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,54,101,149,150,156,114,130,128,71,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33,119,246,215,287,337,304,259,230,97,0,0,0,0,0,0,0,0,0,0,0,0,0,5,171,349,501,619,678,666,616,499,344,163,0,0,0,0,0,0,0,0,0,0,0,0,0,8,179,358,463,381,475,602,615,505,274,165,0,0,0,0,0,0,0,0,0,0,0,0,0,16,186,365,517,632,686,666,621,510,354,177,7,0,0,0,0,0,0,0,0,0,0,0,0,19,185,369,516,593,610,539,594,489,245,115,8,0,0,0,0,0,0,0,0,0,0,0,0,23,193,370,518,638,688,671,619,512,359,181,8,0,0,0,0,0,0,0,0,0,0,0,0,28,194,377,525,628,643,667,622,516,359,186,11,0,0,0,0,0,0,0,0,0,0,0,0,31,194,356,493,588,658,644,557,463,311,168,21,0,0,0,0,0,0,0,0,0,0,0,0,20,159,301,421,616,655,652,0,172,154,103,12,0,0,0,0,0,0,0,0,0,0,0,0,34,188,320,476,641,692,701,633,518,368,193,26,0,0,0,0,0,0,0,0,0,0,0,0,41,211,386,537,629,637,698,638,528,374,195,27,0,0,0,0,0,0,0,0,0,0,0,0,43,212,387,542,656,706,711,645,529,374,191,20,0,0,0,0,0,0,0,0,0,0,0,0,51,228,409,559,0,714,718,653,536,387,211,35,0,0,0,0,0,0,0,0,0,0,0,0,56,224,400,556,666,727,727,665,546,388,207,36,0,0,0,0,0,0,0,0,0,0,0,0,37,48,84,237,446,332,565,466,436,389,215,43,0,0,0,0,0,0,0,0,0,0,0,0,72,255,438,588,704,759,750,686,575,414,229,47,0,0,0,0,0,0,0,0,0,0,0,0,78,264,450,599,712,767,762,697,569,420,235,51,0,0,0,0,0,0,0,0,0,0,0,0,62,224,424,601,710,756,759,694,570,410,227,44,0,0,0,0,0,0,0,0,0,0,0,0,94,281,450,217,673,516,702,703,585,429,243,57,0,0,0,0,0,0,0,0,0,0,0,0,78,266,461,613,729,737,685,669,544,384,247,61,0,0,0,0,0,0,0,0,0,0,0,0,101,288,463,612,726,776,773,708,589,418,230,51,0,0,0,0,0,0,0,0,0,0,0,0,102,284,457,559,541,752,771,702,581,421,236,59,0,0,0,0,0,0,0,0,0,0,0,0,17,130,155,282,349,358,323,197,222,78,25,7,0,0,0,0,0,0,0,0,0,0,0,0,31,73,90,101,103,139,68,113,211,181,93,39,0,0,0,0,0,0,0,0,0,0,0,0,46,149,256,273,292,349,322,254,342,248,146,54,0,0,0,0,0,0,0,0,0,0,0,0,26,137,312,286,357,496,402,197,145,86,114,32,0,0,0,0,0,0,0,0,0,0,0,0,20,62,113,137,155,170,156,181,142,111,56,37,0,0,0,0,0,0,0,0,0,0,0,0,106,188,294,416,547,639,611,426,404,360,194,68,0,0,0,0,0,0,0,0,0,0,0,0,118,158,227,577,758,799,760,704,512,402,235,67,0,0,0,0,0,0,0,0,0,0,0,0,22,64,60,111,90,124,87,108,86,58,92,32,0,0,0,0,0,0,0,0,0,0,0,0,35,83,114,193,284,311,349,172,284,414,170,83,0,0,0,0,0,0,0,0,0,0,0,0,79,51,102,142,262,351,457,422,299,326,187,48,0,0,0,0,0,0,0,0,0,0,0,0,23,206,296,401,316,470,464,413,390,222,258,82,0,0,0,0,0,0,0,0,0,0,0,4,148,159,92,170,143,117,117,111,62,66,79,39,0,0,0,0,0,0,0,0,0,0,0,3,74,153,189,157,185,597,238,138,72,96,96,73,0,0,0,0,0,0,0,0,0,0,0,9,153,332,537,683,788,827,829,756,633,477,254,112,0,0,0,0,0,0,0,0,0,0,0,15,170,357,484,571,317,306,138,94,56,170,40,31,0,0,0,0,0,0,0,0,0,0,0,14,112,156,216,411,400,623,817,754,639,483,298,114,0,0,0,0,0,0,0,0,0,0,0,27,198,358,566,715,813,856,858,775,654,495,309,99,0,0,0,0,0,0,0,0,0,0,0,28,196,386,564,718,808,841,843,761,642,487,305,120,0,0,0,0,0,0,0,0,0,0,0,31,194,384,558,713,805,846,852,766,647,489,305,123,0,0,0,0,0,0,0,0,0,0,0,30,91,299,505,670,782,795,805,695,594,459,283,106,0,0,0,0,0,0,0,0,0,0,0,36,119,364,539,699,792,840,846,760,639,476,298,118,0,0,0,0,0,0,0,0,0,0,0,36,179,355,534,693,784,837,838,761,641,486,303,122,0,0,0,0,0,0,0,0,0,0,0,24,188,333,493,626,750,751,713,370,351,318,150,82,0,0,0,0,0,0,0,0,0,0,0,5,52,66,335,325,343,521,224,117,105,219,128,105,0,0,0,0,0,0,0,0,0,0,0,9,20,61,74,188,74,108,221,70,59,115,45,51,0,0,0,0,0,0,0,0,0,0,0,32,152,206,354,83,126,395,189,424,140,307,153,55,0,0,0,0,0,0,0,0,0,0,0,35,161,245,242,568,638,807,665,662,638,513,338,149,0,0,0,0,0,0,0,0,0,0,0,70,241,431,527,695,821,830,835,794,683,527,343,156,0,0,0,0,0,0,0,0,0,0,0,44,138,413,592,734,642,881,733,467,508,500,299,151,0,0,0,0,0,0,0,0,0,0,0,6,136,169,381,112,214,309,300,195,195,93,90,29,1,0,0,0,0,0,0,0,0,0,0,74,171,205,296,477,498,560,747,793,668,453,306,126,3,0,0,0,0,0,0,0,0,0,0,49,96,218,386,486,410,528,175,161,106,90,53,47,6,0,0,0,0,0,0,0,0,0,0,16,36,39,62,81,94,142,147,222,262,204,129,72,3,0,0,0,0,0,0,0,0,0,0,11,28,80,87,96,112,97,131,172,410,408,138,88,4,0,0,0,0,0,0,0,0,0,0,41,268,428,597,695,845,906,901,843,713,547,369,178,18,0,0,0,0,0,0,0,0,0,0,101,279,461,634,773,863,841,788,796,712,558,353,174,13,0,0,0,0,0,0,0,0,0,0,102,193,389,495,735,866,907,897,844,714,555,373,180,22,0,0,0,0,0,0,0,0,0,0,96,277,458,625,781,858,883,793,770,689,535,357,185,15,0,0,0,0,0,0,0,0,0,0,91,157,197,318,354,242,463,507,355,345,346,136,96,19,0,0,0,0,0,0,0,0,0,0,31,267,454,628,788,830,799,844,779,664,470,387,202,34,0,0,0,0,0,0,0,0,0,0,85,198,459,657,801,891,922,897,832,721,563,380,180,28,0,0,0,0,0,0,0,0,0,0,98,283,475,646,791,884,915,895,844,716,560,380,191,31,0,0,0,0,0,0,0,0,0,0,110,280,454,570,778,818,723,638,727,701,432,366,145,23,0,0,0,0,0,0,0,0,0,0,116,280,486,658,804,874,923,903,810,716,546,375,170,25,0,0,0,0,0,0,0,0,0,0,125,309,486,650,773,816,780,637,314,342,84,44,71,4,0,0,0,0,0,0,0,0,0,0,107,322,504,524,543,819,791,715,638,603,416,149,85,13,0,0,0,0,0,0,0,0,0,0,25,80,191,602,777,814,732,900,701,638,530,333,196,38,0,0,0,0,0,0,0,0,0,0,72,306,503,665,814,893,933,917,838,726,563,388,187,25,0,0,0,0,0,0,0,0,0,0,54,198,295,366,621,622,562,442,653,303,226,91,176,33,0,0,0,0,0,0,0,0,0,0,96,171,318,262,167,104,194,81,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,614,681,762,521,473,362,298,190,22,0,0,0,0,0,0,0,0,0,1,0,0,193,189,168,136,0,149,308,119,94,57,24,10,0,0,0,0,0,0,0,0,0,5,68,132,205,227,352,331,585,644,403,469,396,327,149,12,0,0,0,0,0,0,0,0,0,3,37,60,233,308,425,562,755,684,521,428,547,84,44,11,0,0,0,0,0,0,0,0,0,10,57,164,381,403,569,714,685,802,798,718,581,424,162,28,0,0,0,0,0,0,0,0,0,3,22,85,60,78,109,123,83,181,105,109,69,63,30,9,0,0,0,0,0,0,0,0,0,9,14,40,55,84,83,157,178,93,119,147,116,120,45,20,0,0,0,0,0,0,0,0,0,13,26,87,312,158,150,178,83,90,121,141,104,115,96,7,0,0,0,0,0,0,0,0,0,9,89,215,206,457,615,548,339,770,487,581,88,299,193,51,0,0,0,0,0,0,0,0,0,4,61,145,263,611,478,405,491,628,713,537,332,178,149,64,0,0,0,0,0,0,0,0,0,2,53,40,90,97,160,243,163,102,187,112,126,96,85,14,0,0,0,0,0,0,0,0,0,12,126,201,421,508,72,88,144,625,635,705,514,437,206,73,0,0,0,0,0,0,0,0,0,23,127,237,407,676,756,825,697,741,424,570,419,418,199,46,0,0,0,0,0,0,0,0,0,22,181,370,552,723,853,941,971,958,885,674,612,158,64,40,0,0,0,0,0,0,0,0,0,14,147,351,244,507,470,399,695,685,843,763,620,343,270,98,0,0,0,0,0,0,0,0,0,29,179,361,549,700,562,385,923,946,895,789,634,455,269,98,0,0,0,0,0,0,0,0,0,28,174,362,551,714,842,929,965,941,851,763,580,407,205,60,0,0,0,0,0,0,0,0,0,5,92,187,454,694,828,915,950,942,825,577,526,457,260,55,0,0,0,0,0,0,0,0,0,7,138,295,427,648,707,761,820,814,809,741,557,434,253,91,0,0,0,0,0,0,0,0,0,2,29,97,259,467,684,730,707,792,724,599,505,375,198,89,0,0,0,0,0,0,0,0,0,18,105,210,491,672,810,905,889,888,803,754,614,442,259,93,0,0,0,0,0,0,0,0,0,9,44,160,491,661,797,900,940,933,864,759,612,429,241,91,0,0,0,0,0,0,0,0,0,15,120,315,487,670,809,888,893,906,816,717,615,444,264,98,0,0,0,0,0,0,0,0,0,8,66,193,263,316,325,529,644,835,862,740,601,434,260,99,0,0,0,0,0,0,0,0,0,8,42,146,369,679,814,914,950,943,879,769,621,450,271,103,0,0,0,0,0,0,0,0,0,20,154,340,524,701,835,923,965,958,893,777,635,458,278,109,0,0,0,0,0,0,0,0,0,17,151,331,512,686,818,909,951,944,876,770,622,448,270,102,0,0,0,0,0,0,0,0,0,16,136,296,503,667,801,876,926,920,863,755,584,439,260,100,0,0,0,0,0,0,0,0,0,7,35,139,245,304,554,593,784,140,449,281,59,43,119,68,0,0,0,0,0,0,0,0,0,10,28,241,452,466,493,813,860,782,388,104,551,402,108,12,0,0,0,0,0,0,0,0,0,17,135,307,283,532,191,147,715,335,595,737,606,438,269,106,0,0,0,0,0,0,0,0,0,19,140,322,444,508,791,880,921,911,818,708,414,227,228,86,0,0,0,0,0,0,0,0,0,3,74,248,424,593,734,723,787,793,421,229,315,210,96,66,0,0,0,0,0,0,0,0,0,16,75,96,449,619,701,875,926,922,837,473,597,423,254,99,0,0,0,0,0,0,0,0,0,19,141,330,450,370,265,375,675,629,849,615,229,237,269,108,0,0,0,0,0,0,0,0,0,15,137,313,500,676,809,901,938,934,868,761,617,444,266,92,0,0,0,0,0,0,0,0,0,4,113,271,367,543,718,880,912,897,812,648,55,43,35,18,0,0,0,0,0,0,0,0,0,10,115,222,354,655,760,884,148,319,498,676,522,426,254,100,0,0,0,0,0,0,0,0,0,15,136,315,496,672,808,901,939,935,870,759,616,444,265,104,0,0,0,0,0,0,0,0,0,11,128,307,495,666,785,710,933,939,874,762,605,438,253,99,0,0,0,0,0,0,0,0,0,17,92,271,467,655,785,659,908,889,864,558,417,114,77,57,0,0,0,0,0,0,0,0,0,3,19,30,69,676,823,913,953,950,883,779,633,461,284,116,0,0,0,0,0,0,0,0,0,16,157,340,522,695,829,919,965,961,895,790,642,466,288,118,0,0,0,0,0,0,0,0,0,4,120,166,335,464,534,558,791,804,840,746,617,451,280,105,0,0,0,0,0,0,0,0,0,5,48,116,339,565,750,804,759,851,732,635,413,444,270,103,0,0,0,0,0,0,0,0,0,4,134,308,502,663,804,887,921,944,884,781,625,454,280,105,0,0,0,0,0,0,0,0,0,4,102,230,409,507,676,769,430,587,650,538,379,126,149,31,0,0,0,0,0,0,0,0,0,2,138,312,500,655,796,890,924,927,868,775,619,449,278,102,0,0,0,0,0,0,0,0,0,9,147,301,475,613,771,811,881,821,846,651,558,432,259,81,0,0,0,0,0,0,0,0,0,7,113,172,224,326,380,545,368,869,850,638,576,356,262,62,0,0,0,0,0,0,0,0,0,7,117,293,466,426,658,467,461,637,325,301,538,50,232,104,0,0,0,0,0,0,0,0,0,6,125,278,446,566,699,833,827,768,719,623,515,330,35,75,0,0,0,0,0,0,0,0,0,6,130,296,482,642,779,872,868,895,862,757,510,375,257,110,0,0,0,0,0,0,0,0,0,5,134,304,489,648,782,880,926,925,866,764,607,436,264,92,0,0,0,0,0,0,0,0,0,3,94,145,465,602,747,846,814,775,788,692,98,272,0,75,0,0,0,0,0,0,0,0,0,2,92,75,160,83,234,86,261,679,725,609,159,162,251,90,0,0,0,0,0,0,0,0,0,5,140,309,494,650,786,871,927,911,867,749,483,414,208,73,0,0,0,0,0,0,0,0,0,4,133,299,484,630,704,832,890,880,664,575,609,444,269,95,0,0,0,0,0,0,0,0,0,3,54,219,204,226,169,491,615,659,785,649,538,399,255,33,0,0,0,0,0,0,0,0,0,0,62,68,278,448,151,687,599,418,369,197,121,143,39,35,0,0,0,0,0,0,0,0,0,0,133,312,499,662,798,895,943,942,883,783,597,454,275,99,0,0,0,0,0,0,0,0,0,0,16,185,202,104,128,127,154,110,83,86,300,253,196,37,0,0,0,0,0,0,0,0,0,0,62,193,492,662,798,897,945,939,884,780,621,449,272,100,0,0,0,0,0,0,0,0,0,0,133,305,492,653,788,867,849,780,809,584,567,241,259,90,0,0,0,0,0,0,0,0,0,0,128,303,491,646,793,887,935,934,870,742,547,429,242,73,0,0,0,0,0,0,0,0,0,0,111,259,373,566,725,793,861,904,823,725,563,441,205,71,0,0,0,0,0,0,0,0,0,0,120,219,460,651,792,877,930,924,865,758,572,444,262,87,0,0,0,0,0,0,0,0,0,0,100,264,467,636,775,882,925,899,777,393,337,304,258,81,0,0,0,0,0,0,0,0,0,0,92,277,290,606,760,783,709,831,709,281,362,247,137,71,0,0,0,0,0,0,0,0,0,0,14,111,305,242,255,157,395,148,76,66,80,59,22,23,0,0,0,0,0,0,0,0,0,0,85,246,439,550,762,864,912,912,848,716,582,394,241,66,0,0,0,0,0,0,0,0,0,0,112,284,471,633,770,860,913,907,848,749,594,422,246,74,0,0,0,0,0,0,0,0,0,0,102,280,400,630,763,861,910,904,742,725,585,412,244,77,0,0,0,0,0,0,0,0,0,0,97,232,355,530,248,316,799,818,782,712,607,429,243,53,0,0,0,0,0,0,0,0,0,0,83,256,439,611,745,842,894,894,839,708,480,313,176,69,0,0,0,0,0,0,0,0,0,0,71,117,391,497,719,823,744,864,793,334,142,132,173,47,0,0,0,0,0,0,0,0,0,0,88,257,445,613,744,851,899,889,807,726,423,394,225,55,0,0,0,0,0,0,0,0,0,0,57,137,259,549,472,516,764,882,770,566,421,156,216,33,0,0,0,0,0,0,0,0,0,0,74,99,39,68,172,737,723,820,774,461,295,378,128,21,0,0,0,0,0,0,0,0,0,0,93,267,453,624,767,864,918,912,855,740,585,411,227,53,0,0,0,0,0,0,0,0,0,0,80,259,445,620,759,855,904,893,833,723,574,405,223,49,0,0,0,0,0,0,0,0,0,0,75,250,433,586,743,838,825,712,672,519,435,390,211,43,0,0,0,0,0,0,0,0,0,0,62,234,420,596,732,834,840,778,729,620,446,356,169,40,0,0,0,0,0,0,0,0,0,0,56,194,167,576,712,804,818,794,756,614,473,265,106,17,0,0,0,0,0,0,0,0,0,0,25,192,352,384,686,755,762,716,691,565,462,334,153,22,0,0,0,0,0,0,0,0,0,0,30,113,82,113,152,83,210,629,568,267,61,35,84,26,0,0,0,0,0,0,0,0,0,0,24,21,69,92,191,665,754,538,382,600,468,364,159,33,0,0,0,0,0,0,0,0,0,0,22,113,99,61,75,95,119,98,91,78,78,67,35,17,0,0,0,0,0,0,0,0,0,0,55,131,321,537,349,366,571,676,717,684,122,343,189,21,0,0,0,0,0,0,0,0,0,0,60,227,201,571,434,304,486,861,768,687,531,358,180,17,0,0,0,0,0,0,0,0,0,0,49,232,405,580,719,813,833,713,732,557,488,325,144,15,0,0,0,0,0,0,0,0,0,0,37,133,350,565,655,656,781,738,654,622,481,291,147,13,0,0,0,0,0,0,0,0,0,0,42,200,378,547,617,497,566,477,361,190,331,290,161,11,0,0,0,0,0,0,0,0,0,0,22,19,35,122,416,225,520,467,657,421,296,345,142,9,0,0,0,0,0,0,0,0,0,0,37,197,380,557,694,791,842,834,779,663,506,331,154,8,0,0,0,0,0,0,0,0,0,0,33,192,375,549,691,780,835,826,772,659,499,328,149,5,0,0,0,0,0,0,0,0,0,0,31,165,251,394,591,408,693,612,545,451,323,180,111,0,0,0,0,0,0,0,0,0,0,0,28,134,167,522,613,605,636,389,703,629,508,308,135,0,0,0,0,0,0,0,0,0,0,0,24,144,312,541,632,726,769,764,748,613,470,293,136,0,0,0,0,0,0,0,0,0,0,0,28,187,368,540,669,760,787,804,745,632,482,293,135,0,0,0,0,0,0,0,0,0,0,0,9,155,333,485,473,140,667,727,548,507,305,292,123,0,0,0,0,0,0,0,0,0,0,0,24,178,368,548,691,785,831,798,755,575,436,310,127,0,0,0,0,0,0,0,0,0,0,0,20,178,353,536,442,743,693,563,653,559,449,291,124,0,0,0,0,0,0,0,0,0,0,0,25,192,377,553,689,788,834,818,756,642,469,308,125,0,0,0,0,0,0,0,0,0,0,0,24,192,378,555,692,787,832,812,758,643,485,307,123,0,0,0,0,0,0,0,0,0,0,0,11,186,371,541,689,784,825,818,749,619,445,286,108,0,0,0,0,0,0,0,0,0,0,0,7,38,55,110,103,124,739,572,451,352,308,269,103,0,0,0,0,0,0,0,0,0,0,0,5,116,337,512,623,702,679,677,713,600,448,270,94,0,0,0,0,0,0,0,0,0,0,0,5,169,345,514,661,759,807,794,728,605,442,263,85,0,0,0,0,0,0,0,0,0,0,0,4,159,334,508,654,755,798,785,716,596,434,256,78,0,0,0,0,0,0,0,0,0,0,0,2,118,279,456,635,726,681,702,606,415,419,245,81,0,0,0,0,0,0,0,0,0,0,0,1,14,43,88,107,241,345,447,312,544,386,237,71,0,0,0,0,0,0,0,0,0,0,0,0,147,265,468,629,688,651,607,649,532,408,237,64,0,0,0,0,0,0,0,0,0,0,0,0,138,311,475,357,586,724,738,637,550,279,127,49,0,0,0,0,0,0,0,0,0,0,0,0,127,276,452,615,692,677,593,619,502,121,172,58,0,0,0,0,0,0,0,0,0,0,0,0,42,28,68,176,76,170,276,316,234,370,173,47,0,0,0,0,0,0,0,0,0,0,0,0,133,309,477,620,718,755,736,665,546,388,213,47,0,0,0,0,0,0,0,0,0,0,0,0,131,292,458,604,699,748,724,650,532,374,202,39,0,0,0,0,0,0,0,0,0,0,0,0,102,294,379,601,670,736,724,656,533,370,102,4,0,0,0,0,0,0,0,0,0,0,0,0,114,269,456,602,697,733,704,621,515,365,194,32,0,0,0,0,0,0,0,0,0,0,0,0,113,301,453,596,691,734,713,641,513,364,201,31,0,0,0,0,0,0,0,0,0,0,0,0,117,290,458,599,688,735,710,634,514,359,184,25,0,0,0,0,0,0,0,0,0,0,0,0,107,273,438,574,670,716,695,620,504,328,171,17,0,0,0,0,0,0,0,0,0,0,0,0,47,150,198,445,614,675,676,566,427,321,98,11,0,0,0,0,0,0,0,0,0,0,0,0,62,259,192,204,466,683,454,403,329,281,168,11,0,0,0,0,0,0,0,0,0,0,0,0,14,25,40,52,60,213,371,444,458,295,153,9,0,0,0,0,0,0,0,0,0,0,0,0,59,133,281,148,117,253,144,232,260,225,98,3,0,0,0,0,0,0,0,0,0,0,0,0,69,120,252,555,545,564,595,501,446,324,152,4,0,0,0,0,0,0,0,0,0,0,0,0,64,142,84,255,302,374,455,197,77,166,13,0,0,0,0,0,0,0,0,0,0,0,0,0,81,82,39,477,655,397,610,278,349,249,118,0,0,0,0,0,0,0,0,0,0,0,0,0,103,285,457,592,681,706,666,615,492,327,147,0,0,0,0,0,0,0,0,0,0,0,0,0,98,271,352,537,669,701,654,603,472,334,145,0,0,0,0,0,0,0,0,0,0,0,0,0,91,267,436,564,658,682,621,582,462,304,130,0,0,0,0,0,0,0,0,0,0,0,0,0,84,256,419,547,635,663,600,502,375,268,118,0,0,0,0,0,0,0,0,0,0,0,0,0,62,253,428,536,630,660,615,560,415,239,99,0,0,0,0,0,0,0,0,0,0,0,0,0,67,102,157,318,116,265,260,303,116,39,22,0,0,0,0,0,0,0,0,0,0,0,0,0,39,64,182,94,205,126,171,199,132,118,76,0,0,0,0,0,0,0,0,0,0,0,0,0,73,146,284,391,313,157,88,140,209,153,97,0,0,0,0,0,0,0,0,0,0,0,0,0,40,244,401,392,561,498,626,568,440,277,102,0,0,0,0,0,0,0,0,0,0,0,0,0,71,244,402,540,621,676,621,575,444,281,105,0,0,0,0,0,0,0,0,0,0,0,0,0,71,240,395,527,617,650,613,543,424,276,98,0,0,0,0,0,0,0,0,0,0,0,0,0,52,108,394,383,533,413,492,444,361,253,86,0,0,0,0,0,0,0,0,0,0,0,0,0,58,207,386,533,615,641,603,523,402,256,90,0,0,0,0,0,0,0,0,0,0,0,0,0,60,230,391,529,614,651,606,534,410,250,83,0,0,0,0,0,0,0,0,0,0,0,0,0,54,215,381,523,598,637,605,529,410,238,76,0,0,0,0,0,0,0,0,0,0,0,0,0,50,206,375,507,584,535,565,485,225,133,65,0,0,0,0,0,0,0,0,0,0,0,0,0,47,193,327,474,579,617,589,508,394,227,64,0,0,0,0,0,0,0,0,0,0,0,0,0,47,186,326,445,537,608,592,501,369,216,59,0,0,0,0,0,0,0,0,0,0,0,0,0,37,177,327,467,551,571,0,397,327,168,51,0,0,0,0,0,0,0,0,0,0,0,0,0,22,115,148,192,143,506,573,478,363,211,51,0,0,0,0,0,0,0,0,0,0,0,0,0,39,208,366,504,582,614,568,500,373,216,50,0,0,0,0,0,0,0,0,0,0,0,0,0,27,141,273,362,515,553,568,475,339,192,47,0,0,0,0,0,0,0,0,0,0,0,0,0,16,52,200,185,258,315,304,203,290,115,26,0,0,0,0,0,0,0,0,0,0,0,0,0,3,40,80,90,116,110,95,74,68,17,3,0,0,0,0,0,0,0,0,0,0,0,0,0,9,139,83,137,106,75,139,214,85,143,22,0,0,0,0,0,0,0,0,0,0,0,0,0,13,109,210,337,273,398,480,230,296,73,24,0,0,0,0,0,0,0,0,0,0,0,0,0,7,72,96,146,147,241,196,247,140,144,14,0,0,0,0,0,0,0,0,0,0,0,0,0,8,110,119,116,113,78,70,70,88,30,11,0,0,0,0,0,0,0,0,0,0,0,0,0,9,89,180,260,475,518,527,439,313,161,12,0,0,0,0,0,0,0,0,0,0,0,0,0,3,102,81,186,216,301,310,269,214,124,11,0,0,0,0,0,0,0,0,0,0,0,0,0,4,87,202,241,267,360,454,385,278,143,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,142,291,422,501,527,508,431,288,107,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,134,241,399,506,386,497,411,175,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,82,230,371,344,318,195,316,171,78,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,131,259,385,464,500,484,404,282,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67,163,376,454,486,370,181,165,79,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,60,119,200,405,526,388,418,275,126,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,123,283,411,472,494,492,414,287,123,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,121,278,404,485,514,487,407,279,119,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,111,267,393,473,507,462,400,272,114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,101,255,374,466,505,473,388,267,105,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33,109,274,425,383,320,338,252,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,105,260,315,448,466,463,384,224,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,101,254,374,457,483,457,377,257,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,193,371,456,485,454,378,256,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,97,251,373,451,480,446,357,265,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,79,225,350,420,447,420,355,233,37,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,78,234,361,444,468,439,360,244,39,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,237,337,385,459,354,249,234,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,209,351,431,461,435,356,238,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,57,132,285,431,470,283,204,143,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,81,226,346,424,454,426,350,231,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,220,343,418,450,423,346,209,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65,209,329,411,438,418,339,222,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,53,78,108,109,105,121,45,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,71,64,69,80,113,61,103,39,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,38,55,189,40,58,106,70,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,132,134,39,37,149,110,57,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,65,80,220,133,58,83,26,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,23,36,55,59,46,34,88,17,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,101,164,163,259,368,315,197,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,35,121,210,316,323,358,306,205,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,64,109,184,201,106,143,95,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,71,67,110,117,180,122,77,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,158,280,361,365,266,231,128,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,26,159,281,363,391,382,302,184,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,22,170,286,365,396,367,286,188,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,162,281,359,396,376,303,190,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,61,55,65,66,62,51,44,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,62,87,91,88,81,99,70,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,137,247,325,370,350,254,180,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,146,266,346,373,351,279,192,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,146,266,353,386,370,297,186,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,139,262,345,381,367,292,183,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,139,257,338,370,355,290,180,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,131,248,310,369,356,283,178,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,242,302,369,266,218,126,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,74,119,169,232,160,107,144,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,126,144,161,150,132,80,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,119,139,175,133,137,86,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76,117,121,107,196,179,133,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,46,85,86,94,94,103,66,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,218,296,346,360,290,185,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,118,243,332,374,366,294,189,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,72,70,69,101,58,36,142,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,56,46,137,34,94,72,26,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,34,70,73,66,86,292,143,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,113,244,326,369,359,291,185,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,118,242,326,370,360,292,188,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,83,141,272,353,285,294,189,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,91,198,231,254,267,212,156,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,101,216,278,319,304,249,152,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,115,240,326,370,362,296,194,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,116,243,333,375,366,301,199,23,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,78,99,107,139,348,279,194,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,105,226,324,368,357,295,194,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,237,329,374,369,304,203,24,0,0,0,0,0,0,0,0]}</script>
+<script>
+'use strict'
+// Transiciones deterministas. Un paso se confirma entero antes de iniciar el siguiente.
+const Resiliencia=(()=>{
+  const node=typeof module==='object'
+  const {exigir,instante,meses,dias,inicio,autor,archivo,comprobarTMY}=node?require('./fuentes'):Origen
+  const energia=node?require('../energia/modelo'):{simularBalance,dimensionar,leerCSV}
+  const referencia=node?require('./tmy.json'):perfilTMY
+  const version='resiliencia-1.0 / balance-1.0'
+  const prefijado={tipo:'referencia',duracion:72,capacidad:24.1,inicial:90,potencia:3,eficiencia:95,
+    area:25,rendimiento:16,dia:1.1,noche:.65}
+  const opciones=['base','bateria','generacion']
+  const nombre={base:'Base',bateria:'Batería +20 %',generacion:'Generación +20 %',minimo:'Mínimo de diseño'}
+  function normalizar(p){
+    exigir(p&&['referencia','tmy','csv'].includes(p.tipo),'Formato desconocido')
+    const q={tipo:p.tipo}
+    function campo(k,min,max){
+      const v=p[k]
+      exigir(Number.isFinite(v)&&v>=min&&v<=max,k+' debe estar entre '+min+' y '+max)
+      q[k]=v
+    }
+    campo('duracion',1,168)
+    exigir(Number.isInteger(q.duracion),'La duración debe ser un número entero de horas')
+    campo('capacidad',0,800000);campo('potencia',0,1000000);campo('inicial',0,100);campo('eficiencia',1,100)
+    if(p.tipo==='csv'){
+      exigir(typeof p.fuente==='string'&&p.fuente.trim().length>0&&p.fuente.length<=160,'Indica la procedencia de la serie')
+      q.fuente=p.fuente.trim()
+      exigir(Array.isArray(p.horas)&&p.horas.length>=3*q.duracion&&p.horas.length<=8760,'Se necesitan entre '+3*q.duracion+' y 8760 filas para separar diseño y prueba.')
+      q.horas=p.horas.map((a,i)=>{
+        exigir(Array.isArray(a)&&a.length===2&&a.every(n=>Number.isFinite(n)&&n>=0&&n<=1000000),'Par inválido en la hora '+i)
+        return a.slice()
+      })
+    }else{
+      campo('area',0,100000);campo('rendimiento',0,100);campo('dia',0,1000000);campo('noche',0,1000000)
+      const d=p.tipo==='referencia'?referencia:p.datos
+      comprobarTMY(d)
+      q.datos={lat:d.lat,lon:d.lon,anios:d.anios.slice(),ghi:d.ghi.slice()}
+      q.fuente=autor+' '+(p.tipo==='referencia'?archivo:'CSV TMY aportado por el usuario, origen sin verificar.')
+    }
+    return q
+  }
+  function bloques(p){
+    if(p.tipo==='csv'){
+      const n=p.horas.length,corte=Math.floor(2*n/3)
+      return [{nombre:'Diseño',desde:0,hasta:corte,prueba:false},{nombre:'Prueba',desde:corte,hasta:n,prueba:true}]
+    }
+    return meses.map((nombre,i)=>({nombre,desde:inicio[i],hasta:inicio[i]+dias[i]*24,prueba:i%3===0}))
+  }
+  function perfil(p){
+    if(p.tipo==='csv')return p.horas
+    // G(h) en W/m² como media aproximada de una hora. Superficie horizontal.
+    return p.datos.ghi.map((g,i)=>[g*p.area*(p.rendimiento/100)/1000,(i%24>=8&&i%24<20)?p.dia:p.noche])
+  }
+  function ventana(p,serie,i,capacidad){
+    return {potencia:p.potencia,eficiencia:p.eficiencia,inicial:p.inicial,capacidad,
+      fuente:'Ventana horaria de GÉNESIS',horas:serie.slice(i,i+p.duracion)}
+  }
+  function configuracion(p,k,minimo){
+    return {capacidad:k==='minimo'?minimo:k==='bateria'?p.capacidad*1.2:p.capacidad,
+      factor:k==='generacion'?1.2:1}
+  }
+  // Sólo examina inicios completos de un mismo bloque y restablece la carga inicial.
+  function barrer(p,prueba,capacidad,factor=1,descartar=[]){
+    const serie=perfil(p)
+    const r={capacidad,factor,inicios:0,fallos:0,peor:null,grupos:[],media:0,residuoMax:0}
+    let suma=0
+    for(const b of bloques(p).filter(b=>b.prueba===prueba)){
+      const grupo={...b,inicios:0,fallos:0,deficitMax:0}
+      for(let i=b.desde;i<=b.hasta-p.duracion;i++){
+        if(descartar.some(a=>i<a.fin&&i+p.duracion>a.desde))continue
+        const s=energia.simularBalance(ventana(p,serie,i,capacidad),factor,false)
+        r.inicios++;grupo.inicios++
+        suma+=s.deficit
+        r.residuoMax=Math.max(r.residuoMax,Math.abs(s.residuo))
+        if(s.primera!==null){
+          r.fallos++;grupo.fallos++
+          grupo.deficitMax=Math.max(grupo.deficitMax,s.deficit)
+          if(!r.peor||s.deficit>r.peor.deficit){
+            r.peor={inicio:i,primera:s.primera,deficit:s.deficit,horasFallo:s.horasFallo}
+          }
+        }
+      }
+      r.grupos.push(grupo)
+    }
+    r.media=r.inicios?suma/r.inicios:null
+    return r
+  }
+  function buscar(c,d,descartar,nota){
+    const p=c.p,capacidad=d.busqueda.at(-1)?.siguiente??0
+    const r=barrer(p,false,capacidad,1,descartar)
+    contar(c,r)
+    const registro={capacidad,fallos:r.fallos,peor:r.peor,inicios:r.inicios}
+    d.busqueda.push(registro)
+    if(!r.inicios){
+      d.minimo=null;d.limite='No quedan inicios de diseño tras la exclusión.'
+      nota('Euler',d.limite);return true
+    }
+    if(!r.fallos){
+      d.minimo=capacidad;d.diseno.minimo=r
+      nota('Euler','Verificados '+r.inicios+' inicios de diseño con '+capacidad+' kWh. Mínimo en pasos de 0,1 kWh.')
+      return true
+    }
+    const i=r.peor.inicio
+    const ajuste=energia.dimensionar(ventana(p,perfil(p),i,capacidad),1)
+    registro.siguiente=ajuste.minimo
+    registro.intentos=ajuste.intentos
+    if(ajuste.minimo===null||d.busqueda.length>=12){
+      d.minimo=null;d.limite=ajuste.causa||'Búsqueda inconclusa tras 12 barridos.'
+      nota('Euler',d.limite+' Caso en '+instante(p,i)+'.')
+      return true
+    }
+    exigir(ajuste.minimo>capacidad,'La nueva cota debe mejorar la anterior.')
+    nota('Euler',instante(p,i)+' refuta '+capacidad+' kWh. Ese inicio exige al menos '+ajuste.minimo+' kWh.')
+    return false
+  }
+  // Tramos contiguos dentro de cada bloque. Un cero prolongado es una señal de
+  // revisión, nunca prueba por sí solo un sensor averiado ni un fenómeno físico.
+  function alertas(p){
+    const valores=p.tipo==='csv'?p.horas.map(a=>a[0]):p.datos.ghi
+    const tramos=[]
+    for(const b of bloques(p)){
+      let desde=b.desde
+      for(let j=b.desde;j<=b.hasta;j++){
+        if(j<b.hasta&&valores[j]===0)continue
+        if(j-desde>=24)tramos.push({desde,fin:j,horas:j-desde,prueba:b.prueba})
+        desde=j+1
+      }
+    }
+    return tramos
+  }
+  function nueva(entrada=prefijado){
+    const p=normalizar(entrada)
+    const total=p.tipo==='csv'?p.horas.length:8760
+    const incluidos=bloques(p).reduce((a,b)=>a+b.hasta-b.desde-p.duracion+1,0)
+    return {version,p,estado:'activa',fase:'base',diseno:{},prueba:{},busqueda:[],barridos:0,ventanas:0,
+      protocolo:{
+        pregunta:'¿Se cubren '+p.duracion+' h de demanda sin red en cada inicio admisible?',
+        hipotesis:'La configuración base cubre todos los inicios sin déficit horario superior a 10⁻⁸ kWh.',
+        particion:p.tipo==='csv'?'Dos primeros tercios para diseñar. Tramo final reservado para prueba.':'Prueba reservada en enero, abril, julio y octubre. Diseño con los otros ocho meses.',
+        criterio:'Menos inicios con fallo y, en empate, menor déficit medio. Empate total por orden base, batería, generación.',
+        minimo:'Capacidad mínima en décimas de kWh para diseño con generación original, hasta 12 barridos de búsqueda.',
+        excluidos:total-p.duracion+1-incluidos,admisibles:incluidos,
+        evidencia:'Simulación condicionada al perfil. Sin validación física externa. Ventanas solapadas, sin interpretación probabilística.'
+      },
+      diario:[{rol:'Atlas',texto:'Hipótesis, reparto de datos y comparación fijados antes de calcular.'}]}
+  }
+  function comparar(a,b){return a.fallos-b.fallos||a.media-b.media}
+  function contar(c,r){c.barridos++;c.ventanas+=r.inicios}
+  function paso(c){
+    if(c.estado!=='activa')return c
+    const p=c.p
+    function nota(rol,texto){c.diario.push({rol,texto})}
+    function medir(k,prueba){
+      const {capacidad,factor}=configuracion(p,k,c.minimo)
+      const r=barrer(p,prueba,capacidad,factor)
+      contar(c,r)
+      const tabla=prueba?c.prueba:c.diseno
+      tabla[k]=r
+      nota(prueba?'Sócrates':k==='base'?'Faraday':'Vega',nombre[k]+' en '+(prueba?'prueba':'diseño')+' · '+r.fallos+' de '+r.inicios+' inicios fallan.')
+    }
+    if(opciones.includes(c.fase)){
+      medir(c.fase,false)
+      if(c.fase==='generacion'){
+        c.elegida=opciones.slice().sort((x,y)=>comparar(c.diseno[x],c.diseno[y]))[0]
+        nota('Atlas','Selección provisional por el criterio registrado — '+nombre[c.elegida]+'.')
+        c.fase='buscar'
+      }else c.fase=c.fase==='base'?'bateria':'generacion'
+    }else if(c.fase==='buscar'){
+      // Un único contraejemplo proporciona una cota inferior para todo el conjunto.
+      if(buscar(c,c,[],nota))c.fase='sellar'
+    }else if(c.fase==='sellar'){
+      c.fijado={elegida:c.elegida,minimo:c.minimo}
+      c.fase='prueba'
+      nota('Minerva','Diseños cerrados. No se modificarán al abrir la prueba reservada.')
+    }else if(c.fase==='prueba'){
+      const k=[...opciones,...(c.minimo===null?[]:['minimo'])].find(k=>!c.prueba[k])
+      medir(k,true)
+      if(k==='minimo'||(k==='generacion'&&c.minimo===null))c.fase='revisar'
+    }else if(c.fase==='revisar'){
+      const base=c.prueba.base,sol=c.prueba[c.elegida],d=c.diseno.base
+      c.veredicto=base.fallos+d.fallos>0?'Hipótesis refutada':'Sin refutación en la serie'
+      c.transferencia=comparar(sol,base)<0?'Mejora sobre la base':comparar(sol,base)>0?'Empeora frente a la base':'Empate con la base'
+      c.siguiente=proponer(c)
+      nota('Sócrates',c.transferencia+' en los datos reservados. '+(c.minimo===null?'No se certificó un mínimo.':c.prueba.minimo.fallos?'El mínimo de diseño falla fuera de su conjunto.':'El mínimo superó los casos reservados.'))
+      c.alertas=alertas(p)
+      if(c.alertas.length){
+        c.sensibilidad={busqueda:[],diseno:{},criterio:'Análisis exploratorio posterior. Excluir únicamente ventanas que toquen tramos de 24 h o más con cero continuo.'}
+        c.fase='sensibilidad'
+        nota('Sócrates','Detectados '+c.alertas.length+' tramos de cero prolongado. Conservar el resultado principal y repetir por separado sin las ventanas afectadas.')
+      }else c.fase='archivar'
+    }else if(c.fase==='sensibilidad'){
+      const d=c.sensibilidad
+      if(buscar(c,d,c.alertas,nota)){
+        d.excluidosDiseno=c.diseno.base.inicios-d.busqueda[0].inicios
+        if(d.minimo!==null){
+          d.prueba=barrer(p,true,d.minimo,1,c.alertas)
+          contar(c,d.prueba)
+          d.excluidosPrueba=c.prueba.base.inicios-d.prueba.inicios
+          nota('Sócrates','Exploración posterior — '+d.minimo+' kWh. '+d.prueba.fallos+' fallos en '+d.prueba.inicios+' inicios reservados restantes.')
+        }
+        c.siguiente='Verificar la serie original con una fuente independiente antes de atribuir los ceros al entorno o al registro.'
+        c.fase='archivar'
+      }
+    }else if(c.fase==='archivar'){
+      c.estado='completa';c.fase='fin';c.motivo='Protocolo completado'
+      nota('Minerva','Resultados, descartes y supuestos archivados. '+c.siguiente)
+    }else throw Error('Etapa no reconocida')
+    return c
+  }
+  function proponer(c){
+    if(c.limite?.includes('potencia'))return 'Contrastar la potencia máxima con mediciones de intervalos cortos antes de cambiar capacidad.'
+    if(c.limite)return 'Revisar la carga inicial y el intervalo de búsqueda antes de repetir.'
+    if(c.prueba.minimo.fallos)return 'Examinar el peor fallo reservado y contrastar el próximo diseño con una serie nueva, sin reutilizar esta prueba.'
+    if(c.p.tipo!=='csv')return 'Repetir con generación y demanda medidas simultáneamente. Contrastar el saldo con un registro independiente de batería.'
+    return 'Comprobar el saldo previsto frente a una serie independiente de energía almacenada y revisar los picos subhorarios.'
+  }
+  function completo(p){
+    const c=nueva(p)
+    while(c.estado==='activa')paso(c)
+    return c
+  }
+  function reproducir(c,k,prueba,i){
+    const r=(prueba?c.prueba:c.diseno)[k]
+    exigir(r&&Number.isInteger(i)&&r.grupos.some(g=>i>=g.desde&&i+c.p.duracion<=g.hasta),'Inicio ajeno al conjunto')
+    return energia.simularBalance(ventana(c.p,perfil(c.p),i,r.capacidad),r.factor)
+  }
+  return {version,prefijado,opciones,nombre,normalizar,bloques,perfil,nueva,paso,completo,reproducir,barrer,alertas}
+})()
+if(typeof module==='object')module.exports=Resiliencia
+
+</script>
+<script>const ejemploPrevio={"version":"resiliencia-1.0 / balance-1.0","p":{"tipo":"referencia","duracion":72,"capacidad":24.1,"potencia":3,"inicial":90,"eficiencia":95,"area":25,"rendimiento":16,"dia":1.1,"noche":0.65,"fuente":"Datos y cálculos basados en PVGIS — © Unión Europea, Centro Común de Investigación (JRC). https://github.com/pvlib/pvlib-python/blob/ebdc82bd1b5bf2d176cb3fc3b2b8e05030d01a5e/tests/data/tmy_45.000_8.000_2005_2023.csv"},"estado":"completa","fase":"fin","diseno":{"base":{"capacidad":24.1,"factor":1,"inicios":5240,"fallos":2691,"peor":{"inicio":3250,"primera":25,"deficit":40.87850000000001,"horasFallo":47},"grupos":[{"nombre":"feb","desde":744,"hasta":1416,"prueba":false,"inicios":601,"fallos":601,"deficitMax":26.896739999999994},{"nombre":"mar","desde":1416,"hasta":2160,"prueba":false,"inicios":673,"fallos":204,"deficitMax":26.769949999999994},{"nombre":"may","desde":2880,"hasta":3624,"prueba":false,"inicios":673,"fallos":297,"deficitMax":40.87850000000001},{"nombre":"jun","desde":3624,"hasta":4344,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"ago","desde":5088,"hasta":5832,"prueba":false,"inicios":673,"fallos":71,"deficitMax":11.922770000000014},{"nombre":"sep","desde":5832,"hasta":6552,"prueba":false,"inicios":649,"fallos":196,"deficitMax":16.05136000000001},{"nombre":"nov","desde":7296,"hasta":8016,"prueba":false,"inicios":649,"fallos":649,"deficitMax":35.35049999999999},{"nombre":"dic","desde":8016,"hasta":8760,"prueba":false,"inicios":673,"fallos":673,"deficitMax":35.02912999999999}],"media":9.293587503816795,"residuoMax":1.0969003483296547e-13},"bateria":{"capacidad":28.92,"factor":1,"inicios":5240,"fallos":2493,"peor":{"inicio":3250,"primera":28,"deficit":36.75740000000001,"horasFallo":44},"grupos":[{"nombre":"feb","desde":744,"hasta":1416,"prueba":false,"inicios":601,"fallos":593,"deficitMax":22.77564},{"nombre":"mar","desde":1416,"hasta":2160,"prueba":false,"inicios":673,"fallos":174,"deficitMax":22.648850000000003},{"nombre":"may","desde":2880,"hasta":3624,"prueba":false,"inicios":673,"fallos":225,"deficitMax":36.75740000000001},{"nombre":"jun","desde":3624,"hasta":4344,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"ago","desde":5088,"hasta":5832,"prueba":false,"inicios":673,"fallos":44,"deficitMax":7.801670000000019},{"nombre":"sep","desde":5832,"hasta":6552,"prueba":false,"inicios":649,"fallos":135,"deficitMax":11.930260000000018},{"nombre":"nov","desde":7296,"hasta":8016,"prueba":false,"inicios":649,"fallos":649,"deficitMax":31.2294},{"nombre":"dic","desde":8016,"hasta":8760,"prueba":false,"inicios":673,"fallos":673,"deficitMax":30.908029999999997}],"media":7.24289586545801,"residuoMax":1.1146639167236572e-13},"generacion":{"capacidad":24.1,"factor":1.2,"inicios":5240,"fallos":2475,"peor":{"inicio":3250,"primera":25,"deficit":40.575300000000006,"horasFallo":47},"grupos":[{"nombre":"feb","desde":744,"hasta":1416,"prueba":false,"inicios":601,"fallos":579,"deficitMax":24.58733199999999},{"nombre":"mar","desde":1416,"hasta":2160,"prueba":false,"inicios":673,"fallos":176,"deficitMax":23.730839999999993},{"nombre":"may","desde":2880,"hasta":3624,"prueba":false,"inicios":673,"fallos":225,"deficitMax":40.575300000000006},{"nombre":"jun","desde":3624,"hasta":4344,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"ago","desde":5088,"hasta":5832,"prueba":false,"inicios":673,"fallos":58,"deficitMax":7.218578000000013},{"nombre":"sep","desde":5832,"hasta":6552,"prueba":false,"inicios":649,"fallos":121,"deficitMax":12.566492000000007},{"nombre":"nov","desde":7296,"hasta":8016,"prueba":false,"inicios":649,"fallos":643,"deficitMax":33.941700000000004},{"nombre":"dic","desde":8016,"hasta":8760,"prueba":false,"inicios":673,"fallos":673,"deficitMax":33.628899999999994}],"media":7.419923003625945,"residuoMax":1.6608936448392342e-13},"minimo":{"capacidad":72,"factor":1,"inicios":5240,"fallos":0,"peor":null,"grupos":[{"nombre":"feb","desde":744,"hasta":1416,"prueba":false,"inicios":601,"fallos":0,"deficitMax":0},{"nombre":"mar","desde":1416,"hasta":2160,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"may","desde":2880,"hasta":3624,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"jun","desde":3624,"hasta":4344,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"ago","desde":5088,"hasta":5832,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"sep","desde":5832,"hasta":6552,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"nov","desde":7296,"hasta":8016,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"dic","desde":8016,"hasta":8760,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0}],"media":0,"residuoMax":2.424727085781342e-13}},"prueba":{"base":{"capacidad":24.1,"factor":1,"inicios":2668,"fallos":1526,"peor":{"inicio":105,"primera":25,"deficit":37.714499999999994,"horasFallo":47},"grupos":[{"nombre":"ene","desde":0,"hasta":744,"prueba":true,"inicios":673,"fallos":673,"deficitMax":37.714499999999994},{"nombre":"abr","desde":2160,"hasta":2880,"prueba":true,"inicios":649,"fallos":329,"deficitMax":19.542630000000006},{"nombre":"jul","desde":4344,"hasta":5088,"prueba":true,"inicios":673,"fallos":7,"deficitMax":1.424875000000012},{"nombre":"oct","desde":6552,"hasta":7296,"prueba":true,"inicios":673,"fallos":517,"deficitMax":27.191259999999993}],"media":9.919191905922075,"residuoMax":1.056932319443149e-13},"bateria":{"capacidad":28.92,"factor":1,"inicios":2668,"fallos":1359,"peor":{"inicio":105,"primera":30,"deficit":33.593399999999995,"horasFallo":42},"grupos":[{"nombre":"ene","desde":0,"hasta":744,"prueba":true,"inicios":673,"fallos":673,"deficitMax":33.593399999999995},{"nombre":"abr","desde":2160,"hasta":2880,"prueba":true,"inicios":649,"fallos":261,"deficitMax":15.421530000000018},{"nombre":"jul","desde":4344,"hasta":5088,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"oct","desde":6552,"hasta":7296,"prueba":true,"inicios":673,"fallos":425,"deficitMax":23.070159999999994}],"media":7.69874230509749,"residuoMax":1.1191048088221578e-13},"generacion":{"capacidad":24.1,"factor":1.2,"inicios":2668,"fallos":1321,"peor":{"inicio":105,"primera":25,"deficit":36.77849999999999,"horasFallo":47},"grupos":[{"nombre":"ene","desde":0,"hasta":744,"prueba":true,"inicios":673,"fallos":673,"deficitMax":36.77849999999999},{"nombre":"abr","desde":2160,"hasta":2880,"prueba":true,"inicios":649,"fallos":261,"deficitMax":16.365106000000015},{"nombre":"jul","desde":4344,"hasta":5088,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"oct","desde":6552,"hasta":7296,"prueba":true,"inicios":673,"fallos":387,"deficitMax":24.65537699999999}],"media":7.910104923913031,"residuoMax":1.127986593019159e-13},"minimo":{"capacidad":72,"factor":1,"inicios":2668,"fallos":0,"peor":null,"grupos":[{"nombre":"ene","desde":0,"hasta":744,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"abr","desde":2160,"hasta":2880,"prueba":true,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"jul","desde":4344,"hasta":5088,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"oct","desde":6552,"hasta":7296,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0}],"media":0,"residuoMax":2.0339285811132868e-13}},"busqueda":[{"capacidad":0,"fallos":5240,"peor":{"inicio":3250,"primera":0,"deficit":61.48400000000001,"horasFallo":72},"inicios":5240,"siguiente":72,"intentos":[{"capacidad":0,"deficit":61.48400000000001,"primera":0},{"capacidad":1000000,"deficit":0,"primera":null},{"capacidad":500000,"deficit":0,"primera":null},{"capacidad":250000,"deficit":0,"primera":null},{"capacidad":125000,"deficit":0,"primera":null},{"capacidad":62500,"deficit":0,"primera":null},{"capacidad":31250,"deficit":0,"primera":null},{"capacidad":15625,"deficit":0,"primera":null},{"capacidad":7812.5,"deficit":0,"primera":null},{"capacidad":3906.2,"deficit":0,"primera":null},{"capacidad":1953.1,"deficit":0,"primera":null},{"capacidad":976.5,"deficit":0,"primera":null},{"capacidad":488.2,"deficit":0,"primera":null},{"capacidad":244.1,"deficit":0,"primera":null},{"capacidad":122,"deficit":0,"primera":null},{"capacidad":61,"deficit":9.328999999999974,"primera":59},{"capacidad":91.5,"deficit":0,"primera":null},{"capacidad":76.2,"deficit":0,"primera":null},{"capacidad":68.6,"deficit":2.830999999999971,"primera":69},{"capacidad":72.4,"deficit":0,"primera":null},{"capacidad":70.5,"deficit":1.2064999999999575,"primera":70},{"capacidad":71.4,"deficit":0.436999999999952,"primera":71},{"capacidad":71.9,"deficit":0.009499999999949216,"primera":71},{"capacidad":72.1,"deficit":0,"primera":null},{"capacidad":72,"deficit":0,"primera":null}]},{"capacidad":72,"fallos":0,"peor":null,"inicios":5240}],"barridos":12,"ventanas":49740,"protocolo":{"pregunta":"¿Se cubren 72 h de demanda sin red en cada inicio admisible?","hipotesis":"La configuración base cubre todos los inicios sin déficit horario superior a 10⁻⁸ kWh.","particion":"Prueba reservada en enero, abril, julio y octubre. Diseño con los otros ocho meses.","criterio":"Menos inicios con fallo y, en empate, menor déficit medio. Empate total por orden base, batería, generación.","minimo":"Capacidad mínima en décimas de kWh para diseño con generación original, hasta 12 barridos de búsqueda.","excluidos":781,"admisibles":7908,"evidencia":"Simulación condicionada al perfil. Sin validación física externa. Ventanas solapadas, sin interpretación probabilística."},"diario":[{"rol":"Atlas","texto":"Hipótesis, reparto de datos y comparación fijados antes de calcular."},{"rol":"Faraday","texto":"Base en diseño · 2691 de 5240 inicios fallan."},{"rol":"Vega","texto":"Batería +20 % en diseño · 2493 de 5240 inicios fallan."},{"rol":"Vega","texto":"Generación +20 % en diseño · 2475 de 5240 inicios fallan."},{"rol":"Atlas","texto":"Selección provisional por el criterio registrado — Generación +20 %."},{"rol":"Euler","texto":"16 may 2008 · 10:00 UTC refuta 0 kWh. Ese inicio exige al menos 72 kWh."},{"rol":"Euler","texto":"Verificados 5240 inicios de diseño con 72 kWh. Mínimo en pasos de 0,1 kWh."},{"rol":"Minerva","texto":"Diseños cerrados. No se modificarán al abrir la prueba reservada."},{"rol":"Sócrates","texto":"Base en prueba · 1526 de 2668 inicios fallan."},{"rol":"Sócrates","texto":"Batería +20 % en prueba · 1359 de 2668 inicios fallan."},{"rol":"Sócrates","texto":"Generación +20 % en prueba · 1321 de 2668 inicios fallan."},{"rol":"Sócrates","texto":"Mínimo de diseño en prueba · 0 de 2668 inicios fallan."},{"rol":"Sócrates","texto":"Mejora sobre la base en los datos reservados. El mínimo superó los casos reservados."},{"rol":"Sócrates","texto":"Detectados 1 tramos de cero prolongado. Conservar el resultado principal y repetir por separado sin las ventanas afectadas."},{"rol":"Euler","texto":"22 nov 2007 · 09:00 UTC refuta 0 kWh. Ese inicio exige al menos 65.5 kWh."},{"rol":"Euler","texto":"Verificados 5100 inicios de diseño con 65.5 kWh. Mínimo en pasos de 0,1 kWh."},{"rol":"Sócrates","texto":"Exploración posterior — 65.5 kWh. 71 fallos en 2668 inicios reservados restantes."},{"rol":"Minerva","texto":"Resultados, descartes y supuestos archivados. Verificar la serie original con una fuente independiente antes de atribuir los ceros al entorno o al registro."}],"elegida":"generacion","minimo":72,"fijado":{"elegida":"generacion","minimo":72},"veredicto":"Hipótesis refutada","transferencia":"Mejora sobre la base","siguiente":"Verificar la serie original con una fuente independiente antes de atribuir los ceros al entorno o al registro.","alertas":[{"desde":3253,"fin":3322,"horas":69,"prueba":false}],"sensibilidad":{"busqueda":[{"capacidad":0,"fallos":5100,"peor":{"inicio":7809,"primera":0,"deficit":55.95599999999997,"horasFallo":72},"inicios":5100,"siguiente":65.5,"intentos":[{"capacidad":0,"deficit":55.95599999999997,"primera":0},{"capacidad":1000000,"deficit":0,"primera":null},{"capacidad":500000,"deficit":0,"primera":null},{"capacidad":250000,"deficit":0,"primera":null},{"capacidad":125000,"deficit":0,"primera":null},{"capacidad":62500,"deficit":0,"primera":null},{"capacidad":31250,"deficit":0,"primera":null},{"capacidad":15625,"deficit":0,"primera":null},{"capacidad":7812.5,"deficit":0,"primera":null},{"capacidad":3906.2,"deficit":0,"primera":null},{"capacidad":1953.1,"deficit":0,"primera":null},{"capacidad":976.5,"deficit":0,"primera":null},{"capacidad":488.2,"deficit":0,"primera":null},{"capacidad":244.1,"deficit":0,"primera":null},{"capacidad":122,"deficit":0,"primera":null},{"capacidad":61,"deficit":3.8010000000000015,"primera":66},{"capacidad":91.5,"deficit":0,"primera":null},{"capacidad":76.2,"deficit":0,"primera":null},{"capacidad":68.6,"deficit":0,"primera":null},{"capacidad":64.8,"deficit":0.5519999999999989,"primera":71},{"capacidad":66.7,"deficit":0,"primera":null},{"capacidad":65.7,"deficit":0,"primera":null},{"capacidad":65.2,"deficit":0.20999999999999264,"primera":71},{"capacidad":65.4,"deficit":0.03899999999999293,"primera":71},{"capacidad":65.5,"deficit":0,"primera":null}]},{"capacidad":65.5,"fallos":0,"peor":null,"inicios":5100}],"diseno":{"minimo":{"capacidad":65.5,"factor":1,"inicios":5100,"fallos":0,"peor":null,"grupos":[{"nombre":"feb","desde":744,"hasta":1416,"prueba":false,"inicios":601,"fallos":0,"deficitMax":0},{"nombre":"mar","desde":1416,"hasta":2160,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"may","desde":2880,"hasta":3624,"prueba":false,"inicios":533,"fallos":0,"deficitMax":0},{"nombre":"jun","desde":3624,"hasta":4344,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"ago","desde":5088,"hasta":5832,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"sep","desde":5832,"hasta":6552,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"nov","desde":7296,"hasta":8016,"prueba":false,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"dic","desde":8016,"hasta":8760,"prueba":false,"inicios":673,"fallos":0,"deficitMax":0}],"media":0,"residuoMax":1.3145040611561853e-13}},"criterio":"Análisis exploratorio posterior. Excluir únicamente ventanas que toquen tramos de 24 h o más con cero continuo.","minimo":65.5,"excluidosDiseno":140,"prueba":{"capacidad":65.5,"factor":1,"inicios":2668,"fallos":71,"peor":{"inicio":105,"primera":68,"deficit":2.3174999999999835,"horasFallo":4},"grupos":[{"nombre":"ene","desde":0,"hasta":744,"prueba":true,"inicios":673,"fallos":71,"deficitMax":2.3174999999999835},{"nombre":"abr","desde":2160,"hasta":2880,"prueba":true,"inicios":649,"fallos":0,"deficitMax":0},{"nombre":"jul","desde":4344,"hasta":5088,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0},{"nombre":"oct","desde":6552,"hasta":7296,"prueba":true,"inicios":673,"fallos":0,"deficitMax":0}],"media":0.04627401799100395,"residuoMax":1.425526363618701e-13},"excluidosPrueba":0},"motivo":"Protocolo completado"}</script>
+<script>
+'use strict'
+// Evaluar la trayectoria continua de la base en el tramo final del CSV.
+// El estado inicial es el indicado para su primera hora, sin reinicios diarios.
+const Contraste=(()=>{
+  const node=typeof module==='object'
+  const R=node?require('./investigar'):Resiliencia
+  const {exigir}=node?require('./fuentes'):Origen
+  const sim=node?require('../energia/modelo').simularBalance:simularBalance
+  function fijar(entrada,tolerancia){
+    exigir(entrada.tipo==='csv','Se requiere una campaña con generación y demanda propias.')
+    const p=R.normalizar(entrada)
+    exigir(Number.isFinite(tolerancia)&&tolerancia>=0&&tolerancia<=p.capacidad,'Tolerancia en kWh fuera de rango.')
+    const {desde,hasta}=R.bloques(p)[1]
+    const saldo=sim({...p,horas:p.horas.slice(desde,hasta)}).serie.map(h=>h.bateria)
+    return {tipo:'contraste-1',motor:R.version,criterio:'Error absoluto máximo ≤ tolerancia en kWh',p,desde,hasta,tolerancia,saldo}
+  }
+  function leer(s,plan){
+    const [header,...filas]=s.trim().split(/\r?\n/)
+    exigir(header==='hora,bateria_final_kWh','La cabecera debe ser hora,bateria_final_kWh')
+    exigir(filas.length===plan.saldo.length,'Se necesita exactamente una medición para cada hora del tramo reservado.')
+    return filas.map((fila,i)=>{
+      const [h,v,...extra]=fila.trim().split(',')
+      exigir(!extra.length&&h===String(i+plan.desde)&&/^\d+(\.\d+)?$/.test(v),'Fila no válida o sin correspondencia en h '+(i+plan.desde))
+      return Number(v)
+    })
+  }
+  function comparar(plan,observaciones,origen){
+    exigir(typeof origen==='string'&&origen.trim().length>0&&origen.length<=200,'Describe el instrumento y el origen de la serie.')
+    exigir(Array.isArray(observaciones)&&observaciones.length===plan.saldo.length,'Faltan mediciones.')
+    let maximo=-1,peor=null,primera=null,suma=0,absoluto=0,cuadrado=0,fuera=0
+    observaciones.forEach((v,i)=>{
+      exigir(Number.isFinite(v)&&v>=0&&v<=plan.p.capacidad,'Medición fuera del intervalo útil en h '+(i+plan.desde)+'. Comprueba las unidades y la capacidad.')
+      const error=plan.saldo[i]-v,abs=Math.abs(error)
+      if(abs>maximo){maximo=abs;peor=i+plan.desde}
+      if(abs>plan.tolerancia){primera??=i+plan.desde;fuera++}
+      suma+=error;absoluto+=abs;cuadrado+=error*error
+    })
+    const n=observaciones.length
+    return {...plan,observaciones,origen:origen.trim(),n,maximo,peor,primera,fuera,
+      sesgo:suma/n,mae:absoluto/n,rmse:Math.sqrt(cuadrado/n),
+      resultado:fuera?'Excede la tolerancia':'Dentro de tolerancia en esta serie',
+      alcance:'Comparación condicional del saldo horario. La independencia, procedencia y calibración requieren revisión externa.'}
+  }
+  function repetir(r){return comparar(fijar(r.p,r.tolerancia),r.observaciones,r.origen)}
+  return {fijar,leer,comparar,repetir}
+})()
+if(typeof module==='object')module.exports=Contraste
+
+</script>
+<script>
+'use strict'
+;(()=>{
+const R=Resiliencia,O=Origen
+const $=id=>document.getElementById(id)
+const txt=(id,v)=>$(id).textContent=v
+const fmt=(x,n=2)=>x.toLocaleString('es-ES',{maximumFractionDigits:n,useGrouping:true})
+function option(n,v,t){
+  const op=document.createElement('option');op.value=v;op.textContent=t;n.append(op)
+}
+const host=document.documentElement.dataset.servidor==='1'
+const muestra={id:'demo',fecha:'',c:ejemploPrevio}
+muestra.c.p.datos=perfilTMY
+const llave='genesis-resiliencia-v1'
+if(host){txt('vuelo','Vuelo 3D ↗');$('vuelo').title='Abrir estación con SQLite en otra pestaña'}
+let guardado=true,lista=[],actual=muestra,indice=0,seleccion='base',archivoCSV='',bloqueado=false,ultimo=null
+const abierto=estado=>['activa','pausada'].includes(estado)
+const estadoLocal=()=>lista.map(({id,fecha,c})=>({id,fecha,estado:c.estado}))
+function modo(){
+  txt('modo',host?'Servidor local con SQLite. Puedes cerrar la pantalla mientras el proceso siga activo.':
+    guardado?'Modo portátil. Deja una sola pestaña abierta durante el cálculo. Se conservan las cinco campañas más recientes en este navegador. Exporta el informe para guardar una copia.':
+    'Solo memoria. No hay almacenamiento disponible. Exporta el informe antes de salir.')
+}
+function guardar(){
+  lista=lista.slice(0,5)
+  try{localStorage.setItem(llave,JSON.stringify(lista))}catch{guardado=false}
+  modo()
+}
+function historial(datos){
+  ultimo=datos[0]||null
+  const select=$('history');select.replaceChildren()
+  for(const a of datos)option(select,a.id,new Date(a.fecha).toLocaleString('es-ES')+' · '+a.estado)
+  option(select,'demo','Ejemplo precalculado · PVGIS')
+  select.value=actual.id
+}
+function mostrarResumen(c){
+  txt('n',fmt(c.protocolo.admisibles))
+  const b=c.prueba.base,sol=c.prueba[c.elegida]
+  txt('split',fmt(c.diseno.base.inicios)+' de diseño y '+fmt(b.inicios)+' reservados')
+  txt('fail',fmt(b.fallos)+' / '+fmt(b.inicios))
+  txt('ratio',fmt(b.fallos/b.inicios*100,1)+' % con la batería de '+fmt(c.p.capacidad,4)+' kWh')
+  txt('minimum',c.minimo===null?'Sin resolver':fmt(c.minimo)+' kWh')
+  txt('support',c.limite??(fmt(c.prueba.minimo.fallos)+' fallos en prueba con esta capacidad'))
+  txt('elegida',R.nombre[c.elegida]+' fue la opción elegida antes de abrir la prueba. '+c.transferencia+'.')
+  const tbody=$('compare');tbody.replaceChildren()
+  for(const k of Object.keys(c.prueba)){
+    const r=c.prueba[k],tr=tbody.insertRow()
+    if(k===c.elegida)tr.className='electa'
+    for(const v of [R.nombre[k],fmt(c.diseno[k].fallos),fmt(r.fallos),fmt(r.media,3)])tr.insertCell().textContent=v
+  }
+  const a=c.prueba.bateria,g=c.prueba.generacion
+  const distinto=(a.fallos-g.fallos)*(a.media-g.media)<0
+  txt('trade',distinto?'En la prueba, '+(a.fallos<g.fallos?'más batería':'más generación')+' evitó más fallos. '+(a.media<g.media?'Más batería':'Más generación')+' redujo más el déficit medio.':
+    'La propuesta seleccionada dejó '+fmt(sol.media,3)+' kWh sin cubrir por corte en la prueba.')
+  txt('verdict',c.veredicto)
+  const peor=b.peor??c.diseno.base.peor
+  txt('contra',peor?'Caso de '+(b.peor?'prueba':'diseño')+' con mayor déficit en la base. Inicio en '+O.instante(c.p,peor.inicio)+'. Faltaron '+fmt(peor.deficit)+' kWh durante '+peor.horasFallo+' horas.':'La serie no refutó el caso base. Sigue pendiente contrastarlo con observaciones independientes.')
+  $('flag').hidden=!c.alertas.length
+  if(c.alertas.length){
+    const t=c.alertas.reduce((a,b)=>a.horas>=b.horas?a:b)
+    txt('finding',t.horas+' h seguidas con '+(c.p.tipo==='csv'?'generación':'irradiancia')+' cero')
+    const s=c.sensibilidad
+    txt('sensitivity','Tramo más largo desde '+O.instante(c.p,t.desde)+'. Causa desconocida. Análisis posterior al excluir '+fmt(s.excluidosDiseno)+' inicios de diseño afectados. '+(s.limite||'Mínimo de '+fmt(s.minimo)+' kWh. '+(s.prueba.inicios?fmt(s.prueba.fallos)+' fallos en '+fmt(s.prueba.inicios)+' pruebas restantes.':'No quedaron pruebas.')))
+  }
+  txt('next','Siguiente contraste · '+c.siguiente)
+  $('caso').replaceChildren()
+  for(const k of Object.keys(c.prueba))option($('caso'),k,R.nombre[k])
+  seleccion='base'
+  elegirGrupo()
+}
+function grupos(){
+  const c=actual.c
+  return [false,true].flatMap(prueba=>(prueba?c.prueba:c.diseno)[seleccion].grupos).sort((a,b)=>a.desde-b.desde)
+}
+function elegirGrupo(i){
+  const c=actual.c,g=grupos()
+  const peor=c.prueba[seleccion].peor||c.diseno[seleccion].peor
+  indice=i??(peor?g.findIndex(b=>b.desde<=peor.inicio&&peor.inicio<b.hasta):0)
+  const mat=$('matrix');mat.replaceChildren()
+  mat.className=g.length===2?'little':''
+  g.forEach((b,j)=>{
+    const btn=document.createElement('button'),v=document.createElement('b'),bar=document.createElement('i'),fill=document.createElement('span')
+    const ratio=100*b.fallos/b.inicios
+    btn.textContent=b.nombre
+    v.textContent=fmt(ratio,1)+' %'
+    fill.style.width=ratio+'%'
+    bar.append(fill);btn.append(v,bar)
+    btn.className=b.prueba?'test':''
+    btn.setAttribute('aria-pressed',String(j===indice))
+    btn.setAttribute('aria-label',b.nombre+' '+(b.prueba?'prueba':'diseño')+' '+b.fallos+' fallos de '+b.inicios)
+    btn.onclick=()=>elegirGrupo(j)
+    mat.append(btn)
+  })
+  const b=g[indice],slider=$('inicio')
+  slider.min=b.desde;slider.max=b.hasta-c.p.duracion
+  slider.value=peor&&peor.inicio>=b.desde&&peor.inicio<b.hasta?peor.inicio:b.desde
+  trazar()
+}
+function trazar(){
+  if(actual.c.estado!=='completa'||$('lab').hidden)return
+  const c=actual.c,b=grupos()[indice],i=+$('inicio').value
+  const r=R.reproducir(c,seleccion,b.prueba,i)
+  const cap=(b.prueba?c.prueba:c.diseno)[seleccion].capacidad
+  txt('when',O.instante(c.p,i)+' · '+(b.prueba?'Prueba':'Diseño')+' · '+fmt(b.fallos)+' / '+fmt(b.inicios)+' inicios fallidos en el bloque')
+  txt('balance',(r.primera===null?'Sin fallos':'Primer déficit en la hora +'+r.primera+' · '+fmt(r.deficit,3)+' kWh sin cubrir')+' · Batería de '+fmt(cap,4)+' kWh · Saldo final de '+fmt(r.final,3)+' kWh · Pérdidas de '+fmt(r.perdidas,3)+' kWh.')
+  const lienzo=$('trace'),ancho=lienzo.clientWidth,alto=lienzo.clientHeight
+  const x=lienzo.getContext('2d')
+  lienzo.width=ancho*2;lienzo.height=alto*2;x.scale(2,2)
+  const n=r.serie.length,top=Math.max(1,cap)
+  const X=j=>56+j*(ancho-82)/n,Y=y=>alto-39-y*(alto-55)/top
+  x.font='11px monospace'
+  for(let j=0;j<=4;j++){
+    const v=j*top/4
+    x.fillStyle='#aec6d1';x.fillText(fmt(v,1),2,Y(v)+4,50)
+    x.fillStyle='#294451';x.fillRect(56,Y(v),ancho-82,1)
+  }
+  x.fillStyle='#ff9284'
+  for(const h of r.serie)if(h.falta>1e-8)x.fillRect(X(h.hora),alto-31,X(1)-X(0),7)
+  x.fillStyle='#aec6d1';x.textAlign='center'
+  for(let j=0;j<=Math.min(4,n);j++){
+    const t=Math.round(n*j/Math.min(4,n));x.fillText('+'+t+' h',X(t),alto-5)
+  }
+  x.beginPath();x.moveTo(X(0),Y(r.inicio))
+  for(const h of r.serie)x.lineTo(X(h.hora+1),Y(h.bateria))
+  x.lineWidth=2.5;x.strokeStyle='#8ce5ce';x.stroke()
+  const atrib=c.p.tipo==='csv'?'Serie del usuario':O.autor
+  archivoCSV=['hora_absoluta,hora_relativa,generacion_kWh,demanda_kWh,bateria_final_kWh,deficit_kWh,perdidas_kWh,excedente_kWh,origen',
+    ...r.serie.map(h=>[i+h.hora,h.hora,h.g,h.d,h.bateria,h.falta,h.perdida,h.sobrante,'"'+atrib+'"'].join(','))].join('\n')
+}
+function render(){
+  const c=actual.c,p=c.p
+  const completa=c.estado==='completa',abierta=abierto(c.estado)
+  const demo=actual.id==='demo'
+  const pendiente=ultimo&&abierto(ultimo.estado)
+  txt('titulo','¿Resiste '+p.duracion+' horas sin red?')
+  txt('meta',(p.tipo==='csv'?'Serie importada · '+p.horas.length+' h':'Año típico · '+p.datos.lat+'°, '+p.datos.lon+'° · '+fmt(p.area)+' m² al '+fmt(p.rendimiento)+' %')+' · '+fmt(p.capacidad,4)+' kWh · '+fmt(p.potencia)+' kW · '+fmt(p.inicial)+' % inicial · '+fmt(p.eficiencia)+' % por sentido')
+  txt('credito',p.tipo==='csv'?p.fuente:O.autor+' Demanda sintética.')
+  txt('estado',(demo?'EJEMPLO PRECALCULADO':c.estado.toUpperCase())+' · '+fmt(c.ventanas)+' CORTES SIMULADOS')
+  $('working').hidden=!abierta
+  txt('event',c.diario.at(-1).texto)
+  $('results').hidden=!completa
+  $('toggle').hidden=$('stop').hidden=!abierta
+  txt('toggle',c.estado==='pausada'?'Reanudar':'Pausar')
+  $('run').disabled=$('start').disabled=!!pendiente
+  $('history').disabled=!!pendiente&&abierta
+  $('json').disabled=!completa
+  txt('criterio',[c.protocolo.hipotesis,c.protocolo.particion,c.protocolo.criterio,c.protocolo.minimo,'Inicios excluidos al cruzar fronteras entre bloques — '+c.protocolo.excluidos+'.'].join(' '))
+  txt('supply',p.tipo==='csv'?'Generación y demanda entregadas por el usuario. Procedencia sin validar.':
+    'Se aproxima la energía horaria con G(h) × área × rendimiento / 1000. Demanda de '+fmt(p.dia)+' kW de 08 a 20 UTC y '+fmt(p.noche)+' kW el resto. Los meses pueden proceder de años diferentes.')
+  txt('ref',p.fuente)
+  txt('resumen',c.barridos+' barridos de ventanas. '+(c.motivo||'Campaña en curso.')+' '+c.protocolo.evidencia)
+  $('timeline').replaceChildren()
+  for(const evento of c.diario){
+    const li=document.createElement('li'),b=document.createElement('b')
+    b.textContent=evento.rol+' · ';li.append(b,evento.texto);$('timeline').append(li)
+  }
+  if(completa)mostrarResumen(c)
+  prepararMediciones(c,completa)
+  modo()
+}
+function mostrarFormulario(p){
+  $('tipo').value=p.tipo
+  for(const k of Object.keys(R.prefijado).filter(k=>k!=='tipo'))$(k).value=p[k]??R.prefijado[k]
+  $('file').value=''
+  $('fuente').value=p.tipo==='csv'?p.fuente:''
+  tipo()
+}
+function tipo(){
+  const t=$('tipo').value
+  $('carga').hidden=t==='referencia';$('solar').hidden=t==='csv'
+  $('labelOrigen').hidden=t!=='csv'
+  for(const k of ['area','rendimiento','dia','noche'])$(k).disabled=t==='csv'
+  txt('ayuda',t==='csv'?'Cabecera hora,generacion_kWh,demanda_kWh · puntos decimales · filas consecutivas desde 0. Último tercio reservado.':
+    'Descarga la opción TMY en CSV desde PVGIS. Se necesitan 8760 filas con G(h) en W/m². El consumo es ilustrativo.')
+}
+async function datos(){
+  const p={tipo:$('tipo').value}
+  for(const k of Object.keys(R.prefijado).filter(k=>k!=='tipo'))p[k]=$(k).valueAsNumber
+  if(p.tipo!=='referencia'){
+    const archivo=$('file').files[0]
+    O.exigir(archivo&&archivo.size<=2000000,'Selecciona un CSV de hasta 2 MB.')
+    const s=await archivo.text()
+    if(p.tipo==='csv'){p.horas=leerCSV(s);p.fuente=$('fuente').value}
+    else p.datos=O.leerTMY(s)
+  }
+  return R.normalizar(p)
+}
+function exportar(nombre,data,tipo){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:tipo}));a.download=nombre;a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+let programado
+function programar(){
+  clearTimeout(programado)
+  if(actual.c.estado==='activa')programado=setTimeout(()=>operar('paso'),host?750:170)
+}
+async function operar(accion,id,entrada){
+  if(bloqueado){if(accion!=='paso')setTimeout(()=>operar(accion,id,entrada),80);return}
+  bloqueado=true
+  try{
+    txt('alerta','')
+    if(host){
+      const lee=accion==='leer'||accion==='paso'
+      const url='/resiliencia'+(id&&id!=='demo'?'/'+id:'')
+      const res=await fetch(url,lee?{}:{method:'POST',headers:{'X-Genesis':'1','Content-Type':'application/json'},
+        body:JSON.stringify({accion,id:actual.id,entrada})})
+      const r=await res.json()
+      if(!res.ok)throw Error(r.error||'El servidor rechazó la operación.')
+      actual=id==='demo'&&!abierto(r.historial[0]?.estado)?muestra:r.actual||muestra
+      historial(r.historial)
+    }else{
+      if(accion==='leer'){
+        if(!id&&guardado){
+          try{lista=JSON.parse(localStorage.getItem(llave)||'[]')}
+          catch{guardado=false}
+        }
+        actual=id==='demo'?muestra:(id?lista.find(v=>v.id===id):lista[0])||muestra
+      }else if(accion==='nueva'){
+        O.exigir(!abierto(lista[0]?.c.estado),'Termina la campaña abierta antes de iniciar otra.')
+        actual={id:String(Date.now()),fecha:new Date().toISOString(),c:R.nueva(entrada)}
+        lista.unshift(actual)
+      }else if(accion==='paso')R.paso(actual.c)
+      else if(accion==='pausar'&&actual.c.estado==='activa')actual.c.estado='pausada'
+      else if(accion==='reanudar'&&actual.c.estado==='pausada')actual.c.estado='activa'
+      else if(accion==='detener'&&abierto(actual.c.estado)){
+        actual.c.estado='detenida';actual.c.motivo='Detenida por el usuario'
+      }
+      if(accion!=='leer')guardar()
+      historial(estadoLocal())
+    }
+    if(accion==='nueva')$('settings').open=false
+    if(accion==='leer'&&!id)mostrarFormulario(actual.c.p)
+    render();programar()
+  }catch(e){txt('alerta',e.message+' Usa Actualizar para recuperar el estado.')}
+  finally{bloqueado=false}
+}
+$('history').onchange=()=>operar('leer',$('history').value)
+$('refresh').onclick=()=>operar('leer')
+$('toggle').onclick=()=>operar(actual.c.estado==='activa'?'pausar':'reanudar')
+$('stop').onclick=()=>operar('detener')
+$('run').onclick=()=>operar('nueva',null,actual.c.p)
+$('config').onclick=()=>{
+  mostrarFormulario(actual.c.p);$('settings').open=true
+  $('settings').scrollIntoView({block:'start'})
+}
+$('tipo').onchange=tipo
+$('example').onclick=()=>mostrarFormulario(R.prefijado)
+$('inputs').onsubmit=async e=>{
+  e.preventDefault()
+  try{await operar('nueva',null,await datos())}catch(err){txt('alerta',err.message)}
+}
+$('json').onclick=()=>exportar('genesis-'+actual.id+'.json',JSON.stringify(actual.c),'application/json')
+$('hourly').onclick=()=>exportar('corte-'+seleccion+'-'+$('inicio').value+'.csv',archivoCSV,'text/csv')
+$('template').onclick=()=>exportar('plantilla-216h.csv','hora,generacion_kWh,demanda_kWh\n'+Array.from({length:216},(_,i)=>[i,i%24>=8&&i%24<18?2:0,1].join(',')).join('\n'),'text/csv')
+$('caso').onchange=()=>{seleccion=$('caso').value;elegirGrupo()}
+$('inicio').oninput=trazar
+window.addEventListener('resize',trazar)
+for(const id of ['centro','energia','vuelo']){
+  $(id).onclick=()=>{
+    if(host&&id==='vuelo'){window.open('/','_blank','noopener');return}
+    for(const k of ['centro','energia','vuelo'])$(k).setAttribute('aria-pressed',String(k===id))
+    $('lab').hidden=id!=='centro'
+    $('panelEnergia').hidden=id!=='energia'
+    $('panelVuelo').hidden=id!=='vuelo'
+    if(id==='centro'){trazar();return}
+    const frame=$(id==='energia'?'panelEnergia':'panelVuelo')
+    if(frame.dataset.html){
+      frame.srcdoc=frame.dataset.html;delete frame.dataset.html
+    }else frame.contentWindow.dispatchEvent(new Event('resize'))
+  }
+}
+let plan=null,contraste=null
+function limpiar(){
+  plan=null;contraste=null
+  $('leerMedidas').hidden=$('cancelar').hidden=$('saveMedidas').hidden=true
+  $('tolerancia').disabled=$('fijar').disabled=$('comparar').disabled=false
+  for(const k of ['observado','instrumento','tolerancia'])$(k).value=''
+  txt('errorMedido','');txt('resultadoMedido','')
+}
+function prepararMediciones(c,completa){
+  limpiar()
+  const activo=completa&&c.p.tipo==='csv'
+  $('datosMedidos').hidden=!activo
+  if(!activo){
+    txt('explicar','Selecciona Cambiar datos, elige Mi CSV de generación y demanda y completa la campaña. Podrás contrastar la predicción con un segundo archivo de saldos observados.')
+  }else{
+    const b=c.prueba.base.grupos[0]
+    txt('explicar','Se compararán las horas '+b.desde+' a '+(b.hasta-1)+', ambas incluidas. Carga al iniciar la hora '+b.desde+' — '+fmt(c.p.inicial,4)+' %.')
+  }
+}
+$('cancelar').onclick=limpiar
+$('fijar').onclick=()=>{
+  try{
+    plan=Contraste.fijar(actual.c.p,$('tolerancia').valueAsNumber)
+    $('tolerancia').disabled=$('fijar').disabled=true
+    $('leerMedidas').hidden=$('cancelar').hidden=false
+    txt('errorMedido','')
+    exportar('prediccion-'+actual.id+'.json',JSON.stringify(plan),'application/json')
+  }catch(e){txt('errorMedido',e.message)}
+}
+$('comparar').onclick=async()=>{
+  const antes=plan,f=$('observado').files[0],origen=$('instrumento').value
+  try{
+    O.exigir(f&&f.size<=1000000,'Selecciona un CSV de hasta 1 MB.')
+    const texto=await f.text()
+    if(antes!==plan)return
+    const r=Contraste.comparar(plan,Contraste.leer(texto,plan),origen)
+    contraste=r
+    txt('resultadoMedido',r.resultado+' · '+r.fuera+' de '+r.n+' horas fuera de tolerancia. '+
+      (r.primera===null?'':'Primera discrepancia en la hora '+r.primera+'. ')+
+      'Máximo '+fmt(r.maximo,6)+' kWh en la hora '+r.peor+'. Error medio absoluto '+fmt(r.mae,6)+' kWh. '+r.alcance)
+    $('comparar').disabled=true
+    $('saveMedidas').hidden=false
+    txt('errorMedido','')
+  }catch(e){txt('errorMedido',e.message)}
+}
+$('saveMedidas').onclick=()=>exportar('contraste-'+actual.id+'.json',JSON.stringify(contraste),'application/json')
+mostrarFormulario(R.prefijado)
+operar('leer')
+})()
+
+</script>
+</body></html>

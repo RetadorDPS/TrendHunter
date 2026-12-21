@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNESIS · Centro de investigación</title>
+<style>
+:root{color-scheme:dark;--t:#edf6f6;--sub:#aac2cd;--m:#8ce5ce;--line:#284050;--panel:#102430;--gold:#ffce85;--coral:#ff9284}
+*{box-sizing:border-box}body{margin:0;background:#08151e;color:var(--t);font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}body,select,button,input{font-family:system-ui}
+[hidden]{display:none!important}header,nav,.row,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{height:64px;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 max(calc((100vw - 1180px)/2),16px)}
+header b{letter-spacing:4px;color:var(--m);font-size:18px}button,input,select{min-width:0;max-width:100%;font-size:14px;border:1px solid #385366;color:var(--t);border-radius:9px;background:#142e3d;padding:10px 12px;min-height:44px}button,select,summary{cursor:pointer}button:disabled{opacity:.42;cursor:default}
+button:hover:enabled,summary:hover{color:white;border-color:var(--m)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ffd488;outline-offset:2px}
+.primary,.primary:hover:enabled,nav button[aria-pressed=true]{color:#072833;background:var(--m);font-weight:650}nav button{background:transparent;border-color:transparent}
+main{max-width:1212px;padding:24px 16px 48px;margin:auto}h1{font-size:clamp(25px,3.8vw,40px);line-height:1.13;margin:9px 0 12px;letter-spacing:-.03em}h2{font-size:19px;margin:6px 0 10px}p{color:var(--sub);margin:7px 0 12px;overflow-wrap:anywhere}
+small,.tag{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.8px;color:var(--m)}
+.hero{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+#estado{color:var(--gold)}article,details,.notice{padding:18px;background:var(--panel);border-radius:16px;border:1px solid var(--line);min-width:0}
+details{margin:12px 0}summary{font-weight:600}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.metrics article{background:linear-gradient(130deg,#142e3d,#0c212d)}
+.metrics strong{display:block;font-size:clamp(20px,3vw,34px);line-height:1.3;margin:4px 0}
+.metrics p{font-size:14px;margin:0}
+#flag{border-color:#74583b;background:#2c261f;margin:12px 0}#flag strong,#alerta{color:var(--gold)}
+#flag p{color:#ebdac4;margin-bottom:0}.under{font-size:13px;color:var(--sub)}a{color:var(--m)}
+#matrix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:14px 0}
+#matrix.little{grid-template-columns:1fr 1fr}#matrix button{padding:7px 4px;line-height:1.4;font-variant-numeric:tabular-nums;background:#183847}
+#matrix button.test{border-color:#d6ad70}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--m)}
+#matrix b{display:block;font-size:14px}
+#matrix i{display:block;border-radius:4px;background:#102633;margin:6px 2px 2px;height:7px;overflow:hidden}
+#matrix i span{display:block;height:100%;background:var(--coral)}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}td,th{border-bottom:1px solid var(--line);padding:10px 4px}td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--sub);font-weight:500}tr.electa td:first-child{color:var(--m)}
+label{display:block;color:var(--sub);font-size:14px}form label input,form label select{width:100%;display:block;margin:4px 0 10px}
+.fields{display:grid;gap:4px 12px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.col2{grid-column:span 2}input[type=range]{width:100%;padding:0;margin:0;accent-color:var(--m)}
+#trace{width:100%;height:210px;display:block;margin:8px 0}
+.key{display:inline-block;width:11px;height:11px;margin:0 6px 0 8px;border-radius:3px}
+#timeline{max-height:340px;overflow:auto;padding-left:24px;margin:10px 0}li{padding:5px 0;color:var(--sub)}li b{color:var(--t)}
+#history{max-width:340px}progress{width:100%;accent-color:var(--m)}
+iframe{width:100%;border:none;display:block;height:calc(100vh - 65px);height:calc(100dvh - 65px)}
+#alerta{margin:0}#meta{margin-bottom:6px}.hidewide{display:none}
+@media(max-width:940px){.grid{grid-template-columns:1fr}#matrix{grid-template-columns:repeat(6,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:0 8px;height:56px;gap:0}header b{font-size:13px;letter-spacing:1px}nav{gap:1px}nav button{padding:7px;font-size:13px}iframe{height:calc(100dvh - 57px)}main{padding:16px 10px}.metrics{gap:6px;grid-template-columns:1fr 1fr}.metrics article:last-child{grid-column:span 2}.metrics article{padding:12px}.metrics small{font-size:11px;letter-spacing:0}.metrics p{font-size:13px}#matrix{grid-template-columns:repeat(4,1fr)}#history{width:100%}article,details,.notice{padding:13px}th,td{font-size:13px}#matrix button{min-width:0}#matrix.little{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){header b{display:none}.actions button{padding:7px}}
+</style>
+<body>
+<header><b>◈ GÉNESIS</b><nav><button aria-pressed="true" id="centro">Estudios</button><button id="energia" aria-pressed="false">Energía</button><button id="vuelo" aria-pressed="false">Vuelo 3D</button></nav></header>
+<main id="lab">
+<div class="hero"><div><small>04　/　AUTONOMÍA ELÉCTRICA</small>
+<h1 id="titulo">¿Cuánto tiempo resistiría un corte?</h1></div>
+<div class="actions"><button id="config">Cambiar datos</button><button id="run" class="primary">Repetir estudio</button></div></div>
+<p id="meta"></p><p id="credito" class="under"></p>
+<details id="settings"><summary>Configurar un estudio nuevo</summary>
+<form id="inputs">
+<div class="fields">
+<label class="col2">Perfil de entrada<select id="tipo"><option value="referencia">PVGIS · 45° N, 8° E</option><option value="tmy">Mi CSV meteorológico de PVGIS</option><option value="csv">Mi CSV de generación y demanda</option></select></label>
+<label>Duración (h)<input id="duracion" type="number" step="1" min="1" max="168" required></label>
+<label>Batería útil (kWh)<input id="capacidad" type="number" min="0" max="800000" step="any" required></label>
+<label>Potencia (kW)<input id="potencia" type="number" min="0" max="1000000" step="any" required></label>
+<label>Carga inicial (%)<input id="inicial" type="number" min="0" max="100" step="any" required></label>
+<label class="col2">Eficiencia por sentido (%)<input id="eficiencia" type="number" min="1" max="100" step="any" required></label>
+</div>
+<div id="solar" class="fields">
+<label>Área horizontal (m²)<input id="area" type="number" min="0" max="100000" step="any" required></label>
+<label>Rendimiento neto (%)<input id="rendimiento" type="number" min="0" max="100" step="any" required></label>
+<label>08–20 UTC (kW)<input id="dia" type="number" min="0" max="1000000" step="any" required></label>
+<label>Resto del día (kW)<input id="noche" type="number" min="0" max="1000000" step="any" required></label>
+</div>
+<div id="carga" hidden><label>Archivo CSV de hasta 2 MB<input type="file" id="file" accept=".csv,text/csv"></label>
+<label id="labelOrigen">Procedencia y fecha de la serie<input type="text" id="fuente" maxlength="160"></label>
+<p id="ayuda"></p></div>
+<p>Se conserva la carga inicial porcentual al aumentar la capacidad. Los cortes se evalúan por separado. Sin conexión externa. El historial y el JSON pueden contener tus series completas.</p>
+<div class="row"><button id="start" type="submit" class="primary">Iniciar investigación</button><button type="button" id="example">Restaurar parámetros de ejemplo</button><button type="button" id="template">Plantilla CSV</button></div></form></details>
+<div class="row"><small id="estado" aria-live="polite"></small><button id="toggle" hidden>Pausar</button><button id="stop" hidden>Detener</button><button id="json">Informe JSON</button></div>
+<p id="alerta" role="alert"></p>
+<div id="working" hidden><progress></progress><p id="event"></p></div>
+<div id="results">
+<div class="metrics">
+<article><small>INICIOS DISTINTOS</small><strong id="n"></strong><p id="split"></p></article>
+<article><small>FALLOS EN PRUEBA</small><strong id="fail"></strong><p id="ratio"></p></article>
+<article><small>MÍNIMO EN DISEÑO</small><strong id="minimum"></strong><p id="support"></p></article>
+</div>
+<div class="grid">
+<article><small>01　/　DOS OBJETIVOS</small><h2>¿Qué cambio ayudó más?</h2>
+<p id="elegida"></p>
+<table><thead><tr><th>Configuración</th><th>Fallos en<br>diseño</th><th>Fallos en<br>prueba</th><th>Déficit medio<br>prueba · kWh</th></tr></thead><tbody id="compare"></tbody></table>
+<p id="trade"></p><span class="under">Promedio por corte, incluidos los que no fallan. Son cambios físicos distintos. No se comparan costes.</span></article>
+<article><small>02　/　CONTROL DE CALIDAD</small><h2 id="verdict"></h2>
+<p id="contra"></p>
+<div class="notice" id="flag" hidden><strong id="finding"></strong><p id="sensitivity"></p></div>
+<p id="next"></p>
+</article>
+<article class="wide"><div class="hero"><div><small>03　/　REPRODUCCIÓN</small><h2>Explora los cortes hora a hora</h2></div>
+<select id="caso" aria-label="Configuración que se va a reproducir"></select></div>
+<p>Selecciona un bloque para ver su primer inicio o el de mayor déficit. Las barras indican la fracción de inicios con fallo. El borde dorado señala la prueba reservada.</p>
+<div id="matrix"></div>
+<div class="hero"><b id="when"></b><button id="hourly">Exportar corte CSV</button></div>
+<label>Desliza para cambiar el inicio dentro del bloque<input id="inicio" type="range" min="0" step="1" value="0"></label>
+<div class="row under"><span><i class="key" style="background:#8ce5ce"></i>Energía almacenada (kWh)</span><span><i class="key" style="background:#ff9284"></i>Hora con déficit</span></div>
+<canvas id="trace" role="img" aria-label="Evolución de la energía almacenada y horas con demanda sin cubrir"></canvas>
+<p id="balance"></p></article></div>
+</div>
+<details id="medidas"><summary>Contrastar con mediciones de una batería</summary>
+<p id="explicar"></p>
+<div id="datosMedidos" hidden>
+<p>Comprueba que la instalación estuvo sin red ni otras fuentes durante el tramo reservado, que mediste la energía útil al final de cada hora y que el porcentaje inicial coincide con el de la campaña al comenzar ese tramo. Se compara la base completa de forma continua, sin reinicios.</p>
+<label>Tolerancia máxima de error absoluto (kWh) <input type="number" id="tolerancia" step="any" min="0" placeholder="Fijar antes de medir"></label>
+<p class="under">Elige el margen según la incertidumbre de tus instrumentos y el objetivo del estudio. Si lo cambias después de ver los errores, necesitarás otra serie independiente.</p>
+<div class="row"><button id="fijar">Fijar criterio y guardar predicción</button><button id="cancelar" hidden>Descartar contraste</button></div>
+<div id="leerMedidas" hidden><p>CSV de hasta 1 MB con cabecera <code>hora,bateria_final_kWh</code>. Usa los índices absolutos de la serie, sin huecos. No reutilices los valores predichos como observaciones.</p>
+<label>Instrumento, fecha y procedencia <input id="instrumento" maxlength="200"></label>
+<label>CSV independiente <input type="file" id="observado" accept=".csv,text/csv"></label>
+<button id="comparar">Comparar</button>
+<p id="resultadoMedido"></p><button id="saveMedidas" hidden>Informe con mediciones</button>
+</div><p role="alert" id="errorMedido"></p>
+<p class="under">El contraste se realiza solo en memoria. Descarga el informe antes de salir o cambiar de campaña. Incluye la serie completa.</p>
+</div></details>
+<details id="log"><summary>Cuaderno de los investigadores · reglas programadas</summary><p id="resumen"></p><ol id="timeline"></ol></details>
+<details><summary>Hipótesis, datos y límites</summary><p id="criterio"></p><p id="supply"></p>
+<p>Se cubre primero la demanda directa. La batería absorbe excedentes o entrega energía hasta su límite de potencia en el bus. Cada hora con más de 10⁻⁸ kWh sin cubrir cuenta como un fallo del corte. Se conservan las pérdidas por carga y descarga. El estudio termina al concluir la ventana, sin exigir recuperar la carga inicial.</p>
+<p>Las ventanas se solapan. Sus fracciones no estiman la probabilidad real de un apagón. Sin modelar picos subhorarios, degradación, fallos de equipos o reservas operativas. Las decisiones son exploratorias y requieren validación física independiente.</p>
+<p id="ref"></p><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/" target="_blank" rel="noopener noreferrer">Abrir PVGIS del JRC para obtener otro perfil TMY</a>
+</details>
+<div class="row"><small>ARCHIVO</small><select id="history" aria-label="Campañas guardadas"></select><button id="refresh">Actualizar</button></div>
+<p class="under" id="modo"></p>
+</main>
+<iframe hidden title="Energía" id="panelEnergia" data-html="@@ENERGIA@@"></iframe>
+<iframe hidden title="Vuelo" id="panelVuelo" data-html="@@VUELO@@"></iframe>
+<script src="../energia/modelo.js"></script>
+<script src="fuentes.js"></script>
+<script>const perfilTMY=@@TMY@@</script>
+<script src="investigar.js"></script>
+<script>const ejemploPrevio=@@DEMO@@</script>
+<script src="contraste.js"></script>
+<script src="panel.js"></script>
+</body></html>
