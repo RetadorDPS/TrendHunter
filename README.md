@@ -1,3 +1,24 @@
+# GÉNESIS · Campus y órbitas 05
+
+**[Descargar Genesis-05.html](https://github.com/RetadorDPS/TrendHunter/raw/refs/heads/main/Genesis-05.html)** · [Modelo, pruebas y límites](mundo/README.md) · [Continuidad](CONTINUIDAD.md) · [Tarea de Claude](CLAUDE.md)
+
+Guarda el archivo y ábrelo en un navegador con JavaScript. En Android busca el archivo en Descargas y elige el navegador. Si GitHub muestra el código, usa **Download raw file**. El HTML incluye el campus, los datos geográficos y el Centro 04 completo. Puede funcionar sin conexión.
+
+![Vista del campus calculada por el motor 05](mundo/plaza.png)
+
+1. Mueve el mando con un dedo y arrastra el paisaje con el otro. En ordenador usa WASD, flechas y ratón. Entra por las puertas o pulsa **Ir a…** para elegir un lugar.
+2. En la plaza, pulsa **Consultar a Minerva → Reproducir el fallo**. Observa los dos laboratorios a los 42 minutos y vuelve al campus. En el laboratorio de energía los indicadores reproducen la carga de cada uno.
+3. En **Órbitas**, pulsa **Investigar y guardar**. En **Cuaderno** revisa los fallos, reproduce un ensayo, exporta el JSON o pulsa **Probar propuesta**. Compara 700 y 750 Wh con las demás condiciones iniciales iguales. Después cambia la eficiencia por sentido a 92 %.
+4. **Centro 04** conserva Estudios, Energía y Vuelo 3D. Las versiones anteriores siguen disponibles por separado.
+
+El mundo es un campus local recorrible y dos órbitas de referencia. Los personajes son representaciones de roles con reglas. La campaña 05 se calcula al solicitarla, sin servicios de pago, cuentas ni IA externa. Las pruebas físicas reales y una conexión continua del suelo al espacio siguen pendientes.
+
+Con Node 24, ejecuta `node estacion/servidor.js` y abre [el campus local](http://127.0.0.1:8787/mundo). El servidor conserva las rutas y campañas SQLite anteriores. Los informes orbitales se guardan en el navegador cuando está disponible. Exporta antes de cambiar de equipo o archivo.
+
+Para repetir todas las pruebas ejecuta `node resiliencia/probar.js`. Para reconstruir la versión 05 desde sus fuentes usa `node mundo/compilar.js`.
+
+---
+
 # GÉNESIS · Centro de investigación 04
 
 [Descargar Genesis-04.html](https://github.com/RetadorDPS/TrendHunter/raw/refs/heads/main/Genesis-04.html) · [Estudio reproducible](resiliencia/README.md) · [Próximo experimento](resiliencia/PROXIMO.md)

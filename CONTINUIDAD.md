@@ -1,3 +1,14 @@
+# Continuidad · GÉNESIS 05
+
+Trabajar en `main` de RetadorDPS/TrendHunter. Las secciones 01 y 02 más abajo documentan el inicio. La entrada más reciente es [Genesis-05.html](Genesis-05.html), con fuentes en [mundo/](mundo/README.md). Conservar las versiones anteriores y mantener independientes los demás proyectos. No se ha desplegado ningún sitio.
+
+Daniel quiere magnitudes físicas reales desde el laboratorio hasta el espacio. El campus usa metros y el visor emplea radios medios y parámetros gravitatorios de JPL. No existe aún un recorrido orbital continuo. La posición de los astros en la vista de distancia es ilustrativa. El campus tiene escala local propia. El vuelo 01 sigue limitado a 10 km.
+
+**Siguiente integración propuesta para Codex.** Vincular el emplazamiento del campus a coordenadas y fecha, con posición solar, sombras e irradiancia medidas o identificadas como supuestos. Contrastar las horas de luz con datos independientes, incluidos los 69 ceros de la referencia 04. Conservar el protocolo 04 como control. En paralelo, preparar una prueba independiente de duración de eclipse frente a efemérides públicas. No atribuir a los agentes descubrimientos reales a partir de las réplicas numéricas.
+
+La misión del depósito de agua en `CLAUDE.md` permanece independiente. El módulo 05 no modifica sus archivos. La entrega de energía y el calentamiento se deben acoplar más adelante según [el contrato propuesto](resiliencia/PROXIMO.md).
+
+---
 # GÉNESIS · Continuidad G-01
 
 Trabaja en RetadorDPS/TrendHunter, rama main, desde la raíz. Lee AGENTS.md y README.md y ejecuta node test.js. El código de la raíz manda sobre las instrucciones históricas de archivo/. No migrar a OmegaHub. El ZIP y el bundle originales conservan el commit c055a228a5f95aec556ccb32cd6a181e743e63b3. La aplicación anterior de TrendHunter queda en otra rama. No mezclar sus integraciones ni desplegar la web sin indicaciones específicas. Nunca guardar secretos en Git.

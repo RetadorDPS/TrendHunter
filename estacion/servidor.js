@@ -29,6 +29,11 @@ createServer((req,res)=>{
   res.setHeader('X-Frame-Options','DENY')
   if(req.headers.host!==host){res.writeHead(403);return res.end()}
   const u=req.url
+  if(req.method==='GET' && u==='/mundo'){
+    res.setHeader('Content-Type','text/html; charset=utf-8')
+    return res.end(readFileSync(join(__dirname,'../Genesis-05.html'),'utf8')
+      .replace('<html lang="es">','<html lang="es" data-servidor="1">'))
+  }
   if(u==='/centro'||u.startsWith('/resiliencia'))return centro.atender(req,res)
   if(req.method==='GET' && Object.hasOwn(rutas,u)){
     res.setHeader('Content-Type',(u==='/'?'text/html':'text/javascript')+'; charset=utf-8')
@@ -42,7 +47,7 @@ createServer((req,res)=>{
   }
   res.writeHead(404);res.end('null')
 }).listen(Number(host.split(':')[1]),'127.0.0.1',()=>{
-  console.log('GÉNESIS http://'+host+'/centro · Vuelo http://'+host)
+  console.log('GÉNESIS http://'+host+'/mundo · Centro http://'+host+'/centro · Vuelo http://'+host)
   setInterval(centro.tick,Number(process.env.GENESIS_INTERVAL||700))
   setInterval(()=>cambiar(),Number(process.env.GENESIS_INTERVAL||1200))
 })

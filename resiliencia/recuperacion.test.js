@@ -36,6 +36,11 @@ async function test(){
     await iniciar()
     const html=await (await fetch(origin+'/centro')).text()
     assert(html.includes('data-servidor="1"'))
+    const mundo=await fetch(origin+'/mundo')
+    assert.equal(mundo.status,200)
+    const nuevo=await mundo.text()
+    assert.equal(nuevo,fs.readFileSync(path.join(__dirname,'../Genesis-05.html'),'utf8')
+      .replace('<html lang="es">','<html lang="es" data-servidor="1">'))
     assert.equal((await fetch(origin+'/resiliencia',{method:'POST'})).status,403)
     await api('nueva',null,{tipo:'desconocido'},409)
     const {id}=(await api('nueva',null,R.prefijado)).actual

@@ -19,3 +19,7 @@ Leer README.md, motor.js, test.js e index.html. Ejecutar node test.js. El códig
 5. Mostrar cada rol, su tarea y la última decisión. Ensayar una interrupción real y recuperar sin duplicar registros. Entregar pruebas, instrucciones y límites. No reiniciar el proyecto desde cero.
 
 Después, construir el campus visual con reproducción temporal, cámara y visitantes. Añadir validación frente a datos observados con tolerancias previas. Ampliar gradualmente a órbitas, energía, balance térmico y recursos de hábitats. Mantener el coste bajo. No prometer una réplica exacta del universo ni presentar un modelo como descubrimiento confirmado.
+
+## Estado vigente · GÉNESIS 05
+
+Las secciones 01 y 02 anteriores se conservan como historia. Comienza por README.md, CONTINUIDAD.md y mundo/README.md. Usa Node 24 y ejecuta `node resiliencia/probar.js`. Mantén las versiones 01–04 reproducibles. Para la 05 edita fuentes en mundo/ y recompila con `node mundo/compilar.js` antes de las pruebas. Comprueba el diff y los archivos protegidos con `sha256sum -c SHA256SUMS`. El campus y los experimentos son independientes de otros repositorios. No hay integración con juegos, agentes de IA ni control físico. La tarea de Claude se mantiene en termica/.

@@ -19,3 +19,7 @@ Construye en termica/ una segunda investigación que permita comparar estrategia
 ## Reparto
 
 Codex mantiene el coordinador SQLite, la estación 02, la vista del campus y la integración futura. Pendientes allí quedan cámara y oclusión, permisos de agentes, inventario físico, validación externa de vuelo y cola multidisciplinar. Los científicos visibles son representaciones y los roles actuales son reglas. No hay un servicio de IA activo.
+
+## Coordinación con la versión 05
+
+El campus y la campaña orbital ya están en main. Sigue con la misión térmica anterior en termica/. Deja disponibles la energía demandada y la recibida por intervalo en julios, además de temperatura y tiempo, para poder simular después el corte de una carga. No alteres mundo/ ni los HTML ya compilados. Revisa resiliencia/PROXIMO.md y ejecuta también `node resiliencia/probar.js` al terminar. No conectes todavía el depósito ni modifiques el escenario de referencia.
