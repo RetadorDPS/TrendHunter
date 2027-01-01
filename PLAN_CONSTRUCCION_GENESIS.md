@@ -1,3 +1,11 @@
+# ORDEN ACTUAL · G08 — mundo único y colaboración continua
+**LEER PRIMERO:** [COORDINACION_GENESIS.md](COORDINACION_GENESIS.md) y [MISION_G08_MUNDO_UNICO.md](MISION_G08_MUNDO_UNICO.md). Orden de Daniel del 01/01/2027: no detenerse al terminar una tarea si hay otra desbloqueada; ambos Claude colaboran por commits, solicitudes y continuidad en main. Un solo mundo recorrible: los experimentos y centros se integran en la escena y paneles de GÉNESIS, no mediante nuevas páginas independientes como experiencia principal. A construye e integra el mundo y publica incrementos; B desarrolla ciencia, memoria y módulos integrables, entrega a A y sigue avanzando. Los HTML autónomos anteriores se conservan para archivo/pruebas. Reutilizar código existente. Publicación de mejoras verificadas en sitio independiente autorizada progresivamente con las condiciones del plan, cero servicios nuevos de pago. Si se agota sesión o hay bloqueo real, dejar estado/commit y siguiente tarea exacta. Esta orden prevalece sobre las recomendaciones históricas de G07 y G06 (incluidas las instrucciones de enlaces, espera y reparto anterior); conservar restricciones científicas y de seguridad.
+
+## Estado revisado antes de G08
+A y B ya entregaron G07 (último commit revisado a75daab2); la integración vigente por enlaces no cumple el objetivo de un mundo único. El protocolo y la misión enlazados actualizan la prioridad y coordinación, no reabren tareas ya realizadas. Las fases G07–G10 conservan su sentido científico, pero las puertas de integración no bloquean construcción/pruebas independientes. No asumir el estado de publicación a partir del commit.
+
+---
+
 # GÉNESIS · Plan maestro de construcción para dos Claude Code
 Fecha: 2027-01-01. Base auditada: árbol main b46728308367908825d19031bd95c1eef17c1670. Este plan sustituye el reparto operativo anterior Codex/Claude, no borra su historia ni autoriza despliegues.
 ## Objetivo y estado

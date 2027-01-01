@@ -1,3 +1,8 @@
+# Continuidad actual · prioridad G08
+Último código revisado en esta coordinación: a75daab2. Leer [COORDINACION_GENESIS.md](COORDINACION_GENESIS.md) y [MISION_G08_MUNDO_UNICO.md](MISION_G08_MUNDO_UNICO.md) antes de elegir tarea. Ambos frentes están activos. Consultar [continuidad A](mundo/CONTINUIDAD_A.md), [continuidad térmica B](termica/CONTINUIDAD.md), [continuidad científica B](investigacion/CONTINUIDAD.md), [solicitudes B a A](termica/SOLICITUD_A.md), commits nuevos y acuses. La revisión de preparación no ejecutó pruebas ni desplegó. La prioridad es transformar los experimentos enlazados de G07 en laboratorios que se usen dentro del mundo. En lo sucesivo, cada agente conserva su propio historial, deja evidencia y continúa siguiente tarea desbloqueada.
+
+---
+
 # Continuidad · GÉNESIS 07
 
 Versión activa: `Genesis-07.html`. Leer [mundo/CONTINUIDAD_A.md](mundo/CONTINUIDAD_A.md) para el estado, las pruebas, la publicación y el siguiente paso. Lo que sigue se conserva como historia.
