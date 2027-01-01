@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNESIS · Centro de investigación</title>
+<style>
+:root{color-scheme:dark;--t:#edf6f6;--sub:#aac2cd;--m:#8ce5ce;--line:#284050;--panel:#102430;--gold:#ffce85}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#08151e;color:var(--t);font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;padding:14px max(calc((100vw - 1100px)/2),16px);border-bottom:1px solid var(--line)}header b{letter-spacing:3px;color:var(--m);font-size:17px}header span{color:var(--sub);font-size:13px}
+main{max-width:1132px;margin:auto;padding:20px 16px 60px}h1{font-size:clamp(23px,3.6vw,36px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}h2{font-size:18px;margin:0 0 6px}
+p{color:var(--sub);margin:6px 0 10px;overflow-wrap:anywhere}button,select{font:inherit;color:var(--t);background:#142e3d;border:1px solid #385366;border-radius:9px;padding:9px 12px;min-height:44px;cursor:pointer;max-width:100%}button:disabled{opacity:.42;cursor:default}button:hover:enabled{border-color:var(--m)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:var(--m);color:#072833;font-weight:650;border-color:var(--m)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.entre{justify-content:space-between}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;border:1px solid #4a6576;white-space:nowrap}.ok{border-color:#4fbf8b;background:#123c30}.no{border-color:#e08a7c;background:#45221f}.duda{border-color:#c9a04e;background:#3a2f18}
+progress{width:100%;accent-color:var(--m);height:10px}.fino{font-size:13px;color:var(--sub)}#aviso{color:#ffb4a6;font-weight:600}
+#equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}#equipo div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#0c1e29}#equipo .activo{border-color:var(--m);box-shadow:inset 0 0 0 1px var(--m)}#equipo b,#equipo span{display:block}#equipo span{font-size:13px;color:var(--sub)}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:10px 0}li:first-child{border-top:0}li p{margin:3px 0;font-size:14px}
+.cuenta{display:flex;gap:3px;margin:5px 0}.cuenta i{width:16px;height:16px;border-radius:4px;font:700 11px/16px system-ui;text-align:center;color:#06121a}.cuenta .s{background:#4fbf8b}.cuenta .n{background:#e08a7c}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;min-height:40px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}summary::before{content:"▸";color:var(--sub)}details[open] summary::before{content:"▾"}ol{padding-left:22px;margin:6px 0;color:var(--sub);font-size:14px}ol b{color:var(--t)}
+@media(max-width:600px){main{padding:14px 10px 50px}.card{padding:12px}}
+</style>
+<body>
+<header><b>◈ GÉNESIS</b><span>Centro de investigación · <span id="donde"></span></span></header>
+<main>
+<h1>El equipo investiga solo y recuerda todo</h1>
+<p>Elige cuántas investigaciones quieres y déjalo trabajar. Decide qué estudiar a partir de lo que falló antes, nunca repite un encargo y para cuando ya solo queda medir.</p>
+<section class="card"><div class="row entre"><h2 id="estado"></h2><div class="row"><label class="fino" id="etLimite">Investigaciones <select id="limite"><option>6</option><option selected>12</option><option>30</option><option>60</option></select></label>
+<button class="primary" id="empezar">Empezar a investigar</button><button id="pausa" hidden></button></div></div>
+<p id="motivo"></p><p id="aviso" role="alert"></p>
+<div id="ahora" hidden><p><b id="titulo" style="color:var(--t)"></b></p><p id="porque"></p><progress id="avance" max="12" value="0"></progress><p id="ultima" class="fino" aria-live="off"></p><button id="cancelar">Descartar este encargo</button></div>
+<div id="equipo"></div><p class="fino">Cada nombre es un papel que ejecuta reglas escritas. No hay inteligencia artificial conectada.</p></section>
+<section class="card"><h2>Lo que se sostiene y lo que no</h2><p class="fino">Cada afirmación se prueba en depósitos distintos. Un solo fallo basta para saber dónde deja de valer. Son predicciones del modelo, sin validación externa.</p><ul id="general"></ul></section>
+<section class="card"><h2>Lo que habría que medir</h2><p class="fino">Aquí el cálculo ya no puede decidir. Una medición real vale más que otra simulación.</p><ul id="medir"></ul></section>
+<section class="card"><div class="row entre"><h2>Investigaciones</h2><select id="filtro" aria-label="Filtrar investigaciones"><option value="todas">Todas</option><option value="refutadas">Con hipótesis refutadas</option><option value="fallos">Con fallos o canceladas</option><option value="dudas">De incertidumbre</option><option value="pendientes">Pendientes</option></select></div><p id="cuantas" class="fino"></p><div id="lista"></div><button id="mas" hidden>Ver más</button></section>
+<section class="card"><h2>Memoria</h2><p id="memoria"></p><div class="row"><button id="comprobar">Comprobar la memoria</button><button id="exportar">Exportar copia</button><button id="importar">Cargar una copia</button><button id="traer">Traer mi cuaderno térmico</button></div><input type="file" id="archivo" accept=".json,application/json" hidden><p id="resultado" aria-live="polite"></p>
+<p class="fino" id="limites"></p></section>
+</main>
+<script src="../termica/modelo.js"></script>
+<script src="../termica/huella.js"></script>
+<script src="../termica/campana.js"></script>
+<script src="incertidumbre.js"></script>
+<script src="laboratorios.js"></script>
+<script src="memoria.js"></script>
+<script src="investigadores.js"></script>
+<script src="coordinador.js"></script>
+<script src="contrato.js"></script>
+<script src="panel.js"></script>
+</html>

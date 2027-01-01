@@ -1,0 +1,26 @@
+# Continuidad · Claude B · investigación
+
+Fecha 2027-01-01. Commit base 2b25acb. Reservado a B: `investigacion/` y `termica/`. Sin cambios en `mundo/`, `estacion/`, `resiliencia/`, `energia/` ni navegación global.
+
+## Hecho en B2
+
+Memoria de solo añadir, cola sin repetidos, recuperación tras corte, pausa, descarte, límites, reglas de agenda, laboratorio de incertidumbre, contrato v1 con ejemplos y validador, servidor local, órdenes de consola, adaptador de IA local apagado, pantalla para navegador y catálogo de fuentes.
+
+Auditoría de `estacion/`: no se ha modificado. Su coordinador y el de `resiliencia/` guardan un JSON por campaña que se reescribe en cada paso. La memoria nueva usa otro archivo y no los lee ni los cambia.
+
+## Pruebas ejecutadas (Node v24.24.0)
+
+`test.js`, `servidor.test.js` (tres SIGKILL reales), `navegador.js` (Chromium, Pixel 7 **emulado** y escritorio), `termica/test.js`, `resiliencia/probar.js` y `sha256sum -c SHA256SUMS`: correctas.
+
+## Errores de método encontrados
+
+1. El equipo analizaba la incertidumbre de cada tanteo de una búsqueda: 121 investigaciones y un recuento inflado de lo que había que medir (28 para puentes térmicos). Ahora solo examina la respuesta final.
+2. Las conclusiones favorables «estables» no se sometían a la prueba completa. Al hacerlo, «aislar evita el 80 %» solo resiste en 1 de 5 casos. Ahora toda conclusión favorable se intenta tumbar.
+3. Con puentes térmicos a 0 en la base y un rango de 0 a 2 W/K, la base es el caso más optimista. Los espesores acotados son mínimos ideales, no recomendaciones.
+
+## Pendiente
+
+- **B3, validación externa.** Bloqueada por la red de la sesión: hosts `data.mendeley.com` y `tsapps.nist.gov`. Fijar tolerancia, exclusiones y parámetros antes de abrir la serie de 150 L; no ajustar y evaluar con los mismos datos.
+- Android físico y un modelo de IA local real: sin probar.
+- G09, motor acoplado de electricidad y depósito: esperar a la puerta G08 (A2 + B2) y a la revisión cruzada.
+- Siguiente paso sin bloqueo: registrar la predicción de autonomía de batería de B3 antes de buscar mediciones.
