@@ -16,6 +16,7 @@
     <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
     <button data-ir="campus" aria-pressed="false">Campus</button>
     <button data-lugar="Laboratorio térmico">Laboratorio térmico</button>
+    <button data-ir="espacio" aria-pressed="false">Espacio</button>
     <button data-abrir="investigacion">Investigación</button>
     <button data-lugar="Centro de energía">Energía</button>
     <button data-ir="medidas" aria-pressed="false">Medidas</button>
@@ -46,9 +47,16 @@
         <div class="extra"><small>Azimut</small><b id="cAzimut">0°</b></div>
         <div><small>Campo solar, estimado</small><b id="cPotencia">0 kW</b></div>
       </div>
+      <div class="lectura" id="hudEspacio">
+        <div><small>Fecha UTC</small><b id="eFecha">—</b></div>
+        <div><small>Distancia a la Luna</small><b id="eLuna">—</b></div>
+        <div class="extra"><small>Distancia al Sol</small><b id="eSol">—</b></div>
+        <div><small>Ancho de la vista</small><b id="eAncho">—</b></div>
+      </div>
       <p id="fase" role="status"></p>
     </div>
     <div id="cerca" hidden><p role="status"></p><button id="usar" class="principal"></button></div>
+    <div id="rotulos" aria-hidden="true"></div>
     <div id="palanca" aria-hidden="true"><i></i></div>
     <div id="camaras" role="group" aria-label="Cámara"></div>
     <p id="nota"></p>
@@ -109,9 +117,25 @@
       <div class="pareja"><label>Fecha <input id="fecha" type="date" min="1950-01-01" max="2100-12-31"></label><button id="ahora">Hora actual</button></div>
       <label class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
       <p class="fino" id="energiaDia"></p>
+      <p class="fino" id="lunaAhora"></p>
       <p class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
       <details><summary>Archivo histórico</summary><p class="fino">Versiones anteriores y módulos sueltos. Se conservan para consulta. Lo vigente está dentro del campus.</p><div class="lista">@@ARCHIVO@@</div></details>
       <p class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
+    </section>
+    <section data-panel="espacio" hidden>
+      <h1>Tierra, Luna y Sol</h1>
+      <p id="eResumen" class="aviso"></p>
+      <p class="fino" id="eEscala"></p>
+      <label class="casilla"><input id="eAmpliar" type="checkbox"> Tierra y Luna diez veces más grandes</label>
+      <label class="casilla"><input id="eConos" type="checkbox" checked> Conos de sombra</label>
+      <label class="casilla"><input id="eConstel" type="checkbox" checked> Constelaciones</label>
+      <h2>Eclipses de 2025 a 2028</h2>
+      <p class="fino">Elige uno y mira cómo cae la sombra. Calculados aquí, no copiados de una lista.</p>
+      <div id="eEclipses" class="lista"></div>
+      <h2>Cuánto acierta</h2>
+      <p class="fino">Ocho cuerpos que se atraen según Newton, desde la posición de JPL (DE421) del 1 de enero de 2027. En cuatro años, la Luna se separa de la efeméride de JPL menos de 2 km y 0,006°. Salen los mismos 18 eclipses, con menos de 1 minuto de diferencia en el instante máximo.</p>
+      <p class="fino">No incluye relatividad, mareas ni el achatamiento de la Tierra. Nubes, relieve lunar y brillos son ilustrativos. Costas de Natural Earth y estrellas de Hipparcos. Los movimientos de cámara no son un vuelo.</p>
+      <p class="fila"><button id="eVolver">Volver al campus</button></p>
     </section>
     <section data-panel="medidas" hidden>
       <h1>Versión 06 y versión 08</h1>
@@ -132,6 +156,7 @@
 <script src="../../fisica/ascenso.js"></script>
 <script src="../../fisica/montaje.js"></script>
 <script src="../../fisica/geo.js"></script>
+<script src="../../fisica/astros.js"></script>
 <script src="../../termica/modelo.js"></script>
 <script src="../../termica/huella.js"></script>
 <script src="../../termica/campana.js"></script>
@@ -143,6 +168,8 @@
 <script src="recinto.js"></script>
 <script src="cielo.js"></script>
 <script src="sol.js"></script>
+<script src="vendor/estrellas.js"></script>
+<script src="espacio.js"></script>
 <script src="laboratorio.js"></script>
 <script src="sede.js"></script>
 <script src="../apagon.js"></script>

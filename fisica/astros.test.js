@@ -9,6 +9,9 @@ const E=A.eclipses(S),ref=R.eclipses;let c7=0;ref.forEach((r,i)=>{const e=E[i];a
 let c8=0;for(const s of [Geo.sitio(5.2,-52.8),Geo.sitio(40.4,-3.7),Geo.sitio(-33.87,151.21)])for(let i=0;i<60;i++){const m=Date.UTC(2025,0,2)+i*24.3*864e5;c8=Math.max(c8,Math.abs(A.cielo(S,'sol',m,s,Geo).altura-Geo.sol(m,s).altura))}
 console.log({integrar_ms:Math.round(ms),C1_energia:c1.energia,C1_momento:c1.momento,C2_orden:c2,C3_luna_grados:c3,C4_luna_km:c4,C5_sol_grados:c5,C6_eclipses:E.length+' de '+ref.length,C7_minutos:c7,C8_grados:c8})
 assert(c1.energia<1e-9&&c1.momento<1e-9);assert(c2>3.5&&c2<4.5);assert(c3<.1);assert(c4<100);assert(c5<.01);assert.equal(E.length,ref.length);assert(c7<10);assert(c8<.05)
+// Eclipses de Sol desde un lugar. Referencia: Astronomy Engine 2.1.19, instante UTC, fracción tapada y altura del Sol.
+for(const [a,b,t,f,h] of [[5.2,-52.8,1801934337563,.07119,58.894],[5.2,-52.8,1832512111671,.82589,64.566],[40.4,-3.7,1743244808747,.20522,46.907],[40.4,-3.7,1786559536106,.99959,7.326],[40.4,-3.7,1817196668049,.86302,39.763],[40.4,-3.7,1832518534090,.82327,4.371],[-33.87,151.21,1847851284076,1,28.922]]){const r=A.desde(S,E.find(e=>e.tipo==='sol'&&Math.abs(e.ms-t)<4*36e5),Geo.sitio(a,b),Geo);assert(Math.abs(r.ms-t)<90000&&Math.abs(r.tapado-f)<.005&&Math.abs(r.altura-h)<.4,JSON.stringify([r,t,f,h]))}
+assert.equal(A.desde(S,E.find(e=>e.lugar&&Math.abs(e.ms-Date.UTC(2027,7,2,10))<36e5),Geo.sitio(5.2,-52.8),Geo),null)
 assert.throws(()=>S.pos('luna',Date.UTC(2031,0,1)));assert.throws(()=>A.crear({paso_s:5000}))
 {const R3=A.giro(A.EPOCA_ms),v=[1,2,3];A.deshace(R3,A.aplica(R3,v)).forEach((x,i)=>assert(Math.abs(x-v[i])<1e-12))}
 console.log('OK · Tierra, Luna y Sol: conservación, orden, posiciones y '+E.length+' eclipses frente a DE421')

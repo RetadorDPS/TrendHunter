@@ -84,6 +84,14 @@ const Astros=(()=>{
   function cielo(S,cuerpo,ms,sitio,Geo){const o=Geo.aECEF(sitio).map(v=>v/1000),v=aplica(giro(ms),S.aparente(cuerpo,ms)),[e,n,u]=Geo.aENU([v[0]*1000,v[1]*1000,v[2]*1000],sitio),r=Math.hypot(e,n,u);return {altura:Math.asin(u/r)*180/Math.PI,azimut:(Math.atan2(e,n)*180/Math.PI+360)%360,distancia_km:r/1000,radio_grados:Math.asin(RADIO[cuerpo]/(r/1000))*180/Math.PI,o}}
   // Fracción iluminada y nombre de la fase vista desde la Tierra.
   function fase(S,ms){const m=S.desdeTierra('luna',ms),s=S.desdeTierra('sol',ms),a=m.map((v,i)=>s[i]-v),i=Math.acos(Math.max(-1,Math.min(1,-punto(m,a)/norma(m)/norma(a)))),e=elongacion(S,ms),g=(e*180/Math.PI+360)%360;return {iluminada:(1+Math.cos(i))/2,elongacion:g,nombre:g<7||g>353?'Luna nueva':g<83?'Creciente':g<97?'Cuarto creciente':g<173?'Gibosa creciente':g<187?'Luna llena':g<263?'Gibosa menguante':g<277?'Cuarto menguante':'Menguante'}}
-  return {version,C,DESFASE_ms,EPOCA_ms,DESDE_ms,HASTA_ms,RADIO,NOMBRES,GM:Object.fromEntries(NOMBRES.map((n,i)=>[n,GM[i]])),crear,sombra,clasificar,eclipses,elongacion,giro,aplica,deshace,cielo,fase}
+  // Fracción del disco solar tapada: radios angulares a (Sol) y b (Luna) y separación c, en radianes.
+  function tapado(a,b,c){if(c>=a+b)return 0;if(c<=b-a)return 1;if(c<=a-b)return b*b/(a*a);const x=Math.acos((c*c+a*a-b*b)/(2*c*a)),y=Math.acos((c*c+b*b-a*a)/(2*c*b));return (a*a*x+b*b*y-Math.sqrt((-c+a+b)*(c+a-b)*(c-a+b)*(c+a+b))/2)/(Math.PI*a*a)}
+  // Máximo de un eclipse de Sol visto desde un lugar. Devuelve null si allí no se ve.
+  function desde(S,e,sitio,Geo){
+    const o=Geo.aECEF(sitio).map(v=>v/1000),rad=Math.PI/180;let mejor=null
+    for(let t=e.ms-3.2*36e5;t<=e.ms+3.2*36e5;t+=60000){const R=giro(t),q=deshace(R,o),s=S.aparente('sol',t).map((v,i)=>v-q[i]),l=S.aparente('luna',t).map((v,i)=>v-q[i]),ds=norma(s),dl=norma(l),c=Math.acos(Math.min(1,punto(s,l)/ds/dl)),f=tapado(Math.asin(RADIO.sol/ds),Math.asin(RADIO.luna/dl),c);if(f>(mejor?.tapado||0)){const alt=cielo(S,'sol',t,sitio,Geo).altura;if(alt>0)mejor={ms:t,tapado:f,altura:alt}}}
+    return mejor
+  }
+  return {version,tapado,desde,C,DESFASE_ms,EPOCA_ms,DESDE_ms,HASTA_ms,RADIO,NOMBRES,GM:Object.fromEntries(NOMBRES.map((n,i)=>[n,GM[i]])),crear,sombra,clasificar,eclipses,elongacion,giro,aplica,deshace,cielo,fase}
 })()
 if(typeof module!=='undefined')module.exports=Astros
