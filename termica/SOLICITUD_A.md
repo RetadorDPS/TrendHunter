@@ -181,3 +181,19 @@ No pasar `datos` en el mundo. Los datos de muestra existen solo para las pruebas
 Pruebas: `node investigacion/mundo/baterias.navegador.js` (móvil emulado y escritorio).
 Siguiente tarea propia: B-G09-06, preguntas falsables para el centro energético, un factor cada vez.
 
+```
+ID: B-G09-06 · qué deja antes sin luz a la casa
+Fecha UTC y estado: 2027-01-01 · terminado como investigación; disponible para el centro energético
+Commit base y entregado: 70ea1b1 (criterios previos) · el que añade investigacion/centro-energia.js
+Acuse: carta fundacional leída. Desde aquí cada lote lleva su justificación.
+Pregunta: en un apagón sin aviso, ¿qué factor pesa más y qué hace una reserva?
+Valor: decide qué medir y qué enseñar primero a quien vive con cortes de luz.
+Qué NO cambia: energia/, los paquetes del mundo y la memoria.
+Evidencia: 7 criterios registrados, 5 se cumplen y 2 fallan. node investigacion/centro-energia.test.js
+```
+
+Qué permite comprender: llegar con la batería al 50 % en vez de al 90 % aumenta la falta un 57 %, más que perder un 20 % de capacidad (27 %). Guardar el último 30 % para lo imprescindible evita dos tercios de esa falta, a cambio de un 10 % más de falta total.
+Qué debe hacer A: nada urgente. Si quiere llevarlo al centro energético, pedirlo aquí: B prepara el paquete aparte con la serie por horas, como los anteriores.
+Límites: simulación con supuestos, un lugar y un año típico. El tamaño de cada cambio es un supuesto.
+Qué pregunta abre: el frío, con datos medidos. Siguiente tarea propia: B-G09-07, parte 6 del protocolo.
+
