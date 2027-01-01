@@ -964,3 +964,23 @@ Qué permite comprender: la conclusión de la parte 17 aguanta con poco sol si h
 Qué no es legítimo concluir: que valga para el peor invierno. Es un año **típico**, con meses de años distintos; los extremos no están. Una casa supuesta, sin sombras ni nieve.
 Qué pregunta abre: lo mismo con muchos años seguidos de sol y varias ciudades. PVGIS los da gratis, pero esta red no permite su web. Y cuánto gasta de verdad un inversor en espera.
 
+---
+# Parte 19 · dos semanas sin red, 18 inviernos y siete ciudades
+
+Registrada el 2027-01-01, antes de bajar ningún dato. La parte 18 usó un año típico, que no trae los inviernos malos.
+
+Fuente: PVGIS 5.3, © Unión Europea, JRC, acceso público. Serie horaria de 2005 a 2023 con la base de satélite que PVGIS elige para cada sitio. Producción de 1 kW de silicio, 35° de inclinación, al sur, 14 % de pérdidas: los valores habituales del servicio. Madrid, Sevilla, Barcelona, Bilbao, París, Londres y Berlín. Para comparar con la parte 18, además, irradiancia horizontal en 45° N, 8° E, con el cálculo de entonces.
+
+Casa, batería, inicio, consumo y horas de corte: los de la parte 18. Un corte de 14 días cada día de diciembre a febrero, de 2005-06 a 2022-23. El 29 de febrero no inicia ninguno. Son 1.620 por ciudad. Una ciudad con alguna hora ausente en invierno queda sin veredicto.
+
+| Predicción | Se cumple si |
+|---|---|
+| A1 · Mediterráneo | Madrid, Sevilla y Barcelona, 3 kW: 95 % de los cortes o más en las tres |
+| A2 · el norte de España | Bilbao, 3 kW: 90 % o más |
+| A3 · más arriba no basta | París, Londres y Berlín, 3 kW: menos del 90 % en las tres |
+| A4 · el año típico es optimista | En 45° N, 8° E, 18 inviernos dan menos que el 97,8 % de la parte 18 |
+| A5 · hay inviernos malos | En Bilbao, el peor invierno queda 15 puntos o más por debajo del invierno mediano |
+
+Todas sin contar el gasto del inversor. Mi pronóstico: A1, 99 %. A2, 93 %, la más dudosa. A3, del 40 al 75 %.
+Decisión: una ficha nueva dejará elegir ciudad, placas e inversor. Si A4 se cumple, la ficha de cien casas dejará de citar el 98 %.
+
