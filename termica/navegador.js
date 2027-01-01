@@ -1,7 +1,7 @@
 'use strict'
 // Comprobación opcional en un navegador real. Necesita playwright; no forma parte de las pruebas sin dependencias.
 const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs')
-const url='file://'+path.join(__dirname,'Genesis-termica-01.html'),dir=process.argv[2]||require('node:os').tmpdir()
+const url='file://'+path.join(__dirname,'Genesis-termica-02.html'),dir=process.argv[2]||require('node:os').tmpdir()
 ;(async()=>{
   const b=await chromium.launch(),fallos=[]
   await Promise.all([['movil',devices['Pixel 7']],['escritorio',{viewport:{width:1280,height:900},deviceScaleFactor:2}]].map(async([nombre,op])=>{
@@ -17,6 +17,7 @@ const url='file://'+path.join(__dirname,'Genesis-termica-01.html'),dir=process.a
     assert.match(await p.locator('#error').innerText(),/No se aplicó/)
     assert.equal(await p.locator('#T0_K').inputValue(),'60')
     await p.locator('#e_m').fill('50');await p.locator('#e_m').press('Tab')
+    await p.click('text=Materiales y cálculo');await p.click('#fugaReal');assert.equal(await p.locator('#puentes_W_K').inputValue(),'1.1');assert.match(await p.locator('#realidad').innerText(),/43 %/);await p.fill('#puentes_W_K','0');await p.locator('#puentes_W_K').press('Tab')
     // interrupción real: recargar a mitad y reanudar sin duplicar
     await p.click('#iniciar');await p.waitForFunction(()=>document.querySelectorAll('#tiras button').length>=3)
     await p.reload();assert.match(await p.locator('#error').innerText(),/interrumpida/)

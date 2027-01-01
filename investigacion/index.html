@@ -26,8 +26,9 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;mi
 <p id="motivo"></p><p id="aviso" role="alert"></p>
 <div id="ahora" hidden><p><b id="titulo" style="color:var(--t)"></b></p><p id="porque"></p><progress id="avance" max="12" value="0"></progress><p id="ultima" class="fino" aria-live="off"></p><button id="cancelar">Descartar este encargo</button></div>
 <div id="equipo"></div><p class="fino">Cada nombre es un papel que ejecuta reglas escritas. No hay inteligencia artificial conectada.</p></section>
-<section class="card"><h2>Lo que se sostiene y lo que no</h2><p class="fino">Cada afirmación se prueba en depósitos distintos. Un solo fallo basta para saber dónde deja de valer. Son predicciones del modelo, sin validación externa.</p><ul id="general"></ul></section>
+<section class="card"><h2>Lo que se sostiene y lo que no</h2><p class="fino">Cada afirmación se prueba en depósitos distintos. Un solo fallo basta para saber dónde deja de valer. Son predicciones del modelo, no mediciones.</p><ul id="general"></ul></section>
 <section class="card"><h2>Lo que habría que medir</h2><p class="fino">Aquí el cálculo ya no puede decidir. Una medición real vale más que otra simulación.</p><ul id="medir"></ul></section>
+<section class="card"><h2>Contrastado con la realidad</h2><p id="real"></p><p class="fino" id="realFuente"></p></section>
 <section class="card"><div class="row entre"><h2>Investigaciones</h2><select id="filtro" aria-label="Filtrar investigaciones"><option value="todas">Todas</option><option value="refutadas">Con hipótesis refutadas</option><option value="fallos">Con fallos o canceladas</option><option value="dudas">De incertidumbre</option><option value="pendientes">Pendientes</option></select></div><p id="cuantas" class="fino"></p><div id="lista"></div><button id="mas" hidden>Ver más</button></section>
 <section class="card"><h2>Memoria</h2><p id="memoria"></p><div class="row"><button id="comprobar">Comprobar la memoria</button><button id="exportar">Exportar copia</button><button id="importar">Cargar una copia</button><button id="traer">Traer mi cuaderno térmico</button></div><input type="file" id="archivo" accept=".json,application/json" hidden><p id="resultado" aria-live="polite"></p>
 <p class="fino" id="limites"></p></section>
@@ -35,6 +36,7 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;mi
 <script src="../termica/modelo.js"></script>
 <script src="../termica/huella.js"></script>
 <script src="../termica/campana.js"></script>
+<script src="../termica/evidencia.js"></script>
 <script src="incertidumbre.js"></script>
 <script src="laboratorios.js"></script>
 <script src="memoria.js"></script>

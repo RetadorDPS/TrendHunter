@@ -2,7 +2,7 @@
 
 Generado con `node investigacion/informe.js`. Predicciones del modelo, **sin validación externa**.
 
-95 investigaciones: 3 de partida, 15 de generalización, 40 de búsqueda y 37 de incertidumbre. 773 ensayos. Reproducidas 95 de 95.
+109 investigaciones: 3 de partida, 18 de generalización, 45 de búsqueda y 43 de incertidumbre. 879 ensayos. Reproducidas 109 de 109.
 
 Parada: No quedan preguntas que estas reglas puedan resolver calculando. Lo siguiente es medir: puentes térmicos.
 
@@ -10,15 +10,15 @@ Parada: No quedan preguntas que estas reglas puedan resolver calculando. Lo sigu
 
 | Afirmación | Se cumple | Falla | Resiste al variar todos los supuestos | Dónde cambia |
 |---|---|---|---|---|
-| Añadir el aislamiento elegido a un depósito desnudo evita al menos el 80 % de la pérdida. | 5 | 1 | 1 de 5, peor caso 6 % | 200 L, de 60 °C con ambiente a 20 °C, 8 h, 20 mm: 76,2 % |
-| Duplicar el espesor reduce la pérdida a la mitad. | 0 | 6 | — | — |
-| Bajar 10 °C sin aislar pierde menos energía que aislar sin bajar la temperatura. | 0 | 6 | — | — |
-| Bajar 10 °C ahorra al menos un 20 % de la energía perdida. | 5 | 1 | 5 de 5 | 200 L, de 60 °C con ambiente a 5 °C, 8 h, 50 mm: 18,2 % |
-| Bajar 10 °C ahorra tanto como duplicar el aislamiento. | 0 | 6 | — | — |
-| Un ambiente 10 °C más cálido ahorra al menos un 30 %. | 0 | 6 | — | — |
-| Con el aislamiento elegido, el agua nunca baja del mínimo. | 6 | 0 | 2 de 6, peor caso 58,3 % | — |
-| Sin aislamiento, el agua tampoco baja del mínimo. | 0 | 6 | — | — |
-| Recibir solo la mitad de la potencia enfría menos de 1 °C adicional. | 4 | 2 | 4 de 4 | 50 L, de 60 °C con ambiente a 20 °C, 8 h, 60 W, 50 mm: -2 K<br>200 L, de 60 °C con ambiente a 20 °C, 24 h, 60 W, 50 mm: -2,5 K |
+| Añadir el aislamiento elegido a un depósito desnudo evita al menos el 80 % de la pérdida. | 6 | 1 | 1 de 6, peor caso 6 % | 200 L, de 60 °C con ambiente a 20 °C, 8 h, 20 mm: 76,2 % |
+| Duplicar el espesor reduce la pérdida a la mitad. | 0 | 7 | — | — |
+| Bajar 10 °C sin aislar pierde menos energía que aislar sin bajar la temperatura. | 0 | 7 | — | — |
+| Bajar 10 °C ahorra al menos un 20 % de la energía perdida. | 6 | 1 | 6 de 6 | 200 L, de 60 °C con ambiente a 5 °C, 8 h, 50 mm: 18,2 % |
+| Bajar 10 °C ahorra tanto como duplicar el aislamiento. | 1 | 6 | 1 de 1 | 200 L, de 60 °C con ambiente a 20 °C, 8 h, 50 mm, +1,1 W/K de fuga: 1,2 % |
+| Un ambiente 10 °C más cálido ahorra al menos un 30 %. | 0 | 7 | — | — |
+| Con el aislamiento elegido, el agua nunca baja del mínimo. | 7 | 0 | 3 de 7, peor caso 58,3 % | — |
+| Sin aislamiento, el agua tampoco baja del mínimo. | 0 | 7 | — | — |
+| Recibir solo la mitad de la potencia enfría menos de 1 °C adicional. | 5 | 2 | 5 de 5 | 50 L, de 60 °C con ambiente a 20 °C, 8 h, 60 W, 50 mm: -2 K<br>200 L, de 60 °C con ambiente a 20 °C, 24 h, 60 W, 50 mm: -2,5 K |
 
 ## Espesores acotados
 
@@ -36,6 +36,7 @@ Parada: No quedan preguntas que estas reglas puedan resolver calculando. Lo sigu
 - ¿Con qué espesor se cumpliría «temperatura final ganada ≥ -1 K»? Entre 71,9 y 73,4 mm. 200 L, de 60 °C con ambiente a 20 °C, 24 h, 60 W, 50 mm. Frágil.
 - ¿Con qué espesor se cumpliría «reducción de energía perdida ≥ 80 %»? Entre 25 y 27,5 mm. 200 L, de 60 °C con ambiente a 20 °C, 8 h, 20 mm. Frágil.
 - ¿Con qué espesor se cumpliría «reducción de energía perdida ≥ 30 %»? Entre 20 y 22,5 mm. 200 L, de 60 °C con ambiente a 20 °C, 8 h, 20 mm. Frágil.
+- ¿Con qué espesor se cumpliría «reducción de energía perdida ≥ 30 %»? Entre 57,8 y 59,4 mm. 200 L, de 60 °C con ambiente a 20 °C, 8 h, 50 mm, +1,1 W/K de fuga. Frágil.
 
 ## Cuánto aguantan al variar los supuestos
 
@@ -76,9 +77,15 @@ Parada: No quedan preguntas que estas reglas puedan resolver calculando. Lo sigu
 - **Bajar 10 °C ahorra al menos un 20 % de la energía perdida.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 20 mm. Se cumple en el 100 % de 150 combinaciones de supuestos. El 90 % central da entre 23,313 y 26,682 %. Lo que más pesa: temperatura ambiente.
 - **Con el aislamiento elegido, el agua nunca baja del mínimo.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 60 W, 20 mm. Se cumple en el 78,2 % de 450 combinaciones de supuestos. El 90 % central da entre 0 y 80,027 min. Lo que más pesa: puentes térmicos.
 - **Recibir solo la mitad de la potencia enfría menos de 1 °C adicional.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 60 W, 20 mm. Se cumple en el 100 % de 150 combinaciones de supuestos. El 90 % central da entre -0,5 y -0,481 K. Lo que más pesa: puentes térmicos.
+- **Añadir el aislamiento elegido a un depósito desnudo evita al menos el 80 % de la pérdida.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 50 mm, +1,1 W/K de fuga. Se cumple en el 14 % de 450 combinaciones de supuestos. El 90 % central da entre 67,53 y 81,612 %. Lo que más pesa: puentes térmicos.
+- **Bajar 10 °C ahorra tanto como duplicar el aislamiento.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 50 mm, +1,1 W/K de fuga. Se cumple en el 100 % de 150 combinaciones de supuestos. El 90 % central da entre 1,679 y 14,482 %. Lo que más pesa: puentes térmicos.
+- **Con 59,4 mm se alcanza el objetivo.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 50 mm, +1,1 W/K de fuga. Se cumple en el 20,4 % de 450 combinaciones de supuestos. El 90 % central da entre 26,957 y 31,001 %. Lo que más pesa: temperatura ambiente.
+- **Bajar 10 °C ahorra al menos un 20 % de la energía perdida.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 50 mm, +1,1 W/K de fuga. Se cumple en el 100 % de 150 combinaciones de supuestos. El 90 % central da entre 23,562 y 26,811 %. Lo que más pesa: temperatura ambiente.
+- **Con el aislamiento elegido, el agua nunca baja del mínimo.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 60 W, 50 mm, +1,1 W/K de fuga. Se cumple en el 97,3 % de 150 combinaciones de supuestos. El 90 % central da entre 0 y 0 min. Lo que más pesa: puentes térmicos.
+- **Recibir solo la mitad de la potencia enfría menos de 1 °C adicional.** 200 L, de 60 °C con ambiente a 20 °C, 8 h, 60 W, 50 mm, +1,1 W/K de fuga. Se cumple en el 100 % de 150 combinaciones de supuestos. El 90 % central da entre -0,503 y -0,487 K. Lo que más pesa: puentes térmicos.
 
 ## Lo que habría que medir
 
-- Puentes térmicos: pesa más en 11 conclusiones indecisas. Medir el enfriamiento del depósito cerrado durante una noche, con el termómetro registrando cada pocos minutos.
-- Temperatura ambiente: pesa más en 5 conclusiones indecisas. Medir la temperatura junto al depósito durante todo el ensayo.
+- Puentes térmicos: pesa más en 12 conclusiones indecisas. Medir el enfriamiento del depósito cerrado durante una noche, con el termómetro registrando cada pocos minutos.
+- Temperatura ambiente: pesa más en 6 conclusiones indecisas. Medir la temperatura junto al depósito durante todo el ensayo.
 - Conductividad del aislante: pesa más en 2 conclusiones indecisas. Medir el flujo de calor a través del aislante, o consultar el ensayo certificado del fabricante.

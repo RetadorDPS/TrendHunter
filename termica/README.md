@@ -1,6 +1,6 @@
 # Laboratorio térmico · G07 · B1
 
-Abrir `Genesis-termica-01.html`: un solo archivo, sin conexión, sin dependencias y sin servicios de pago. Un depósito de agua se enfría; se escriben hipótesis, una campaña las pone a prueba y se conserva todo, también lo que falla.
+Abrir `Genesis-termica-02.html`: un solo archivo, sin conexión, sin dependencias y sin servicios de pago. Un depósito de agua se enfría; se escriben hipótesis, una campaña las pone a prueba y se conserva todo, también lo que falla.
 
 ```sh
 node termica/compilar.js                 # genera el HTML desde las fuentes
@@ -53,9 +53,16 @@ Cada informe lleva la huella SHA-256 de sus entradas. «Repetir y comprobar» re
 | Dato | Fuente | Estado |
 |---|---|---|
 | ρ, cp y k del agua a 0,101325 MPa | IAPWS-95, calculado el 2027-01-01 con el paquete libre `iapws` de PyPI y cruzado con IAPWS-97 (diferencia < 0,06 % en cp) | Comprobado por cálculo |
-| λ ≈ 0,033 W/(m·K) a 300 K, fibra de vidrio | [NIST SRM 1450d](https://tsapps.nist.gov/srmext/certificates/archives/1450d.pdf) | Visto en un resumen de búsqueda. **Certificado original sin leer**, la red de la sesión lo bloqueó |
+| λ ≈ 0,033 W/(m·K) a 300 K, fibra de vidrio | [NIST SRM 1450d](https://tsapps.nist.gov/srmext/certificates/archives/1450d.pdf) | Certificado original leído: λ = 1,10489·10⁻⁴·T, 1,0 % (k = 2), de 280 a 340 K. Describe un material de referencia, no el aislante de un depósito |
 | λ = 0,035 W/(m·K) usado por defecto | Valor ilustrativo | Supuesto |
 | Superficie 7,7 W/(m²·K) = 1/0,13 | ISO 6946, anexo C, a través de una fuente secundaria | Supuesto, **norma sin leer** |
-| Serie medida de un depósito de 150 L | [Mendeley Data pbgrmwf7k7](https://data.mendeley.com/datasets/pbgrmwf7k7/1), digitalizada de gráficas de Fan y Furbo según el resumen | **Sin descargar**, host bloqueado. Candidata a validación |
+| Serie medida de un depósito de 150 L | [Mendeley Data pbgrmwf7k7](https://data.mendeley.com/datasets/pbgrmwf7k7/1), digitalizada de gráficas de Fan y Furbo según el resumen | **Sin descargar**: el sitio exige una comprobación anti-robots. Debe bajarla una persona |
+| Pérdida y enfriamiento medidos de un depósito de 152 L | [Fan y Furbo, 2009](https://backend.orbit.dtu.dk/ws/files/4036196/260%20Fan%20J.pdf) | Original leído. Contraste parcial |
 
-**Sin validación externa.** El importador de mediciones está listo (`tiempo_s,temperatura_C`): exige tolerancia y procedencia, y no ajusta el modelo.
+## Contraste con un depósito real
+
+Con los valores de partida, el modelo calcula una fuga de 1,44 W/K; la medida fue de 2,55 W/K. **Se queda corto un 43 %.** Con la fuga medida, la temperatura calculada cae entre la de abajo y la de arriba a 1, 6 y 24 h. El agua llegó a diferir 13,7 °C entre arriba y abajo, así que la hipótesis de temperatura uniforme tampoco se cumple. Criterios, resultados y reservas en `../investigacion/PROTOCOLO_B3.md`; cálculo en `evidencia.js`.
+
+Los valores de partida no se han cambiado para que encajen. Para acercarse a un depósito real, usar el botón «Usar la fuga de un depósito real» (+1,1 W/K). Procede de un solo depósito.
+
+**Contraste parcial, no validación.** El importador de mediciones está listo (`tiempo_s,temperatura_C`): exige tolerancia y procedencia, y no ajusta el modelo.

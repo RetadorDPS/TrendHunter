@@ -13,7 +13,10 @@ Node v24.24.0. `node test.js`, `node estacion/test.js`, `node resiliencia/probar
 3. Un ensayo imposible (agua por encima de 99 °C) hacía fallar la réplica e invalidaba las otras hipótesis.
 4. Una prueba esperaba 0,35 °C de diferencia con el ambiente a los 30 días. Lo correcto es 0,42 °C: el error era de la prueba.
 
+5. Los valores de partida subestiman un 43 % la pérdida de un depósito real. No se han retocado: se avisa en pantalla y se ofrece la fuga medida como opción.
+
 ## Pendiente
 
-- Validación externa: leer las fuentes marcadas en README.md y contrastar la serie de 150 L con tolerancia fijada antes de abrirla. Necesita permitir `data.mendeley.com` y `tsapps.nist.gov` en la red de la sesión.
+- Contraste parcial hecho con Fan y Furbo (2009); tres de cinco criterios fallan y se conservan. Falta la serie de 150 L a ciegas: una persona debe descargar «Experiment data.xlsx» de Mendeley.
+- Modelo por capas: la temperatura uniforme no se sostiene en un depósito alto.
 - B2 está en `investigacion/CONTINUIDAD.md`.

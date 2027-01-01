@@ -1,12 +1,100 @@
 {
- "formato": "genesis.fuentes", "version": 1, "fecha": "2027-01-01",
- "estados": {"comprobada": "Valor reproducido o leído en el original", "secundaria": "Visto en un resumen o fuente indirecta; falta leer el original", "supuesto": "Valor de trabajo sin respaldo documental propio", "pendiente": "Localizada, sin descargar"},
+ "formato": "genesis.fuentes",
+ "version": 2,
+ "fecha": "2027-01-01",
+ "estados": {
+  "comprobada": "Valor reproducido o leído en el original",
+  "secundaria": "Visto en un resumen o fuente indirecta; falta leer el original",
+  "supuesto": "Valor de trabajo sin respaldo documental propio",
+  "pendiente": "Localizada, sin descargar"
+ },
  "fuentes": [
-  {"id": "agua-iapws95", "dato": "Densidad, calor específico y conductividad del agua", "valor": "tabla en termica/modelo.js", "unidades": "kg/m³, J/(kg K), W/(m K)", "dominio": "0 a 99 °C, 0,101325 MPa", "procedencia": "IAPWS-95 calculado con el paquete libre iapws de PyPI, cruzado con IAPWS-97", "incertidumbre": "diferencia entre formulaciones < 0,06 % en cp", "url": "https://iapws.org/relguide/IAPWS-95.html", "condicionesDeUso": "por confirmar", "estado": "comprobada"},
-  {"id": "aislante-srm1450d", "dato": "Conductividad de tablero de fibra de vidrio", "valor": "λ ≈ 1,10489e-4 · T", "unidades": "W/(m K), T en K", "dominio": "280 a 340 K, 114 a 124 kg/m³", "procedencia": "NIST SRM 1450d", "incertidumbre": "≈ 1 % (k = 2), según el resumen", "url": "https://tsapps.nist.gov/srmext/certificates/archives/1450d.pdf", "condicionesDeUso": "por confirmar", "estado": "secundaria"},
-  {"id": "superficie-iso6946", "dato": "Resistencia superficial interior, flujo horizontal", "valor": 0.13, "unidades": "m² K/W", "dominio": "superficies interiores de edificios", "procedencia": "ISO 6946:2017, anexo C, vía fabricante", "incertidumbre": "explorada con ±30 %", "url": "https://www.iso.org/standard/65708.html", "condicionesDeUso": "norma de pago, no reproducida", "estado": "secundaria"},
-  {"id": "aislante-defecto", "dato": "Conductividad por defecto", "valor": 0.035, "unidades": "W/(m K)", "dominio": "ilustrativo", "procedencia": "ninguna", "incertidumbre": "explorada con ±20 %", "url": null, "condicionesDeUso": null, "estado": "supuesto"},
-  {"id": "puentes-rango", "dato": "Puentes térmicos de tuberías y soportes", "valor": "0 a 2", "unidades": "W/K", "dominio": "rango de exploración", "procedencia": "ninguna", "incertidumbre": "es la que más pesa en los resultados", "url": null, "condicionesDeUso": null, "estado": "supuesto"},
-  {"id": "cilindro-150l", "dato": "Enfriamiento medido de un cilindro de 150 L en reposo", "valor": null, "unidades": "°C frente a tiempo", "dominio": "por leer", "procedencia": "Mendeley Data pbgrmwf7k7 v1, digitalizado de gráficas de Fan y Furbo según el resumen", "incertidumbre": "digitalización, por determinar", "url": "https://data.mendeley.com/datasets/pbgrmwf7k7/1", "condicionesDeUso": "por confirmar", "estado": "pendiente"}
+  {
+   "id": "agua-iapws95",
+   "dato": "Densidad, calor específico y conductividad del agua",
+   "valor": "tabla en termica/modelo.js",
+   "unidades": "kg/m³, J/(kg K), W/(m K)",
+   "dominio": "0 a 99 °C, 0,101325 MPa",
+   "procedencia": "IAPWS-95 calculado con el paquete libre iapws de PyPI, cruzado con IAPWS-97",
+   "incertidumbre": "diferencia entre formulaciones < 0,06 % en cp",
+   "url": "https://iapws.org/relguide/IAPWS-95.html",
+   "condicionesDeUso": "por confirmar",
+   "estado": "comprobada"
+  },
+  {
+   "id": "aislante-srm1450d",
+   "dato": "Conductividad de tablero de fibra de vidrio",
+   "valor": "λ = 1,10489e-4 · T",
+   "unidades": "W/(m K), T en K",
+   "dominio": "280 a 340 K, 114 a 124 kg/m³",
+   "procedencia": "NIST SRM 1450d",
+   "incertidumbre": "1,0 % (k = 2)",
+   "url": "https://tsapps.nist.gov/srmext/certificates/archives/1450d.pdf",
+   "condicionesDeUso": "material de referencia del NIST; no describe el aislante de un depósito",
+   "estado": "comprobada"
+  },
+  {
+   "id": "superficie-iso6946",
+   "dato": "Resistencia superficial interior, flujo horizontal",
+   "valor": 0.13,
+   "unidades": "m² K/W",
+   "dominio": "superficies interiores de edificios",
+   "procedencia": "ISO 6946:2017, anexo C, vía fabricante",
+   "incertidumbre": "explorada con ±30 %",
+   "url": "https://www.iso.org/standard/65708.html",
+   "condicionesDeUso": "norma de pago, no reproducida",
+   "estado": "secundaria"
+  },
+  {
+   "id": "aislante-defecto",
+   "dato": "Conductividad por defecto",
+   "valor": 0.035,
+   "unidades": "W/(m K)",
+   "dominio": "ilustrativo",
+   "procedencia": "ninguna",
+   "incertidumbre": "explorada con ±20 %",
+   "url": null,
+   "condicionesDeUso": null,
+   "estado": "supuesto"
+  },
+  {
+   "id": "puentes-rango",
+   "dato": "Puentes térmicos de tuberías y soportes",
+   "valor": "0 a 2",
+   "unidades": "W/K",
+   "dominio": "rango de exploración",
+   "procedencia": "rango de trabajo; contiene los 1,1 W/K que faltan en deposito-dtu-2009",
+   "incertidumbre": "es la que más pesa en los resultados",
+   "url": null,
+   "condicionesDeUso": null,
+   "estado": "supuesto"
+  },
+  {
+   "id": "cilindro-150l",
+   "dato": "Enfriamiento medido de un cilindro de 150 L en reposo",
+   "valor": null,
+   "unidades": "°C frente a tiempo",
+   "dominio": "por leer",
+   "procedencia": "Mendeley Data pbgrmwf7k7 v1, digitalizado de gráficas de Fan y Furbo según el resumen",
+   "incertidumbre": "digitalización, por determinar",
+   "url": "https://data.mendeley.com/datasets/pbgrmwf7k7/1",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "pendiente",
+   "sha256Esperado": "bb15dac6f1ad09b288dde0640c4af18034758e0aa1fba6c1f5957f67a578ad84",
+   "archivo": "Experiment data.xlsx",
+   "bloqueo": "La descarga exige una comprobación anti-robots; debe bajarla una persona"
+  },
+  {
+   "id": "deposito-dtu-2009",
+   "dato": "Pérdida medida y enfriamiento de un depósito de 152 L",
+   "valor": "K = 2,4 + 0,00198·t; temperaturas a 1, 6 y 24 h",
+   "unidades": "W/K, °C",
+   "dominio": "36,5 a 80 °C, 0,34 × 1,68 m, 5 cm de lana mineral",
+   "procedencia": "Fan, J. y Furbo, S. (2009), ISES Solar World Congress 2009, 341-350. Leído en el original",
+   "incertidumbre": "no indicada; los autores retocaron K dentro del error de medida",
+   "url": "https://backend.orbit.dtu.dk/ws/files/4036196/260%20Fan%20J.pdf",
+   "condicionesDeUso": "derechos de los autores; solo se citan datos",
+   "estado": "comprobada"
+  }
  ]
 }

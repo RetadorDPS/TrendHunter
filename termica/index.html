@@ -48,7 +48,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px 7
 <div class="fields" id="principales"></div>
 <details><summary>Calefacción, corte y temperatura mínima</summary><div class="fields" id="electricos"></div></details>
 <details><summary>Materiales y cálculo</summary><div class="fields" id="avanzados"></div>
-<p class="fino">Los valores de aislante y superficie son supuestos ilustrativos hasta que los midas en tu depósito.</p></details>
+<div class="row" style="margin-top:10px"><button id="fugaReal">Usar la fuga de un depósito real</button></div><p class="fino">Los valores de partida describen un depósito ideal, sin tuberías ni soportes. Uno real pierde bastante más.</p></details>
 </section>
 
 <section class="card" aria-labelledby="t2"><h2 id="t2">Hipótesis, antes de calcular</h2>
@@ -91,7 +91,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px 7
 <section class="card" id="diario" hidden><h2>Lo que fue decidiendo el equipo</h2><p class="fino">Los nombres son papeles que ejecutan reglas escritas de antemano. No hay inteligencia artificial conectada.</p><ol id="decisiones"></ol></section>
 
 <section class="card"><h2>Contrastar con mediciones reales</h2>
-<p class="aviso">Sin validación externa. Ninguna medición real se ha comparado todavía con este modelo.</p>
+<p class="aviso" id="realidad"></p><div class="scroll"><table id="tablaReal"></table></div><p class="fino" id="fuenteReal"></p>
 <details><summary>Cargar mi serie de temperaturas</summary>
 <p>Ajusta arriba las condiciones de tu depósito y fija la tolerancia antes de cargar el archivo. El modelo no se ajusta a tus datos.</p>
 <form id="formMed"><div class="fields"><label>CSV con cabecera tiempo_s,temperatura_C<input type="file" id="mArchivo" accept=".csv,text/csv" required></label>
@@ -111,5 +111,6 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px 7
 <script src="huella.js"></script>
 <script src="campana.js"></script>
 <script src="contraste.js"></script>
+<script src="evidencia.js"></script>
 <script src="panel.js"></script>
 </html>

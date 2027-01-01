@@ -117,6 +117,9 @@ $('traer').onclick=async()=>{
   const antes=Object.keys(m.trabajos).length,r=m.rechazos.length;for(const x of c.reverse())await mandar({accion:'importar',campana:x})
   $('resultado').textContent=Object.keys(m.trabajos).length-antes+' campañas añadidas y '+(m.rechazos.length-r)+' no aceptadas, por repetidas o por no reproducirse.'
 }
+{const v=EvidenciaTermica.evaluar(Incertidumbre.RANGOS),d=EvidenciaTermica.MEDIDO
+  $('real').textContent='El depósito ideal del modelo perdía '+num(v.ideal,2)+' W/K; uno real parecido, '+num(v.medida,2)+'. Faltaban '+num(v.falta)+' W/K, que el equipo atribuye a tuberías y soportes: el primer dato que había pedido medir. Ahora también investiga con esa fuga.'
+  $('realFuente').textContent=d.descripcion+' '+d.fuente+'. Contraste parcial, no una validación.'}
 $('donde').textContent=servidor?'servidor local':'en este navegador'
 $('limites').textContent=servidor?'Sigue trabajando aunque cierres el navegador, mientras este equipo y el servidor estén encendidos.':'Trabaja mientras esta página esté abierta. Si la cierras, al volver continúa donde estaba, sin repetir nada. Borrar los datos del navegador borra la memoria: exporta una copia de vez en cuando.'
 if(servidor)$('importar').hidden=$('traer').hidden=true
