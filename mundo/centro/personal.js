@@ -3,8 +3,8 @@
 const Personal=(()=>{
   const T=THREE,{Obra}=Nucleo,tau=2*Math.PI
   const X=new T.Vector3(1,0,0),m=new T.Matrix4(),r=new T.Matrix4(),k=new T.Matrix4()
-  const pieles=['#8d5a3b','#c98f6b','#e0ac86','#6b4530','#b77b57'],cascos={grúa:'#f4c430',logística:'#f08a24',soldadura:'#3b7dd8',montaje:'#f4f6f7',inspección:'#3fbf8a',visita:'#f4f6f7'}
-  const ropas={grúa:'#27445c',logística:'#27445c',soldadura:'#4d5861',montaje:'#27445c',inspección:'#dfe6ea',visita:'#4a4f6a'}
+  const pieles=['#8d5a3b','#c98f6b','#e0ac86','#6b4530','#b77b57'],cascos={grúa:'#f4c430',logística:'#f08a24',soldadura:'#3b7dd8',montaje:'#f4f6f7',inspección:'#3fbf8a',visita:'#f4f6f7',ciencia:'#3a2a20'}
+  const ropas={grúa:'#27445c',logística:'#27445c',soldadura:'#4d5861',montaje:'#27445c',inspección:'#dfe6ea',visita:'#4a4f6a',ciencia:'#2c4253'}
   function crear(gente){
     const n=gente.length,grupo=new T.Group(),blanco=new T.Color('#fff')
     const capa=(r,L)=>new T.CapsuleGeometry(r,L,3,10)
@@ -25,7 +25,7 @@ const Personal=(()=>{
       const o=new T.InstancedMesh(g,mat,n*c);o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false
       partes[id]=o;grupo.add(o)
       gente.forEach((p,i)=>{
-        const tono=id==='cabeza'||id==='mano'?pieles[(i*3+1)%5]:id==='casco'?cascos[p.rol]:id==='chaleco'?(p.rol==='inspección'?'#3fbf8a':'#ff7a1a'):id==='banda'?'#f5f7c8':id==='bota'?'#1d2226':id==='objeto'?'#18242c':id==='muslo'||id==='pierna'||id==='cadera'?'#2b3a47':ropas[p.rol]
+        const tono=id==='cabeza'||id==='mano'?pieles[(i*3+1)%5]:id==='casco'?cascos[p.rol]:id==='chaleco'?(p.rol==='inspección'?'#3fbf8a':p.rol==='ciencia'?'#f4f6f7':'#ff7a1a'):id==='banda'?(p.rol==='ciencia'?'#e3e9ec':'#f5f7c8'):id==='bota'?'#1d2226':id==='objeto'?'#18242c':id==='muslo'||id==='pierna'||id==='cadera'?'#2b3a47':ropas[p.rol]
         for(let j=0;j<c;j++)o.setColorAt(i*c+j,new T.Color(tono))
       })
     }

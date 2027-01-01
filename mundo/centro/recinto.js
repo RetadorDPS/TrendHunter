@@ -32,8 +32,8 @@ const Recinto=(()=>{
     for(const s of [-1,1])for(const y of [1,2.1])for(const [a,b] of s>0?[[-55,-13.2],[3.8,55]]:[[-55,55]])o.barra('metal','#9aa6ad',[px+a,y,pz+s*55],[px+b,y,pz+s*55],.03,5) // Puerta en la carretera.
     // --- Centro de control.
     const cx=60,cz=92
-    o.caja('pintura','#e9eef0',cx,0,cz,34,5,15).caja('pintura','#eef2f3',cx+3,5,cz,24,4.4,12).caja('pintura',azul,cx,5,cz,35,.4,16).caja('pintura',azul,cx+3,9.4,cz,25,.45,13)
-    for(const s of [-1,1]){for(let i=0;i<11;i++)o.caja('ventana','#2a5266',cx-15+i*3,1.2,cz+s*7.52,2.7,2.7,.08);for(let i=0;i<8;i++)o.caja('ventana','#2f6076',cx-7.4+i*3,6,cz+s*6.03,2.75,2.6,.08)}
+    o.caja('pintura','#eef2f3',cx+3,5,cz,24,4.4,12).caja('pintura',azul,cx,5,cz,35,.4,16).caja('pintura',azul,cx+3,9.4,cz,25,.45,13)
+    for(let i=0;i<11;i++)o.caja('ventana','#2a5266',cx-15+i*3,1.2,cz-7.66,2.7,2.7,.06);for(const s of [-1,1]){for(let i=0;i<8;i++)o.caja('ventana','#2f6076',cx-7.4+i*3,6,cz+s*6.03,2.75,2.6,.08)}
     o.cil('pintura',claro,cx-11,5.4,cz,3.2,9,2.7,28).cil('ventana','#2f6076',cx-11,14.4,cz,4.1,2.9,4.6,28).cil('pintura',azul,cx-11,17.3,cz,4.9,.5,4.9,28)
     for(let i=0;i<3;i++)o.cil('metal','#aab5bb',cx-12+i,17.8,cz,.06,3+i*1.6,.03,6)
     // --- Observatorio y energía.

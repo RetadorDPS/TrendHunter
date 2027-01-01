@@ -1,20 +1,25 @@
 'use strict'
-// Panel común de las salas. Muestra un módulo dentro del mundo y lo conserva vivo al cerrarlo.
-// PUENTE PROVISIONAL: el módulo de B va en un marco del mismo origen, sin red ni dirección propia.
-// Cuando B entregue su adaptador montable, basta con dar a la sala una función «montar(contenedor)».
+// Panel común de las salas. Los paneles de B (genesis.ciencia/v1) se montan al entrar y se desmontan al volver.
+// Un único servicio guarda la memoria, calcula en otro hilo y sigue trabajando con el panel cerrado.
 const Salas=(()=>{
-  const $=id=>document.getElementById(id),hechas={},salas={
-    termica:{titulo:'Laboratorio térmico',lugar:'Cuaderno de ensayos. La campaña sigue al volver al mundo y mueve los depósitos de la sala. Si cierras la página, queda en pausa.'},
-    investigacion:{titulo:'Centro de investigación',lugar:'Centro de control. Memoria, agenda y revisión por reglas, sin IA conectada.'}}
-  let abierta=null,foco=null,alCerrar=()=>{}
-  function montar(k){
-    if(hechas[k])return hechas[k];const caja=document.createElement('div');caja.style.height='100%';$('marcoPanel').append(caja)
-    if(salas[k].montar)salas[k].montar(caja)
-    else{const f=document.createElement('iframe');f.title=salas[k].titulo;f.srcdoc=MODULOS[k];f.onload=()=>f.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});caja.append(f)}
-    return hechas[k]=caja
+  const $=id=>document.getElementById(id),salas={
+    termica:{titulo:'Laboratorio térmico',lugar:'El ensayo sigue al volver al mundo y mueve los depósitos de la sala.'},
+    investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'}}
+  let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
+  const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
+  function quitar(){panel?.desmontar();panel=null;caja?.remove();caja=null}
+  function abrir(k){
+    if(!salas[k])throw Error('Sala desconocida');if(!abierta)foco=document.activeElement;quitar();abierta=k
+    const mia=caja=document.createElement('div');$('marcoPanel').append(mia)
+    listo.then(()=>{if(caja!==mia)return;if(ciencia)panel=CienciaGenesis.montar(mia,k,{servicio:ciencia,alAbrir:abrir});else mia.textContent='La memoria científica no está disponible en este navegador. '+fallo})
+    $('tituloPanel').textContent=salas[k].titulo;$('lugarPanel').textContent=salas[k].lugar;$('panel').hidden=false;$('cerrarPanel').focus()
   }
-  function abrir(k){if(!salas[k])throw Error('Sala desconocida');foco=document.activeElement;abierta=k;montar(k);for(const q in hechas)hechas[q].hidden=q!==k;$('tituloPanel').textContent=salas[k].titulo;$('lugarPanel').textContent=salas[k].lugar;$('panel').hidden=false;$('cerrarPanel').focus()}
-  function cerrar(){if(!abierta)return;abierta=null;$('panel').hidden=true;foco?.focus?.();alCerrar()}
+  function cerrar(){if(!abierta)return;quitar();abierta=null;$('panel').hidden=true;foco?.focus?.()}
   $('cerrarPanel').onclick=cerrar;addEventListener('keydown',e=>{if(e.key==='Escape'&&abierta)cerrar()})
-  return {abrir,cerrar,salas,get abierta(){return abierta},set alCerrar(f){alCerrar=f}}
+  // Instantánea genesis.campus/v1. Solo se rehace si la memoria avanza. Una avería se enseña, no se oculta.
+  function campus(){
+    if(!ciencia)return null;const i=ciencia.instantanea(),llave=i.secuencia+'|'+i.averia
+    if(foto?.llave!==llave){const c=ciencia.campus();foto={llave,c:i.averia?{...c,motivo:i.averia}:c}}return foto.c
+  }
+  return {abrir,cerrar,campus,cuaderno:()=>ciencia?.cuaderno()||[],borrador:()=>ciencia?.borrador()||null,get ciencia(){return ciencia},get abierta(){return abierta}}
 })()
