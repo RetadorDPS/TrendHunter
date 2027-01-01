@@ -602,3 +602,30 @@ Casa excluida si tiene menos del 95 % de las horas, batería sin tamaño, consum
 Mi pronóstico: V1, unas 8 horas. V3 fallará por abajo: muchas casas vacían la batería cada noche y el corte las pilla sin nada que repartir. V4 es la que más importa para una familia.
 Decisión: si V3 falla, la ficha de apagones dirá cuánto da en casas reales junto a lo que da en la supuesta.
 
+---
+# Parte 12 · el aire de una habitación con gente dentro
+
+Registrada el 2027-01-01. Necesidad: A va a construir hábitats y su primera pregunta es cuánto sube el CO₂ en un cuarto cerrado. Antes de enseñarlo hay que saber si el modelo sencillo acierta en habitaciones de verdad.
+
+Fuente: [Andersen y otros, Aalborg (2024)](https://doi.org/10.5281/zenodo.10761326), CC BY 4.0. Dieciséis habitaciones de cinco pisos daneses, siete días de enero de 2023, cada 15 minutos: CO₂, si había alguien según un diario, y superficie. Leído: descripción y nombres de columnas. Ningún valor.
+
+**Modelo.** Una caja de aire bien mezclado: `dC/dt = E·ocupada − n·(C − 420)`. `E`, en ppm por hora, es lo que añade la gente; `n`, las veces por hora que se renueva el aire. Los dos se ajustan en cada habitación con las primeras 72 horas. Después se predicen los días restantes **sin volver a mirar el CO₂**: solo el primer valor y el diario. Búsqueda en rejilla: `n` de 0,05 a 5, 60 valores en escala logarítmica, y el `E` de 0 o más que mejor ajusta. Paso de 15 minutos con solución exacta.
+
+Comparaciones: la media de las 72 primeras horas, y su media por hora del día.
+
+| Predicción | Se cumple si |
+|---|---|
+| X1 · acierta | Error típico (RMSE) mediano de las habitaciones de 200 ppm o menos |
+| X2 · mejor que la media | Gana en tres de cada cuatro habitaciones o más |
+| X3 · mejor que la rutina | Gana a la media por hora del día en más de la mitad |
+| X4 · emisión creíble | En tres de cada cuatro dormitorios o más, `E × volumen` está entre 8 y 60 L/h |
+| X5 · los dormitorios se cargan | En el dormitorio mediano, más de la mitad del tiempo ocupado del periodo de prueba pasa de 1.000 ppm |
+
+X4: un adulto de 30 a 40 años emite 0,0029 a 0,0037 L/s a 1 met, de 10 a 13 L/h, según [Persily y de Jonge](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=922955), tablas de la versión de Healthy Buildings 2017. El intervalo cubre de una persona dormida a cuatro. Altura supuesta: 2,5 m.
+X5: 1.000 ppm no es un límite de salud. [ASHRAE](https://www.ashrae.org/file%20library/technical%20resources/technical%20faqs/tc-04.03-faq-35.docx) aclara que sus normas no fijan ninguno; aquí solo indica que el aire se renueva poco.
+
+Habitación válida: al menos 24 cuartos de hora ocupados en el ajuste y 24 en la prueba, y menos de un 5 % de huecos. Con menos de 10 habitaciones válidas, o de 4 dormitorios para X4 y X5, sin veredicto.
+Límites ya conocidos: el diario dice si hay alguien, no cuántos; las puertas y ventanas no constan; el aire pasa de una habitación a otra.
+Mi pronóstico: X2 se cumple, X3 es la dudosa: la rutina de una familia predice mucho.
+Decisión: si X1 y X2 se cumplen, B entrega a A este motor para el hábitat con su error real. Si no, se entrega el fallo y se explica qué falta.
+
