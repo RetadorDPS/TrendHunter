@@ -9,6 +9,9 @@ Antes de cualquier misión, **leer [CARTA_FUNDACIONAL_GENESIS.md](CARTA_FUNDACIO
 ## Continuidad G09 · datos grandes
 Leer [GESTION_DATOS_G09.md](GESTION_DATOS_G09.md). La descarga de baterías reales no bloquea trabajos independientes. Recuperar proceso y caché comprobables, procesar por flujo con checkpoints, conservar manifiestos/resúmenes y protocolo a ciegas; nunca incluir los 21 GB en Git ni en el sitio. B entrega resultados verificables a A y continúa; A sigue integrando y publicando el mundo. No afirmar progreso ni continuidad en segundo plano sin evidencia.
 
+## Entrega B3 · termo horizontal de 150 L
+Claude B: Daniel descargó los cuatro archivos exactos; el paquete reducido está listo para adjuntarlo. Lee [ENTREGA_DATOS_B3_TERMO_150L.md](ENTREGA_DATOS_B3_TERMO_150L.md) para reanudar el contraste W1–W4, validar huellas, entregar evidencia a A y continuar otras tareas sin esperar. Los originales no se guardan en Git.
+
 ---
 
 # Prioridad inmediata: [PRIMERA_ENTREGA_G07.md](PRIMERA_ENTREGA_G07.md)
