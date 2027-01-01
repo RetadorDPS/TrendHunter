@@ -602,6 +602,18 @@ Casa excluida si tiene menos del 95 % de las horas, batería sin tamaño, consum
 Mi pronóstico: V1, unas 8 horas. V3 fallará por abajo: muchas casas vacían la batería cada noche y el corte las pilla sin nada que repartir. V4 es la que más importa para una familia.
 Decisión: si V3 falla, la ficha de apagones dirá cuánto da en casas reales junto a lo que da en la supuesta.
 
+## Primer cálculo de la parte 11: no vale
+
+Calculado con las cien casas: V1, V2 y V3 pasaban; V4 y V5 fallaban. Pero daba **0 kWh de sol en todas**. En el archivo la generación es negativa y mi programa la leía como cero. Había simulado cien casas sin placas. Se conserva en `cien-casas/resumen-invalido-sin-sol.json`. No se cita como resultado.
+
+Las pruebas no lo vieron porque inventé los datos con el signo que yo suponía. Debí comprobar el signo antes de juzgar.
+
+Corrección, escrita antes de repetir y con aquel resultado ya visto:
+1. La generación es el valor cambiado de signo. Comprobado: el máximo cae entre las 10 y las 13 h en UTC+10, en 20 casas de 20. Una casa con generación del signo contrario queda excluida.
+2. Una lectura del 30 de octubre marca el doble de energía guardada en 49 casas. Sospeché un cambio de batería: falso, es un dato suelto. No se toca; las exclusiones ya la toleran.
+
+Los criterios V1–V5 no cambian.
+
 ---
 # Parte 12 · el aire de una habitación con gente dentro
 

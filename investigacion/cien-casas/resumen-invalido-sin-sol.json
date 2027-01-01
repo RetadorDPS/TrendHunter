@@ -1,0 +1,3034 @@
+{
+ "fuente": "Sturmberg y Shaw, Zenodo 14885589, CC BY 4.0",
+ "doi": "10.5281/zenodo.14885589",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 11",
+  "commit": "bce7241"
+ },
+ "casas": 100,
+ "juzgadas": 100,
+ "medidas": {
+  "V1": 4,
+  "V2": 1,
+  "V3": 0.46022,
+  "V4": 0.58715,
+  "V5": 0.82
+ },
+ "medianas": {
+  "A": 6.2912,
+  "B": 9.2075,
+  "C": 9.6652,
+  "inicio": 44.914,
+  "inicioBajo30": 0.38148,
+  "aguantan24": 0.034827,
+  "consumoDia_kWh": 21.296,
+  "solDia_kWh": 0
+ },
+ "V1": true,
+ "V2": true,
+ "V3": true,
+ "V4": false,
+ "V5": false,
+ "detalle": [
+  {
+   "nombre": "0-id_114.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 0,
+    "repetidas": 0,
+    "cubre": 0.99989,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 362,
+    "sinDatos": 0,
+    "medianaHastaFalta": 3,
+    "A": 5.8204,
+    "B": 8.5276,
+    "C": 9.2348,
+    "invierno": 7.7391,
+    "verano": 10.161,
+    "inicioMediano": 40.099,
+    "inicioBajo30": 0.44475,
+    "aguantan24": 0.035912,
+    "consumoDia_kWh": 16.192,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "1-id_173.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0.0000095391
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 5,
+    "A": 8.6313,
+    "B": 12.578,
+    "C": 13.693,
+    "invierno": 2.2174,
+    "verano": 17.54,
+    "inicioMediano": 41,
+    "inicioBajo30": 0.44972,
+    "aguantan24": 0.21508,
+    "consumoDia_kWh": 21.867,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "2-id_190.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 3,
+    "A": 4.2291,
+    "B": 6.2067,
+    "C": 7.0866,
+    "invierno": 4.3696,
+    "verano": 8.0805,
+    "inicioMediano": 23,
+    "inicioBajo30": 0.56704,
+    "aguantan24": 0,
+    "consumoDia_kWh": 19.76,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "3-id_204.csv",
+   "capacidad": 7.2,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 3,
+    "A": 5.0363,
+    "B": 6.8296,
+    "C": 6.7849,
+    "invierno": 3.0435,
+    "verano": 8,
+    "inicioMediano": 57,
+    "inicioBajo30": 0.15642,
+    "aguantan24": 0.041899,
+    "consumoDia_kWh": 33.112,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "4-id_208.csv",
+   "capacidad": 7.2,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 6,
+    "A": 8.0028,
+    "B": 12.349,
+    "C": 12.388,
+    "invierno": 10.815,
+    "verano": 11.885,
+    "inicioMediano": 53.447,
+    "inicioBajo30": 0.25419,
+    "aguantan24": 0.044693,
+    "consumoDia_kWh": 14.067,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "5-id_216.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0.0000095391
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 4,
+    "A": 6.0475,
+    "B": 9.2793,
+    "C": 10.226,
+    "invierno": 10.565,
+    "verano": 7.4253,
+    "inicioMediano": 39.073,
+    "inicioBajo30": 0.44134,
+    "aguantan24": 0.022346,
+    "consumoDia_kWh": 25.249,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "6-id_294.csv",
+   "capacidad": 7.2,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 2,
+    "A": 3.4609,
+    "B": 5.648,
+    "C": 5.6341,
+    "invierno": 3.8913,
+    "verano": 6.7471,
+    "inicioMediano": 23,
+    "inicioBajo30": 0.57821,
+    "aguantan24": 0,
+    "consumoDia_kWh": 22.332,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "7-id_322.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0.0000095391
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 2,
+    "A": 3.6201,
+    "B": 5.8073,
+    "C": 6.3827,
+    "invierno": 3.3913,
+    "verano": 6.8161,
+    "inicioMediano": 20.49,
+    "inicioBajo30": 0.60615,
+    "aguantan24": 0.0027933,
+    "consumoDia_kWh": 33.788,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "8-id_333.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0.0000095391
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 358,
+    "sinDatos": 4,
+    "medianaHastaFalta": 3,
+    "A": 5.4162,
+    "B": 7.9022,
+    "C": 8.986,
+    "invierno": 4.0435,
+    "verano": 10.563,
+    "inicioMediano": 29.618,
+    "inicioBajo30": 0.50279,
+    "aguantan24": 0.019553,
+    "consumoDia_kWh": 19.261,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "9-id_374.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 288,
+    "repetidas": 0,
+    "cubre": 0.99715,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 359,
+    "sinDatos": 3,
+    "medianaHastaFalta": 8,
+    "A": 9.1365,
+    "B": 13.994,
+    "C": 14.429,
+    "invierno": 11.652,
+    "verano": 14.786,
+    "inicioMediano": 56.437,
+    "inicioBajo30": 0.27019,
+    "aguantan24": 0.033426,
+    "consumoDia_kWh": 15.773,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "10-id_131.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 355,
+    "sinDatos": 7,
+    "medianaHastaFalta": 1,
+    "A": 3.9465,
+    "B": 5.6254,
+    "C": 6.8338,
+    "invierno": 2.4239,
+    "verano": 7.2414,
+    "inicioMediano": 27.53,
+    "inicioBajo30": 0.51549,
+    "aguantan24": 0,
+    "consumoDia_kWh": 23.05,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "11-id_154.csv",
+   "capacidad": 12.8,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0.0000095654
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 0,
+    "A": 4.065,
+    "B": 5.7373,
+    "C": 6.065,
+    "invierno": 0.6413,
+    "verano": 13.46,
+    "inicioMediano": 52.5,
+    "inicioBajo30": 0.31638,
+    "aguantan24": 0.036723,
+    "consumoDia_kWh": 88.535,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "12-id_259.csv",
+   "capacidad": 19.5,
+   "potencia": 12.6,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 2,
+    "A": 3.2232,
+    "B": 4.9237,
+    "C": 5.6243,
+    "invierno": 5.8523,
+    "verano": 3.7349,
+    "inicioMediano": 33.561,
+    "inicioBajo30": 0.45763,
+    "aguantan24": 0,
+    "consumoDia_kWh": 67.511,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "13-id_270.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0.0000095654
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 4,
+    "A": 6.1723,
+    "B": 9.1356,
+    "C": 10.192,
+    "invierno": 3.5543,
+    "verano": 12,
+    "inicioMediano": 40.379,
+    "inicioBajo30": 0.44068,
+    "aguantan24": 0.036723,
+    "consumoDia_kWh": 25.15,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "14-id_292.csv",
+   "capacidad": 6.52,
+   "potencia": 3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0.0000095654
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 6,
+    "A": 7.7034,
+    "B": 12.079,
+    "C": 13.379,
+    "invierno": 12.674,
+    "verano": 10.333,
+    "inicioMediano": 47.88,
+    "inicioBajo30": 0.37571,
+    "aguantan24": 0.067797,
+    "consumoDia_kWh": 11.967,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "15-id_310.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 4,
+    "A": 4.6949,
+    "B": 6.5847,
+    "C": 6.6949,
+    "invierno": 3.837,
+    "verano": 7.2184,
+    "inicioMediano": 29,
+    "inicioBajo30": 0.51695,
+    "aguantan24": 0,
+    "consumoDia_kWh": 32.727,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "16-id_353.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 15,
+    "A": 15.661,
+    "B": 23.932,
+    "C": 24.534,
+    "invierno": 16.261,
+    "verano": 28.076,
+    "inicioMediano": 63.915,
+    "inicioBajo30": 0.14689,
+    "aguantan24": 0.52542,
+    "consumoDia_kWh": 9.7626,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "17-id_382.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 576,
+    "repetidas": 0,
+    "cubre": 0.99441,
+    "negativas": 0,
+    "fuera": 0.0000095654
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 6,
+    "A": 7.0424,
+    "B": 11.232,
+    "C": 12.729,
+    "invierno": 7.7045,
+    "verano": 12.747,
+    "inicioMediano": 41,
+    "inicioBajo30": 0.44633,
+    "aguantan24": 0.014124,
+    "consumoDia_kWh": 11.493,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "18-id_103.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 1,
+    "A": 2.4514,
+    "B": 2.9629,
+    "C": 3.4629,
+    "invierno": 3.4022,
+    "verano": 2.6145,
+    "inicioMediano": 52.417,
+    "inicioBajo30": 0.37429,
+    "aguantan24": 0,
+    "consumoDia_kWh": 32.811,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "19-id_150.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 353,
+    "sinDatos": 9,
+    "medianaHastaFalta": 4,
+    "A": 7.728,
+    "B": 11.105,
+    "C": 11.694,
+    "invierno": 5.5,
+    "verano": 12.23,
+    "inicioMediano": 50.188,
+    "inicioBajo30": 0.3966,
+    "aguantan24": 0.15864,
+    "consumoDia_kWh": 24.998,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "20-id_175.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 14,
+    "A": 14.9,
+    "B": 22.411,
+    "C": 22.986,
+    "invierno": 18.12,
+    "verano": 25.621,
+    "inicioMediano": 64.194,
+    "inicioBajo30": 0.18571,
+    "aguantan24": 0.45143,
+    "consumoDia_kWh": 10.583,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "21-id_206.csv",
+   "capacidad": 7.2,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 5,
+    "A": 7.2657,
+    "B": 9.48,
+    "C": 9.4971,
+    "invierno": 3.0109,
+    "verano": 8.5904,
+    "inicioMediano": 81.158,
+    "inicioBajo30": 0.1,
+    "aguantan24": 0.06,
+    "consumoDia_kWh": 29.843,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "22-id_221.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 1,
+    "A": 2.6,
+    "B": 3.7971,
+    "C": 4.4286,
+    "invierno": 0.76087,
+    "verano": 4.9195,
+    "inicioMediano": 14.99,
+    "inicioBajo30": 0.68857,
+    "aguantan24": 0,
+    "consumoDia_kWh": 51.868,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "23-id_234.csv",
+   "capacidad": 7.2,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 353,
+    "sinDatos": 9,
+    "medianaHastaFalta": 6,
+    "A": 8.1898,
+    "B": 13.683,
+    "C": 13.793,
+    "invierno": 9.2529,
+    "verano": 16.184,
+    "inicioMediano": 36.895,
+    "inicioBajo30": 0.32578,
+    "aguantan24": 0.11048,
+    "consumoDia_kWh": 12.99,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "24-id_271.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 3,
+    "A": 3.9486,
+    "B": 6.0943,
+    "C": 7.0743,
+    "invierno": 4.3261,
+    "verano": 6.7952,
+    "inicioMediano": 31.129,
+    "inicioBajo30": 0.48857,
+    "aguantan24": 0,
+    "consumoDia_kWh": 25.956,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "25-id_298.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 2,
+    "A": 4.1714,
+    "B": 6.1771,
+    "C": 7.2629,
+    "invierno": 2.3478,
+    "verano": 7.6667,
+    "inicioMediano": 17.964,
+    "inicioBajo30": 0.59429,
+    "aguantan24": 0,
+    "consumoDia_kWh": 29.057,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "26-id_336.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 7,
+    "A": 9.5571,
+    "B": 13.271,
+    "C": 13.671,
+    "invierno": 14.193,
+    "verano": 16.345,
+    "inicioMediano": 64,
+    "inicioBajo30": 0.27429,
+    "aguantan24": 0.13714,
+    "consumoDia_kWh": 19.683,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "27-id_348.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 8,
+    "A": 10.551,
+    "B": 15.243,
+    "C": 15.386,
+    "invierno": 8.6848,
+    "verano": 18.795,
+    "inicioMediano": 59.39,
+    "inicioBajo30": 0.23714,
+    "aguantan24": 0.20857,
+    "consumoDia_kWh": 19.455,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "28-id_360.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 354,
+    "sinDatos": 8,
+    "medianaHastaFalta": 3,
+    "A": 4.4802,
+    "B": 7.0621,
+    "C": 7.1497,
+    "invierno": 6.5109,
+    "verano": 7.4217,
+    "inicioMediano": 39,
+    "inicioBajo30": 0.45198,
+    "aguantan24": 0,
+    "consumoDia_kWh": 17.467,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "29-id_369.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 12,
+    "A": 14.854,
+    "B": 22.046,
+    "C": 22.109,
+    "invierno": 30.945,
+    "verano": 12.115,
+    "inicioMediano": 67.297,
+    "inicioBajo30": 0.20857,
+    "aguantan24": 0.42857,
+    "consumoDia_kWh": 15.104,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "30-id_415.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 864,
+    "repetidas": 0,
+    "cubre": 0.99167,
+    "negativas": 0,
+    "fuera": 0.0000095918
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 350,
+    "sinDatos": 12,
+    "medianaHastaFalta": 5,
+    "A": 8.5114,
+    "B": 12.877,
+    "C": 13.097,
+    "invierno": 9.6848,
+    "verano": 8.7011,
+    "inicioMediano": 49.045,
+    "inicioBajo30": 0.33714,
+    "aguantan24": 0.10571,
+    "consumoDia_kWh": 22.03,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "31-id_211.csv",
+   "capacidad": 4.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 346,
+    "sinDatos": 16,
+    "medianaHastaFalta": 3,
+    "A": 4.763,
+    "B": 6.9711,
+    "C": 6.9769,
+    "invierno": 2.7826,
+    "verano": 9.4699,
+    "inicioMediano": 39.139,
+    "inicioBajo30": 0.43642,
+    "aguantan24": 0,
+    "consumoDia_kWh": 19.459,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "32-id_222.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0.0000096183
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 346,
+    "sinDatos": 16,
+    "medianaHastaFalta": 7,
+    "A": 10.676,
+    "B": 15,
+    "C": 15.13,
+    "invierno": 11.293,
+    "verano": 20.823,
+    "inicioMediano": 61.056,
+    "inicioBajo30": 0.30347,
+    "aguantan24": 0.22254,
+    "consumoDia_kWh": 22.734,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "33-id_224.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0.0000096183
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 346,
+    "sinDatos": 16,
+    "medianaHastaFalta": 2,
+    "A": 3.6387,
+    "B": 5.2717,
+    "C": 5.8353,
+    "invierno": 3.913,
+    "verano": 6.2048,
+    "inicioMediano": 30.045,
+    "inicioBajo30": 0.5,
+    "aguantan24": 0,
+    "consumoDia_kWh": 31.995,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "34-id_291.csv",
+   "capacidad": 6.52,
+   "potencia": 3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 346,
+    "sinDatos": 16,
+    "medianaHastaFalta": 1,
+    "A": 3.2688,
+    "B": 4.8295,
+    "C": 6.5925,
+    "invierno": 1.2955,
+    "verano": 8.931,
+    "inicioMediano": 16.994,
+    "inicioBajo30": 0.62139,
+    "aguantan24": 0,
+    "consumoDia_kWh": 21.474,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "35-id_311.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0.0000096183
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 348,
+    "sinDatos": 14,
+    "medianaHastaFalta": 4,
+    "A": 7.1437,
+    "B": 11.006,
+    "C": 11.391,
+    "invierno": 7.5326,
+    "verano": 8.4578,
+    "inicioMediano": 40.505,
+    "inicioBajo30": 0.4454,
+    "aguantan24": 0.10632,
+    "consumoDia_kWh": 26.855,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "36-id_346.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0.0000096183
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 346,
+    "sinDatos": 16,
+    "medianaHastaFalta": 10,
+    "A": 11.145,
+    "B": 16.136,
+    "C": 16.867,
+    "invierno": 9.0455,
+    "verano": 20.386,
+    "inicioMediano": 65.947,
+    "inicioBajo30": 0.23699,
+    "aguantan24": 0.27168,
+    "consumoDia_kWh": 11.964,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "37-id_372.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1152,
+    "repetidas": 0,
+    "cubre": 0.98893,
+    "negativas": 0,
+    "fuera": 0.0000096183
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 347,
+    "sinDatos": 15,
+    "medianaHastaFalta": 6,
+    "A": 7.8905,
+    "B": 11.761,
+    "C": 13.003,
+    "invierno": 5.6023,
+    "verano": 14.736,
+    "inicioMediano": 45,
+    "inicioBajo30": 0.36888,
+    "aguantan24": 0.086455,
+    "consumoDia_kWh": 17.597,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "38-id_110.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 343,
+    "sinDatos": 19,
+    "medianaHastaFalta": 0,
+    "A": 2.3819,
+    "B": 2.8571,
+    "C": 5.2099,
+    "invierno": 2.0543,
+    "verano": 3.0824,
+    "inicioMediano": 5.25,
+    "inicioBajo30": 0.60933,
+    "aguantan24": 0,
+    "consumoDia_kWh": 25.963,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "39-id_201.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0.0000096451
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 343,
+    "sinDatos": 19,
+    "medianaHastaFalta": 4,
+    "A": 5.3732,
+    "B": 7.8688,
+    "C": 8.1399,
+    "invierno": 5.4457,
+    "verano": 8.3976,
+    "inicioMediano": 43.556,
+    "inicioBajo30": 0.37901,
+    "aguantan24": 0,
+    "consumoDia_kWh": 21.971,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "40-id_246.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 343,
+    "sinDatos": 19,
+    "medianaHastaFalta": 5,
+    "A": 6.9242,
+    "B": 9.898,
+    "C": 10.283,
+    "invierno": 6.6522,
+    "verano": 9.9036,
+    "inicioMediano": 53.712,
+    "inicioBajo30": 0.30904,
+    "aguantan24": 0.037901,
+    "consumoDia_kWh": 27.241,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "41-id_260.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 343,
+    "sinDatos": 19,
+    "medianaHastaFalta": 2,
+    "A": 4.7609,
+    "B": 7.1778,
+    "C": 7.9359,
+    "invierno": 6.2159,
+    "verano": 7.6145,
+    "inicioMediano": 22.316,
+    "inicioBajo30": 0.52478,
+    "aguantan24": 0.029155,
+    "consumoDia_kWh": 19.543,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "42-id_276.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0.0000096451
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 344,
+    "sinDatos": 18,
+    "medianaHastaFalta": 2,
+    "A": 4.8692,
+    "B": 7.189,
+    "C": 7.9128,
+    "invierno": 5.8804,
+    "verano": 4.5974,
+    "inicioMediano": 15.49,
+    "inicioBajo30": 0.59302,
+    "aguantan24": 0.06686,
+    "consumoDia_kWh": 37.474,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "43-id_350.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 343,
+    "sinDatos": 19,
+    "medianaHastaFalta": 5,
+    "A": 6.6997,
+    "B": 9.7551,
+    "C": 10.201,
+    "invierno": 6.7935,
+    "verano": 10.733,
+    "inicioMediano": 36.279,
+    "inicioBajo30": 0.44898,
+    "aguantan24": 0.0087464,
+    "consumoDia_kWh": 20.082,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "44-id_356.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 345,
+    "sinDatos": 17,
+    "medianaHastaFalta": 2,
+    "A": 4.3188,
+    "B": 6.9014,
+    "C": 8.5391,
+    "invierno": 5.5109,
+    "verano": 8.5854,
+    "inicioMediano": 21.053,
+    "inicioBajo30": 0.54783,
+    "aguantan24": 0.011594,
+    "consumoDia_kWh": 15.959,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "45-id_405.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1440,
+    "repetidas": 0,
+    "cubre": 0.98619,
+    "negativas": 0,
+    "fuera": 0.0000096451
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 345,
+    "sinDatos": 17,
+    "medianaHastaFalta": 6,
+    "A": 8.0232,
+    "B": 11.986,
+    "C": 12.261,
+    "invierno": 9.2283,
+    "verano": 12.783,
+    "inicioMediano": 45.156,
+    "inicioBajo30": 0.34783,
+    "aguantan24": 0.023188,
+    "consumoDia_kWh": 17.923,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "46-id_145.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 340,
+    "sinDatos": 22,
+    "medianaHastaFalta": 4,
+    "A": 5.3088,
+    "B": 7.3706,
+    "C": 7.8206,
+    "invierno": 4.875,
+    "verano": 7.1,
+    "inicioMediano": 62.5,
+    "inicioBajo30": 0.17353,
+    "aguantan24": 0.014706,
+    "consumoDia_kWh": 23.178,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "47-id_146.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 2,
+    "A": 4.2041,
+    "B": 6.4083,
+    "C": 9.2426,
+    "invierno": 4.033,
+    "verano": 8.5375,
+    "inicioMediano": 23.757,
+    "inicioBajo30": 0.53846,
+    "aguantan24": 0.0088757,
+    "consumoDia_kWh": 13.567,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "48-id_148.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 2,
+    "A": 5.1805,
+    "B": 7.5059,
+    "C": 9.6302,
+    "invierno": 5.0476,
+    "verano": 7.9639,
+    "inicioMediano": 11.187,
+    "inicioBajo30": 0.61243,
+    "aguantan24": 0.073964,
+    "consumoDia_kWh": 18.38,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "49-id_187.csv",
+   "capacidad": 7.2,
+   "potencia": 2.5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 344,
+    "sinDatos": 18,
+    "medianaHastaFalta": 3,
+    "A": 5.125,
+    "B": 7.1105,
+    "C": 7.0378,
+    "invierno": 5.7826,
+    "verano": 9.7534,
+    "inicioMediano": 51.5,
+    "inicioBajo30": 0.27035,
+    "aguantan24": 0,
+    "consumoDia_kWh": 24.52,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "50-id_207.csv",
+   "capacidad": 7.2,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 344,
+    "sinDatos": 18,
+    "medianaHastaFalta": 3,
+    "A": 5.3605,
+    "B": 7.9767,
+    "C": 8.0436,
+    "invierno": 6.4457,
+    "verano": 12,
+    "inicioMediano": 34.351,
+    "inicioBajo30": 0.46802,
+    "aguantan24": 0.040698,
+    "consumoDia_kWh": 22.436,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "51-id_237.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 339,
+    "sinDatos": 23,
+    "medianaHastaFalta": 13,
+    "A": 16.053,
+    "B": 22.914,
+    "C": 23.546,
+    "invierno": 4.5862,
+    "verano": 34.207,
+    "inicioMediano": 62.5,
+    "inicioBajo30": 0.29794,
+    "aguantan24": 0.49853,
+    "consumoDia_kWh": 15.31,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "52-id_239.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 339,
+    "sinDatos": 23,
+    "medianaHastaFalta": 3,
+    "A": 4.0147,
+    "B": 6.41,
+    "C": 6.9322,
+    "invierno": 4.75,
+    "verano": 7.0723,
+    "inicioMediano": 38.469,
+    "inicioBajo30": 0.37168,
+    "aguantan24": 0,
+    "consumoDia_kWh": 28.496,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "53-id_244.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 339,
+    "sinDatos": 23,
+    "medianaHastaFalta": 9,
+    "A": 12.065,
+    "B": 17.649,
+    "C": 17.944,
+    "invierno": 20.022,
+    "verano": 19.578,
+    "inicioMediano": 56.99,
+    "inicioBajo30": 0.23009,
+    "aguantan24": 0.24484,
+    "consumoDia_kWh": 16.982,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "54-id_297.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 6,
+    "A": 8.2249,
+    "B": 11.604,
+    "C": 11.932,
+    "invierno": 6.1304,
+    "verano": 15.229,
+    "inicioMediano": 55.17,
+    "inicioBajo30": 0.29882,
+    "aguantan24": 0.085799,
+    "consumoDia_kWh": 20.972,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "55-id_364.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 339,
+    "sinDatos": 23,
+    "medianaHastaFalta": 4,
+    "A": 6.41,
+    "B": 9.5664,
+    "C": 10.065,
+    "invierno": 3.8182,
+    "verano": 15.747,
+    "inicioMediano": 31.49,
+    "inicioBajo30": 0.49263,
+    "aguantan24": 0.088496,
+    "consumoDia_kWh": 39.765,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "56-id_371.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 5,
+    "A": 8.5325,
+    "B": 12.828,
+    "C": 13.624,
+    "invierno": 23.631,
+    "verano": 9.3253,
+    "inicioMediano": 50.083,
+    "inicioBajo30": 0.39349,
+    "aguantan24": 0.19231,
+    "consumoDia_kWh": 14.757,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "57-id_404.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 3,
+    "A": 4.432,
+    "B": 6.5,
+    "C": 6.9467,
+    "invierno": 2.7826,
+    "verano": 7.8,
+    "inicioMediano": 43.213,
+    "inicioBajo30": 0.37278,
+    "aguantan24": 0.0029586,
+    "consumoDia_kWh": 41.885,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "58-id_417.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 1728,
+    "repetidas": 0,
+    "cubre": 0.98345,
+    "negativas": 0,
+    "fuera": 0.0000096719
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 15.5,
+    "A": 16.784,
+    "B": 24.18,
+    "C": 24.482,
+    "invierno": 17.205,
+    "verano": 23.299,
+    "inicioMediano": 68.029,
+    "inicioBajo30": 0.18047,
+    "aguantan24": 0.49408,
+    "consumoDia_kWh": 10.942,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "59-id_137.csv",
+   "capacidad": 6.4,
+   "potencia": 2.4,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 334,
+    "sinDatos": 28,
+    "medianaHastaFalta": 8,
+    "A": 9.3922,
+    "B": 13.713,
+    "C": 14.793,
+    "invierno": 13.5,
+    "verano": 11.974,
+    "inicioMediano": 48.757,
+    "inicioBajo30": 0.34132,
+    "aguantan24": 0.1018,
+    "consumoDia_kWh": 10.416,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "60-id_156.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 0,
+    "A": 0.56509,
+    "B": 0.62426,
+    "C": 1.3254,
+    "invierno": 0.090909,
+    "verano": 1.241,
+    "inicioMediano": 3.9445,
+    "inicioBajo30": 0.78698,
+    "aguantan24": 0,
+    "consumoDia_kWh": 68.047,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "61-id_165.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 334,
+    "sinDatos": 28,
+    "medianaHastaFalta": 2,
+    "A": 3.9251,
+    "B": 5.5958,
+    "C": 7.1168,
+    "invierno": 3.2841,
+    "verano": 8.3494,
+    "inicioMediano": 39.982,
+    "inicioBajo30": 0.42814,
+    "aguantan24": 0.032934,
+    "consumoDia_kWh": 22.319,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "62-id_195.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 335,
+    "sinDatos": 27,
+    "medianaHastaFalta": 1,
+    "A": 2.8299,
+    "B": 4.009,
+    "C": 4.991,
+    "invierno": 3.7841,
+    "verano": 3.6883,
+    "inicioMediano": 31.64,
+    "inicioBajo30": 0.49552,
+    "aguantan24": 0,
+    "consumoDia_kWh": 24.827,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "63-id_251.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 337,
+    "sinDatos": 25,
+    "medianaHastaFalta": 3,
+    "A": 5.1454,
+    "B": 6.9199,
+    "C": 7.089,
+    "invierno": 4.1852,
+    "verano": 8.7294,
+    "inicioMediano": 45.6,
+    "inicioBajo30": 0.35312,
+    "aguantan24": 0,
+    "consumoDia_kWh": 38.841,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "64-id_258.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 334,
+    "sinDatos": 28,
+    "medianaHastaFalta": 2,
+    "A": 4.8054,
+    "B": 6.9281,
+    "C": 7.8982,
+    "invierno": 5.9659,
+    "verano": 6.9759,
+    "inicioMediano": 23.281,
+    "inicioBajo30": 0.53593,
+    "aguantan24": 0.020958,
+    "consumoDia_kWh": 29.928,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "65-id_263.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0.0000096989
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 335,
+    "sinDatos": 27,
+    "medianaHastaFalta": 7,
+    "A": 9.394,
+    "B": 13.77,
+    "C": 14.716,
+    "invierno": 6.4167,
+    "verano": 16.747,
+    "inicioMediano": 53.49,
+    "inicioBajo30": 0.35522,
+    "aguantan24": 0.17313,
+    "consumoDia_kWh": 17.481,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "66-id_266.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0.0000096989
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 334,
+    "sinDatos": 28,
+    "medianaHastaFalta": 10,
+    "A": 12.216,
+    "B": 17.823,
+    "C": 18.204,
+    "invierno": 12,
+    "verano": 20.324,
+    "inicioMediano": 60.911,
+    "inicioBajo30": 0.23353,
+    "aguantan24": 0.26347,
+    "consumoDia_kWh": 13.644,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "67-id_283.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 5,
+    "A": 6.8314,
+    "B": 9.5917,
+    "C": 9.8195,
+    "invierno": 7.4875,
+    "verano": 8.275,
+    "inicioMediano": 48.74,
+    "inicioBajo30": 0.33728,
+    "aguantan24": 0.032544,
+    "consumoDia_kWh": 24.947,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "68-id_306.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 335,
+    "sinDatos": 27,
+    "medianaHastaFalta": 2,
+    "A": 3.2687,
+    "B": 4.609,
+    "C": 6.2269,
+    "invierno": 4.3247,
+    "verano": 4.0361,
+    "inicioMediano": 13.056,
+    "inicioBajo30": 0.62985,
+    "aguantan24": 0.0059701,
+    "consumoDia_kWh": 32.19,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "69-id_316.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98082,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 337,
+    "sinDatos": 25,
+    "medianaHastaFalta": 2,
+    "A": 3.3828,
+    "B": 5.0475,
+    "C": 5.6855,
+    "invierno": 5.1429,
+    "verano": 4.3837,
+    "inicioMediano": 37.99,
+    "inicioBajo30": 0.45401,
+    "aguantan24": 0,
+    "consumoDia_kWh": 34.989,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "70-id_391.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 335,
+    "sinDatos": 27,
+    "medianaHastaFalta": 3,
+    "A": 4.6687,
+    "B": 6.9433,
+    "C": 7.5284,
+    "invierno": 6.5227,
+    "verano": 6.2024,
+    "inicioMediano": 37.7,
+    "inicioBajo30": 0.41194,
+    "aguantan24": 0,
+    "consumoDia_kWh": 28.17,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "71-id_426.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98071,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 10,
+    "A": 11.852,
+    "B": 17.731,
+    "C": 18.701,
+    "invierno": 10.798,
+    "verano": 22.526,
+    "inicioMediano": 57.49,
+    "inicioBajo30": 0.26036,
+    "aguantan24": 0.26331,
+    "consumoDia_kWh": 13.092,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "72-id_430.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2016,
+    "repetidas": 0,
+    "cubre": 0.98082,
+    "negativas": 0,
+    "fuera": 0.0000096989
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 349,
+    "sinDatos": 13,
+    "medianaHastaFalta": 8,
+    "A": 15.295,
+    "B": 23.794,
+    "C": 25.702,
+    "invierno": 14.315,
+    "verano": 16.671,
+    "inicioMediano": 52.601,
+    "inicioBajo30": 0.38395,
+    "aguantan24": 0.38109,
+    "consumoDia_kWh": 11.967,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "73-id_109.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 333,
+    "sinDatos": 29,
+    "medianaHastaFalta": 5,
+    "A": 8.2342,
+    "B": 10.826,
+    "C": 12.012,
+    "invierno": 3.0595,
+    "verano": 14.181,
+    "inicioMediano": 56.685,
+    "inicioBajo30": 0.34234,
+    "aguantan24": 0.072072,
+    "consumoDia_kWh": 14.137,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "74-id_168.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 333,
+    "sinDatos": 29,
+    "medianaHastaFalta": 6,
+    "A": 10.105,
+    "B": 14.114,
+    "C": 14.559,
+    "invierno": 4.9432,
+    "verano": 23.547,
+    "inicioMediano": 59.99,
+    "inicioBajo30": 0.24324,
+    "aguantan24": 0.21021,
+    "consumoDia_kWh": 25.595,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "75-id_323.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 337,
+    "sinDatos": 25,
+    "medianaHastaFalta": 8,
+    "A": 13.015,
+    "B": 18.484,
+    "C": 19.288,
+    "invierno": 12.109,
+    "verano": 20.26,
+    "inicioMediano": 62.33,
+    "inicioBajo30": 0.32344,
+    "aguantan24": 0.30564,
+    "consumoDia_kWh": 18.216,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "76-id_338.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 331,
+    "sinDatos": 31,
+    "medianaHastaFalta": 3,
+    "A": 4.3958,
+    "B": 6.6767,
+    "C": 7.6193,
+    "invierno": 5.0109,
+    "verano": 6.9595,
+    "inicioMediano": 24.698,
+    "inicioBajo30": 0.54381,
+    "aguantan24": 0.0030211,
+    "consumoDia_kWh": 24.966,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "77-id_344.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 335,
+    "sinDatos": 27,
+    "medianaHastaFalta": 4,
+    "A": 5.6478,
+    "B": 7.5075,
+    "C": 7.7612,
+    "invierno": 5.2045,
+    "verano": 10.176,
+    "inicioMediano": 58.278,
+    "inicioBajo30": 0.33731,
+    "aguantan24": 0,
+    "consumoDia_kWh": 31.348,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "78-id_365.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 336,
+    "sinDatos": 26,
+    "medianaHastaFalta": 6,
+    "A": 7.8601,
+    "B": 11.19,
+    "C": 11.815,
+    "invierno": 7.1744,
+    "verano": 14.057,
+    "inicioMediano": 52.5,
+    "inicioBajo30": 0.34226,
+    "aguantan24": 0.071429,
+    "consumoDia_kWh": 13.753,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "79-id_366.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 330,
+    "sinDatos": 32,
+    "medianaHastaFalta": 11,
+    "A": 15.873,
+    "B": 21.852,
+    "C": 23.573,
+    "invierno": 20.011,
+    "verano": 31.456,
+    "inicioMediano": 62.739,
+    "inicioBajo30": 0.35758,
+    "aguantan24": 0.45152,
+    "consumoDia_kWh": 17.921,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "80-id_373.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 336,
+    "sinDatos": 26,
+    "medianaHastaFalta": 3,
+    "A": 5.7351,
+    "B": 8.122,
+    "C": 8.7708,
+    "invierno": 4.25,
+    "verano": 9.72,
+    "inicioMediano": 37.553,
+    "inicioBajo30": 0.46726,
+    "aguantan24": 0.017857,
+    "consumoDia_kWh": 18.544,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "81-id_377.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 330,
+    "sinDatos": 32,
+    "medianaHastaFalta": 13,
+    "A": 15.024,
+    "B": 21.985,
+    "C": 22.161,
+    "invierno": 8.8295,
+    "verano": 28.169,
+    "inicioMediano": 65.351,
+    "inicioBajo30": 0.26061,
+    "aguantan24": 0.4697,
+    "consumoDia_kWh": 16.159,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "82-id_392.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 330,
+    "sinDatos": 32,
+    "medianaHastaFalta": 4,
+    "A": 6.5848,
+    "B": 10.455,
+    "C": 11.203,
+    "invierno": 11.784,
+    "verano": 8.7067,
+    "inicioMediano": 42.49,
+    "inicioBajo30": 0.38788,
+    "aguantan24": 0.051515,
+    "consumoDia_kWh": 23.181,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "83-id_393.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97808,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 338,
+    "sinDatos": 24,
+    "medianaHastaFalta": 6,
+    "A": 7.7781,
+    "B": 10,
+    "C": 10.092,
+    "invierno": 5.9674,
+    "verano": 14.343,
+    "inicioMediano": 60.656,
+    "inicioBajo30": 0.14793,
+    "aguantan24": 0.056213,
+    "consumoDia_kWh": 24.286,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "84-id_400.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 333,
+    "sinDatos": 29,
+    "medianaHastaFalta": 17,
+    "A": 18.105,
+    "B": 26.282,
+    "C": 26.643,
+    "invierno": 23.75,
+    "verano": 17.821,
+    "inicioMediano": 71.99,
+    "inicioBajo30": 0.15015,
+    "aguantan24": 0.53153,
+    "consumoDia_kWh": 11.681,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "85-id_407.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2304,
+    "repetidas": 0,
+    "cubre": 0.97797,
+    "negativas": 0,
+    "fuera": 0.0000097261
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 340,
+    "sinDatos": 22,
+    "medianaHastaFalta": 5.5,
+    "A": 6.4353,
+    "B": 9.3088,
+    "C": 9.5324,
+    "invierno": 8.3587,
+    "verano": 7.8493,
+    "inicioMediano": 56.684,
+    "inicioBajo30": 0.19118,
+    "aguantan24": 0,
+    "consumoDia_kWh": 18.14,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "86-id_125.csv",
+   "capacidad": 12.8,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2592,
+    "repetidas": 0,
+    "cubre": 0.97523,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 333,
+    "sinDatos": 29,
+    "medianaHastaFalta": 1,
+    "A": 2.6787,
+    "B": 3.4745,
+    "C": 3.8018,
+    "invierno": 2.8182,
+    "verano": 3.7838,
+    "inicioMediano": 50.664,
+    "inicioBajo30": 0.27628,
+    "aguantan24": 0,
+    "consumoDia_kWh": 87.505,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "87-id_139.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2592,
+    "repetidas": 0,
+    "cubre": 0.97523,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 326,
+    "sinDatos": 36,
+    "medianaHastaFalta": 4,
+    "A": 6.1718,
+    "B": 8.4847,
+    "C": 9.5552,
+    "invierno": 4.2471,
+    "verano": 12.2,
+    "inicioMediano": 39.778,
+    "inicioBajo30": 0.40798,
+    "aguantan24": 0.033742,
+    "consumoDia_kWh": 15.569,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "88-id_166.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2592,
+    "repetidas": 0,
+    "cubre": 0.97523,
+    "negativas": 0,
+    "fuera": 0.0000097534
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 328,
+    "sinDatos": 34,
+    "medianaHastaFalta": 5,
+    "A": 7.9207,
+    "B": 11.098,
+    "C": 12.079,
+    "invierno": 4.3864,
+    "verano": 7.36,
+    "inicioMediano": 44.829,
+    "inicioBajo30": 0.41159,
+    "aguantan24": 0.1128,
+    "consumoDia_kWh": 17.763,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "89-id_177.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2592,
+    "repetidas": 0,
+    "cubre": 0.97523,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 332,
+    "sinDatos": 30,
+    "medianaHastaFalta": 2,
+    "A": 4.3976,
+    "B": 6.8464,
+    "C": 9.2289,
+    "invierno": 2.6705,
+    "verano": 8.0741,
+    "inicioMediano": 22.184,
+    "inicioBajo30": 0.5512,
+    "aguantan24": 0.003012,
+    "consumoDia_kWh": 14.47,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "90-id_261.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2592,
+    "repetidas": 0,
+    "cubre": 0.97523,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 335,
+    "sinDatos": 27,
+    "medianaHastaFalta": 0,
+    "A": 3.391,
+    "B": 4.6687,
+    "C": 4.8866,
+    "invierno": 1.5114,
+    "verano": 4.5663,
+    "inicioMediano": 47.632,
+    "inicioBajo30": 0.31642,
+    "aguantan24": 0.014925,
+    "consumoDia_kWh": 161.2,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "91-id_342.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2592,
+    "repetidas": 0,
+    "cubre": 0.97523,
+    "negativas": 0,
+    "fuera": 0.0000097534
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 326,
+    "sinDatos": 36,
+    "medianaHastaFalta": 19,
+    "A": 18.429,
+    "B": 27.537,
+    "C": 27.61,
+    "invierno": 14.5,
+    "verano": 34.975,
+    "inicioMediano": 73.573,
+    "inicioBajo30": 0.076687,
+    "aguantan24": 0.61656,
+    "consumoDia_kWh": 9.7247,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "92-id_220.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0.0000097809
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 322,
+    "sinDatos": 40,
+    "medianaHastaFalta": 1,
+    "A": 3.2267,
+    "B": 4.6429,
+    "C": 6.0404,
+    "invierno": 2.1905,
+    "verano": 5.8987,
+    "inicioMediano": 14.286,
+    "inicioBajo30": 0.57453,
+    "aguantan24": 0,
+    "consumoDia_kWh": 21.117,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "93-id_228.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0.000019562
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 325,
+    "sinDatos": 37,
+    "medianaHastaFalta": 5,
+    "A": 7.9385,
+    "B": 11.643,
+    "C": 11.945,
+    "invierno": 5.9091,
+    "verano": 13.667,
+    "inicioMediano": 47.49,
+    "inicioBajo30": 0.38769,
+    "aguantan24": 0.098462,
+    "consumoDia_kWh": 19.834,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "94-id_230.csv",
+   "capacidad": 6.4,
+   "potencia": 3.3,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 328,
+    "sinDatos": 34,
+    "medianaHastaFalta": 3,
+    "A": 4.564,
+    "B": 6.7287,
+    "C": 7.6921,
+    "invierno": 6.8353,
+    "verano": 6.2785,
+    "inicioMediano": 40.885,
+    "inicioBajo30": 0.42378,
+    "aguantan24": 0,
+    "consumoDia_kWh": 19.739,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "95-id_232.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 326,
+    "sinDatos": 36,
+    "medianaHastaFalta": 6,
+    "A": 8.2822,
+    "B": 10.982,
+    "C": 11.264,
+    "invierno": 6.8118,
+    "verano": 15.086,
+    "inicioMediano": 51.012,
+    "inicioBajo30": 0.27301,
+    "aguantan24": 0.058282,
+    "consumoDia_kWh": 23.132,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "96-id_274.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0.0000097809
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 324,
+    "sinDatos": 38,
+    "medianaHastaFalta": 10.5,
+    "A": 12.87,
+    "B": 18.546,
+    "C": 18.994,
+    "invierno": 3.869,
+    "verano": 33.707,
+    "inicioMediano": 66.047,
+    "inicioBajo30": 0.30556,
+    "aguantan24": 0.33951,
+    "consumoDia_kWh": 18.599,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "97-id_282.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0.0000097809
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 328,
+    "sinDatos": 34,
+    "medianaHastaFalta": 11,
+    "A": 13.683,
+    "B": 20.131,
+    "C": 20.649,
+    "invierno": 14.931,
+    "verano": 22.099,
+    "inicioMediano": 69.24,
+    "inicioBajo30": 0.22561,
+    "aguantan24": 0.35061,
+    "consumoDia_kWh": 13.872,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "98-id_300.csv",
+   "capacidad": 9.8,
+   "potencia": 5,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0.0000097809
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 327,
+    "sinDatos": 35,
+    "medianaHastaFalta": 4,
+    "A": 6.844,
+    "B": 9.0948,
+    "C": 9.7003,
+    "invierno": 8.2706,
+    "verano": 9.1343,
+    "inicioMediano": 41.542,
+    "inicioBajo30": 0.44343,
+    "aguantan24": 0.027523,
+    "consumoDia_kWh": 27.215,
+    "solDia_kWh": 0
+   }
+  },
+  {
+   "nombre": "99-id_334.csv",
+   "capacidad": 6.5,
+   "potencia": 4.2,
+   "tamanos": 1,
+   "calidad": {
+    "filas": 105120,
+    "malas": 2880,
+    "repetidas": 0,
+    "cubre": 0.97249,
+    "negativas": 0,
+    "fuera": 0
+   },
+   "motivos": [],
+   "r": {
+    "cortes": 337,
+    "sinDatos": 25,
+    "medianaHastaFalta": 1,
+    "A": 2.6766,
+    "B": 4.0386,
+    "C": 6.3175,
+    "invierno": 1.6413,
+    "verano": 6.9157,
+    "inicioMediano": 12,
+    "inicioBajo30": 0.69733,
+    "aguantan24": 0.0059347,
+    "consumoDia_kWh": 30.947,
+    "solDia_kWh": 0
+   }
+  }
+ ]
+}
