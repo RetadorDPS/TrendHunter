@@ -104,7 +104,7 @@ const Experimentos=(()=>{
       l.length?pie(borrar,el('button',{class:'principal',id:'exportarCuaderno',onclick:bajar},'Exportar')):null)
   }
   // --- Entrada, salida y reloj.
-  function entrar(){abierto=true;document.body.classList.add('ensayo');raiz.hidden=false;if(Interfaz.estado==='explorar')Interfaz.modo('experimento')}
+  function entrar(){if(typeof Equipo!=='undefined')Equipo.cerrar();abierto=true;document.body.classList.add('ensayo');raiz.hidden=false;if(Interfaz.estado==='explorar')Interfaz.modo('experimento')}
   function cerrar(){if(!abierto)return;abierto=false;f=r=trazo=null;paso='catalogo';document.body.classList.remove('ensayo');raiz.hidden=true;raiz.replaceChildren();portada()}
   function salir(seguir){const habia=!!f;cerrar();escena.salir(habia,seguir===true)}
   function alternar(){if(paso==='resultado'){const a=apuesta;correr();apuesta=a;return}if(paso==='elegir')return correr();if(paso!=='corre')return;pausa=!pausa;escena.pausar(pausa);const b=$('pausarEnsayo');if(b)b.textContent=pausa?'Seguir':'Pausar'}

@@ -86,3 +86,5 @@ body:not([data-modo=explorar]) #escena{right:var(--cajon)}
 .numeros b span{font-size:17px}#hudEnsayo:empty{display:none!important}
 @container (max-width:480px){body:not([data-modo=explorar]) #hudEnsayo>div:nth-child(n+4){display:none}}
 @media(max-height:520px){.vivos{display:none}.menor{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ensayo h1+.entrada{display:none}#ensayo .cabezaE{margin-bottom:8px;padding:5px 4px}.pieE{padding-top:7px;padding-bottom:calc(8px + var(--sb))}}
+/* Equipo y perfil. */
+.equipo button{min-height:44px}.persona{display:flex;align-items:center;gap:12px}.persona h1{margin:0}.persona .fino{margin:2px 0 0}.insignia{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);color:#fff;font-weight:650;font-size:17px}.ficha .quien{display:grid;min-width:0}.ficha .quien b{color:var(--texto)}.posando #cerca,.posando #tiempo,.posando #hudPie{display:none!important}#tecnicos dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}#tecnicos dt,#tecnicos dd{margin:0}#seguirAqui{margin:0 0 8px}

@@ -3,7 +3,7 @@
 const Observatorio=(()=>{
   const CX=-96,CZ=72,R=6.4,MURO=3.1,PIVOTE=2.75,VEL=14,CONSOLA=[-99.4,70.4],VISOR=[CX+3.9,CZ+3.1],COLOR={luna:'#e8e6dc',mercurio:'#b9aea0',venus:'#f4e6bd',marte:'#d9754a',jupiter:'#dcc4a0',saturno:'#e2cf9c'}
   // Muro circular con puerta al norte, pilar y consola.
-  const obstaculos={cajas:[[CONSOLA[0]-.75,CONSOLA[0]+.75,CONSOLA[1]-.4,CONSOLA[1]+.4,Infinity]],discos:[[CX,CZ,.75],...Array.from({length:84},(_,i)=>i*Math.PI/42).filter(a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>.2).map(a=>[CX+Math.sin(a)*R,CZ-Math.cos(a)*R,.2])]}
+  const obstaculos={cajas:[[CONSOLA[0]-.75,CONSOLA[0]+.75,CONSOLA[1]-.4,CONSOLA[1]+.4,Infinity]],discos:[[CX,CZ,.75],[-100.75,70.9,.3],...Array.from({length:84},(_,i)=>i*Math.PI/42).filter(a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>.2).map(a=>[CX+Math.sin(a)*R,CZ-Math.cos(a)*R,.2])]}
   const num=(v,d=0)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),hora=ms=>new Date(ms).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),zona=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'local'
   let objeto='luna',version=0
   function elegir(k){if(!Noche.ASTROS.includes(k))throw Error('Astro desconocido');objeto=k;version++}

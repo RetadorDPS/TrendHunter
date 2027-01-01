@@ -1,6 +1,7 @@
 'use strict'
 // Centro de control transitable: control, cálculo, revisión y biblioteca. Todo lo que se mueve sale de genesis.campus/v1 (sesión B).
 const Sede=(()=>{
+  if(typeof module!=='undefined')globalThis.Identidades??=require('./identidades')
   const X0=43,X1=77,Z0=84.5,Z1=99.5,ALTO=4.6,PUERTA=[58.5,61.5],TABIQUES=[51,66,71.5],FONDO=94.5
   // Puesto fijo de cada científico. Newton está en el laboratorio térmico.
   const PUESTOS=Object.freeze({Atlas:[62.1,90.3,0],Euler:[68.75,88.2,0],Sócrates:[74.25,91.35,0],Minerva:[47.4,88.4,.5],Vega:[6.6,10.2,0],Curie:[321.5,-11,.3]})
@@ -43,7 +44,7 @@ const Sede=(()=>{
     function ordenar(v){v.forEach((l,i)=>{const fila=OESTE+NORTE,k=Math.floor(i/fila),j=i%fila,h=.4+.12*((i*7)%5)/4,y=.14+(NIVELES-1-k)*.62+h/2;if(j<NORTE)m.makeScale(.12,h,.3).setPosition(47.35-NORTE*PASO/2+(j+.5)*PASO,y,Z0+.46);else m.makeScale(.3,h,.12).setPosition(43.44,y,90.05-OESTE*PASO/2+(j-NORTE+.5)*PASO);libros.setMatrixAt(i,m);libros.setColorAt(i,color.set(TONO[l.estado]))});libros.count=v.length;libros.instanceMatrix.needsUpdate=true;if(libros.instanceColor)libros.instanceColor.needsUpdate=true}
     const pantalla=(w,h,px,x,y,z)=>{const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));q.position.set(x,y,z);grupo.add(q);return {g:c.getContext('2d'),t,W:c.width,H:c.height}}
     const mural=pantalla(10,2.5,150,58.5,2.78,Z0+.2),calculo=pantalla(4.8,2.2,170,68.75,2.75,Z0+.2),revision=pantalla(4.8,2.2,170,74.25,2.75,Z0+.2),archivo=pantalla(5.6,1.5,170,47.35,3.1,Z0+.2)
-    const nombres=Object.keys(PUESTOS),gente=Personal.crear(nombres.map(n=>({rol:'ciencia',x:PUESTOS[n][0],z:PUESTOS[n][1],giro:PUESTOS[n][2]})));grupo.add(gente.grupo)
+    const sitios={...PUESTOS,...Object.fromEntries(Identidades.LISTA.filter(p=>p.puesto).map(p=>[p.id,p.puesto]))},nombres=Object.keys(sitios),gente=Personal.crear(nombres.map(n=>({rol:'ciencia',x:sitios[n][0],z:sitios[n][1],giro:sitios[n][2],aspecto:Identidades.una(n).aspecto})));grupo.add(gente.grupo)
     const aro=new T.Mesh(new T.RingGeometry(.42,.52,40),new T.MeshBasicMaterial({color:'#5fe3ba'}));aro.rotation.x=-Math.PI/2;aro.visible=false;grupo.add(aro)
     const texto=(g,s,x,y,tam,c='#e9f2f4',peso=500,ancho=0,lineas=1)=>{g.fillStyle=c;g.font=peso+' '+tam+'px system-ui,sans-serif';if(!ancho){g.fillText(s,x,y);return 1}
       const sal=[''];for(const p of String(s).split(' ')){const a=(sal.at(-1)+' '+p).trim();if(g.measureText(a).width<=ancho)sal[sal.length-1]=a;else if(sal.length<lineas)sal.push(p);else{let u=sal.at(-1);while(g.measureText(u+'…').width>ancho&&u)u=u.slice(0,-1);sal[sal.length-1]=u+'…';break}}sal.forEach((l,i)=>g.fillText(l,x,y+i*tam*1.25));return sal.length}
@@ -72,7 +73,7 @@ const Sede=(()=>{
       nombres.forEach((n,i)=>{const a=resumen.activo?.nombre===n;gente.lista[i].accion=a?{Atlas:'teclear',Euler:'teclear',Sócrates:'senalar'}[n]||'tableta':'esperar'});gente.dibujar(t)
       const p=PUESTOS[resumen.activo?.nombre];aro.visible=!!p;if(p)aro.position.set(p[0],.09,p[1])
     }
-    return {grupo,actualizar,get dato(){return dato},get resumen(){return resumen},libros:()=>libros.count,acciones:()=>Object.fromEntries(nombres.map((n,i)=>[n,gente.lista[i].accion])),trabajador:n=>dato?.trabajadores.find(w=>w.nombre===n)||null}
+    return {grupo,actualizar,persona:n=>gente.lista[nombres.indexOf(n)]||null,gente,get dato(){return dato},get resumen(){return resumen},libros:()=>libros.count,acciones:()=>Object.fromEntries(nombres.map((n,i)=>[n,gente.lista[i].accion])),trabajador:n=>dato?.trabajadores.find(w=>w.nombre===n)||null}
   }
   return {X0,X1,Z0,Z1,PUESTOS,ESTADO,EQUIPO,CABEN,obstaculos,resumir,crear}
 })()

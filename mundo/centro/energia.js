@@ -3,7 +3,7 @@
 const Energia=(()=>{
   const A=typeof module!=='undefined'?require('../apagon'):Apagon
   const X0=-118,X1=-100,Z0=8,Z1=19,ALTO=4.4,PUERTA=[-110.5,-107.5],BANCOS=[[-113.6,10],[-106.4,10]],MESA=[-102.2,15],CLAVE='genesis.apagones.06',MAXIMO=24,REPASO=24,COLOR=['#e76624','#338ced']
-  const obstaculos={cajas:[[X0,X1,Z0-.15,Z0+.15,Infinity],[X0-.15,X0+.15,Z0,Z1,Infinity],[X1-.15,X1+.15,Z0,Z1,Infinity],[X0,PUERTA[0],Z1-.15,Z1+.15,Infinity],[PUERTA[1],X1,Z1-.15,Z1+.15,Infinity],...BANCOS.map(([x,z])=>[x-2.1,x+2.1,z-.5,z+.5,Infinity]),[MESA[0]-.5,MESA[0]+.5,MESA[1]-1.3,MESA[1]+1.3,Infinity]],discos:[]}
+  const obstaculos={cajas:[[X0,X1,Z0-.15,Z0+.15,Infinity],[X0-.15,X0+.15,Z0,Z1,Infinity],[X1-.15,X1+.15,Z0,Z1,Infinity],[X0,PUERTA[0],Z1-.15,Z1+.15,Infinity],[PUERTA[1],X1,Z1-.15,Z1+.15,Infinity],...BANCOS.map(([x,z])=>[x-2.1,x+2.1,z-.5,z+.5,Infinity]),[MESA[0]-.5,MESA[0]+.5,MESA[1]-1.3,MESA[1]+1.3,Infinity]],discos:[[-104.6,17.3,.3]]}
   const num=(v,d=0)=>v.toLocaleString('es-ES',{maximumFractionDigits:d}),reloj=m=>Math.floor(m/60)+' h '+String(Math.floor(m%60)).padStart(2,'0')+' min'
   // --- Cuaderno compartido con la 06: misma clave y mismo formato. Lo ilegible se aparta, no se borra.
   function leerCuaderno(texto){

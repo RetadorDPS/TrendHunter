@@ -94,6 +94,8 @@ body:not([data-modo=explorar]) #escena{right:var(--cajon)}
 .numeros b span{font-size:17px}#hudEnsayo:empty{display:none!important}
 @container (max-width:480px){body:not([data-modo=explorar]) #hudEnsayo>div:nth-child(n+4){display:none}}
 @media(max-height:520px){.vivos{display:none}.menor{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ensayo h1+.entrada{display:none}#ensayo .cabezaE{margin-bottom:8px;padding:5px 4px}.pieE{padding-top:7px;padding-bottom:calc(8px + var(--sb))}}
+/* Equipo y perfil. */
+.equipo button{min-height:44px}.persona{display:flex;align-items:center;gap:12px}.persona h1{margin:0}.persona .fino{margin:2px 0 0}.insignia{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);color:#fff;font-weight:650;font-size:17px}.ficha .quien{display:grid;min-width:0}.ficha .quien b{color:var(--texto)}.posando #cerca,.posando #tiempo,.posando #hudPie{display:none!important}#tecnicos dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}#tecnicos dt,#tecnicos dd{margin:0}#seguirAqui{margin:0 0 8px}
 </style>
 </head>
 <body data-vista="taller" data-modo="explorar">
@@ -290,7 +292,10 @@ body:not([data-modo=explorar]) #escena{right:var(--cajon)}
         <button data-abrir="termica">Cuaderno del laboratorio térmico</button>
         <button data-abrir="investigacion">Equipo de investigación</button>
       </div></details>
+      <h3>Personas</h3>
+      <div class="rejilla"><button id="verEquipo">Equipo científico</button><button id="verPerfil">Mi perfil</button></div>
       <h3>Ir a pie a</h3>
+      <button id="seguirAqui" class="ancha" hidden>Seguir donde lo dejé</button>
       <div id="sitios" class="rejilla"></div>
     </nav>
     <h3>Ajustes</h3>
@@ -6061,6 +6066,49 @@ const Vehiculo=(()=>{
 </script>
 <script>
 'use strict'
+// Quién es quién. Personajes originales de GÉNESIS: los nombres son homenajes y no representan a personas reales. Datos puros, comprobables sin pantalla.
+// El estado de trabajo nunca se escribe aquí: sale de genesis.campus/v1 (sesión B). Sin encargo, se dice.
+const Identidades=(()=>{
+  const PIEL=['#f0c9a8','#dba67f','#b97d57','#8d5a3b','#5c3a27'],TINTE={negro:'#1d1917',castaño:'#4a3022',rubio:'#b98d4f',rojizo:'#8a3f22',canoso:'#b4b8ba'}
+  const PELO={corto:'Pelo corto',recogido:'Pelo recogido',largo:'Pelo largo',rizado:'Pelo rizado',rapado:'Pelo rapado',casco:'Casco'},PRENDA={chaqueta:'Chaqueta',bata:'Bata',chaleco:'Chaleco de visita'}
+  const ROPA={azul:'#27405c',verde:'#2f5a4a',granate:'#7a3f52',gris:'#5b6570',violeta:'#5a4a78',blanco:'#eef1f2'}
+  // contrato: el coordinador de B le reparte trabajo. Kepler y Faraday vienen del campus anterior y aún no están en él.
+  const LISTA=[
+    {id:'Atlas',funcion:'Dirección',lugar:'Centro de control',hace:'Decide qué pregunta va antes y cuándo se para.',temas:[],sala:'investigacion',boton:'Ver la agenda del equipo',contrato:true,aspecto:{pelo:'corto',tinte:'canoso',piel:1,prenda:'chaqueta',ropa:'azul',alto:1.03}},
+    {id:'Newton',funcion:'Física',lugar:'Laboratorio térmico',hace:'Calcula cómo se enfría el agua y qué aislante compensa.',temas:['termo-real','termo-caliente'],sala:'termica',boton:'Abrir el cuaderno de ensayos',contrato:true,aspecto:{pelo:'corto',tinte:'negro',piel:3,prenda:'bata',ropa:'blanco',alto:1}},
+    {id:'Euler',funcion:'Cálculo',lugar:'Sala de cálculo',hace:'Repite los cálculos con miles de combinaciones para ver cuánto pueden fallar.',temas:['vuelo'],sala:'investigacion',boton:'Ver sus cálculos',contrato:true,aspecto:{pelo:'rapado',tinte:'negro',piel:4,prenda:'chaqueta',ropa:'violeta',gafas:true,alto:1.02}},
+    {id:'Sócrates',funcion:'Revisión',lugar:'Sala de revisión',hace:'Busca dónde falla cada resultado antes de darlo por bueno.',temas:['aula'],sala:'investigacion',boton:'Ver las revisiones',contrato:true,aspecto:{pelo:'largo',tinte:'canoso',piel:2,prenda:'chaqueta',ropa:'gris',alto:.98}},
+    {id:'Minerva',funcion:'Archivo',lugar:'Biblioteca',hace:'Guarda cada investigación, también las que fallan, y evita repetirlas.',temas:['estante'],sala:'investigacion',boton:'Abrir el archivo científico',contrato:true,aspecto:{pelo:'recogido',tinte:'rojizo',piel:0,prenda:'chaqueta',ropa:'verde',gafas:true,alto:.95}},
+    {id:'Vega',funcion:'Ingeniería',lugar:'Nave de integración',hace:'Estudia cómo construir y mover lo que se ha calculado.',temas:['montaje','viento'],sala:'investigacion',boton:'Ver la agenda del equipo',contrato:true,aspecto:{pelo:'casco',tinte:'castaño',piel:2,prenda:'chaqueta',ropa:'azul',alto:.97}},
+    {id:'Curie',funcion:'Materiales',lugar:'Plataforma de ensayos',hace:'Estudia qué materiales aguantan y cuáles aíslan.',temas:['bateria-vieja','bateria-frio'],sala:'investigacion',boton:'Ver la agenda del equipo',contrato:true,aspecto:{pelo:'casco',tinte:'rubio',piel:1,prenda:'bata',ropa:'blanco',alto:.96}},
+    {id:'Kepler',funcion:'Astronomía',lugar:'Observatorio',hace:'Su tema es dónde están la Luna y los planetas.',temas:['noche'],sala:'observatorio',boton:'Ver el cielo de esta noche',contrato:false,puesto:[-100.75,70.9,-.9],aspecto:{pelo:'rizado',tinte:'castaño',piel:2,prenda:'chaqueta',ropa:'verde',alto:1.04}},
+    {id:'Faraday',funcion:'Energía',lugar:'Centro de energía',hace:'Su tema es cuánto dura la electricidad guardada.',temas:['apagon-reserva','casas-reales'],sala:'reserva',boton:'Abrir la mesa de la batería',contrato:false,puesto:[-104.6,17.3,.5],aspecto:{pelo:'recogido',tinte:'negro',piel:3,prenda:'chaqueta',ropa:'granate',alto:1}}
+  ]
+  const una=id=>LISTA.find(p=>p.id===id)||null,ESTADO={espera:'En espera',trabajando:'Trabajando',revisando:'Revisando',fallo:'Anota un fallo'}
+  // Lo que se puede decir de alguien ahora mismo. «detalle» busca las decisiones guardadas de un encargo.
+  function situacion(id,campus,detalle=()=>null){
+    const p=una(id);if(!p)throw Error('Persona desconocida')
+    if(!p.contrato)return {estado:'Sin encargo',texto:'El coordinador todavía no reparte trabajo de '+p.funcion.toLowerCase()+'. Está en su puesto, pero no investiga.',encargo:null,ultima:null,cuenta:null}
+    if(!campus)return {estado:'Sin datos',texto:'La memoria científica no está disponible en este navegador.',encargo:null,ultima:null,cuenta:null}
+    const w=campus.trabajadores.find(w=>w.nombre===id),t=w?.encargo?campus.tareas.find(t=>t.id===w.encargo):null,suyas=campus.tareas.filter(t=>t.responsable===id),cuenta={total:suyas.length,completa:0,inconclusa:0,cancelada:0,error:0,pendiente:0,activa:0};for(const s of suyas)cuenta[s.estado]++
+    let ultima=null;for(const q of campus.tareas.slice(-12).reverse()){const d=detalle(q.id)?.campana?.decisiones?.filter(d=>d.rol===id).at(-1);if(d&&(!ultima||d.en>ultima.en))ultima={en:d.en,texto:d.texto,pregunta:q.titulo}}
+    return {estado:ESTADO[w?.estado]||'En espera',trabaja:!!w&&w.estado!=='espera',texto:w?.tarea||(campus.estado==='investigando'?'Otra persona del equipo tiene el turno.':'El equipo está parado. Nadie investiga ahora.'),encargo:t?{pregunta:t.titulo,hechos:t.progreso.hechos,limite:t.progreso.limite,sala:t.sala}:null,ultima,cuenta}
+  }
+  // Perfil de quien visita. Sin foto, sin cuenta y sin biografía: un nombre y un aspecto, guardados en el navegador.
+  const INICIAL=Object.freeze({nombre:'Daniel',pelo:'casco',tinte:'castaño',piel:1,prenda:'chaqueta',ropa:'gris'})
+  function perfil(x){
+    const r={...INICIAL};if(!x||typeof x!=='object')return r
+    if(typeof x.nombre==='string'){const n=x.nombre.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,24);if(n)r.nombre=n}
+    for(const [k,l] of [['pelo',PELO],['tinte',TINTE],['prenda',PRENDA],['ropa',ROPA]])if(typeof x[k]==='string'&&Object.hasOwn(l,x[k]))r[k]=x[k];if(Number.isInteger(x.piel)&&PIEL[x.piel])r.piel=x.piel;return r
+  }
+  const sitio=x=>x&&['x','y','z','yaw'].every(k=>Number.isFinite(x[k]))?{x:x.x,y:x.y,z:x.z,yaw:x.yaw}:null
+  return {LISTA,PIEL,TINTE,PELO,PRENDA,ROPA,ESTADO,INICIAL,una,situacion,perfil,sitio}
+})()
+if(typeof module!=='undefined')module.exports=Identidades
+
+</script>
+<script>
+'use strict'
 // Figuras articuladas por instancias. La postura depende de la acción asignada por las reglas.
 const Personal=(()=>{
   const T=THREE,{Obra}=Nucleo,tau=2*Math.PI
@@ -6081,19 +6129,29 @@ const Personal=(()=>{
       casco:[1,T.mergeGeometries([new T.SphereGeometry(.135,18,9,0,tau,0,Math.PI/2).scale(.95,.95,1.08),new T.CylinderGeometry(.155,.155,.016,18).scale(.92,1,1.12).translate(0,.004,-.018)])],
       objeto:[1,new T.BoxGeometry(.24,.02,.17).translate(0,-.31,-.05)]
     }
+    // Quien tiene identidad propia (identidades.js) lleva pelo, prenda y estatura suyos. El resto, casco y chaleco de trabajo.
+    const A=gente.map(p=>p.aspecto||null),usa=f=>A.some(a=>a&&f(a)),todos=A.every(Boolean),I=typeof Identidades==='undefined'?null:Identidades,gorro=()=>new T.SphereGeometry(.116,18,10,0,tau,0,Math.PI*.52).scale(.93,1.1,1.03).rotateX(.42)
+    const bulto=(r,x,y,z,a=1,b=1,c=1)=>new T.SphereGeometry(r,12,9).scale(a,b,c).translate(x,y,z),PELOS={corto:()=>gorro(),rapado:()=>new T.SphereGeometry(.1115,18,10,0,tau,0,Math.PI*.44).scale(.92,1.115,1.01).rotateX(.42),recogido:()=>T.mergeGeometries([gorro(),bulto(.05,0,.075,.128)]),largo:()=>T.mergeGeometries([gorro(),bulto(.1,0,-.06,.05,1.02,1.5,.72)]),
+      rizado:()=>T.mergeGeometries([gorro(),...[[0,.115,-.04],[-.062,.1,-.02],[.062,.1,-.02],[0,.13,.045],[-.088,.04,.03],[.088,.04,.03],[-.06,.075,.085],[.06,.075,.085],[0,.03,.108]].map(([x,y,z])=>bulto(.046,x,y,z))])}
+    for(const k in PELOS)if(usa(a=>a.pelo===k))def['pelo-'+k]=[1,PELOS[k]()]
+    if(usa(a=>a.prenda==='bata'))def.faldon=[1,new T.CylinderGeometry(.188,.235,.53,18,1,true).scale(1.05,1,.8).translate(0,-.115,0)]
+    if(usa(a=>a.gafas))def.gafas=[1,T.mergeGeometries([...[-.038,.038].map(x=>new T.TorusGeometry(.027,.0055,6,16).translate(x,.022,-.104)),new T.BoxGeometry(.024,.006,.006).translate(0,.026,-.106),...[-.072,.072].map(x=>new T.BoxGeometry(.005,.006,.09).translate(x,.03,-.06))])]
+    if(todos){delete def.banda;if(!usa(a=>a.pelo==='casco'))delete def.casco;if(!usa(a=>a.prenda!=='chaqueta'))delete def.chaleco}
+    const lleva=(a,id)=>!a?!/^(pelo-|faldon|gafas)/.test(id):id==='casco'?a.pelo==='casco':id.startsWith('pelo-')?id==='pelo-'+a.pelo:id==='faldon'?a.prenda==='bata':id==='chaleco'?a.prenda!=='chaqueta':id==='banda'?false:id==='gafas'?!!a.gafas:true
+    const color=(a,id)=>id==='cabeza'||id==='mano'?I.PIEL[a.piel]:id.startsWith('pelo-')?I.TINTE[a.tinte]:id==='gafas'?'#14181b':id==='casco'?'#f4f6f7':id==='bota'?'#1d2226':id==='objeto'?'#18242c':['muslo','pierna','cadera'].includes(id)?'#2b3a47':a.prenda==='chaleco'&&id!=='chaleco'?'#4a5560':I.ROPA[a.ropa]
     const partes={},lista=[]
     for(const id in def){
-      const [c,g]=def[id],mat=new T.MeshStandardMaterial({roughness:id==='casco'?.35:.82,side:id==='chaleco'||id==='banda'?T.DoubleSide:T.FrontSide})
+      const [c,g]=def[id],mat=new T.MeshStandardMaterial({roughness:id==='casco'?.35:.82,side:/^(chaleco|banda|faldon|pelo-)/.test(id)?T.DoubleSide:T.FrontSide})
       const o=new T.InstancedMesh(g,mat,n*c);o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false
       partes[id]=o;grupo.add(o)
       gente.forEach((p,i)=>{
-        const tono=id==='cabeza'||id==='mano'?pieles[(i*3+1)%5]:id==='casco'?cascos[p.rol]:id==='chaleco'?(p.rol==='inspección'?'#3fbf8a':p.rol==='ciencia'?'#f4f6f7':'#ff7a1a'):id==='banda'?(p.rol==='ciencia'?'#e3e9ec':'#f5f7c8'):id==='bota'?'#1d2226':id==='objeto'?'#18242c':id==='muslo'||id==='pierna'||id==='cadera'?'#2b3a47':ropas[p.rol]
+        const tono=p.aspecto?color(p.aspecto,id):id==='cabeza'||id==='mano'?pieles[(i*3+1)%5]:id==='casco'?cascos[p.rol]:id==='chaleco'?(p.rol==='inspección'?'#3fbf8a':p.rol==='ciencia'?'#f4f6f7':'#ff7a1a'):id==='banda'?(p.rol==='ciencia'?'#e3e9ec':'#f5f7c8'):id==='bota'?'#1d2226':id==='objeto'?'#18242c':id==='muslo'||id==='pierna'||id==='cadera'?'#2b3a47':ropas[p.rol]
         for(let j=0;j<c;j++)o.setColorAt(i*c+j,new T.Color(tono))
       })
     }
-    gente.forEach((p,i)=>lista.push({x:p.x||0,y:p.y||0,z:p.z||0,giro:p.giro||0,accion:'esperar',fase:i*1.7,paso:0,mezcla:0}))
+    gente.forEach((p,i)=>lista.push({x:p.x||0,y:p.y||0,z:p.z||0,giro:p.giro||0,accion:'esperar',fase:i*1.7,paso:0,mezcla:0}));const nada=new T.Matrix4().makeScale(0,0,0)
     const actual={}
-    const poner=(id,i,base)=>partes[id].setMatrixAt(i,base)
+    const poner=(id,i,base)=>partes[id].setMatrixAt(i,base),vestir=(id,i,base)=>{if(partes[id])partes[id].setMatrixAt(i,lleva(A[i],id)?base:nada)}
     const giro=(base,x,y,z,a,b=0)=>{r.makeRotationX(a);if(b){k.makeRotationZ(b);r.multiply(k)}r.setPosition(x,y,z);return new T.Matrix4().multiplyMatrices(base,r)}
     // Ángulos: cadera izq/der, rodilla izq/der, hombro izq/der, codo izq/der, inclinación, altura, cabeza.
     function postura(a,t,paso){
@@ -6106,25 +6164,25 @@ const Personal=(()=>{
       if(a==='teclear')return [0,0,0,0,.75+s(t*9)*.03,.75+s(t*9+2)*.03,.9,.9,-.06,0,-.12]
       return [.02,-.02,0,0,.06+o,.1-o,.18,.2,0,o*.3,s(t*.45)*.05]
     }
-    const base=new T.Matrix4(),esc=new T.Matrix4()
+    const base=new T.Matrix4(),esc=new T.Matrix4(),v3=new T.Vector3(),melenas=Object.keys(partes).filter(k=>k.startsWith('pelo-'))
     function dibujar(t){
       lista.forEach((p,i)=>{
         const q=postura(p.accion,t+p.fase,p.paso);p.q??=q.slice()
         for(let j=0;j<q.length;j++)p.q[j]+=(q[j]-p.q[j])*(p.accion==='caminar'?.6:.2)
         const a=p.q
-        base.makeRotationY(p.giro);base.setPosition(p.x,p.y+.93+a[9],p.z)
-        poner('cadera',i,base)
+        const alto=A[i]?.alto||1;base.makeRotationY(p.giro);if(alto!==1)base.scale(v3.setScalar(alto));base.setPosition(p.x,p.y+(.93+a[9])*alto,p.z)
+        poner('cadera',i,base);vestir('faldon',i,base)
         for(const j of [0,1]){
           const lado=j?-.09:.09,mu=giro(base,lado,0,0,a[j]);poner('muslo',2*i+j,mu)
           const pi=giro(mu,0,-.42,0,a[2+j]);poner('pierna',2*i+j,pi);poner('bota',2*i+j,pi)
         }
-        const to=giro(base,0,.04,0,a[8]);poner('torso',i,to);poner('chaleco',i,to);poner('banda',i,to)
+        const to=giro(base,0,.04,0,a[8]);poner('torso',i,to);vestir('chaleco',i,to);vestir('banda',i,to)
         for(const j of [0,1]){
           const lado=j?-.235:.235,br=giro(to,lado,.48,0,a[4+j],j?-.1:.1);poner('brazo',2*i+j,br)
           const an=giro(br,0,-.28,0,a[6+j]);poner('antebrazo',2*i+j,an);poner('mano',2*i+j,an)
           if(j){if(p.accion==='tableta')poner('objeto',i,an);else{esc.makeScale(0,0,0);poner('objeto',i,esc)}}
         }
-        const ca=giro(to,0,.69,0,a[10]);poner('cabeza',i,ca);ca.multiply(k.makeTranslation(0,.035,0));poner('casco',i,ca)
+        const ca=giro(to,0,.69,0,a[10]);poner('cabeza',i,ca);vestir('gafas',i,ca);for(const id of melenas)vestir(id,i,ca);ca.multiply(k.makeTranslation(0,.035,0));vestir('casco',i,ca)
       })
       for(const id in partes)partes[id].instanceMatrix.needsUpdate=true
     }
@@ -6140,7 +6198,7 @@ const Personal=(()=>{
       return true
     }
     function girar(p,g,dt){let d=(g-p.giro)%tau;if(d>Math.PI)d-=tau;if(d<-Math.PI)d+=tau;p.giro+=d*Math.min(1,dt*7)}
-    return {grupo,lista,dibujar,ir,girar}
+    return {grupo,lista,dibujar,ir,girar,partes:()=>Object.keys(partes),tirar(){for(const id in partes){partes[id].geometry.dispose();partes[id].material.dispose();partes[id].dispose()}grupo.removeFromParent()}}
   }
   return {crear}
 })()
@@ -6798,7 +6856,7 @@ const Laboratorio=(()=>{
           for(const q of [a,a+b])pon(new T.PlaneGeometry(e,H+2*e),aislante,e+H/2,Math.sin(q)*(R+e/2),Math.cos(q)*(R+e/2),q-Math.PI/2)}
         return m})
     }
-    const gente=Personal.crear([{rol:'ciencia',x:MESA[0]-.2,z:MESA[1]+.78,giro:0}]);grupo.add(gente.grupo)
+    const gente=Personal.crear([{rol:'ciencia',x:MESA[0]-.2,z:MESA[1]+.78,giro:0,aspecto:Identidades.una('Newton').aspecto}]);grupo.add(gente.grupo)
     const frio=new T.Color('#2e7fd0'),tibio=new T.Color('#e8b04a'),cal=new T.Color('#e2472f');const color=(c,T_C)=>{const f=Math.max(0,Math.min(1,T_C/80));return f<.5?c.copy(frio).lerp(tibio,f*2):c.copy(tibio).lerp(cal,f*2-1)}
     let crudo=null,quiere=null,dato=null,ultimo=-1,fase=0,visto='',revisado=-9
     // Relee el cuaderno compartido. La reproducción solo vuelve a empezar si cambia la campaña o la hipótesis.
@@ -6844,6 +6902,7 @@ if(typeof module!=='undefined')module.exports=Laboratorio
 'use strict'
 // Centro de control transitable: control, cálculo, revisión y biblioteca. Todo lo que se mueve sale de genesis.campus/v1 (sesión B).
 const Sede=(()=>{
+  if(typeof module!=='undefined')globalThis.Identidades??=require('./identidades')
   const X0=43,X1=77,Z0=84.5,Z1=99.5,ALTO=4.6,PUERTA=[58.5,61.5],TABIQUES=[51,66,71.5],FONDO=94.5
   // Puesto fijo de cada científico. Newton está en el laboratorio térmico.
   const PUESTOS=Object.freeze({Atlas:[62.1,90.3,0],Euler:[68.75,88.2,0],Sócrates:[74.25,91.35,0],Minerva:[47.4,88.4,.5],Vega:[6.6,10.2,0],Curie:[321.5,-11,.3]})
@@ -6886,7 +6945,7 @@ const Sede=(()=>{
     function ordenar(v){v.forEach((l,i)=>{const fila=OESTE+NORTE,k=Math.floor(i/fila),j=i%fila,h=.4+.12*((i*7)%5)/4,y=.14+(NIVELES-1-k)*.62+h/2;if(j<NORTE)m.makeScale(.12,h,.3).setPosition(47.35-NORTE*PASO/2+(j+.5)*PASO,y,Z0+.46);else m.makeScale(.3,h,.12).setPosition(43.44,y,90.05-OESTE*PASO/2+(j-NORTE+.5)*PASO);libros.setMatrixAt(i,m);libros.setColorAt(i,color.set(TONO[l.estado]))});libros.count=v.length;libros.instanceMatrix.needsUpdate=true;if(libros.instanceColor)libros.instanceColor.needsUpdate=true}
     const pantalla=(w,h,px,x,y,z)=>{const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));q.position.set(x,y,z);grupo.add(q);return {g:c.getContext('2d'),t,W:c.width,H:c.height}}
     const mural=pantalla(10,2.5,150,58.5,2.78,Z0+.2),calculo=pantalla(4.8,2.2,170,68.75,2.75,Z0+.2),revision=pantalla(4.8,2.2,170,74.25,2.75,Z0+.2),archivo=pantalla(5.6,1.5,170,47.35,3.1,Z0+.2)
-    const nombres=Object.keys(PUESTOS),gente=Personal.crear(nombres.map(n=>({rol:'ciencia',x:PUESTOS[n][0],z:PUESTOS[n][1],giro:PUESTOS[n][2]})));grupo.add(gente.grupo)
+    const sitios={...PUESTOS,...Object.fromEntries(Identidades.LISTA.filter(p=>p.puesto).map(p=>[p.id,p.puesto]))},nombres=Object.keys(sitios),gente=Personal.crear(nombres.map(n=>({rol:'ciencia',x:sitios[n][0],z:sitios[n][1],giro:sitios[n][2],aspecto:Identidades.una(n).aspecto})));grupo.add(gente.grupo)
     const aro=new T.Mesh(new T.RingGeometry(.42,.52,40),new T.MeshBasicMaterial({color:'#5fe3ba'}));aro.rotation.x=-Math.PI/2;aro.visible=false;grupo.add(aro)
     const texto=(g,s,x,y,tam,c='#e9f2f4',peso=500,ancho=0,lineas=1)=>{g.fillStyle=c;g.font=peso+' '+tam+'px system-ui,sans-serif';if(!ancho){g.fillText(s,x,y);return 1}
       const sal=[''];for(const p of String(s).split(' ')){const a=(sal.at(-1)+' '+p).trim();if(g.measureText(a).width<=ancho)sal[sal.length-1]=a;else if(sal.length<lineas)sal.push(p);else{let u=sal.at(-1);while(g.measureText(u+'…').width>ancho&&u)u=u.slice(0,-1);sal[sal.length-1]=u+'…';break}}sal.forEach((l,i)=>g.fillText(l,x,y+i*tam*1.25));return sal.length}
@@ -6915,7 +6974,7 @@ const Sede=(()=>{
       nombres.forEach((n,i)=>{const a=resumen.activo?.nombre===n;gente.lista[i].accion=a?{Atlas:'teclear',Euler:'teclear',Sócrates:'senalar'}[n]||'tableta':'esperar'});gente.dibujar(t)
       const p=PUESTOS[resumen.activo?.nombre];aro.visible=!!p;if(p)aro.position.set(p[0],.09,p[1])
     }
-    return {grupo,actualizar,get dato(){return dato},get resumen(){return resumen},libros:()=>libros.count,acciones:()=>Object.fromEntries(nombres.map((n,i)=>[n,gente.lista[i].accion])),trabajador:n=>dato?.trabajadores.find(w=>w.nombre===n)||null}
+    return {grupo,actualizar,persona:n=>gente.lista[nombres.indexOf(n)]||null,gente,get dato(){return dato},get resumen(){return resumen},libros:()=>libros.count,acciones:()=>Object.fromEntries(nombres.map((n,i)=>[n,gente.lista[i].accion])),trabajador:n=>dato?.trabajadores.find(w=>w.nombre===n)||null}
   }
   return {X0,X1,Z0,Z1,PUESTOS,ESTADO,EQUIPO,CABEN,obstaculos,resumir,crear}
 })()
@@ -7035,7 +7094,7 @@ if(typeof module!=='undefined')module.exports=Apagon
 const Energia=(()=>{
   const A=typeof module!=='undefined'?require('../apagon'):Apagon
   const X0=-118,X1=-100,Z0=8,Z1=19,ALTO=4.4,PUERTA=[-110.5,-107.5],BANCOS=[[-113.6,10],[-106.4,10]],MESA=[-102.2,15],CLAVE='genesis.apagones.06',MAXIMO=24,REPASO=24,COLOR=['#e76624','#338ced']
-  const obstaculos={cajas:[[X0,X1,Z0-.15,Z0+.15,Infinity],[X0-.15,X0+.15,Z0,Z1,Infinity],[X1-.15,X1+.15,Z0,Z1,Infinity],[X0,PUERTA[0],Z1-.15,Z1+.15,Infinity],[PUERTA[1],X1,Z1-.15,Z1+.15,Infinity],...BANCOS.map(([x,z])=>[x-2.1,x+2.1,z-.5,z+.5,Infinity]),[MESA[0]-.5,MESA[0]+.5,MESA[1]-1.3,MESA[1]+1.3,Infinity]],discos:[]}
+  const obstaculos={cajas:[[X0,X1,Z0-.15,Z0+.15,Infinity],[X0-.15,X0+.15,Z0,Z1,Infinity],[X1-.15,X1+.15,Z0,Z1,Infinity],[X0,PUERTA[0],Z1-.15,Z1+.15,Infinity],[PUERTA[1],X1,Z1-.15,Z1+.15,Infinity],...BANCOS.map(([x,z])=>[x-2.1,x+2.1,z-.5,z+.5,Infinity]),[MESA[0]-.5,MESA[0]+.5,MESA[1]-1.3,MESA[1]+1.3,Infinity]],discos:[[-104.6,17.3,.3]]}
   const num=(v,d=0)=>v.toLocaleString('es-ES',{maximumFractionDigits:d}),reloj=m=>Math.floor(m/60)+' h '+String(Math.floor(m%60)).padStart(2,'0')+' min'
   // --- Cuaderno compartido con la 06: misma clave y mismo formato. Lo ilegible se aparta, no se borra.
   function leerCuaderno(texto){
@@ -8192,7 +8251,7 @@ if(typeof module!=='undefined')module.exports=Reserva
 const Observatorio=(()=>{
   const CX=-96,CZ=72,R=6.4,MURO=3.1,PIVOTE=2.75,VEL=14,CONSOLA=[-99.4,70.4],VISOR=[CX+3.9,CZ+3.1],COLOR={luna:'#e8e6dc',mercurio:'#b9aea0',venus:'#f4e6bd',marte:'#d9754a',jupiter:'#dcc4a0',saturno:'#e2cf9c'}
   // Muro circular con puerta al norte, pilar y consola.
-  const obstaculos={cajas:[[CONSOLA[0]-.75,CONSOLA[0]+.75,CONSOLA[1]-.4,CONSOLA[1]+.4,Infinity]],discos:[[CX,CZ,.75],...Array.from({length:84},(_,i)=>i*Math.PI/42).filter(a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>.2).map(a=>[CX+Math.sin(a)*R,CZ-Math.cos(a)*R,.2])]}
+  const obstaculos={cajas:[[CONSOLA[0]-.75,CONSOLA[0]+.75,CONSOLA[1]-.4,CONSOLA[1]+.4,Infinity]],discos:[[CX,CZ,.75],[-100.75,70.9,.3],...Array.from({length:84},(_,i)=>i*Math.PI/42).filter(a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>.2).map(a=>[CX+Math.sin(a)*R,CZ-Math.cos(a)*R,.2])]}
   const num=(v,d=0)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),hora=ms=>new Date(ms).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),zona=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'local'
   let objeto='luna',version=0
   function elegir(k){if(!Noche.ASTROS.includes(k))throw Error('Astro desconocido');objeto=k;version++}
@@ -8349,7 +8408,7 @@ const Paseo=(()=>{
     [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas,...RESERVA.obstaculos.cajas,...OBS.obstaculos.cajas,...TERMO.obstaculos.cajas,...FLEXION.obstaculos.cajas]
   // Discos [x,z,radio].
   const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
-    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos,...OBS.obstaculos.discos]
+    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos,...OBS.obstaculos.discos,...ENERGIA.obstaculos.discos]
   const LIMITE=[-225,690,-235,195]
   function altura(x,z,y){let h=0;for(const c of cajas)if(c[4]<=y+ESCALON&&c[4]>h&&x>=c[0]&&x<=c[1]&&z>=c[2]&&z<=c[3])h=c[4];return h}
   function libre(x,z,y,mas=[]){
@@ -9986,7 +10045,7 @@ const Interfaz=(()=>{
   for(const t of ['resize','orientationchange'])addEventListener(t,suelta)
   $('bPantalla').onclick=pantalla;$('bMenu').onclick=()=>menu(true);$('cerrarMenu').onclick=()=>menu(false);$('bCamara').onclick=()=>camaras($('camaras').hidden);$('bPanel').onclick=()=>modo(cuerpo.dataset.modo==='explorar'?ultima:'explorar');$('cerrarCajon').onclick=()=>{modo('explorar');$('bPanel').focus()}
   for(const b of document.querySelectorAll('[data-capa-de]'))b.onclick=()=>modo(b.dataset.capaDe)
-  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
+  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,#verEquipo,#verPerfil,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('menu').hidden)menu(false);else if(!$('camaras').hidden)camaras(false)}})
   // Ajustes.
   $('sensibilidad').value=prefs.sensibilidad;$('invertir').checked=prefs.invertir;$('reducir').checked=quieto();const marca=()=>{$('oSensibilidad').textContent='×'+prefs.sensibilidad.toLocaleString('es-ES');cuerpo.classList.toggle('quieto',quieto())}
@@ -10116,7 +10175,7 @@ const Experimentos=(()=>{
       l.length?pie(borrar,el('button',{class:'principal',id:'exportarCuaderno',onclick:bajar},'Exportar')):null)
   }
   // --- Entrada, salida y reloj.
-  function entrar(){abierto=true;document.body.classList.add('ensayo');raiz.hidden=false;if(Interfaz.estado==='explorar')Interfaz.modo('experimento')}
+  function entrar(){if(typeof Equipo!=='undefined')Equipo.cerrar();abierto=true;document.body.classList.add('ensayo');raiz.hidden=false;if(Interfaz.estado==='explorar')Interfaz.modo('experimento')}
   function cerrar(){if(!abierto)return;abierto=false;f=r=trazo=null;paso='catalogo';document.body.classList.remove('ensayo');raiz.hidden=true;raiz.replaceChildren();portada()}
   function salir(seguir){const habia=!!f;cerrar();escena.salir(habia,seguir===true)}
   function alternar(){if(paso==='resultado'){const a=apuesta;correr();apuesta=a;return}if(paso==='elegir')return correr();if(paso!=='corre')return;pausa=!pausa;escena.pausar(pausa);const b=$('pausarEnsayo');if(b)b.textContent=pausa?'Seguir':'Pausar'}
@@ -10130,6 +10189,60 @@ const Experimentos=(()=>{
   function portada(){const n=leer().filter(x=>x.ficha).length,c=$('portada'),b=(id,t)=>el('button',{'data-ensayo':id,onclick:()=>abrir(id)},t);c.replaceChildren(...n?[el('button',{class:'ancha',id:'verExperimentos',onclick:()=>{entrar();catalogo()}},'Experimentos: ¿qué quieres saber?')]:[el('h2',{},'¿Qué quieres saber?'),el('div',{class:'lista'},b('apagon-reserva','¿Cuánto aguanta la luz en un apagón?'),b('termo-real','¿Cuánto tarda en enfriarse un termo?'),b('noche','¿Qué puedo ver esta noche?'),el('button',{class:'principal',id:'verExperimentos',onclick:()=>{entrar();catalogo()}},'Ver todas las preguntas'))])}
   addEventListener('resize',()=>{if(trazo&&r?.grafico){const n=grafico(r.grafico,raiz.clientWidth-2);trazo.nodo.replaceWith(n.nodo);trazo=n;trazo.poner(avance)}})
   return {montar(e){escena=e;portada()},abrir,catalogo(){if(!abierto)entrar();catalogo()},cerrar,salir,cuadro,alternar,ir,CLAVE,get abierto(){return abierto},get activo(){return !!f&&f.estado!=='abierto'},get estado(){return {abierto,paso,ficha:f?.id||null,avance,pausa,valores:{...v},apuesta,frase:r?.frase||null}}}
+})()
+
+</script>
+<script>
+'use strict'
+// Fichas del equipo y perfil de quien visita, en el mismo cajón que los experimentos. No decide nada: lee el contrato de B y lo cuenta.
+const Equipo=(()=>{
+  const $=id=>document.getElementById(id),I=Identidades,CLAVE='genesis.perfil.v1',SITIO='genesis.sitio.v1',raiz=$('ensayo')
+  const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)if(a[k]!==undefined&&a[k]!==false)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]===true?'':a[k]);e.append(...h.filter(x=>x!==null&&x!==undefined));return e}
+  const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},escribir=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x));return true}catch{return false}}
+  let escena=null,hoja=null,que=null,quien=null,perfil=I.perfil(leer(CLAVE)),guardado=true,firma=''
+  const abierto=()=>!!hoja?.isConnected
+  const insignia=p=>el('span',{class:'insignia','aria-hidden':'true',style:'background:'+I.ROPA[p.aspecto.ropa]+(p.aspecto.ropa==='blanco'?';color:#14394b':'')},p.id[0])
+  function poner(tipo,...n){
+    if(Experimentos.abierto)Experimentos.salir(true);que=tipo;hoja=el('div',{class:'equipo'},...n.filter(Boolean));raiz.replaceChildren(hoja);raiz.hidden=false;document.body.classList.add('ensayo');if(Interfaz.estado==='explorar')Interfaz.modo('experimento');raiz.parentElement.scrollTop=0
+  }
+  const cabeza=(atras,f)=>el('div',{class:'cabezaE'},atras?el('button',{onclick:f},'‹ '+atras):el('span'),el('button',{id:'salirEquipo',onclick:salir},'Volver al mundo'))
+  const pie=(...b)=>el('div',{class:'pieE'},...b),estadoDe=id=>I.situacion(id,escena.campus(),escena.detalle)
+  function lista(){
+    quien=null;firma='';const tec=escena.tecnicos()
+    poner('lista',cabeza(),el('h1',{},'Equipo científico'),el('p',{class:'fino'},'Siguen reglas escritas. No son una IA ni personas. Aquí ves qué hace cada puesto ahora mismo.'),
+      el('div',{class:'lista'},...I.LISTA.map(p=>{const s=estadoDe(p.id);return el('button',{class:'ficha persona','data-persona':p.id,onclick:()=>ficha(p.id)},insignia(p),el('span',{class:'quien'},el('b',{},p.id+' · '+p.funcion),el('span',{},p.lugar+'. '+s.estado+'.')))})),
+      el('details',{id:'tecnicos'},el('summary',{},'Técnicos de la nave'),el('p',{class:'fino'},'Llevan casco y chaleco. Montan el cohete según el planificador.'),el('dl',{},...tec.flatMap(t=>[el('dt',{},t.nombre),el('dd',{},t.tarea)]))))
+  }
+  function ficha(id){
+    const p=I.una(id);if(!p)throw Error('Persona desconocida');quien=id;const vivo=el('div',{id:'situacion','aria-live':'polite'})
+    poner('ficha',cabeza('Equipo',lista),el('div',{class:'persona'},insignia(p),el('div',{},el('h1',{},p.id),el('p',{class:'fino'},p.funcion+' · '+p.lugar))),el('p',{},p.hace),vivo,
+      p.temas.length?el('div',{},el('h2',{},'Preguntas de su tema'),el('div',{class:'lista'},...p.temas.map(t=>el('button',{'data-tema':t,onclick:()=>Experimentos.abrir(t)},Catalogo.una(t).pregunta)))):null,
+      el('p',{class:'fino'},'Personaje de GÉNESIS que sigue reglas. El nombre es un homenaje: no representa a nadie real.'),
+      pie(el('button',{id:'irPersona',onclick:()=>escena.acercarse(id)},'Ir a su puesto'),el('button',{class:'principal',id:'susDatos',onclick:()=>escena.sala(p.sala)},p.boton)))
+    firma='';refrescar()
+  }
+  // La ficha abierta sigue el trabajo real mientras cambia.
+  function refrescar(){
+    if(!abierto()||que!=='ficha')return;const s=estadoDe(quien),f=JSON.stringify(s);if(f===firma)return;firma=f;const k=s.cuenta
+    $('situacion').replaceChildren(...[el('p',{class:'aviso'+(s.trabaja?' bien':'')},el('b',{},s.estado),s.texto),
+      s.encargo?el('div',{},el('h2',{},'Encargo en curso'),el('p',{},s.encargo.pregunta),el('p',{class:'fino'},'Ensayo '+s.encargo.hechos+' de '+s.encargo.limite+' · '+s.encargo.sala)):null,
+      s.ultima?el('div',{},el('h2',{},'Última decisión guardada'),el('p',{},s.ultima.texto),el('p',{class:'fino'},new Date(s.ultima.en).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})+(s.ultima.pregunta?' · '+s.ultima.pregunta:''))):null,
+      k?el('p',{class:'fino'},k.total?'Propuso '+k.total+(k.total===1?' investigación':' investigaciones')+': '+k.completa+' con respuesta, '+(k.inconclusa+k.cancelada+k.error)+' sin ella y '+(k.pendiente+k.activa)+' por acabar.':'Todavía no ha propuesto ninguna investigación en este navegador.'):null].filter(Boolean))
+  }
+  // --- Perfil.
+  const rotular=()=>{$('verPerfil').textContent='Mi perfil: '+perfil.nombre}
+  const cambiar=x=>{perfil=I.perfil({...perfil,...x});guardado=escribir(CLAVE,perfil);rotular();escena.vestir(perfil)}
+  function miPerfil(){
+    escena.posar();quien=null;const sel=(k,t,l)=>{const s=el('select',{name:k,onchange:()=>{cambiar({[k]:k==='piel'?+s.value:s.value});tinte.hidden=perfil.pelo==='casco'}},...Object.entries(l).map(([v,n])=>el('option',{value:v},n)));s.value=String(perfil[k]);return el('label',{},t,s)}
+    const mayus=o=>Object.fromEntries(Object.keys(o).map(k=>[k,k[0].toUpperCase()+k.slice(1)])),nombre=el('input',{type:'text',name:'nombre',maxlength:24,autocomplete:'off',oninput:()=>{if(nombre.value.trim())cambiar({nombre:nombre.value})},onblur:()=>{nombre.value=perfil.nombre}}),tinte=sel('tinte','Color del pelo',mayus(I.TINTE));nombre.value=perfil.nombre;tinte.hidden=perfil.pelo==='casco'
+    poner('perfil',cabeza(),el('h1',{},'Mi perfil'),el('p',{class:'fino'},'Así te ves al recorrer el centro. Se guarda solo en este navegador, sin foto ni cuenta.'),el('label',{},'Nombre',nombre),sel('pelo','Cabeza',I.PELO),tinte,sel('prenda','Ropa',I.PRENDA),sel('ropa','Color de la ropa',mayus(I.ROPA)),sel('piel','Tono de piel',Object.fromEntries(I.PIEL.map((_,i)=>[i,'Tono '+(i+1)]))),
+      guardado?null:el('p',{class:'aviso'},'Este navegador no deja guardar el perfil.'),pie(el('button',{id:'perfilInicial',onclick:()=>{cambiar(I.INICIAL);miPerfil()}},'Como al principio'),el('button',{class:'principal',id:'perfilListo',onclick:salir},'Listo')))
+  }
+  function cerrar(){if(!abierto()){hoja=null;return false}const era=que;hoja=null;que=quien=null;raiz.replaceChildren();if(!Experimentos.abierto){raiz.hidden=true;document.body.classList.remove('ensayo')}if(era==='perfil')escena.dejarPose();return true}
+  function salir(){const era=que;cerrar();if(era==='perfil')escena.volverPose();$('bPanel').focus()}
+  // --- Último sitio a pie.
+  const recordar=p=>escribir(SITIO,{x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),yaw:+p.yaw.toFixed(3)}),ultimoSitio=()=>{const s=I.sitio(leer(SITIO));return s&&Paseo.libre(s.x,s.z,s.y)?s:null}
+  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verPerfil').onclick=miPerfil},lista,ficha,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
 })()
 
 </script>
@@ -10180,7 +10293,20 @@ const Experimentos=(()=>{
   function mirar(p,t){mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.maxPolarAngle=3.1;camara.position.set(...p);mandos.target.set(...t);mandos.update()}
   // --- A pie: la cámara es una persona de 1,66 m de mirada con colisiones.
   const leerMandos=Paseo.mandos($('lienzo'),$('palanca'),()=>!!pie&&!Salas.abierta,Interfaz.prefs);Interfaz.alSoltar(()=>leerMandos.limpiar())
-  const yo=Personal.crear([{rol:'visita'}]);yo.grupo.visible=false;mundo.add(yo.grupo)
+  let yo=Personal.crear([{rol:'visita'}]);yo.grupo.visible=false;mundo.add(yo.grupo)
+  function vestir(p){const q=yo.lista[0];yo.tirar();yo=Personal.crear([{rol:'visita',aspecto:{...p,alto:1}}]);Object.assign(yo.lista[0],{x:q.x,y:q.y,z:q.z,giro:q.giro});yo.grupo.visible=false;mundo.add(yo.grupo)}
+  // Perfil abierto: la persona se gira hacia quien mira. Al terminar, todo vuelve a como estaba.
+  let pose=null
+  function posar(){if(pose)return;const antes={vista,pie:!!pie,persona:Interfaz.prefs.persona,cam:[camara.position.toArray(),mandos.target.toArray()],lugar:camActual.campus};if(!pie)andar();pose=antes;document.body.classList.add('posando');Interfaz.consejo('');Interfaz.prefs.persona=3;pie.pitch=-.08;botones()}
+  function dejarPose(){if(!pose)return null;const p=pose;pose=null;document.body.classList.remove('posando');Interfaz.prefs.persona=p.persona;if(pie)botones();return p}
+  let previa=null;const volverPose=()=>{const p=previa;previa=null;if(!p||p.pie)return;ir(p.vista);if(p.vista==='campus'||p.vista==='taller'){mirar(...p.cam);camActual.campus=p.lugar;botones()}}
+  // Se coloca a pie junto a alguien, en el primer hueco libre y con la vista despejada.
+  const personaDe=id=>id==='Newton'?lab.gente.lista[0]:sede.persona(id)
+  function acercarse(id){
+    const p=personaDe(id);andar({Newton:'Laboratorio térmico',Vega:'Nave de integración',Curie:'Plataforma de ensayos',Kepler:'Observatorio',Faraday:'Centro de energía'}[id]||'Centro de control')
+    for(let i=0;i<24;i++){const a=p.giro+(i%2?1:-1)*Math.ceil(i/2)*.262,f=[Math.sin(a),Math.cos(a)];let bien=true;for(let d=.75;d<=2.05&&bien;d+=.1)bien=Paseo.libre(p.x-f[0]*d,p.z-f[1]*d,p.y);if(bien){Object.assign(pie,{x:p.x-f[0]*1.95,z:p.z-f[1]*1.95,y:p.y,ojo:p.y,yaw:a+Math.PI,pitch:-.12});break}}
+    luces()
+  }
   // Ángulo vertical a pie: en horizontal se limita para no deformar los bordes.
   const anguloPie=()=>camara.aspect<1?72:Math.min(62,2*Math.atan(Math.tan(.8)/camara.aspect)*57.3)
   function andar(lugar='Nave de integración'){
@@ -10200,7 +10326,7 @@ const Experimentos=(()=>{
     // Detrás de la persona, sin atravesar paredes: se acerca de golpe si hay un muro y se aleja despacio.
     const cp=c0(pie.pitch),d=[s*cp,-s0(pie.pitch),c*cp],quiere=tercera?Paseo.alcance(pie,alto,d,pie.lejos,movilesPie(e).filter(m=>Math.hypot(m[0]-pie.x,m[1]-pie.z)>m[2]+.45)):0;pie.atras=quiere<pie.atras&&tercera?quiere:pie.atras+(quiere-pie.atras)*(Interfaz.quieto()?1:1-Math.exp(-dt*6));if(pie.atras<.02)pie.atras=0
     camara.position.set(pie.x+d[0]*pie.atras,alto+mece+d[1]*pie.atras,pie.z+d[2]*pie.atras);camara.rotation.set(pie.pitch,pie.yaw,0,'YXZ');const g=tercera?anguloPie():anguloPie()/pie.acerca;if(Math.abs(camara.fov-g)>.01){camara.fov=g;camara.updateProjectionMatrix()}
-    yo.grupo.visible=pie.atras>.7;if(yo.grupo.visible){const q=yo.lista[0];q.x=pie.x;q.y=pie.ojo;q.z=pie.z;if(paso>1e-4){q.accion='caminar';q.paso+=paso*4.3;yo.girar(q,Math.atan2(x-pie.x,z-pie.z),dt)}else q.accion='esperar';yo.dibujar(antes)}
+    yo.grupo.visible=pie.atras>.7;if(yo.grupo.visible){const q=yo.lista[0];q.x=pie.x;q.y=pie.ojo;q.z=pie.z;if(paso>1e-4){q.accion='caminar';q.paso+=paso*4.3;yo.girar(q,Math.atan2(x-pie.x,z-pie.z),dt)}else{q.accion='esperar';if(pose)yo.girar(q,pie.yaw+Math.PI-.35,dt)}yo.dibujar(antes)}
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
@@ -10232,7 +10358,7 @@ const Experimentos=(()=>{
     sitio=a.sitio;fondo.sitio(sitio);correS=a.correS;ponerHora(a.ms);if(!volver)return
     moviendo=true;try{ir(a.vista);if(a.pie){andar();Object.assign(pie,a.pie);luces();if(Experimentos.abierto)Interfaz.modo('experimento')}else if(a.vista==='campus'||a.vista==='taller')mirar(...a.cam)}finally{moviendo=false}tT=a.tT;tM=a.tM;play()
   }
-  function soltarEnsayo(){if(moviendo||typeof Experimentos==='undefined'||!Experimentos.abierto)return;Experimentos.cerrar();dejarEnsayo(false)}
+  function soltarEnsayo(){if(!moviendo&&typeof Equipo!=='undefined')Equipo.cerrar();if(moviendo||typeof Experimentos==='undefined'||!Experimentos.abierto)return;Experimentos.cerrar();dejarEnsayo(false)}
   // Lo esencial de lo que hay delante. Son las mismas lecturas que dibuja cada equipo.
   function delante(e){
     const z=Paseo.dentro(pie.x,pie.z),sala=z.f>.1?z.i||0:-1,d=p=>{const a=p[0]-pie.x,b=p[1]-pie.z,r=Math.hypot(a,b);return r/(.35+Math.max(0,(-a*Math.sin(pie.yaw)-b*Math.cos(pie.yaw))/Math.max(r,.01)))},C=v=>num(v,1)+' °C',pc=v=>num(v*100)+' %'
@@ -10264,7 +10390,7 @@ const Experimentos=(()=>{
     {const q=porteAhora();ver(q.x,q.z+2,9,'Transportador',()=>q.terminado?'Traslado terminado. Vehículo en la plataforma.':tT?q.nombre+'.':'En espera delante de la nave.','Ver el traslado',()=>ir('traslado'))}
     if(!Paseo.dentro(pie.x,pie.z).f)ver(-100,-4,15,'Baterías del campus',()=>'Comparadas con 21 baterías medidas en viviendas, fallan dos de las tres predicciones de Génesis. Las reales pierden capacidad con los años.','Ver el resultado',()=>abrirSala('baterias'))
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
-    for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+(w?' · '+w.funcion:'')+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
+    for(const q of Identidades.LISTA){if(q.id==='Newton')continue;const p=personaDe(q.id);ver(p.x,p.z,q.contrato?4.4:2.4,q.id+' · '+q.funcion+', sigue reglas',()=>{const s=Identidades.situacion(q.id,sede.dato);return s.estado+'. '+s.texto},'Ver su trabajo',()=>Equipo.ficha(q.id))}
     if(Paseo.dentro(pie.x,pie.z).i===3){ver(...Reserva.PUESTOS.reserva,3.2,'Batería de la casa',()=>{const l=reserva.lectura,d=Reserva.datos;return (d.umbral?'Guarda el '+d.umbral+' % para lo imprescindible.':'Sin reserva.')+(l?' Quedan '+num(l.bateria,1)+' kWh.':'')},'Cambiar la reserva',()=>Reserva.siguiente('umbral',Reserva.UMBRALES));ver(Reserva.LUGAR[0]+1,Reserva.LUGAR[1],3.4,'Casa en un apagón de tres días',()=>Reserva.aviso(),'Hacer el experimento',()=>Experimentos.abrir('apagon-reserva'));energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
     if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Cambiar el sol y comparar',()=>abrirSala('instalacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...Laboratorio.TERMOMETRO,3,'Medir la fuga de un depósito',()=>'Dos lecturas de un termómetro separadas unas horas bastan para saber cuánto calor pierde el tuyo.','Meter mis lecturas',()=>abrirSala('fuga'))
@@ -10273,7 +10399,7 @@ const Experimentos=(()=>{
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...TermoReal.LUGAR,3.4,'Un termo de verdad',()=>{const l=termo.lectura;return 'Medido: '+num(l.arriba,1)+' °C arriba y '+num(l.abajo,1)+' °C abajo.'+(l.modelo===null?' Se está midiendo la fuga.':' El modelo yerra '+num(Math.abs(l.error),1)+' °C en la media.')},'Hacer el experimento',()=>Experimentos.abrir('termo-real'))
     ver(...Flexion.LUGAR,4,'Banco de flexión',()=>{const r=Flexion.resultado,d=Flexion.datos;return (Flexion.ejemplo?'Ejemplo. ':'')+'La tabla medida se hunde '+num(d.hundimiento_m*1000,1)+' mm. La otra, entre '+num(r.min_m*1000,1)+' y '+num(r.max_m*1000,1)+' mm.'},'Probar con mi tabla',()=>abrirSala('estante'))
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
-      ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Abrir el cuaderno de ensayos',()=>abrirSala('termica'))
+      ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Ver su trabajo',()=>Equipo.ficha('Newton'))
       if(L.corridas)Laboratorio.DEPOSITOS.forEach(([x,z],i)=>ver(x,z,4.6,['Depósito de referencia','Depósito de prueba'][i],()=>{const k=L.corridas[i],q=Laboratorio.instante(k,lab.t);return num(q.T_C,1)+' °C, '+(q.perdida_W<0?'gana ':'pierde ')+num(Math.abs(q.perdida_W))+' W. '+num(k.parametros.volumen_m3*1000)+' L, '+num(k.derivados.diametro_m*100)+' × '+num(k.derivados.altura_m*100)+' cm, aislante de '+num(k.parametros.e_m*1000)+' mm.'},'Ver la hipótesis '+((L.h+1)%L.total+1),()=>lab.siguiente()))
     }
     const q=$('cerca');q.hidden=!mejor;accion=mejor?.[4]||null;$('usar').hidden=!accion;if(accion)poner('usar',mejor[3]+(matchMedia('(pointer:coarse)').matches?'':' (E)'));if(mejor){const t=mejor[2]();if(q.dataset.t!==mejor[1]+t){q.dataset.t=mejor[1]+t;q.firstElementChild.replaceChildren(nodo('b',mejor[1]),nodo('span',t))}}
@@ -10518,7 +10644,7 @@ const Experimentos=(()=>{
   }
   $('medir').onclick=medir
   // --- Bucle.
-  let antes=0,listo=0,midiendo=false,lentos=0,ultimoPanel=0,acum=0
+  let antes=0,listo=0,midiendo=false,lentos=0,ultimoPanel=0,acum=0,recordado=0
   const objetivo=new T.Vector3(),vPos=new T.Vector3()
   function ritmoMontaje(e){if(ritmoM!=='auto')return ritmoM;return e.activas.some(k=>k.tipo==='izado')?100:e.activas.some(k=>k.tipo==='transporte')?170:e.activas.some(k=>k.tipo==='union')?260:520}
   const ritmoTraslado=q=>ritmoT!=='auto'?ritmoT:q.etapa==='carretera'?24:q.etapa==='retirar'?16:10
@@ -10535,7 +10661,7 @@ const Experimentos=(()=>{
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
     if(vista==='espacio'){cuadroEspacio(dt,t);return}
     if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c);flexion.actualizar(t,Math.hypot(camara.position.x+25,camara.position.z-11)<(pie?40:90)||Salas.abierta==='estante');termo.actualizar(t,Math.hypot(camara.position.x-98,camara.position.z-56)<(pie?40:90)||Salas.abierta==='termo');observa.actualizar(t,civil.ms,sitio,Math.hypot(camara.position.x+96,camara.position.z-72)<(pie?60:150)||Salas.abierta==='observatorio')}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
-    const panel=t-ultimoPanel>.1;if(panel){ultimoPanel=t;if(Interfaz.estado==='datos')Interfaz.lecturas(vista)}
+    const panel=t-ultimoPanel>.1;if(panel){Equipo.refrescar();ultimoPanel=t;if(Interfaz.estado==='datos')Interfaz.lecturas(vista)}
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
       let e=M.estado(plan,tM);const r=ritmoMontaje(e);if(correM&&tM<plan.duracion){tM=Math.min(plan.duracion,tM+dt*r);e=M.estado(plan,tM);if(tM>=plan.duracion)play()}
@@ -10550,7 +10676,7 @@ const Experimentos=(()=>{
       if(sigue==='porte'){const v=q.terminado||q.t>=tras.cargado[1]?q.vehiculo:q.t<tras.cargado[0]?[0,2,0]:q.vehiculo;vPos.set(v[0],v[1]+8,v[2]).sub(mandos.target);camara.position.add(vPos);mandos.target.add(vPos);if(!suelta){const o=distancia(q),f=Math.min(1,dt*1.1);objetivo.copy(camara.position).sub(mandos.target);const L=objetivo.length(),z=Math.hypot(...o);objetivo.lerp(vPos.set(...o),f).setLength(L+(z-L)*f);camara.position.copy(mandos.target).add(objetivo)}}
       if(sigue==='robot'){const d=taller.medir().robot-.2-mandos.target.x;if(Math.abs(d)<30&&!camara.userData.libre){camara.position.x+=d;mandos.target.x+=d}}
       if(sigue==='plataforma'){const y=taller.medir().plataforma+1;camara.position.y+=y-mandos.target.y;mandos.target.y=y}
-      if(pie){pasear(dt,e);luces();if(panel){cercania(e);Interfaz.tablero(delante(e))}}else{mandos.minDistance=vista==='taller'||vista==='traslado'?3:ens?1.2:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
+      if(pie){pasear(dt,e);luces();if(panel){cercania(e);Interfaz.tablero(delante(e));if(!ens&&!pose&&t-recordado>2){recordado=t;Equipo.recordar(pie)}}}else{mandos.minDistance=vista==='taller'||vista==='traslado'?3:ens?1.2:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
       vPos.copy(camara.position);recinto.opacidad(1);escena.fog.near=700;escena.fog.far=vista==='campus'&&dirSol.y<.1?9000:15000;fondo.situar(0,0);fondo.aire(0);fondo.traza.visible=fondo.marca.visible=false
       pintar(vPos);return
     }
@@ -10595,11 +10721,19 @@ const Experimentos=(()=>{
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   Experimentos.montar({preparar:prepararEnsayo,avanzar:avanzarEnsayo,acabar:()=>{if(ens?.e.lugar==='vuelo')correV=false;play()},pausar:b=>{const l=ens?.e.lugar;if(l==='taller')correM=!b;if(l==='vuelo')correV=!b;if(l==='traslado')correT=!b;play()},
     reloj:()=>ens?.e.lugar==='taller'?tM/plan.duracion:ens?.e.lugar==='vuelo'?Math.min(1,tV/ens.e.fin):null,tablero:d=>Interfaz.tablero(d,'hudEnsayo'),avisar:t=>{if(Interfaz.estado==='explorar')Interfaz.consejo(t,9000)},sala:k=>abrirSala(k),salir:(habia,seguir)=>dejarEnsayo(!seguir)})
+  Equipo.montar({campus:()=>Salas.campus(),detalle:id=>{try{return Salas.ciencia?.detalle(id)||null}catch{return null}},tecnicos:()=>{const e=M.estado(plan,tM);return M.equipo.map((q,i)=>{const k=e.activas.find(k=>k.personal.includes(i));return {nombre:q.nombre,tarea:k?k.nombre+', '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre.toLowerCase()):'Sin tarea ahora'}})},
+    sala:k=>{Equipo.cerrar();abrirSala(k)},acercarse,vestir,posar,dejarPose:()=>previa=dejarPose(),volverPose})
+  {const s=Equipo.ultimoSitio(),b=$('seguirAqui');b.hidden=!s;b.onclick=()=>{const p=Equipo.ultimoSitio();b.hidden=true;Interfaz.menu(false);andar();if(p)Object.assign(pie,p,{ojo:p.y,pitch:0});luces()}}
+  // Un toque corto sobre alguien abre su ficha. Solo a pie, en la misma sala y de cerca.
+  {let t0=null;const L=$('lienzo'),v=new T.Vector3(),en=(w,h,r)=>{v.set(w.x,w.y+h,w.z).project(camara);return [(v.x+1)/2*r.width,(1-v.y)/2*r.height,v.z]}
+    L.addEventListener('pointerdown',e=>{t0={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}});L.addEventListener('pointerup',e=>{
+      if(!pie||pose||!t0||t0.id!==e.pointerId||performance.now()-t0.t>350||Math.hypot(e.clientX-t0.x,e.clientY-t0.y)>9)return;const r=L.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,mia=Paseo.dentro(pie.x,pie.z);let m=null
+      for(const p of Identidades.LISTA){const w=personaDe(p.id),s=Paseo.dentro(w.x,w.z),d=Math.hypot(w.x-pie.x,w.z-pie.z);if(d>9||s.f>.5!==mia.f>.5||s.f>.5&&s.i!==mia.i)continue;const a=en(w,1.75,r),b=en(w,.2,r);if(a[2]>1||b[2]>1)continue;const alto=b[1]-a[1];if(alto>0&&y>a[1]-10&&y<b[1]+10&&Math.abs(x-a[0])<Math.max(22,alto*.17)&&(!m||d<m[0]))m=[d,p.id]}if(m)Equipo.ficha(m[1])})}
   document.querySelectorAll('#menu [data-ensayo]').forEach(b=>b.onclick=()=>Experimentos.abrir(b.dataset.ensayo));$('catalogo').onclick=()=>Experimentos.catalogo()
   Interfaz.modo('experimento');const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   if(pedido.startsWith('e='))try{Experimentos.abrir(pedido.slice(2))}catch{history.replaceState(null,'','#taller')}
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',ensayo:()=>({...Experimentos.estado,lugar:ens?.e.lugar||null,racha,cierres,semilla,parado,ms:civil.ms,sitio}),espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,flexion:()=>({...flexion.medir().reduce((o,f,i)=>({...o,[i?'nueva':'medida']:f}),{}),carga:flexion.carga,datos:Flexion.datos,resultado:Flexion.resultado}),termo:()=>({...termo.lectura,colores:termo.colores()}),observatorio:k=>{if(k)Observatorio.elegir(k);return {objeto:Observatorio.objeto,ahora:observa.ahora,...observa.medir()}},proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',equipo:()=>({hoja:Equipo.abierto,perfil:Equipo.perfil,partes:yo.partes(),visible:yo.grupo.visible,pose:!!pose,personas:Object.fromEntries(Identidades.LISTA.map(p=>{const q=personaDe(p.id);return [p.id,{x:q.x,y:q.y,z:q.z,giro:q.giro,accion:q.accion}]}))}),personaEn:id=>{const q=personaDe(id),v=new T.Vector3(q.x,q.y+1.2,q.z).project(camara),r=$('lienzo').getBoundingClientRect();return [r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]},ensayo:()=>({...Experimentos.estado,lugar:ens?.e.lugar||null,racha,cierres,semilla,parado,ms:civil.ms,sitio}),espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,flexion:()=>({...flexion.medir().reduce((o,f,i)=>({...o,[i?'nueva':'medida']:f}),{}),carga:flexion.carga,datos:Flexion.datos,resultado:Flexion.resultado}),termo:()=>({...termo.lectura,colores:termo.colores()}),observatorio:k=>{if(k)Observatorio.elegir(k);return {objeto:Observatorio.objeto,ahora:observa.ahora,...observa.medir()}},proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     traslado:t=>{if(t!==undefined){tT=limitar(t,0,tras.duracion);correT=false;play()}return {...porteAhora(),parado,duracion:tras.duracion,cargado_s:tras.cargado,dibujo:porte.medir(),motores:vuelo.nave.visible&&vuelo.encendido(),nave:vuelo.nave.visible?vuelo.nave.position.toArray():null}},
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     dedos:()=>leerMandos.dedos(),persona:n=>{Interfaz.prefs.persona=n;if(pie)botones()},andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie,camara:camara.position.toArray()}},estado:()=>M.estado(plan,tM),
