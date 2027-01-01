@@ -67,11 +67,11 @@ ${leer('termo-panel.js')}
 return TermoMedido})()
 `
 // Experimentos para cualquier persona. Lleva solo los números medidos que usan las fichas.
-const frio=require('../celda-cero/resumen-b.json'),jb=require('../baterias/evidencia.json'),viejas=jb.sistemas.filter(s=>s.medido.capacidad.length>1).map(s=>{const a=s.medido.capacidad[0],b=s.medido.capacidad.at(-1);return {id:s.id,anios:+(b.anios-a.anios).toFixed(2),cambio:+(b.kWh/a.kWh-1).toFixed(4)}}).filter(x=>x.anios>=2)
+const despacio=require('../celda-despacio/resumen.json').perdidas,frio=require('../celda-cero/resumen-b.json'),jb=require('../baterias/evidencia.json'),viejas=jb.sistemas.filter(s=>s.medido.capacidad.length>1).map(s=>{const a=s.medido.capacidad[0],b=s.medido.capacidad.at(-1);return {id:s.id,anios:+(b.anios-a.anios).toFixed(2),cambio:+(b.kWh/a.kWh-1).toFixed(4)}}).filter(x=>x.anios>=2)
 const preguntas=`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano. Fuentes de datos en cada ficha.
 const PreguntasGenesis=(()=>{
-const DATOS_PREGUNTAS=${JSON.stringify({frio:{pierdeEnergia:frio.pierdeEnergia,R_Wh:frio.frio.R_Wh},templado:{R_Wh:frio.templado.R_Wh},viejas,medianaViejas:jb.predicciones[1].mediana})}
+const DATOS_PREGUNTAS=${JSON.stringify({frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},viejas,medianaViejas:jb.predicciones[1].mediana})}
 ${leer('preguntas-nucleo.js')}
 return Preguntas})()
 `

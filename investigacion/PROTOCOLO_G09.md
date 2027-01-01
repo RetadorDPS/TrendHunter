@@ -481,3 +481,32 @@ Vistas las hojas de configuración de los 84 archivos, ningún resultado. Los en
 
 Regla: se emparejan por orden, 3–5 y 4–6, 1–7 y 2–8. Se repite con las parejas cruzadas. **Si un veredicto cambia al cruzarlas, queda sin veredicto.** El 0,3C real es 0,6 A en LFP, 0,33C, y 1,2 A en NMC, 0,34C. La descarga se reconoce por la corriente programada, que debe ser la misma a 25 °C y en frío.
 
+## Resultado de la parte 9
+
+Calculado después de publicar los criterios en `48f9b1e` y la precisión en `c116550`. 84 archivos leídos, 60 descargas. La energía coincide con la del aparato. Cruzar las parejas no cambia ningún veredicto. `celda-despacio/resumen.json`.
+
+Energía perdida respecto a 25 °C, celda a celda:
+
+| | 0,3C | 1C | 2,4C |
+|---|---|---|---|
+| LFP a 0 °C | 23 y 17 % | 27 y 22 % | 21 y 17 % |
+| LFP a −10 °C | 40 y 31 % | 42 y 34 % | una no arrancó |
+| NMC a 0 °C | 11 y 11 % | 11 y 11 % | sin pareja a 25 °C |
+| NMC a −10 °C | 16 y 17 % | 16 y 17 % | sin pareja a 25 °C |
+
+| | Veredicto |
+|---|---|
+| J1 · despacio se pierde menos que a 1C | Se cumple en las dos LFP |
+| J2 · LFP pierde un 15 % o menos a 0,3C | **Falla**: 20 % |
+| J3 · LFP pierde más que NMC | Se cumple: 17 % o más frente a 11 % |
+| J4 · a −10 °C, 1,5 veces más | Se cumple: 1,8 veces |
+| J5 · réplica de la parte 8 | Se cumple: 19 % frente a 21 % |
+
+**Corrijo la parte 8 b.** Allí escribí que despacio «suele perderse menos» y que el 21 % era un caso duro. Para LFP no: a 0,3C se pierde un 20 %, casi lo mismo. Mi pronóstico del 10 % era la mitad de lo medido.
+En LFP, 1C pierde más que 2,4C. La celda subió hasta 20–24 °C a 2,4C y solo a 3–4 °C a 0,3C: encaja con que se calienta sola, pero no lo he probado.
+A −10 °C y 2,4C, una de las dos LFP cayó al mínimo en cinco segundos; la otra dio 4,0 Wh.
+
+Qué permite hacer: elegir en Génesis LFP o NMC, a 0 o a −10 °C, y ver qué cambia en el apagón. En febrero, con un 30 % guardado, lo imprescindible aguanta 64 h templada, 55 con NMC a 0 °C, 51 con LFP a 0 °C y 43 con LFP a −10 °C.
+Límites: dos celdas por química y un solo modelo de cada una. No se sabe qué celda de 25 °C corresponde a cada una de frío, y las dos LFP difieren 6 puntos en frío. NMC y LFP son de marcas distintas: no basta para hablar de toda la química. No es una recomendación de compra.
+Qué pregunta abre: ¿cuánto se enfría de verdad una batería de casa, grande y aislada, durante un corte?
+

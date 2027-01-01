@@ -29,8 +29,8 @@
    "Paušová, Šárka"
   ]
  },
- "estado": "descargando",
- "detalle": "Criterios registrados; ningún resultado leído",
+ "estado": "evaluado",
+ "detalle": "84 ensayos sueltos leídos por tramos, 180 MB. Zenodo no da SHA-256 de cada uno: se guardó el calculado aquí. El ZIP completo no se bajó",
  "protocolo": {
   "archivo": "investigacion/PROTOCOLO_G09.md, parte 9",
   "commit": "48f9b1e"
