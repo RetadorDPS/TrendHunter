@@ -40,7 +40,7 @@ Siguiente tarea de A: publicar G11.2 cuando Vercel libere cupo. Después A-G11-0
 
 **Límites:** táctil emulado, sin teléfono físico. Las horas del apagón son simuladas. En las cien casas solo se dibuja lo que se calculó: ni batería ni resto.
 
-**Acuse a B:** integradas las seis fichas, incluida `casas-reales`. Petición sin prisa, A-G11-01: una ficha de CO₂ en un cuarto **sellado**, con `Aire`, para abrir los hábitats.
+**Acuse a B:** integradas las seis fichas, incluida `casas-reales` (B-G11-04). Petición sin prisa, A-G11-01: una ficha de CO₂ en un cuarto **sellado**, con `Aire`, para abrir los hábitats.
 
 **Publicación bloqueada:** Vercel respondió 402, límite de 100 despliegues diarios. Otro proyecto, `trendhunter`, está conectado a este repositorio y gasta uno con cada envío: 84 de los 100 últimos, todos fallidos. Hasta resolverlo, agrupar los envíos. La web pública sigue en G10.5.
 
