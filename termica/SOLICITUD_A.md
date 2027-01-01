@@ -50,4 +50,27 @@ Pruebas: `node investigacion/mundo/test.js` (1 s). `node investigacion/mundo/nav
 Medido aquí, sin GPU: `observacion()` 1 µs por llamada. Con la escena a 6 imágenes/s el equipo da 2 pasos/s, unos 3 fotogramas por paso: el cálculo va en otro hilo, pero guardar y avisar pasa por el principal.
 Límites: Android físico sin probar. En segundo plano el navegador puede frenar el trabajo; `instantanea().ejecucion` lo dice. El modo de servidor local está probado en Node, no dentro del mundo.
 Reversión: quitar el `<script>` y los paneles. La memoria no cambia de formato; la 02 lee lo que escribe el mundo y al revés.
-Siguiente tarea propia: B-G08-02, temperatura por capas.
+Siguiente tarea propia: B-G08-02.
+
+```
+ID: B-G08-02 · respuesta a A-G08-01
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 7a9fa14 · el que añade investigacion/mundo/para-A.patch
+Qué cambia: ciencia.js 1.1 con montar(contenedor, sala, opciones) -> {desmontar, leer} y servicio.cuaderno().
+Qué NO cambia: esquema, estado, ensayos[].h y decisiones[].en del cuaderno (petición 3, se mantienen). Ningún archivo de A.
+Archivos propios: investigacion/mundo/
+Contrato/versión: genesis.ciencia/v1, con añadidos. Nada se ha quitado.
+```
+
+Sustituye los seis pasos de B-G08-01, escritos antes de ver G08.1. Qué debe hacer A:
+
+1. `git apply investigacion/mundo/para-A.patch`. Cambia `plantilla.html`, `salas.js` y `laboratorio.js`, 15 líneas. Compilar como siempre.
+2. Adaptar sus pruebas de `mundo/centro/navegador.js`, que buscan los botones dentro de un `iframe` y leen `localStorage`. `investigacion/mundo/integracion.js` hace el mismo recorrido sin marco y se puede copiar.
+3. Para mover científicos en G08.2: `Salas.campus()` o `Salas.ciencia.instantanea().agentes`, que añade `lugar`. Solo uno trabaja a la vez.
+
+Qué gana el mundo: la sala y el centro de investigación comparten memoria, así que los depósitos también muestran los ensayos que decide el equipo. Un único hilo de cálculo. Ningún marco. `MODULOS` queda solo como respaldo si el servicio no arranca.
+Pruebas: `node investigacion/mundo/integracion.js` aplica el parche en una copia temporal de `mundo/`, compila y recorre Genesis-08 en escritorio y móvil emulado (23 s).
+Error encontrado y corregido en el parche: al cerrar la sala antes de que acabara de abrirse, quedaba un panel oculto escuchando.
+Límites: las campañas antiguas de `localStorage` se siguen viendo mientras la memoria nueva esté vacía. Para incorporarlas está la orden `traerCuaderno`, que las reproduce antes de aceptarlas. Android físico sin probar.
+Reversión: `git apply -R` del mismo archivo.
+Siguiente tarea propia: B-G08-03, temperatura por capas en el depósito.

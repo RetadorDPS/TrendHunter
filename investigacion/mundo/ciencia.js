@@ -1060,6 +1060,11 @@ const ServicioCiencia=(()=>{
       const a=Math.max(0,Math.floor(+desde)||0),n=limitar(Math.floor(+limite)||20,1,LISTA);return {total:l.length,desde:a,elementos:l.slice(a,a+n).map(breve),siguiente:a+n<l.length?a+n:null,secuencia:m.seq}
     }
     const detalle=id=>Object.hasOwn(m.trabajos,id)?copia({...breve(m.trabajos[id]),motivo:m.trabajos[id].motivo,padre:m.trabajos[id].padre,entrada:m.trabajos[id].entrada,errores:m.trabajos[id].errores,campana:m.trabajos[id].campana}):null
+    // La campaña que debe verse en la sala, con el esquema 1 del cuaderno antiguo: la que se ejecuta, la elegida o la última.
+    function cuaderno(){
+      const a=Co.activo(m),ter=t=>t?.lab==='termico'&&t.campana,l=Object.values(m.trabajos).filter(ter),t=ter(a)?a:ter(m.trabajos[obs.runId])?m.trabajos[obs.runId]:l.sort((x,y)=>x.ultimo<y.ultimo?1:-1)[0]
+      return t?[copia({...t.campana,estado:t.estado==='activa'&&t!==a?'pausada':t.estado==='activa'&&m.estado!=='investigando'?'pausada':t.estado})]:[]
+    }
     const conclusiones=()=>({generalizaciones:copia(In.generalizaciones(m)),necesidades:copia(Object.values(m.necesidades).sort((a,b)=>b.trabajos.length-a.trabajos.length))})
     const exportar=async()=>({formato:'genesis.memoria',version:1,eventos:await almacen.leer(0)})
     const exportarEnsayo=id=>{const d=detalle(id);return d&&{formato:'genesis.ciencia.ensayo',version:1,secuencia:m.seq,huella:m.cabeza,...d,equipos:d.lab==='termico'?d.entrada.hipotesis.map((_,h)=>equipos(id,h).map(({q0,w0,...e})=>e)):[]}}
@@ -1072,7 +1077,7 @@ const ServicioCiencia=(()=>{
     }
     try{await arranque()}catch(e){if(!remoto)throw e;averia='Sin conexión con el servidor local. Se volverá a intentar.'}
     programar(0)
-    return {instantanea,observacion,equipos:(id,h)=>equipos(id,h).map(({q0,w0,...e})=>e),campus:()=>Ct.campus(m,new Date(ahora()).toISOString()),resultados,detalle,conclusiones,borrador:()=>copia(bor),exportar,exportarEnsayo,
+    return {instantanea,observacion,equipos:(id,h)=>equipos(id,h).map(({q0,w0,...e})=>e),campus:()=>Ct.campus(m,new Date(ahora()).toISOString()),resultados,detalle,cuaderno,conclusiones,borrador:()=>copia(bor),exportar,exportarEnsayo,
       enviar,editar,observar,reproducir,suscribir(f){oyentes.add(f);return ()=>oyentes.delete(f)},oyentes:()=>oyentes.size,ocupado:()=>ocupado,
       ritmo(ms){ritmo_ms=limitar(+ms||0,0,5000);foto=null;return ritmo_ms},cerrar(){vivo=false;clearTimeout(timer);oyentes.clear();hilo.cerrar();almacen.cerrar()}}
   }
@@ -1250,6 +1255,13 @@ svg{display:block;width:100%;height:150px;touch-action:pan-y;cursor:crosshair}sv
 if(typeof module==='object')module.exports=PanelesCiencia
 // Si el navegador no permite un hilo aparte, calcula en el principal y lo dice en instantanea().ejecucion.hilo.
 function hilo(){try{return HiloCiencia.aparte(MOTORES)}catch{return HiloCiencia.directo()}}
-return Object.freeze({version:'1.0',contrato:ServicioCiencia.FORMATO+'/'+ServicioCiencia.CONTRATO,lugares:LugaresCiencia,almacenes:AlmacenCiencia,crear:(op={})=>ServicioCiencia.crear({hilo:hilo(),...op}),
+// Adaptador que pidió A en A-G08-01: montar(contenedor, sala, opciones) -> {desmontar, leer}.
+function montar(contenedor,sala,{servicio,alCambiar,alAbrir=()=>{}}){
+  const t=sala==='termica',leer=()=>t?servicio.cuaderno():servicio.campus();if(!t&&sala!=='investigacion')throw Error('Sala desconocida')
+  const p=t?PanelesCiencia.montarTermico(contenedor,{servicio,alAbrirInvestigacion:()=>alAbrir('investigacion')}):PanelesCiencia.montarInvestigacion(contenedor,{servicio,alAbrirEnsayo:()=>alAbrir('termica')})
+  p.elemento.shadowRoot?.querySelector('h2')?.remove() // La sala ya pone el título.
+  const fin=alCambiar?servicio.suscribir(a=>a.tipo==='memoria'&&alCambiar(leer())):()=>{};return {desmontar(){fin();p.desmontar()},leer}
+}
+return Object.freeze({version:'1.1',montar,contrato:ServicioCiencia.FORMATO+'/'+ServicioCiencia.CONTRATO,lugares:LugaresCiencia,almacenes:AlmacenCiencia,crear:(op={})=>ServicioCiencia.crear({hilo:hilo(),...op}),
   validarCampus:Contrato.validarCampus,validarTelemetria:Contrato.validarTelemetria,...PanelesCiencia})
 })()

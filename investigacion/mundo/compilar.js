@@ -13,7 +13,14 @@ const {${nombres}}=MOTORES()
 ${['lugares.js','almacen.js','servicio.js','paneles.js'].map(leer).join('\n')}
 // Si el navegador no permite un hilo aparte, calcula en el principal y lo dice en instantanea().ejecucion.hilo.
 function hilo(){try{return HiloCiencia.aparte(MOTORES)}catch{return HiloCiencia.directo()}}
-return Object.freeze({version:'1.0',contrato:ServicioCiencia.FORMATO+'/'+ServicioCiencia.CONTRATO,lugares:LugaresCiencia,almacenes:AlmacenCiencia,crear:(op={})=>ServicioCiencia.crear({hilo:hilo(),...op}),
+// Adaptador que pidió A en A-G08-01: montar(contenedor, sala, opciones) -> {desmontar, leer}.
+function montar(contenedor,sala,{servicio,alCambiar,alAbrir=()=>{}}){
+  const t=sala==='termica',leer=()=>t?servicio.cuaderno():servicio.campus();if(!t&&sala!=='investigacion')throw Error('Sala desconocida')
+  const p=t?PanelesCiencia.montarTermico(contenedor,{servicio,alAbrirInvestigacion:()=>alAbrir('investigacion')}):PanelesCiencia.montarInvestigacion(contenedor,{servicio,alAbrirEnsayo:()=>alAbrir('termica')})
+  p.elemento.shadowRoot?.querySelector('h2')?.remove() // La sala ya pone el título.
+  const fin=alCambiar?servicio.suscribir(a=>a.tipo==='memoria'&&alCambiar(leer())):()=>{};return {desmontar(){fin();p.desmontar()},leer}
+}
+return Object.freeze({version:'1.1',montar,contrato:ServicioCiencia.FORMATO+'/'+ServicioCiencia.CONTRATO,lugares:LugaresCiencia,almacenes:AlmacenCiencia,crear:(op={})=>ServicioCiencia.crear({hilo:hilo(),...op}),
   validarCampus:Contrato.validarCampus,validarTelemetria:Contrato.validarTelemetria,...PanelesCiencia})
 })()
 `

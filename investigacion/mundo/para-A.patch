@@ -1,0 +1,57 @@
+diff --git a/mundo/centro/laboratorio.js b/mundo/centro/laboratorio.js
+index 101f950..c3d620b 100644
+--- a/mundo/centro/laboratorio.js
++++ b/mundo/centro/laboratorio.js
+@@ -76,7 +76,7 @@ const Laboratorio=(()=>{
+     let crudo=null,quiere=null,dato=null,ultimo=-1,fase=0,visto='',revisado=-9
+     // Relee el cuaderno compartido. La reproducción solo vuelve a empezar si cambia la campaña o la hipótesis.
+     function leer(forzar){
+-      let t='';try{t=localStorage.getItem(CLAVE)||''}catch{}if(!forzar&&t===crudo&&!callada(dato,Date.now()))return dato;crudo=t
++      let t='';try{const c=Salas.cuaderno();t=c.length?JSON.stringify(c):localStorage.getItem(CLAVE)||''}catch{}if(!forzar&&t===crudo&&!callada(dato,Date.now()))return dato;crudo=t
+       let d=interpretar(t,Termica,CampanaTermica,quiere);if(!forzar&&dato&&d.id!==dato.id&&quiere!==null){quiere=null;d=interpretar(t,Termica,CampanaTermica,null)}dato=d
+       if(d.id+'|'+d.h!==visto){visto=d.id+'|'+d.h;fase=null}ultimo=-1
+       const f=d.corridas?JSON.stringify(d.corridas.map(r=>r.parametros)):'';if(f!==firma&&d.corridas){firma=f;construir(d.corridas)}return d
+diff --git a/mundo/centro/plantilla.html b/mundo/centro/plantilla.html
+index 18a1374..b01f0b8 100644
+--- a/mundo/centro/plantilla.html
++++ b/mundo/centro/plantilla.html
+@@ -145,6 +145,7 @@
+ <script src="paseo.js"></script>
+ <script src="vuelo.js"></script>
+ <script>const MEDICIONES=@@MEDICIONES@@,MODULOS=@@MODULOS@@</script>
++<script src="../../investigacion/mundo/ciencia.js"></script>
+ <script src="salas.js"></script>
+ <script src="centro.js"></script>
+ </body>
+diff --git a/mundo/centro/salas.js b/mundo/centro/salas.js
+index b239c00..a0945ee 100644
+--- a/mundo/centro/salas.js
++++ b/mundo/centro/salas.js
+@@ -1,20 +1,21 @@
+ 'use strict'
+ // Panel común de las salas. Muestra un módulo dentro del mundo y lo conserva vivo al cerrarlo.
+-// PUENTE PROVISIONAL: el módulo de B va en un marco del mismo origen, sin red ni dirección propia.
+-// Cuando B entregue su adaptador montable, basta con dar a la sala una función «montar(contenedor)».
++// Los paneles de B comparten un único servicio, que sigue trabajando con el panel cerrado.
++// Si el servicio no arranca, la sala usa el módulo suelto en un marco del mismo origen.
+ const Salas=(()=>{
+   const $=id=>document.getElementById(id),hechas={},salas={
+     termica:{titulo:'Laboratorio térmico',lugar:'Cuaderno de ensayos. La campaña sigue al volver al mundo y mueve los depósitos de la sala. Si cierras la página, queda en pausa.'},
+     investigacion:{titulo:'Centro de investigación',lugar:'Centro de control. Memoria, agenda y revisión por reglas, sin IA conectada.'}}
++  let ciencia=null;const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>console.warn('Ciencia no disponible: '+e.message))
+   let abierta=null,foco=null,alCerrar=()=>{}
+   function montar(k){
+     if(hechas[k])return hechas[k];const caja=document.createElement('div');caja.style.height='100%';$('marcoPanel').append(caja)
+-    if(salas[k].montar)salas[k].montar(caja)
+-    else{const f=document.createElement('iframe');f.title=salas[k].titulo;f.srcdoc=MODULOS[k];f.onload=()=>f.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});caja.append(f)}
++    const marco=()=>{const f=document.createElement('iframe');f.title=salas[k].titulo;f.srcdoc=MODULOS[k];f.onload=()=>f.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});caja.append(f)}
++    caja.style.cssText='height:100%;overflow:auto;box-sizing:border-box;padding:0 16px 24px';listo.then(()=>{if(hechas[k]!==caja)return;if(!ciencia){caja.style.cssText='height:100%';return marco()}caja.panel=CienciaGenesis.montar(caja,k,{servicio:ciencia,alAbrir:abrir})})
+     return hechas[k]=caja
+   }
+   function abrir(k){if(!salas[k])throw Error('Sala desconocida');foco=document.activeElement;abierta=k;montar(k);for(const q in hechas)hechas[q].hidden=q!==k;$('tituloPanel').textContent=salas[k].titulo;$('lugarPanel').textContent=salas[k].lugar;$('panel').hidden=false;$('cerrarPanel').focus()}
+-  function cerrar(){if(!abierta)return;abierta=null;$('panel').hidden=true;foco?.focus?.();alCerrar()}
++  function cerrar(){if(!abierta)return;for(const q in hechas)if(!hechas[q].querySelector('iframe')){hechas[q].panel?.desmontar();hechas[q].remove();delete hechas[q]}abierta=null;$('panel').hidden=true;foco?.focus?.();alCerrar()}
+   $('cerrarPanel').onclick=cerrar;addEventListener('keydown',e=>{if(e.key==='Escape'&&abierta)cerrar()})
+-  return {abrir,cerrar,salas,get abierta(){return abierta},set alCerrar(f){alCerrar=f}}
++  return {abrir,cerrar,salas,cuaderno:()=>ciencia?.cuaderno()||[],campus:()=>ciencia?.campus()||null,get ciencia(){return ciencia},get abierta(){return abierta},set alCerrar(f){alCerrar=f}}
+ })()
