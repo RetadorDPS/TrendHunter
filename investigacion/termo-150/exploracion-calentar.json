@@ -1,0 +1,205 @@
+{
+ "aviso": "Exploración hecha después de ver los datos. No es una prueba.",
+ "fuga_W_K": 2.009,
+ "ensayos": [
+  {
+   "nombre": "Exp2_1-HeatingReg_Amb20_Init20_Set40.csv",
+   "ambiente_C": 20,
+   "consigna_C": 40,
+   "mantener": {
+    "horas": 51.67,
+    "electricidad_Wh": 2817,
+    "seQuedaEnElAgua_Wh": 591.6,
+    "parteQueSeQueda": 0.21,
+    "fondoAlEmpezar_C": 20.5,
+    "fondoAlAcabar_C": 37.88
+   },
+   "calentarDesdeElPrimerTramo": {
+    "medida_Wh": 2988,
+    "prevista_Wh": 2880,
+    "error": -0.03614
+   },
+   "estable": {
+    "horas": 33.33,
+    "encendidos": 3,
+    "medida_Wh": 1431,
+    "fuga_W_K": 2.221,
+    "kWh_dia": 1.03,
+    "mediaAgua_C": 39.9,
+    "soloConsigna_kWh_dia": 0.9645
+   },
+   "caidas": [
+    {
+     "desde_h": 15.25,
+     "horas": 3.833,
+     "baja_K": 0.872,
+     "fuga_W_K": 2.083
+    },
+    {
+     "desde_h": 19.58,
+     "horas": 10.33,
+     "baja_K": 2.406,
+     "fuga_W_K": 2.056
+    },
+    {
+     "desde_h": 30.42,
+     "horas": 10.83,
+     "baja_K": 2.439,
+     "fuga_W_K": 2.064
+    },
+    {
+     "desde_h": 41.75,
+     "horas": 10.67,
+     "baja_K": 2.471,
+     "fuga_W_K": 2.081
+    }
+   ],
+   "fugaEntreEncendidos_W_K": 2.069
+  },
+  {
+   "nombre": "Exp2_2-HeatingRegulating_Amb20_Init15_Set50.csv",
+   "ambiente_C": 20,
+   "consigna_C": 50,
+   "mantener": {
+    "horas": 55.67,
+    "electricidad_Wh": 4472,
+    "seQuedaEnElAgua_Wh": 825,
+    "parteQueSeQueda": 0.1845,
+    "fondoAlEmpezar_C": 19.5,
+    "fondoAlAcabar_C": 46.25
+   },
+   "calentarDesdeElPrimerTramo": {
+    "medida_Wh": 5190,
+    "prevista_Wh": 5098,
+    "error": -0.01775
+   },
+   "estable": {
+    "horas": 41.83,
+    "encendidos": 6,
+    "medida_Wh": 2778,
+    "fuga_W_K": 2.27,
+    "kWh_dia": 1.594,
+    "mediaAgua_C": 49.15,
+    "soloConsigna_kWh_dia": 1.447
+   },
+   "caidas": [
+    {
+     "desde_h": 16.08,
+     "horas": 5.833,
+     "baja_K": 2.122,
+     "fuga_W_K": 2.179
+    },
+    {
+     "desde_h": 22.42,
+     "horas": 6.5,
+     "baja_K": 2.456,
+     "fuga_W_K": 2.245
+    },
+    {
+     "desde_h": 29.42,
+     "horas": 6.667,
+     "baja_K": 2.454,
+     "fuga_W_K": 2.176
+    },
+    {
+     "desde_h": 36.58,
+     "horas": 6.333,
+     "baja_K": 2.369,
+     "fuga_W_K": 2.222
+    },
+    {
+     "desde_h": 43.42,
+     "horas": 6.833,
+     "baja_K": 2.511,
+     "fuga_W_K": 2.199
+    },
+    {
+     "desde_h": 50.75,
+     "horas": 6.667,
+     "baja_K": 2.471,
+     "fuga_W_K": 2.198
+    }
+   ],
+   "fugaEntreEncendidos_W_K": 2.203
+  },
+  {
+   "nombre": "Exp2_3-HeatingRegulating_Amb20_Init15_Set60.csv",
+   "ambiente_C": 20,
+   "consigna_C": 60,
+   "mantener": {
+    "horas": 13.33,
+    "electricidad_Wh": 2119,
+    "seQuedaEnElAgua_Wh": 906.2,
+    "parteQueSeQueda": 0.4276,
+    "fondoAlEmpezar_C": 24.25,
+    "fondoAlAcabar_C": 54.25
+   },
+   "calentarDesdeElPrimerTramo": {
+    "medida_Wh": 6634,
+    "prevista_Wh": 6487,
+    "error": -0.02216
+   },
+   "caidas": [
+    {
+     "desde_h": 16.08,
+     "horas": 8,
+     "baja_K": 4.015,
+     "fuga_W_K": 2.291
+    }
+   ],
+   "fugaEntreEncendidos_W_K": 2.291
+  },
+  {
+   "nombre": "Exp2_6-HeatingReg_Amb30_Init15_Set60.csv",
+   "ambiente_C": 30,
+   "consigna_C": 60,
+   "caidas": [
+    {
+     "desde_h": 16.08,
+     "horas": 5,
+     "baja_K": 1.891,
+     "fuga_W_K": 2.262
+    }
+   ],
+   "fugaEntreEncendidos_W_K": 2.262
+  },
+  {
+   "nombre": "Exp2_9-HeatingRegulating_Amb40_Init10_Set60.csv",
+   "ambiente_C": 40,
+   "consigna_C": 60,
+   "caidas": [
+    {
+     "desde_h": 15.25,
+     "horas": 6,
+     "baja_K": 1.489,
+     "fuga_W_K": 2.229
+    },
+    {
+     "desde_h": 21.75,
+     "horas": 9.5,
+     "baja_K": 2.426,
+     "fuga_W_K": 2.258
+    },
+    {
+     "desde_h": 31.75,
+     "horas": 9.333,
+     "baja_K": 2.387,
+     "fuga_W_K": 2.254
+    },
+    {
+     "desde_h": 41.58,
+     "horas": 10.17,
+     "baja_K": 2.575,
+     "fuga_W_K": 2.243
+    },
+    {
+     "desde_h": 52.25,
+     "horas": 4,
+     "baja_K": 1.062,
+     "fuga_W_K": 2.274
+    }
+   ],
+   "fugaEntreEncendidos_W_K": 2.25
+  }
+ ]
+}

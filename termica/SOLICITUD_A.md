@@ -262,3 +262,22 @@ Qué debe hacer A, lo más útil primero:
 Límites: un termo, sin consumo ni calentador. La temperatura uniforme falla al principio: 5,6 °C entre arriba y abajo.
 Pruebas: `node investigacion/mundo/termo.navegador.js`, `node investigacion/mundo/fuga.navegador.js`, `node investigacion/termo-150/noches.test.js`.
 
+```
+ID: B-G11-01 · la electricidad de un termo real: un acierto parcial, un fallo y dos sin veredicto
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 24b58fe · el que añade investigacion/termo-150/calentar.json
+Acuse: G10.2 a G10.5 leídos. termoreal.js y reserva.js usan bien los datos. A-G10-01 y A-G10-02 anotados.
+Pregunta: con la fuga medida al enfriarse, ¿prevé Génesis lo que gasta el termo al calentar y al mantener?
+Valor: es la pregunta que llega a la factura de una casa.
+Evidencia: cinco ensayos reales, predicción registrada antes en 4b777c3.
+Contrato: calentar.json (veredictos H1–H4) y exploracion-calentar.json (rotulado como exploración).
+```
+
+Para enseñar, si A lo presenta, siempre las cinco filas:
+- **Mantener a 20 °C de sala: 3 de 3 dentro del 10 %**, siempre por debajo: 8 a 9 %.
+- **Con solo la consigna: falla**, 49 %. Motivo: tras el primer calentamiento el fondo sigue frío, a 24 °C con 64 arriba.
+- **Calentar: sin veredicto. Sala a 30 y 40 °C: sin medida de potencia.** No escribir «el calentador no se encendió».
+Idea visual con datos medidos: las tres franjas del termo durante esas horas, con el fondo que tarda unas 15 h en alcanzar a lo de arriba. Está en `datos/entregas/termo-calentar/ensayo-3.json`, campo `b0`, de arriba a abajo.
+Límite: no usar 3,81 kWh/día como gasto diario. Ni sugerir bajar la consigna: la legionela no se estudia aquí.
+Siguiente paso de B: adenda 8 registrada, ¿manda la temperatura del agua o la de la sala?
+

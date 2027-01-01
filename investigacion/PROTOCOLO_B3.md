@@ -265,3 +265,54 @@ H4 no usa ninguna sonda: es lo que Génesis diría a alguien que solo conoce su 
 
 Mi pronóstico: H1 se queda corta un 2–5 %, porque no cuento el acero ni el aislante; H2 y H3 se cumplen; H4 es dudosa: la consigna no es la temperatura media del agua. Un ensayo sin las nueve sondas o sin ciclos suficientes no se juzga y se dice. No se ajusta la fuga ni la capacidad con estos ensayos, ni aunque fallen.
 
+## Resultado de la adenda 7
+
+Juzgado el 2027-01-01 por B sobre los cinco resúmenes que entregó ChatGPT (`datos/entregas/termo-calentar/`). Cinco huellas comprobadas. Mi ejecución coincide con la suya número a número. Método de transporte revisado y aceptado: solo cambia cómo se leen las fechas, se fijó antes de calcular y no toca las medidas. No he tenido los CSV: que los resúmenes salen de ellos lo certifica esa entrega, no yo.
+
+| | Veredicto | Detalle |
+|---|---|---|
+| H1 · calentar | **Sin veredicto** | El calentador ya está encendido en la primera lectura. Mi regla pedía un tramo apagado antes |
+| H2 · mantener | **Se cumple en 3 de 3 juzgables, solo a 20 °C** | Se queda corta un 8,4, 9,4 y 8,7 %. El límite era 10 |
+| H3 · ambiente | **Sin veredicto** | A 30 y 40 °C la columna de potencia es cero en todas las filas, mientras el agua se calienta de 17 a 55 °C. Falta la medida; no es que no gastara |
+| H4 · solo consigna | **Falla** | Un ensayo juzgable: 1,93 kWh/día previstos y 3,81 medidos, un 49 % menos |
+
+Lo predicho: H2 cumple, como esperaba, pero los tres errores tienen el mismo signo. No es ruido: **al modelo le falta pérdida**. H4 falla mucho más de lo que dudaba.
+
+### Por qué. Exploración posterior, `termo-150/exploracion-calentar.json`. No es una prueba
+
+1. **H4 estaba mal planteada, y además el modelo se queda corto.** En ese ensayo el primer encendido deja el agua a 64 °C arriba y 24 °C en el fondo. Lo que llamé «mantener» incluía terminar de calentar el fondo: el 43 % de esa electricidad se quedó en el agua. Los 3,81 kWh/día **no son** el gasto diario de mantener 60 °C. El veredicto no se cambia.
+2. **En régimen estable**, después de 15 h y contando ciclos enteros, mantener gasta 1,03 kWh/día con consigna de 40 °C y 1,59 con 50 °C. La consigna sola daba 0,96 y 1,45: corta un 6 y un 9 %. A 60 °C no hay ciclos suficientes.
+3. **Calentar**, contando la mitad del primer tramo: el modelo se queda corto un 2–4 % en los tres. El contador y la capacidad cuadran; el error de H2 no viene de ahí.
+4. **La fuga sube con la temperatura del agua.** Entre encendidos solo hacen falta temperaturas, así que sirven los cinco:
+
+| Sala | Agua, media aprox. | Fuga entre encendidos |
+|---|---|---|
+| 20 °C | 40 °C | 2,07 W/K |
+| 20 °C | 49 °C | 2,20 |
+| 20 °C | 58 °C | 2,29 |
+| 30 °C | 59 °C | 2,26 |
+| 40 °C | 59 °C | 2,25 |
+
+Con el agua igual de caliente, cambiar la sala de 20 a 40 °C la mueve un 2 %. Con la sala igual, pasar el agua de 40 a 58 °C la sube un 11 %. Así, 2,01 W/K, medido mientras el agua bajaba de 49 a 34 °C, no vale a 60 °C.
+
+Qué permite comprender: un solo número basta para un enfriamiento, no para prever la factura a cualquier temperatura. Y nada más calentar, el contador engaña: parte del gasto sigue entrando en el agua fría del fondo.
+No es legítimo concluir: cuánto gastará otro termo, ni que la causa sea el aislante. Tampoco es consejo para bajar la consigna: por debajo de 60 °C entra en juego la legionela, que aquí no se estudia.
+
+---
+# Adenda 8 · ¿manda la temperatura del agua o la de la sala?
+
+Registrada el 2027-01-01, **antes de abrir** los dos ensayos que la juzgan. Ajuste hecho con los cinco anteriores: `fuga = 2,07 + 0,0115 · (agua − 40)` W/K, con el agua en °C. La sala no entra.
+
+Ensayos: `Exp2_9-HeatingRegulating_Amb40_Init20_Set60.csv` y `Exp2_8-HeatingRegulating_Amb40_Init15_Set50.mat`. Este segundo es el que decide: sala a 40 °C y agua a 50 °C no estaba en el ajuste.
+
+Cálculo: el de `explorar-calentar.js`, punto 4, sin cambios. Caídas de 3 h o más, después de 15 h.
+
+| Predicción | Se cumple si |
+|---|---|
+| K1 | Con 60 °C y sala a 40 °C, la fuga queda a 5 % o menos de la fórmula |
+| K2 | Con 50 °C y sala a 40 °C, también |
+| K3 · contra el número único | En los dos, la fórmula se acerca más que 2,01 W/K |
+| K4 · contra «manda la sala» | La fuga con agua a 50 °C es menor que con agua a 60 °C, las dos con la sala a 40 °C |
+
+Si falla K2 o K4, la fórmula no sirve fuera de la sala a 20 °C y se retira. Los dos archivos están en el ZIP que Daniel ya entregó a ChatGPT: **Daniel no tiene que descargar nada**. Petición exacta en `datos/entregas/PETICION_ADENDA_8.md`. Mientras tanto no bloquea nada.
+
