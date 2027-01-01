@@ -1,3 +1,20 @@
+# GÉNESIS 06 · Energía durante un apagón
+
+**[Entrar en GÉNESIS](https://genesis-laboratorio.vercel.app/)** · [Genesis-06.html para usar sin conexión](https://github.com/RetadorDPS/TrendHunter/raw/refs/heads/main/Genesis-06.html) · [Experimento y límites](mundo/README.md) · [Continuidad](CONTINUIDAD.md) · [Trabajo de Claude](CLAUDE.md)
+
+¿Cómo mantener encendidos la luz y el router cuando se va la electricidad? El modelo prueba cuánto tiempo se puede usar también el ventilador. Los datos iniciales son ilustrativos. Es posible compararlos con una duración observada.
+
+1. En la plaza, toca una puerta o un letrero para ir caminando. Toca otra vez para parar. También puedes usar el mando o el acceso rápido **Ir a…**. La cámara sigue el movimiento. Para mirar a otro lado sin cambiar de rumbo, arrastra la vista con el otro dedo. Suelta el mando para fijar la nueva orientación de referencia. Con teclado usa WASD y flechas.
+2. Pulsa **Simular apagón → Ir al corte**. Mira qué ocurre a las 7 h 30 min. Pulsa **Probar el plan de reserva**. En el mismo instante, el ventilador está apagado y la luz y el router siguen funcionando. **Consumo +10 %** pone a prueba la propuesta. **Ver la mesa en el campus** lleva al mismo banco de pruebas.
+3. En **Cambiar datos** ajusta batería, potencia de los aparatos y duración del corte. Pulsa **Probar estos datos**. Si ya tienes una medición comparable, usa **Comparar con una duración real**. Guarda el ensayo. En **Cuaderno** puedes repetirlo o exportar el informe.
+4. En **Órbitas** los laboratorios solares dependen de la batería durante un eclipse. Además de aguantar la sombra, tienen que recuperar la carga entre eclipses. Los dos problemas comparten el balance de energía.
+
+Todo se calcula localmente con reglas. La web estática se detiene al cerrar la pestaña. El cuaderno guarda hasta 24 ensayos por tema en el navegador cuando está disponible. Conserva una copia de los informes importantes. La aplicación no conecta instrumentos ni servicios de IA.
+
+Con Node 24, ejecuta `node mundo/compilar.js`, `node resiliencia/probar.js` y `sha256sum -c SHA256SUMS`. El servidor local opcional `node estacion/servidor.js` ofrece la 06 en [/mundo](http://127.0.0.1:8787/mundo) y conserva las rutas de los estudios anteriores.
+
+---
+
 # GÉNESIS · Campus y órbitas 05
 
 **[Descargar Genesis-05.html](https://github.com/RetadorDPS/TrendHunter/raw/refs/heads/main/Genesis-05.html)** · [Modelo, pruebas y límites](mundo/README.md) · [Continuidad](CONTINUIDAD.md) · [Tarea de Claude](CLAUDE.md)
@@ -15,7 +32,7 @@ El mundo es un campus local recorrible y dos órbitas de referencia. Los persona
 
 Con Node 24, ejecuta `node estacion/servidor.js` y abre [el campus local](http://127.0.0.1:8787/mundo). El servidor conserva las rutas y campañas SQLite anteriores. Los informes orbitales se guardan en el navegador cuando está disponible. Exporta antes de cambiar de equipo o archivo.
 
-Para repetir todas las pruebas ejecuta `node resiliencia/probar.js`. Para reconstruir la versión 05 desde sus fuentes usa `node mundo/compilar.js`.
+Para repetir todas las pruebas ejecuta `node resiliencia/probar.js`. La fuente histórica de la 05 se conserva en el commit b02609c.
 
 ---
 

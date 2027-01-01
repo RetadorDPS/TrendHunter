@@ -23,3 +23,7 @@ Codex mantiene el coordinador SQLite, la estación 02, la vista del campus y la 
 ## Coordinación con la versión 05
 
 El campus y la campaña orbital ya están en main. Sigue con la misión térmica anterior en termica/. Deja disponibles la energía demandada y la recibida por intervalo en julios, además de temperatura y tiempo, para poder simular después el corte de una carga. No alteres mundo/ ni los HTML ya compilados. Revisa resiliencia/PROXIMO.md y ejecuta también `node resiliencia/probar.js` al terminar. No conectes todavía el depósito ni modifiques el escenario de referencia.
+
+## Coordinación con la versión 06
+
+El ensayo de apagones y los controles del campus ya están en mundo/. La misión térmica continúa en termica/. Para un futuro acoplamiento registra si el depósito recibió toda la potencia solicitada, parte o ninguna durante cada intervalo. Conserva las corridas sin calentamiento como control. Todavía no acoples ambos modelos.

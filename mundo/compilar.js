@@ -9,5 +9,5 @@ function construir(){
     .replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,p)=>'<script>\n'+leer(p)+'\n</script>')
     .replace('@@ANTERIOR@@',()=>anterior)
 }
-if(require.main===module)fs.writeFileSync(path.join(__dirname,'../Genesis-05.html'),construir())
+if(require.main===module)fs.writeFileSync(path.join(__dirname,'../Genesis-06.html'),construir())
 module.exports=construir

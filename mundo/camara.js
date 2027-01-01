@@ -12,6 +12,22 @@ const Camara = (() => {
     return (255<<24)|(((c>>>16&255)*g+(d>>>16&255)*f)<<16)|
       (((c>>>8&255)*g+(d>>>8&255)*f)<<8)|((c&255)*g+(d&255)*f)
   }
+  // Agrupa la geometría fija en celdas. La esfera que encierra cada grupo
+  // permite omitir objetos que quedan completamente fuera del campo visual.
+  function agrupar(caras){
+    const celdas=new Map()
+    for(const cara of caras){
+      const v=cara.v
+      if(cara.movil)continue
+      const x=Math.floor(v[0]/4)*4+2,z=Math.floor(v[2]/4)*4+2
+      const id=x+','+z
+      if(!celdas.has(id))celdas.set(id,{x,z,r:0})
+      const grupo=celdas.get(id)
+      for(let i=0;i<v.length;i+=3)grupo.r=Math.max(grupo.r,Math.hypot(v[i]-x,v[i+1]-2,v[i+2]-z))
+      cara.grupo=grupo
+    }
+    return [...celdas.values()]
+  }
   function crear(canvas) {
     const ctx=canvas.getContext('2d',{alpha:false})
     let W,H,imagen,pix,zbuf,F,C,S,A,B,x0,y0,z0
@@ -72,7 +88,7 @@ const Camara = (() => {
       }
       for(let i=2;i<pol.length;i++)triangulo(pol[0],pol[i-1],pol[i],malla.c)
     }
-    function dibujar(mundo,persona,datos) {
+    function dibujar(mundo,persona,datos,estadoBanco) {
       if(W!==canvas.width || H!==canvas.height){
         W=canvas.width;H=canvas.height
         imagen=ctx.createImageData(W,H)
@@ -88,16 +104,24 @@ const Camara = (() => {
         const alt=(H/2-y)*A/F+B
         pix.fill(alt>.1?mezclar(claro,cielo,limitar((alt-.1)*1.95,0,1)):mezclar(horizonte,claro,limitar(alt*10,0,1)),y*W,(y+1)*W)
       }
-      mundo.actualizar(datos)
-      for (const m of mundo.caras) cara(m)
+      mundo.actualizar(datos,estadoBanco)
+      const lado=Math.hypot(F,W/2),alto=Math.hypot(F,H/2)
+      mundo.celdas??=agrupar(mundo.caras)
+      for(const grupo of mundo.celdas){
+        const [x,y,z]=cam(grupo.x,2,grupo.z)
+        grupo.oculto=z+grupo.r<plano||Math.abs(x)*F>z*W/2+grupo.r*lado||
+          Math.abs(y)*F>z*H/2+grupo.r*alto
+      }
+      for(const m of mundo.caras)if(!m.grupo?.oculto)cara(m)
       ctx.putImageData(imagen,0,0)
-      const etiquetas=[]
+      const etiquetas=[],entradas=[]
       for(const punto of mundo.letreros) {
         const v=cam(...punto.pos)
         if(v[2]<.5 || v[2]>punto.max)continue
         const [x,y,q]=proyectar(v)
         if(x<0||x>=W||y<0||y>=H||zbuf[(y|0)*W+(x|0)]>q*1.03)continue
-        const tam=limitar(F*punto.tam*q,12,Math.min(W*.040,28))
+        const piso=Math.min(W*.035,12*W/(canvas.clientWidth||W))
+        const tam=limitar(F*punto.tam*q,Math.max(12,piso),Math.min(W*.040,28))
         const cadena=punto.texto(datos)
         ctx.font='bold '+tam+'px DejaVu Sans, sans-serif'
         const w=ctx.measureText(cadena).width+tam*1.5,h=tam*1.95
@@ -112,7 +136,13 @@ const Camara = (() => {
         ctx.fillStyle=punto.tono(datos)
         ctx.textAlign='center';ctx.textBaseline='middle'
         ctx.fillText(cadena,xx,y)
+        if(punto.destino&&persona.z<-.65){
+          const pie=cam(punto.pos[0],0,punto.pos[2])
+          const [px,py]=pie[2]>plano?proyectar(pie):[x,y+h]
+          entradas.push({nombre:punto.destino,x:xx,y,w,h,px,py,ancho:1.55*F*q})
+        }
       }
+      return entradas
     }
     return dibujar
   }

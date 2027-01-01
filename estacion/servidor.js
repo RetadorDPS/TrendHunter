@@ -31,7 +31,7 @@ createServer((req,res)=>{
   const u=req.url
   if(req.method==='GET' && u==='/mundo'){
     res.setHeader('Content-Type','text/html; charset=utf-8')
-    return res.end(readFileSync(join(__dirname,'../Genesis-05.html'),'utf8')
+    return res.end(readFileSync(join(__dirname,'../Genesis-06.html'),'utf8')
       .replace('<html lang="es">','<html lang="es" data-servidor="1">'))
   }
   if(u==='/centro'||u.startsWith('/resiliencia'))return centro.atender(req,res)

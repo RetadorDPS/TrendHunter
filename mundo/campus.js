@@ -1,7 +1,9 @@
 'use strict'
 const Campus=(()=>{
   const {color,limitar}=typeof module!=='undefined'?require('./camara'):Camara
+  const mesa=typeof module!=='undefined'?require('./banco'):Banco
   const destinos={
+    banco:mesa.vista,
     plaza:{x:0,z:-17,giro:0,inclina:.085,nombre:'Plaza central'},
     energia:{x:-7,z:3,giro:0,inclina:0,nombre:'Laboratorio de energía'},
     observatorio:{x:7,z:3,giro:0,inclina:0,nombre:'Observatorio'},
@@ -11,7 +13,7 @@ const Campus=(()=>{
     const caras=[],obstaculos=[],letreros=[],indicadores=[]
     const pol=(v,c,k)=>caras.push({v,c:color(c,k)})
     const tope=(x,z,w,d)=>obstaculos.push([x-w/2,z-d/2,x+w/2,z+d/2])
-    const cartel=(x,y,z,t,tam=.43,max=38,col='#e9ffff')=>letreros.push({pos:[x,y,z],tam,max,
+    const cartel=(x,y,z,t,tam=.43,max=38,col='#e9ffff',destino)=>letreros.push({pos:[x,y,z],tam,max,destino,
       texto:typeof t==='string'?()=>t:t,tono:typeof col==='string'?()=>col:col})
     function suelo(x,y,z,w,d,c) {
       const l=x-w/2,r=x+w/2,a=z-d/2,b=z+d/2
@@ -74,7 +76,9 @@ const Campus=(()=>{
       const a=i/106*tau,r=30+azar()*25
       pino(r*Math.sin(a),r*Math.cos(a),3+azar()*9)
     }
-    for(const x of [-11,-4,4,11])for(const z of [-17,-7]){
+    // Mantener libres las dos diagonales que unen la plaza con las puertas.
+    for(const lado of [-1,1])for(const [distancia,z] of [[11,-17],[11,-7],[4,-17],[2.65,-4.8]]){
+      const x=lado*distancia
       suelo(x+.24,.013,z+.3,2.7,3.6,'829b96')
       caja(x,0,z,2.25,.36,2.9,'e4e6d9',true)
       caja(x,.36,z,2.03,.12,2.68,'44846a')
@@ -127,7 +131,7 @@ const Campus=(()=>{
       caja(x,4.87,4.89,12,.25,11.99,cal)
       caja(x,3.1,-.36,8.8,.89,.54,mar)
       for(const i of [-1,1])caja(x+i*4.12,3.25,-.65,.18,.55,.09,acento)
-      cartel(x,3.55,-.68,iz?'01   ENERGÍA':'02   OBSERVATORIO',.55,32,iz?'#ffcd79':'#81ffe3')
+      cartel(x,3.55,-.68,iz?'01   ENERGÍA':'02   OBSERVATORIO',.55,32,iz?'#ffcd79':'#81ffe3',iz?'energia':'observatorio')
       caja(x,.025,7.8,4,.93,1.25,'304c5d',true)
       caja(x,.96,7.8,4.22,.13,1.52,cal)
       for(const i of [-1,1]){
@@ -143,10 +147,9 @@ const Campus=(()=>{
       caja(x,1.34,10.38,7,2.58,.1,'0e2638')
       caja(x,3.92,10.28,7,.05,.13,acento)
       cartel(x,3.22,10.27,iz?'FARADAY  /  RESERVA':'KEPLER  /  TELEMETRÍA',.245,10)
-      for(const [i,n] of ['Tierra','Luna'].entries()){
-        cartel(x,2.69-i*.48,10.22,d=>n+'  ·  '+(iz?Math.round(d[i].carga)+' Wh':d[i].luz?'Sol':'Sombra'),.195,9,
-          d=>d[i].corte?'#ffa28f':'#91f7dd')
-      }
+      cartel(x,2.50,10.22,d=>d.map((s,i)=>(i?'Luna':'Tierra')+' '+(iz?
+        Math.round(s.carga)+' Wh':s.luz?'Sol':'Sombra')).join('  ·  '),.195,9,
+        d=>d.some(s=>s.corte)?'#ffa28f':'#91f7dd')
       tecnico(x-2.65,6,cal,iz?'bc7956':'e4a77a',iz?'342733':'593433')
       cartel(x-2.65,2.2,6,iz?'Faraday':'Kepler',.19,7)
       if(iz){
@@ -214,9 +217,11 @@ const Campus=(()=>{
       }
       for(const z of [-21,18])for(const x of [3,8,14,20])pino(x*s,z,3+azar()*3)
     }
-    tecnico(2.6,-4,'f99d37','bb734e','252d35')
-    cartel(2.6,2.25,-4,'Minerva',.2,7)
-    function actualizar(datos){
+    tecnico(1.95,-1.7,'f99d37','bb734e','252d35')
+    cartel(1.95,2.25,-1.7,'Minerva',.2,7)
+    const refrescar=mesa.construir({caras,caja,cartel})
+    function actualizar(datos,estadoBanco){
+      refrescar(estadoBanco)
       for(const {cara,indice,umbral} of indicadores){
         const d=datos[indice]
         const rgb=color(d.corte?'fb755f':d.fraccion>umbral?'5ce3bf':'28526b')
@@ -226,6 +231,7 @@ const Campus=(()=>{
     return {caras,obstaculos,letreros,actualizar}
   }
   function zona(p) {
+    if(p.x>-10.68&&p.x<-7.3&&Math.abs(p.z-mesa.vista.z)<1.76&&Math.sin(p.giro)<-.48)return 'banco'
     if(p.z>.34&&p.z<10.5 && Math.abs(Math.abs(p.x)-7)<5.4)return p.x<0?'energia':'observatorio'
     if(Math.abs(p.x)>12 && p.z<12 && p.z>-12)return 'campo'
     return 'plaza'
@@ -234,13 +240,35 @@ const Campus=(()=>{
     const pasos=Math.max(1,Math.ceil(Math.hypot(lateral,frente)/.12))
     const dx=(Math.cos(p.giro)*lateral+Math.sin(p.giro)*frente)/pasos
     const dz=(Math.cos(p.giro)*frente-Math.sin(p.giro)*lateral)/pasos
-    const libre=(x,z)=>Math.abs(x)<24 && Math.abs(z)<24 && !mundo.obstaculos.some(([l,a,r,b])=>
-      x>l-.28&&x<r+.28&&z>a-.28&&z<b+.28)
+    const libre=(x,z)=>transitable(mundo,x,z)
     for(let j=0;j<pasos;j++) {
       if(libre(p.x+dx,p.z))p.x+=dx
       if(libre(p.x,p.z+dz))p.z+=dz
     }
   }
-  return {destinos,construir,zona,mover}
+  function transitable(mundo,x,z){
+    return Math.abs(x)<24&&Math.abs(z)<24&&!mundo.obstaculos.some(([l,a,r,b])=>
+      x>l-.28&&x<r+.28&&z>a-.28&&z<b+.28)
+  }
+  // Tramos rectos por los pasillos. Se comprueba cada tramo antes de salir.
+  function ruta(p,mundo,nombre){
+    if(!['energia','observatorio'].includes(nombre)||p.z>=0)return []
+    const {x,z}=destinos[nombre],puerta={x,z:-1.55},fin={x,z}
+    function libre(a,b){
+      const pasos=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.06)
+      for(let j=1;j<=pasos;j++){
+        if(!transitable(mundo,a.x+(b.x-a.x)*j/pasos,a.z+(b.z-a.z)*j/pasos))return false
+      }
+      return true
+    }
+    const caminos=[[],[{x,z:-11}],[{x:0,z:-11}],[{x:p.x,z:-11},{x,z:-11}],
+      [{x:0,z:-11},{x,z:-11}],[{x:0,z:-17}]]
+    for(const vertices of caminos){
+      const puntos=[...vertices,puerta,fin]
+      if(puntos.every((v,i)=>libre(i?puntos[i-1]:p,v)))return puntos
+    }
+    return []
+  }
+  return {destinos,construir,zona,mover,ruta}
 })()
 if(typeof module!=='undefined')module.exports=Campus

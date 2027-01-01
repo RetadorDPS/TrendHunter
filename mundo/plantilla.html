@@ -4,45 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#091621">
-<title>GÉNESIS · Campus y órbitas</title>
+<title>GÉNESIS 06 · Laboratorio de energía</title>
 <style>@@CSS@@</style>
 </head>
 <body>
 <header>
-  <div class="marca"><svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="21" cy="21" r="13"/><ellipse cx="21" cy="21" rx="21" ry="7" transform="rotate(-35 21 21)"/><circle cx="34" cy="8" r="2.7" fill="currentColor"/></svg><b>GÉNESIS</b><span>05</span></div>
+  <div class="marca"><svg viewBox="0 0 42 42" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="21" cy="21" r="13"/><ellipse cx="21" cy="21" rx="21" ry="7" transform="rotate(-35 21 21)"/><circle cx="34" cy="8" r="2.7" fill="currentColor"/></svg><b>GÉNESIS</b><span>06</span></div>
   <nav aria-label="Áreas">
-    <button id="irCampus" aria-pressed="true">Campus</button><button id="irOrbita" aria-pressed="false">Órbitas</button><button id="irRegistro" aria-pressed="false">Cuaderno</button><button id="irCentro" aria-pressed="false">Centro 04</button>
+    <button id="irCampus" aria-pressed="true">Campus</button><button id="irCasa" aria-pressed="false">Apagón</button><button id="irOrbita" aria-pressed="false">Órbitas</button><button id="irRegistro" aria-pressed="false">Cuaderno</button><button id="irCentro" aria-pressed="false">Centro<span> 04</span></button>
   </nav>
 </header>
 <main id="campus">
   <canvas id="vista" tabindex="0" aria-label="Campus en primera persona. Avanza con W, A, S, D o el mando de la izquierda. Arrastra para girar o usa las flechas. También puedes ir directamente a cada sala."></canvas>
   <div class="arriba">
-    <div class="sitio"><small>GÉNESIS · CAMPUS 05</small><strong id="lugar">Plaza central</strong></div>
+    <div class="sitio"><small>GÉNESIS · CAMPUS 06</small><strong id="lugar">Plaza central</strong></div>
     <div class="accesos">
-      <select id="destino" aria-label="Ir a otra zona"><option value="">Ir a…</option><option value="plaza">Plaza central</option><option value="energia">Laboratorio</option><option value="observatorio">Observatorio</option><option value="campo">Campo solar</option></select>
+      <select id="destino" aria-label="Ir a otra zona"><option value="">Ir a…</option><option value="plaza">Plaza central</option><option value="energia">Laboratorio</option><option value="banco">Banco de apagones</option><option value="observatorio">Observatorio</option><option value="campo">Campo solar</option></select>
       <button id="ayuda" aria-label="Controles del campus" aria-expanded="false">?</button>
     </div>
   </div>
   <div id="consejos" hidden>
-    <div id="equipo" hidden><small id="rol"></small><h2 id="consulta"></h2><p id="lectura"></p><p id="detalle"></p><button id="saltar" class="principal">Reproducir el fallo</button></div>
+    <div id="equipo" hidden><small id="rol"></small><h2 id="consulta"></h2><p id="lectura"></p><p id="detalle"></p><button id="misionCasa" class="principal">Simular apagón</button><button id="saltar">Reproducir el fallo orbital</button></div>
     <div id="instrucciones">
     <b>Explora el campus</b>
-    <p>Camina con el mando circular y arrastra el paisaje para mirar. Con teclado usa WASD y las flechas. Mayús acelera y E abre el instrumento de la zona.</p>
-    <p>Entra por las puertas o usa «Ir a…». Los monitores muestran la última posición de la reproducción orbital. Los personajes representan roles programados.</p>
+    <p>Mueve el círculo en la dirección que quieras. La cámara gira hacia allí. Suelta y vuelve a mover para tomar la nueva vista como referencia.</p><p>Arrastra la escena a la derecha para mirar a la derecha. Si lo haces mientras caminas, mantienes el rumbo. Con teclado usa WASD para caminar y las flechas laterales para mirar. Mayús acelera y E abre el instrumento.</p>
+    <p>Toca un letrero de la plaza para caminar hasta la sala. Vuelve a tocar para parar. También puedes usar «Ir a…». El banco de apagones muestra tu simulación doméstica. Los otros monitores indican la carga en órbita. Los personajes representan roles programados.</p>
     </div>
     <button id="cerrar">Entendido</button>
   </div>
   <div class="mira" aria-hidden="true"></div>
   <div class="abajo">
     <div id="palanca" aria-label="Mando para caminar" role="group"><div></div></div>
-    <div class="atajo"><span id="pista">Arrastra para mirar</span><button id="consultar">Consultar a Minerva</button><button class="principal" id="accion">Abrir órbitas →</button></div>
+    <div class="atajo"><span id="pista">Energía en casa</span><button id="consultar">Consultar a Minerva</button><button class="principal" id="accion">Simular apagón →</button></div>
+  </div>
+</main>
+<main id="casa" class="contenido" hidden>
+  <div class="fila titulo">
+    <div><small>ENERGÍA　/　SIMULACIÓN DOMÉSTICA</small><h1>¿Cuánto dura la batería?</h1></div>
+    <button id="misDatos">Cambiar datos</button>
+  </div>
+  <p id="objetivo"></p>
+  <div class="columnas hogar">
+    <section class="visor">
+      <div class="opciones" role="group" aria-label="Ensayos del apagón">
+        <button id="todo" aria-pressed="true">Todo encendido</button>
+        <button id="prioridad" aria-pressed="false">Con reserva</button>
+        <button id="estres" aria-pressed="false">Consumo +10 %</button>
+      </div>
+      <canvas id="mesa" aria-label="Banco de pruebas con batería, lámpara, router y ventilador. Mueve el reloj para ver qué sigue funcionando."></canvas>
+      <div id="lectores"><span id="reserva"></span><span id="estadoLuz">Luz</span><span id="estadoRouter">Router</span><span id="estadoFan">Ventilador</span></div>
+      <div class="cronometro">
+        <div class="fila"><button id="animar">▶ Ver apagón</button><output id="horaCasa"></output><button id="verCorte" class="texto">Ir al corte</button></div>
+        <input id="minuto" type="range" min="0" max="480" step="any" value="0" aria-label="Minutos desde el inicio del apagón">
+        <div class="fila pie"><span>Inicio</span><span id="etiquetaTiempo"></span></div>
+      </div>
+      <div class="hallazgo" aria-live="polite">
+        <small id="hipotesisCasa"></small>
+        <h2 id="respuesta"></h2>
+        <p id="causa"></p>
+        <button id="siguiente" class="principal"></button>
+      </div>
+    </section>
+    <div class="derecha">
+      <section class="panel">
+        <div class="fila"><h2>Tu apagón</h2><button id="ejemplo" class="texto">Restablecer ejemplo</button></div>
+        <form id="aparatos">
+          <div class="campos">
+            <label>Apagón (horas)<input id="horas" type="number" value="8" min="1" max="72" inputmode="numeric" required></label>
+            <label>Batería (Wh)<input id="bateria" type="number" value="500" min="1" max="100000" inputmode="numeric" required></label>
+          </div>
+          <div class="campos tres">
+            <label>Luz (W)<input id="luz" type="number" value="10" min="0" max="2000" inputmode="numeric" required></label>
+            <label>Router (W)<input id="router" type="number" value="10" min="0" max="2000" inputmode="numeric" required></label>
+            <label>Ventilador (W)<input id="ventilador" type="number" value="40" min="0" max="2000" inputmode="numeric" required></label>
+          </div>
+          <p class="nota">Usa la potencia media de cada aparato. Escribe 0 si no lo usas. El router encendido no garantiza que haya internet.</p>
+          <details id="perdidasCasa"><summary id="infoBateria">Carga, pérdidas y límite de salida</summary>
+            <div class="campos">
+              <label>Carga inicial (%)<input id="carga" type="number" min="0" max="100" value="100" inputmode="numeric" required></label>
+              <label>Rendimiento (%)<input id="rendimiento" type="number" min="1" max="100" value="90" inputmode="numeric" required></label>
+              <label class="ancho">Potencia máxima de salida (W)<input id="limite" type="number" min="0" max="20000" value="300" inputmode="numeric" required></label>
+            </div>
+          </details>
+          <p id="errorCasa" role="alert" class="fallo"></p>
+          <button type="submit" id="recalcular">Probar estos datos</button>
+        </form>
+      </section>
+      <section class="panel">
+        <small>CUADERNO　/　EXPERIMENTO LOCAL</small>
+        <h2 id="propuesta"></h2>
+        <p id="explicacion"></p>
+        <details><summary id="intentos"></summary>
+          <p id="pruebaPresion"></p>
+          <div class="tabla"><table><thead><tr><th>Ventilador</th><th>Consumo</th><th>Resultado</th></tr></thead><tbody id="pasos"></tbody></table></div>
+          <p class="nota">Cada fila comprueba si el equipo mantiene las cargas fijas todo el apagón. Los minutos de ventilador se prueban desde el inicio. La búsqueda se detiene al encontrar el máximo en minutos enteros o al descartar esa opción.</p>
+        </details>
+        <details id="medicion"><summary>Comparar con una duración real</summary>
+          <p>Si ya conoces cuánto duró la batería con todos estos aparatos encendidos a la vez y la misma carga inicial, anótalo aquí. Usa el tiempo hasta que se agotó, aunque el apagón que simulas sea más corto.</p>
+          <label>Duración observada (minutos)<input id="observado" type="number" min="1" max="1000000" inputmode="numeric" placeholder="Opcional"></label>
+          <p id="contraste" role="status"></p>
+        </details>
+        <p id="avisoCasa" class="fallo" role="alert"></p>
+        <button id="guardarCasa" class="principal">Guardar en el cuaderno</button>
+        <button class="texto" id="visitar">Ver la mesa en el campus →</button>
+      </section>
+      <details class="metodo"><summary>Qué calcula GÉNESIS y qué falta medir</summary>
+        <p>Los vatios (W) indican a qué ritmo se usa energía. Los vatios hora (Wh) indican cuánta energía hay. Una lámpara de 10 W durante 8 horas consume 80 Wh.</p>
+        <p>El modelo multiplica los Wh de la batería por la fracción de carga y el rendimiento. Divide esa energía útil entre los vatios de los aparatos para estimar las horas de servicio. Si se supera el límite de salida, el conjunto se marca como inviable.</p>
+        <p>Se supone consumo constante, sin recarga. No se incluyen arranque de motores, consumo en vacío, temperatura ni desgaste. Los valores iniciales son ejemplos. Los cálculos y la revisión siguen reglas y necesitan contraste experimental.</p>
+        <p>Esta misma pregunta se estudia en órbita. Cuando una estación pasa por la sombra deja de recibir luz y depende de su batería. Al salir, también debe recuperar la carga antes del próximo eclipse.</p>
+        <button id="haciaOrbitas" class="texto">Comparar la Tierra y la Luna →</button>
+      </details>
+    </div>
   </div>
 </main>
 <main id="orbita" class="contenido" hidden>
-  <div class="fila titulo"><div><small>05　/　ENERGÍA EN EL ESPACIO</small><h1>¿Aguanta el eclipse?</h1></div><button id="escala">Ver distancia real</button></div>
+  <div class="fila titulo"><div><small>06　/　ENERGÍA EN EL ESPACIO</small><h1>¿Aguanta el eclipse?</h1></div><button id="escala">Ver distancia real</button></div>
+  <p id="preguntaOrbita"></p>
   <div class="columnas">
     <section class="visor">
       <canvas id="espacio" aria-label="Dos vistas orbitales a la misma escala. La posición de cada estación corresponde al instante de la reproducción."></canvas>
+      <p class="lecturaOrbital" id="explicaOrbita"></p>
       <div id="reproductor">
         <div class="fila"><button id="play">▶ Reproducir</button><output id="reloj"></output>
         <select id="velocidad" aria-label="Velocidad del reloj"><option value="1">1×</option><option value="60">60×</option><option value="300" selected>300×</option><option value="1800">1800×</option></select></div>
@@ -83,11 +165,16 @@
   </div>
 </main>
 <main id="registro" class="contenido" hidden>
-  <div class="fila titulo"><div><small>CUADERNO　/　PROTOCOLO POR REGLAS</small><h1>Ensayos orbitales</h1></div><select id="historial" aria-label="Campañas recientes"></select></div>
+  <div class="fila titulo"><div><small>CUADERNO　/　PROTOCOLO POR REGLAS</small><h1>Mis ensayos</h1></div><select id="historial" aria-label="Campañas recientes"></select></div>
   <div class="fila"><p id="memoria" role="status"></p><button id="importar">Reproducir JSON</button></div>
   <input hidden type="file" id="entradaJSON" accept=".json,application/json">
   <p id="estadoJSON" role="status"></p>
-  <div id="vacio" class="panel" hidden><h2>Tu primer ensayo</h2><p>Compara dos laboratorios solares con el mismo equipo. El protocolo comprobará la hipótesis, guardará los fallos y volverá a probar el diseño con menos generación.</p><button id="empezar" class="principal">Preparar ensayo</button></div>
+  <div id="vacio" class="panel" hidden><h2>Tu primer ensayo</h2><p>Elige cuánto durará un apagón en casa y descubre qué aparatos pueden seguir funcionando. También puedes guardar un ensayo desde Órbitas.</p><button id="empezar" class="principal">Preparar ensayo</button></div>
+  <article id="fichaCasa" hidden class="panel">
+    <small>APAGÓN　/　SIMULACIÓN DOMÉSTICA</small>
+    <h2 id="resultadoCasa"></h2><p id="parametrosCasa"></p><p id="registroCasa"></p><p id="notaMedida"></p>
+    <div class="fila"><button class="principal" id="repetirCasa">Repetir simulación</button><button id="exportarCasa">Exportar JSON</button></div>
+  </article>
   <section id="informe" hidden>
     <div class="panel">
       <small id="veredicto"></small>
@@ -103,8 +190,12 @@
 <iframe id="anterior" title="GÉNESIS 04 · Estudios, energía y vuelo" hidden data-contenido="@@ANTERIOR@@"></iframe>
 <script src="orbitas.js"></script>
 <script src="camara.js"></script>
+<script src="marcha.js"></script>
+<script src="banco.js"></script>
 <script src="campus.js"></script>
+<script src="apagon.js"></script>
 <script src="tierra.js"></script>
 <script src="visor.js"></script>
+<script src="hogar.js"></script>
 <script src="panel.js"></script>
 </body></html>

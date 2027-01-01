@@ -116,3 +116,88 @@ th{font-weight:500;color:var(--muted)}
 #consultar{background:#0d2438eb;color:var(--ink);border:1px solid #d5faff66;min-height:44px}
 #consejos button{margin:6px 6px 0 0}
 @media(max-height:500px){.atajo{display:flex;flex-wrap:wrap;justify-content:end;gap:4px}.atajo button{font-size:12px;padding:5px}}
+/* El aro marca hacia dónde mira la cámara, respecto al inicio del gesto. */
+#palanca{position:relative;width:clamp(110px,29vw,140px);flex-shrink:0}
+#palanca::after{content:"";position:absolute;inset:4px;transform:rotate(var(--rumbo,0rad));pointer-events:none;background:var(--jade);clip-path:polygon(50% 0,58% 10%,50% 8%,42% 10%)}
+#palanca div{background:#f1fbff;box-shadow:0 2px 6px #0005,inset 0 -3px 4px #06283a33}
+.abajo{align-items:flex-end}
+.atajo{max-width:60%}
+#consejos{box-shadow:0 12px 40px #00142255}
+#objetivo,#preguntaOrbita{margin:-6px 0 18px;font-size:16px;color:#c9dce6}
+.lecturaOrbital{padding:10px 16px 0;margin:0;color:#d5e7ee}
+.hogar{grid-template-columns:minmax(0,1.55fr) minmax(355px,1fr)}
+.derecha{display:grid;gap:14px;min-width:0}
+.derecha h2{margin-top:5px}
+.derecha p{font-size:14px}
+#mesa{width:100%;aspect-ratio:2/1;display:block}
+.opciones,#lectores,.cronometro{padding:12px 16px}
+.opciones,#lectores{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.opciones button{padding:8px;line-height:1.24;flex:1;background:transparent;border-color:transparent;color:var(--muted)}
+.opciones button[aria-pressed=true]{color:var(--jade);background:#144340;border-color:#427369}
+#lectores{font-size:14px;background:#0a1a28;gap:12px}
+#reserva{color:var(--amber);font-weight:650;margin-right:auto}
+.encendido{color:var(--jade)}
+.apagado{color:var(--muted);text-decoration:line-through}
+.encendido::before{content:"";display:inline-block;width:6px;height:6px;background:var(--jade);border-radius:100%;vertical-align:middle;margin-right:5px}
+#minuto{display:block;width:100%;margin:0;padding:0;accent-color:var(--jade);background:none}
+#horaCasa{font-size:17px}
+.hallazgo{background:#112a3c;border-top:1px solid var(--line);padding:18px}
+.hallazgo h2{font-size:clamp(19px,2.1vw,25px);margin-top:3px}
+.hallazgo p{margin:7px 0 14px;color:#d9e8ef}
+#siguiente,#guardarCasa,#visitar,#recalcular{width:100%}
+#visitar{margin-top:6px}
+#guardarCasa{margin-top:10px}
+#infoBateria{font-size:13px;color:var(--muted)}
+#avisoCasa:empty,#errorCasa:empty{margin:0}
+.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tres label{font-size:13px}
+.metodo{margin:0 6px}
+#fichaCasa h2{margin:8px 0}
+#fichaCasa{max-width:760px}
+@media(min-width:920px){.hogar>.visor{position:sticky;top:12px}}
+@media(max-width:900px){.hogar{grid-template-columns:minmax(0,1fr)}#casa{max-width:690px}}
+@media(max-width:720px){
+  .marca b,.marca span,nav button span{display:none}
+  .marca{margin-right:0}
+  .contenido{padding-top:12px}
+  .arriba{padding-top:max(12px,env(safe-area-inset-top))}
+  .abajo{padding:12px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  #casa .titulo{gap:4px;align-items:end;position:relative}
+  #misDatos{position:absolute;right:0;top:-9px;color:var(--jade);font-size:13px;padding:4px;border:0;background:transparent}
+  #casa .titulo small{line-height:32px;letter-spacing:.6px;font-size:10px}
+  #casa h1{font-size:clamp(21px,6.45vw,29px)}
+  #objetivo,#preguntaOrbita,.lecturaOrbital{font-size:14px;line-height:1.4;margin-bottom:12px}
+  .lecturaOrbital{padding:10px 12px 0}
+  .opciones{padding:6px;gap:2px}
+  .opciones button{font-size:13px;padding:5px 3px}
+  #lectores{padding:10px;gap:8px;font-size:12px}
+  .cronometro{padding:8px 12px 13px}
+  .cronometro .fila{gap:4px}
+  #animar,#verCorte{font-size:13px;padding:6px}
+  #horaCasa{font-size:15px}
+  .hallazgo{padding:14px}
+  .hallazgo p{font-size:14px}
+}
+@media(max-width:440px){
+  .marca{display:none}
+  nav{width:100%;justify-content:space-around}
+  nav button{padding:6px 3px}
+  #palanca{width:clamp(106px,31vw,130px)}
+}
+@media(max-width:360px){
+  header{padding:0 2px}
+  nav button{font-size:11.5px}
+  .atajo button{font-size:12px}
+  #casa .titulo small{letter-spacing:0;font-size:9px}
+  #misDatos{font-size:12px}
+  #lectores{gap:5px;font-size:11px;padding:10px 6px}
+  .encendido::before{display:none}
+  .tres{gap:5px}.tres label{font-size:11px}
+  .opciones button{font-size:12px}
+  #animar,#verCorte{font-size:12px;padding:4px}
+}
+@media(max-height:500px){
+  .abajo{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  #palanca{width:clamp(86px,30vh,116px)}
+  .arriba{padding-top:6px}
+}

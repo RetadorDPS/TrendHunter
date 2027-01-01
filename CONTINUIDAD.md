@@ -1,3 +1,15 @@
+# Continuidad · GÉNESIS 06
+
+Trabaja exclusivamente en main de RetadorDPS/TrendHunter. La versión activa es [Genesis-06.html](Genesis-06.html). Se genera en Node 24 a partir de mundo/ y Genesis-04.html. La versión 05 se conserva intacta y su fuente histórica está en b02609c. Las secciones anteriores de continuidad describen su momento de entrega.
+
+El sitio independiente es [genesis-laboratorio.vercel.app](https://genesis-laboratorio.vercel.app/). Corresponde al proyecto genesis-laboratorio de Vercel. Solo se publica la copia del HTML portátil como index.html. La publicación es manual y separada de GitHub. No enviar el servidor SQLite ni el resto del repositorio al sitio. No vincularlo a otros proyectos.
+
+La 06 corrige el sentido de los gestos y añade seguimiento de rumbo, rutas guiadas con colisión y un banco de energía dentro del laboratorio. El ensayo doméstico conserva el control fallido y compara horarios con y sin un 10 % adicional de consumo. Las mediciones que declare el usuario van separadas del cálculo. La comparación cuantifica discrepancias y no constituye una validación independiente. El sitio funciona por reglas en la pestaña. La ejecución persistente de 02 y 04 sigue limitada al servidor local.
+
+Próxima tarea propuesta para Codex. Registrar una predicción antes de abrir un conjunto independiente de duraciones medidas, con condiciones comunes, criterio de aceptación y exclusiones documentadas. Evaluar el error por potencia de salida y carga inicial. No ajustar y evaluar con los mismos casos. Comprobar los gestos en Android físico. Mantener el trabajo térmico de Claude en termica/.
+
+---
+
 # Continuidad · GÉNESIS 05
 
 Trabajar en `main` de RetadorDPS/TrendHunter. Las secciones 01 y 02 más abajo documentan el inicio. La entrada más reciente es [Genesis-05.html](Genesis-05.html), con fuentes en [mundo/](mundo/README.md). Conservar las versiones anteriores y mantener independientes los demás proyectos. No se ha desplegado ningún sitio.
