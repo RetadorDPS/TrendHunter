@@ -947,3 +947,20 @@ Una sola casa supuesta, con la batería mediana de Canberra, 9,8 kWh, y 1,97 kWh
 Mi pronóstico: U1, 95 %. U2, justo en el límite. U3 se cumple.
 Decisión: si U1 falla, la ficha quitará la frase de las dos semanas. Si U2 o U3 fallan, se dice en la ficha con qué placas vale.
 
+## Resultado de la parte 18
+
+Calculado después de publicar criterios y programa, `75bf69d`. `cien-casas/nublado.json`. Cortes de 14 días que llegan al final:
+
+| Placas | Sin contar el inversor | Con un inversor de 50 W |
+|---|---|---|
+| 1 kW | 8 % | 0 % |
+| 2 kW | 82 % | 21 % |
+| 3 kW | 98 % | 63 % |
+| 5 kW | 100 % | 87 % |
+
+U1, U2 y U3 se cumplen. Diciembre y enero dan allí 1,5 kWh por metro cuadrado y día.
+
+Qué permite comprender: la conclusión de la parte 17 aguanta con poco sol si hay 3 kW o más. Pero un aparato que gasta 50 W sin parar consume 1,2 kWh al día, más de la mitad que todo lo imprescindible. En Canberra apenas se notaba.
+Qué no es legítimo concluir: que valga para el peor invierno. Es un año **típico**, con meses de años distintos; los extremos no están. Una casa supuesta, sin sombras ni nieve.
+Qué pregunta abre: lo mismo con muchos años seguidos de sol y varias ciudades. PVGIS los da gratis, pero esta red no permite su web. Y cuánto gasta de verdad un inversor en espera.
+
