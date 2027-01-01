@@ -191,3 +191,42 @@ Mi pronóstico falló en S4.
 Lectura: en junio y julio da igual para el corte, porque no hay escasez; solo deja el agua más caliente. Cuando hay escasez a medias, cambia electricidad de la casa por agua caliente. No es energía gratis: lo que entra en el agua ya no entra en la batería.
 
 **Caso añadido después de ver la tabla:** febrero, mismo día 5. El horario ahorra 2,9 h de agua fría y le cuesta 0,23 kWh a la casa. Se eligió porque enseña el intercambio, no porque sea representativo.
+
+---
+# Parte 5 · qué deja antes sin luz a la casa. Criterios antes de calcular
+
+Registrada el 2027-01-01. Simulación con el motor de `energia/modelo.js`, sin agua caliente, para el centro energético. Prepara las preguntas que después contestarán las baterías medidas; **no usa ni mira esas medidas**.
+
+Base: casa de la estación 04, 25 m² al 16 %, batería de 24,1 kWh, 3 kW, 95 % por sentido, al 90 % al empezar. Cortes de 72 h con inicio cada 7 h en enero, abril, julio y octubre, los 384 de la parte 1. Ya se usaron con otras preguntas: no es una reserva virgen. Cada factor cambia solo:
+
+| Factor | Cambio | Por qué esa cantidad |
+|---|---|---|
+| Capacidad | −20 % | Supuesto habitual de fin de vida útil. No sale de las medidas |
+| Pérdidas | 90 % por sentido en vez de 95 | Supuesto |
+| Consumo del propio equipo | 50 W continuos | Supuesto. El modelo actual pone cero |
+| Carga al empezar | 50 % en vez de 90 | El corte llega sin avisar |
+| Sol | −20 % | Supuesto |
+
+Métrica: kWh que le faltan a la casa, media por corte. El consumo propio no cuenta como casa.
+
+| Hipótesis | Se cumple si |
+|---|---|
+| E1 | Perder un 20 % de capacidad aumenta la falta al menos un 10 % |
+| E2 | El consumo propio de 50 W aumenta la falta más que las pérdidas |
+| E3 | Empezar al 50 % es el peor de los cinco cambios |
+| E4 | El orden de los cinco cambios en los ocho meses de diseño es el mismo que en estos cuatro |
+
+**Estrategia de reserva.** El 40 % del consumo es imprescindible y el 60 % no. Cuando la batería baja de un umbral, solo se atiende lo imprescindible con la batería; el sol directo sigue sirviendo a todo. La decisión usa solo la carga de ese instante. Umbrales: 0 (sin reserva), 30, 50 y 100 %.
+
+| Hipótesis | Se cumple si |
+|---|---|
+| R1 | Con umbral 50 %, lo imprescindible sin servir baja al menos a la mitad |
+| R2 | Con umbral 50 %, lo no imprescindible sin servir aumenta menos del 50 % |
+| R3 | El total sin servir cambia menos de un 5 % con cualquier umbral: la reserva reparte la falta, no la quita |
+
+Además se publica qué pasa con R1 si los imprescindibles son el 20 o el 60 %.
+
+**Temperatura: registrada y no calculada.** ¿Cuánta energía deja de estar disponible en un garaje frío? Hace falta un coeficiente medido con su fuente. No se pondrá uno inventado. Las baterías de Aachen traen temperatura, pero correlación con la estación del año no es causa: en invierno cambian a la vez la temperatura, el sol y el consumo.
+
+Mi pronóstico: E1, E2, E3 y R1 se cumplen; E4 y R3 también; R2 falla.
+
