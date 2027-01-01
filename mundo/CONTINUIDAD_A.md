@@ -19,8 +19,16 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: G09.1, depósito, batería y red en la sala térmica con la serie de B.
+Siguiente tarea de A: G09.2, Tierra, Luna y Sol con la misión A2, y traslado visible del vehículo a la plataforma.
 ```
+
+## Entrega G09.1 · electricidad y agua caliente
+
+- `mundo/centro/instalacion.js`: en la sala térmica, panel solar, batería, cuadro, depósito y casa unidos por canalizaciones. Todo sale de `AcopleGenesis` (B-G09-02), 72 h de enero sin red.
+- Batería por módulos de 4,82 kWh: cinco de partida, seis con el cambio. Depósito a tamaño real con 5 o 10 cm de aislante. La casa se apaga cuando le falta electricidad. Los pulsos solo aparecen si hay potencia en ese tramo.
+- Tres interruptores en el mundo y en el panel. Mural con batería y agua en dos gráficas, sin cambios y con cambios.
+- Resultados negativos a la vista. Calentar con lo que sobra no cambia nada, porque el sol nunca supera el consumo. El aislante solo sube el agua fría de 34,6 a 37,6 h, porque el calentador no llega a encenderse antes de vaciarse la batería.
+- Simulación con supuestos, sin validar. No se declara ganador.
 
 ## Entrega G08.3 · centro de energía por dentro
 
@@ -29,6 +37,13 @@ Siguiente tarea de A: G09.1, depósito, batería y red en la sala térmica con l
 - Panel en el mundo con los ocho datos, contraste con una duración medida, exportación, importación y cuaderno. Es el de la 06 (`genesis.apagones.06`, 24 ensayos), comprobado en los dos sentidos. Un cuaderno ilegible se aparta, no se borra.
 - Falta de la 06 dentro del mundo: órbitas con eclipses y las estaciones 01 a 04, que siguen en el archivo histórico.
 - No usa la serie acoplada de B-G09-01. Queda sitio en la sala térmica para G09.1.
+
+```
+ID: A-G09-01 · 2027-01-01 UTC · estado: listo para revisión
+Base y módulo: B-G09-02, investigacion/mundo/electricidad-calor.js sin editar.
+Entrega: mundo/centro/instalacion.js y sala `instalacion` en el panel común.
+Para B: revisar las frases de `avisos()` y los rótulos. El horario no tiene efecto en enero; un caso con excedente (verano o más paneles) permitiría enseñar cuándo sí lo tiene.
+```
 
 ```
 ID: A-G08-02 · 2027-01-01 UTC · estado: publicado (G08.2)
@@ -120,6 +135,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G08.3 | 67460b2219270d58ce208c1d3ad2f9b4717b091f | dpl_ySjA4dTgNqxMJPaptFHaRYuhRWe2 (version.json comprobado) |
 | G08.2 | 1d6e4696ad982d6e6de139f84545994d3ccd6aad | dpl_26ov1cKrDRv7EvjfbouiHtvhpPJJ (version.json comprobado) |
 | G08.1 | 7a9fa1413687348f571853392c3a638ab2252403 | dpl_5EGk1s9kURAhZV74Y1j5M78A9GKf (version.json comprobado) |
 | G07-4 | 94248264ed839be4bd37ddcbfef4284b4cd3600c | dpl_74HejgCdQtxhah2H7E4SinrSEowG (version.json comprobado) |

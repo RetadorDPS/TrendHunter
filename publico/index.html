@@ -52,7 +52,7 @@ details{border-top:1px solid var(--linea);margin-top:16px;padding-top:10px}summa
 input[type=number],input[type=date]{font:inherit;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:7px;padding:8px 10px;min-height:40px;width:100%}aside label select{width:100%;margin-top:4px}.pareja{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:10px 0}aside .casilla{display:flex;gap:9px;align-items:center;min-height:40px;margin:4px 0}.casilla input{width:20px;height:20px;accent-color:var(--acento)}
 #palanca{display:none;position:absolute;left:18px;bottom:78px;width:112px;height:112px;border-radius:50%;background:rgba(9,26,35,.5);border:2px solid rgba(233,242,244,.55);touch-action:none;z-index:2}#palanca i{position:absolute;inset:33px;border-radius:50%;background:#e9f2f4;opacity:.9}
 #cerca{position:absolute;left:50%;top:84px;transform:translateX(-50%);margin:0;max-width:min(92%,440px);background:rgba(9,26,35,.9);border-radius:9px;padding:9px 14px;pointer-events:none;text-align:center}#cerca p{margin:0}#cerca b{display:block}#cerca button{pointer-events:auto;margin-top:8px}
-.dosColumnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 28px}#panel h3{margin:14px 0 6px;font-size:16px}#panel .mal{color:var(--mal)}#panel .fila{display:flex;flex-wrap:wrap;gap:8px}#panel .pareja label{display:block}
+.dosColumnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 28px}#panel h3{margin:14px 0 6px;font-size:16px}#panel .mal{color:var(--mal)}#panel .fila{display:flex;flex-wrap:wrap;gap:8px}#panel .pareja label{display:block}#panel .dosColumnas .casilla{display:flex;gap:10px;align-items:flex-start;margin:12px 0}#panel .dosColumnas .casilla input{flex:none}
 #panel{position:absolute;inset:0 0 0 auto;width:min(1080px,100%);z-index:10;display:flex;flex-direction:column;background:var(--fondo);border-left:1px solid var(--linea)}#panel header{justify-content:space-between;padding:10px 16px}#panel h2{margin:0;font-size:18px}#panel header p{margin:0}#marcoPanel{flex:1;min-height:0}#marcoPanel>div{height:100%;overflow:auto;box-sizing:border-box;padding:0 16px 24px}#cerrarPanel{white-space:nowrap}
 .pie #lienzo{cursor:grab}.pie #nota{display:none}@media(pointer:coarse){.pie #palanca{display:block}}
 [hidden]{display:none!important}
@@ -6614,11 +6614,378 @@ if(typeof module!=='undefined')module.exports=Energia
 </script>
 <script>
 'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Motores de termica/ y energia/ sin modificar.
+const AcopleGenesis=(()=>{const module=undefined
+// Depósito de agua con temperatura uniforme. Todo en SI: m, s, K, W, J.
+// C dT/dt = P_recibida − UA (T − Tamb). Función pura, sin pantalla ni reloj.
+const Termica=(()=>{
+  const VERSION='termica-1.0'
+  const KELVIN=273.15
+  // IAPWS-95 a 0,101325 MPa: °C, densidad kg/m³, cp J/(kg K), conductividad W/(m K).
+  const AGUA=[[0,999.844,4219.41,.5557],[10,999.702,4195.16,.5788],[20,998.207,4184.05,.598],
+    [30,995.649,4179.82,.6144],[40,992.216,4179.41,.6285],[50,988.035,4181.34,.6406],
+    [60,983.196,4184.95,.651],[70,977.765,4190.07,.6598],[80,971.79,4196.75,.667],
+    [90,965.31,4205.21,.6728],[99,959.065,4214.67,.6767]]
+  const DOMINIO=Object.freeze({min_K:KELVIN,max_K:KELVIN+99})
+  // Límites de entrada admitidos. No son límites de validez física.
+  const LIMITES=Object.freeze({
+    volumen_m3:[.001,100],esbeltez:[.2,10],T0_K:[KELVIN,KELVIN+99],Tamb_K:[KELVIN-40,KELVIN+60],
+    e_m:[0,1],k_W_mK:[0,500],h_W_m2K:[.1,1000],puentes_W_K:[0,1000],
+    potencia_W:[0,1e6],disponible_W:[0,1e6],corteInicio_s:[0,2592000],corteFin_s:[0,2592000],
+    duracion_s:[60,2592000],Tmin_K:[KELVIN,KELVIN+99],intervalo_s:[1,86400],dt_s:[.1,86400]})
+  const BASE=Object.freeze({volumen_m3:.2,esbeltez:2.5,T0_K:KELVIN+60,Tamb_K:KELVIN+20,
+    e_m:.05,k_W_mK:.035,h_W_m2K:7.7,puentes_W_K:0,potencia_W:0,disponible_W:1e6,
+    corteInicio_s:0,corteFin_s:0,duracion_s:28800,Tmin_K:KELVIN+50,intervalo_s:300,dt_s:60})
+  function exigir(ok,m){if(!ok)throw Error(m)}
+  function validar(datos){
+    exigir(datos&&typeof datos==='object','Faltan parámetros')
+    const p={}
+    for(const k of Object.keys(datos))exigir(Object.hasOwn(LIMITES,k),'Parámetro desconocido: '+k)
+    for(const [k,[a,b]] of Object.entries(LIMITES)){
+      const v=datos[k]
+      exigir(typeof v==='number'&&Number.isFinite(v)&&v>=a&&v<=b,k+' fuera de intervalo ['+a+', '+b+']')
+      p[k]=v
+    }
+    exigir(p.corteFin_s>=p.corteInicio_s,'El corte termina antes de empezar')
+    exigir(p.k_W_mK>0||p.e_m>0,'El aislamiento ideal necesita un espesor positivo')
+    exigir(p.duracion_s/p.intervalo_s<=20000&&p.duracion_s/p.dt_s<=3e6,'Demasiados intervalos')
+    return p
+  }
+  function agua(T_K){
+    const t=Math.max(0,Math.min(99,T_K-KELVIN))
+    let i=1;while(i<AGUA.length-1&&AGUA[i][0]<t)i++
+    const [a,b]=[AGUA[i-1],AGUA[i]],x=(t-a[0])/(b[0]-a[0]),v=j=>a[j]+x*(b[j]-a[j])
+    return {rho:v(1),cp:v(2),k:v(3)}
+  }
+  // Cilindro con pared lateral y dos tapas. Resistencias en serie: aislante y superficie exterior.
+  // Se desprecian las esquinas, la chapa y la resistencia del agua.
+  function derivar(p){
+    const D=Math.cbrt(4*p.volumen_m3/(Math.PI*p.esbeltez)),H=p.esbeltez*D,ri=D/2,ro=ri+p.e_m
+    const Rlat=(p.e_m?Math.log(ro/ri)/(2*Math.PI*p.k_W_mK*H):0)+1/(p.h_W_m2K*2*Math.PI*ro*H)
+    const Rtapas=((p.e_m?p.e_m/p.k_W_mK:0)+1/p.h_W_m2K)/(2*Math.PI*ri*ri)
+    const UA=1/Rlat+1/Rtapas+p.puentes_W_K
+    // Propiedades constantes durante el ensayo: densidad al llenado, cp a la media agua–ambiente.
+    const rho=agua(p.T0_K).rho,cp=agua((p.T0_K+p.Tamb_K)/2).cp,masa=rho*p.volumen_m3,C=masa*cp
+    const area=2*Math.PI*ri*H+2*Math.PI*ri*ri
+    const biot=UA/area*(p.volumen_m3/area)/agua(p.T0_K).k
+    return {diametro_m:D,altura_m:H,area_m2:area,UA_W_K:UA,masa_kg:masa,rho_kg_m3:rho,cp_J_kgK:cp,
+      C_J_K:C,tau_s:UA>0?C/UA:null,biot,uniforme:biot<=.1}
+  }
+  // Potencia recibida: 0 durante el corte, o la menor entre la pedida y la disponible.
+  function recibida(p,t){
+    if(t>=p.corteInicio_s&&t<p.corteFin_s)return 0
+    return Math.min(p.potencia_W,p.disponible_W)
+  }
+  // Solución exacta con P constante. phi(x) = (1 − e^−x)/x evita restas al tender UA a cero.
+  function exacta(T0,Ta,UA,C,P,t){
+    const x=UA*t/C,phi=x?-Math.expm1(-x)/x:1
+    return T0+(P-UA*(T0-Ta))*t/C*phi
+  }
+  // Pérdida exacta integrada, obtenida sin recurrir al balance.
+  function perdidaExacta(T0,Ta,UA,C,P,t){
+    if(!UA)return 0
+    const inf=Ta+P/UA,tau=C/UA
+    return UA*((inf-Ta)*t-(T0-inf)*tau*Math.expm1(-t/tau))
+  }
+  function paso(T,dt,f,metodo){
+    const a=f(T)
+    if(metodo==='euler')return T+dt*a
+    const b=f(T+dt/2*a),c=f(T+dt/2*b),d=f(T+dt*c)
+    return T+dt/6*(a+2*b+2*c+d)
+  }
+  function simular(datos,{metodo='rk4',runId='corrida'}={}){
+    const p=validar(datos),d=derivar(p),{UA_W_K:UA,C_J_K:C}=d
+    exigir(metodo==='rk4'||metodo==='euler','Método desconocido')
+    const hitos=[p.corteInicio_s,p.corteFin_s],serie=[]
+    let T=p.T0_K,X=p.T0_K,t=0,errorMax=0,bajo=0,Q=0,Qx=0,E=0,pedida=0,i=0,minT=T,maxT=T
+    while(t<p.duracion_s-1e-9){
+      const t0=t,Ti=T,fin=Math.min(p.duracion_s,(i+1)*p.intervalo_s)
+      let q=0,e=0
+      while(t<fin-1e-9){
+        // Cada tramo acaba en el cambio de potencia más próximo para no promediar el corte.
+        const limite=Math.min(fin,...hitos.filter(x=>x>t+1e-9)),P=recibida(p,t)
+        const n=Math.ceil((limite-t)/p.dt_s-1e-9),dt=(limite-t)/n,f=y=>(P-UA*(y-p.Tamb_K))/C
+        const Xi=X
+        for(let j=1;j<=n;j++){
+          const a=T,b=paso(a,dt,f,metodo)
+          // Cuadratura de Hermite de la temperatura, independiente del balance.
+          q+=UA*(dt*((a+b)/2-p.Tamb_K)+dt*dt/12*(f(a)-f(b)))
+          const u=p.Tmin_K
+          if(a<u&&b<u)bajo+=dt
+          else if(a<u||b<u)bajo+=dt*(u-Math.min(a,b))/Math.abs(a-b)
+          T=b;X=exacta(Xi,p.Tamb_K,UA,C,P,j*dt)
+          errorMax=Math.max(errorMax,Math.abs(T-X));minT=Math.min(minT,T);maxT=Math.max(maxT,T)
+          exigir(Number.isFinite(T),'Integración inestable con dt = '+p.dt_s+' s')
+          exigir(T>=DOMINIO.min_K-1e-9&&T<=DOMINIO.max_K+1e-9,'Fuera de dominio a los '+((t+j*dt)/60).toFixed(1)+
+            ' min: '+(T-KELVIN).toFixed(2)+' °C. El modelo solo admite agua líquida entre 0 y 99 °C.')
+        }
+        Qx+=perdidaExacta(Xi,p.Tamb_K,UA,C,P,limite-t)
+        e+=P*(limite-t);t=limite
+      }
+      const r=p.potencia_W*(fin-t0)
+      serie.push({runId,stepIndex:i,tStart_s:t0,dt_s:fin-t0,requested_J:r,delivered_J:Math.min(e,r),
+        state:e<=0?'none':e>=r*(1-1e-12)?'full':'partial',temperatureStart_K:Ti,temperature_K:T,losses_J:q,modelVersion:VERSION})
+      Q+=q;E+=e;pedida+=r;i++
+    }
+    const dU=C*(T-p.T0_K),escala=Math.max(Math.abs(Q),Math.abs(E),Math.abs(dU),1)
+    return {version:VERSION,runId,metodo,parametros:p,derivados:d,
+      metricas:{perdida_J:Q,recibida_J:E,solicitada_J:pedida,T_final_K:T,T_min_K:minT,T_max_K:maxT,
+        cambioInterno_J:dU,bajoMinimo_s:bajo},
+      control:{errorTemperatura_K:errorMax,errorPerdida_J:Math.abs(Q-Qx),residuo_J:E-dU-Q,
+        residuoRelativo:Math.abs(E-dU-Q)/escala},serie}
+  }
+  return {VERSION,KELVIN,AGUA,DOMINIO,LIMITES,BASE,validar,agua,derivar,recibida,exacta,perdidaExacta,simular}
+})()
+if(typeof module==='object')module.exports=Termica
+const EnergiaBalance=(()=>{
+// kWh en intervalos consecutivos de una hora. Potencias medias en el bus.
+const VERSION='balance-1.0'
+const MAX=1000000,EPS=1e-8
+function exigir(ok,msg){if(!ok)throw new Error(msg)}
+function numero(v,min,max,nombre){
+  exigir(Number.isFinite(v)&&v>=min&&v<=max,nombre+' fuera de intervalo ['+min+', '+max+']')
+}
+function validar(p){
+  numero(p.capacidad,0,MAX,'Capacidad')
+  numero(p.potencia,0,MAX,'Potencia')
+  numero(p.inicial,0,100,'Carga inicial')
+  numero(p.eficiencia,1,100,'Eficiencia por sentido')
+  exigir(typeof p.fuente==='string'&&p.fuente.trim().length>0&&p.fuente.length<=250,'Indica la procedencia de la serie')
+  exigir(Array.isArray(p.horas)&&p.horas.length>=1&&p.horas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  p.horas.forEach(([g,d],i)=>{
+    numero(g,0,MAX,'Generación h '+i)
+    numero(d,0,MAX,'Demanda h '+i)
+  })
+}
+function leerCSV(s){
+  const [header,...lineas]=s.trim().split(/\r?\n/)
+  exigir(header.trim()==='hora,generacion_kWh,demanda_kWh','Cabecera incorrecta')
+  exigir(lineas.length>0&&lineas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  return lineas.map((l,i)=>{
+    const a=l.split(',').map(x=>x.trim())
+    exigir(a.length===3&&a[0]===String(i)&&a.slice(1).every(x=>/^\d+(\.\d+)?$/.test(x)),'Fila inválida o no consecutiva en línea '+(i+2))
+    const par=a.slice(1).map(Number)
+    par.forEach(v=>numero(v,0,MAX,'Energía h '+i))
+    return par
+  })
+}
+function ejemplo(){
+  const sol=[0,0,0,0,0,0,.2,.6,1.4,2.1,2.6,3,3.2,3,2.5,2,1.2,.5,.1,0,0,0,0,0]
+  return {capacidad:12,potencia:3,inicial:90,eficiencia:95,
+    fuente:'Sintética · 72 h, segundo día con generación reducida',
+    horas:Array.from({length:72},(_,i)=>[sol[i%24]*(i>=24&&i<48?.35:1),i%24>=8&&i%24<20?1.1:.65])}
+}
+function simularBalance(p,factor=1,guardar=true){
+  validar(p);numero(factor,0,2,'Factor')
+  const eta=p.eficiencia/100,C=p.capacidad,P=p.potencia
+  let bateria=C*(p.inicial/100)
+  const r={factor,inicio:bateria,produccion:0,demanda:0,deficit:0,vertido:0,perdidas:0,primera:null,horasFallo:0,serie:[]}
+  for(let i=0;i<p.horas.length;i++){
+    const [base,d]=p.horas[i],g=base*factor
+    const entrada=Math.min(Math.max(0,g-d),P,Math.max(0,C-bateria)/eta)
+    const salida=Math.min(Math.max(0,d-g),P,bateria*eta)
+    const perdida=entrada*(1-eta)+salida*(1/eta-1)
+    const falta=Math.max(0,d-g-salida),sobrante=Math.max(0,g-d-entrada)
+    bateria=Math.max(0,Math.min(C,bateria+entrada*eta-salida/eta))
+    if(falta>EPS){r.primera??=i;r.horasFallo++}
+    r.produccion+=g;r.demanda+=d;r.deficit+=falta;r.vertido+=sobrante;r.perdidas+=perdida
+    if(guardar)r.serie.push({hora:i,g,d,bateria,entrada,salida,falta,sobrante,perdida})
+  }
+  r.final=bateria
+  r.residuo=r.inicio+r.produccion-r.final-(r.demanda-r.deficit)-r.vertido-r.perdidas
+  exigir(Math.abs(r.residuo)<=1e-8*Math.max(1,r.inicio+r.produccion+r.demanda),'Balance incoherente')
+  return r
+}
+// Con condiciones fijas, aumentar C nunca disminuye el saldo absoluto disponible.
+// Búsqueda discreta en décimas de kWh, limitada al intervalo admitido.
+function dimensionar(p,factor){
+  const intentos=[]
+  function prueba(n){
+    const capacidad=n/10
+    const r=simularBalance({...p,capacidad},factor,false)
+    intentos.push({capacidad,deficit:r.deficit,primera:r.primera})
+    return r.primera===null
+  }
+  if(prueba(0))return {minimo:0,intentos}
+  if(p.horas.some(([g,d])=>d-g*factor>p.potencia+EPS))
+    return {minimo:null,causa:'La potencia de descarga es insuficiente.',intentos}
+  let a=0,b=MAX*10
+  if(!prueba(b))return {minimo:null,causa:'Sin solución hasta un millón de kWh con esta carga inicial y esta serie.',intentos}
+  while(b-a>1){
+    const m=Math.floor((a+b)/2)
+    if(prueba(m))b=m
+    else a=m
+  }
+  return {minimo:b/10,intentos}
+}
+function investigar(p){
+  validar(p)
+  const hipotesis='Ninguna hora tendrá déficit superior a 0,00000001 kWh en la serie base.'
+  const casos=[1,.8,1.2].map(factor=>{
+    const balance=simularBalance(p,factor)
+    return {balance,...dimensionar(p,factor)}
+  })
+  return {version:VERSION,hipotesis,parametros:p,casos,
+    conclusion:casos[0].balance.primera===null?'Compatible con la serie base':'Hipótesis refutada en la serie base'}
+}
+if(typeof module==='object')module.exports={leerCSV,ejemplo,simularBalance,investigar,dimensionar}
+return {simularBalance}})()
+// Electricidad limitada y depósito de agua, paso a paso. Aislado: no lo usa el equipo autónomo ni el mundo.
+// Protocolo y criterios en PROTOCOLO_G09.md. Energía en J por dentro; kWh solo al llamar a energia/modelo.js.
+const Acople=(()=>{
+const nodo=typeof module==='object',M=nodo?require('../termica/modelo'):Termica,{simularBalance}=nodo?require('../energia/modelo'):EnergiaBalance
+const VERSION='acople-1.0',J=3600000,CONTROLES=['termostato','excedente','apagado']
+const CONTROL=Object.freeze({tipo:'termostato',enciende_K:M.KELVIN+51,apaga_K:M.KELVIN+55,tope_K:M.KELVIN+65,minimo_K:M.KELVIN+50})
+// Casa de referencia de PROTOCOLO_G09.md. Supuestos, no medidas.
+const CASA=Object.freeze({bateria:Object.freeze({capacidad:24.1,potencia:3,inicial:90,eficiencia:95}),deposito:Object.freeze({...M.BASE,puentes_W_K:1.1}),calentador_W:1500,dt_s:300})
+// Tres días de enero del año típico PVGIS (45° N, 8° E), desde el día 5: cambios = {aislante, bateria, horario}.
+const ENERO_W_M2=Object.freeze([0,0,0,0,0,0,0,0,38,85,39,89,32,47,38,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,65,60,144,63,32,31,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,21,93,42,44,57,55,22,0,0,0,0,0,0,0,0])
+function ejemplo({aislante=false,bateria=false,horario=false}={}){
+  const horas=ENERO_W_M2.map((g,i)=>[g*25*.16/1000,i%24>=8&&i%24<20?1.1:.65])
+  return {procedencia:'simulación con supuestos, sin validar',...simular({...CASA,horas,guardar:true,deposito:{...CASA.deposito,e_m:aislante?.1:.05},bateria:{...CASA.bateria,capacidad:CASA.bateria.capacidad*(bateria?1.2:1)},control:{tipo:horario?'excedente':'termostato'}})}
+}
+// horas: [generación, consumo de fondo] en kWh por hora, repartidos por igual dentro de la hora.
+function simular({horas,bateria,deposito,calentador_W,control={},dt_s=300,guardar=false}){
+  const k={...CONTROL,...control};if(!CONTROLES.includes(k.tipo))throw Error('Control desconocido')
+  if(!(k.enciende_K<k.apaga_K&&k.apaga_K<=k.tope_K))throw Error('Banda incoherente')
+  if(!Number.isInteger(3600/dt_s)||dt_s<1)throw Error('El paso debe dividir una hora')
+  if(!(Number.isFinite(calentador_W)&&calentador_W>=0&&calentador_W<=1e6))throw Error('Calentador fuera de intervalo')
+  if(!Array.isArray(horas)||!horas.length||horas.length>8760)throw Error('Se necesitan de 1 a 8760 horas')
+  const p=M.validar(deposito),d=M.derivar(p),UA=d.UA_W_K,C=d.C_J_K,n=3600/dt_s,x=UA*dt_s/C,phi=x?-Math.expm1(-x)/x:1
+  let T=p.T0_K,B=bateria.capacidad*bateria.inicial/100,on=false
+  const B0=B,r={version:VERSION,bajo_s:0,casa_J:0,casaFalta_J:0,calorPedido_J:0,calor_J:0,perdida_J:0,generacion_J:0,vertido_J:0,perdidaBateria_J:0,T_min_K:T,serie:[]}
+  for(let h=0;h<horas.length;h++)for(let s=0;s<n;s++){
+    const g=horas[h][0]/n,f=horas[h][1]/n,T0=T,B1=B
+    // Decisión con lo que se sabe ahora: temperatura y generación de este instante.
+    if(T<k.enciende_K)on=true;else if(T>=k.apaga_K)on=false
+    const sobra=Math.max(0,g-f)*J,hasta=tope=>Math.max(0,C*(tope-T)/phi+UA*(T-p.Tamb_K)*dt_s) // energía que deja el agua en el tope al acabar el paso
+    let pide=0;if(k.tipo!=='apagado'){if(on)pide=Math.min(calentador_W*dt_s,hasta(k.apaga_K));if(k.tipo==='excedente'&&sobra>0)pide=Math.max(pide,Math.min(calentador_W*dt_s,hasta(k.tope_K),sobra))}
+    const e=simularBalance({capacidad:bateria.capacidad,potencia:bateria.potencia/n,inicial:bateria.capacidad?Math.min(100,100*B/bateria.capacidad):0,eficiencia:bateria.eficiencia,fuente:'paso de acople',horas:[[g,f+pide/J]]},1,false)
+    // La casa va primero: lo que falta se descuenta antes del calentador.
+    const falta=e.deficit*J,calor=Math.max(0,pide-falta),casaFalta=Math.max(0,falta-pide)
+    B=e.final;T=M.exacta(T0,p.Tamb_K,UA,C,calor/dt_s,dt_s);const q=M.perdidaExacta(T0,p.Tamb_K,UA,C,calor/dt_s,dt_s)
+    if(!(T>=M.DOMINIO.min_K&&T<=M.DOMINIO.max_K))throw Error('Temperatura fuera de dominio')
+    const u=k.minimo_K;if(T0<u&&T<u)r.bajo_s+=dt_s;else if(T0<u||T<u)r.bajo_s+=dt_s*(u-Math.min(T0,T))/Math.abs(T-T0)
+    r.casa_J+=f*J;r.casaFalta_J+=casaFalta;r.calorPedido_J+=pide;r.calor_J+=calor;r.perdida_J+=q;r.generacion_J+=g*J;r.vertido_J+=e.vertido*J;r.perdidaBateria_J+=e.perdidas*J;r.T_min_K=Math.min(r.T_min_K,T)
+    if(guardar)r.serie.push({t_s:(h*n+s)*dt_s,dt_s,T0_K:T0,T_K:T,bateria0_J:B1*J,bateria_J:B*J,generacion_J:g*J,casa_J:f*J,casaFalta_J:casaFalta,pedida_J:pide,recibida_J:calor,perdida_J:q,vertido_J:e.vertido*J})
+  }
+  r.T_final_K=T;r.bateria_J=B*J
+  const e=B0*J+r.generacion_J-B*J-(r.casa_J-r.casaFalta_J)-r.calor_J-r.vertido_J-r.perdidaBateria_J,t=r.calor_J-r.perdida_J-C*(T-p.T0_K)
+  r.residuo={electrico:Math.abs(e)/Math.max(1,B0*J+r.generacion_J+r.casa_J),termico:Math.abs(t)/Math.max(1,C,r.calor_J,Math.abs(r.perdida_J))}
+  if(r.residuo.electrico>1e-9||r.residuo.termico>1e-9)throw Error('Balance incoherente')
+  return r
+}
+return {VERSION,CONTROL,CASA,ejemplo,simular}
+})()
+if(typeof module==='object')module.exports=Acople
+return Acople})()
+
+</script>
+<script>
+'use strict'
+// Electricidad y agua caliente en la sala térmica. Cada número sale de AcopleGenesis (sesión B). Aquí solo se dibuja y se compara.
+const Instalacion=(()=>{
+  const X=88.6,Z=61.72,ANCHO=7.3,REPASO=54,DIA=86400,COLOR=['#a5bfc7','#338ced'] // sin cambios, con cambios
+  const obstaculos={cajas:[[X-ANCHO/2,X+ANCHO/2,60.75,62,Infinity]],discos:[]}
+  const PUESTOS={bateria:[X+1.2,61.2],horario:[X-.2,61.2],aislante:[X-1.62,61.2],casa:[X-2.85,61.2]}
+  const CAMBIOS={aislante:{nombre:'Más aislante',ahora:'5 cm de aislante',luego:'10 cm de aislante'},bateria:{nombre:'Más batería',ahora:'Batería de 24,1 kWh',luego:'Batería de 28,9 kWh'},horario:{nombre:'Calentar con lo que sobra',ahora:'Calienta cuando el agua se enfría',luego:'Calienta también cuando sobra sol'}}
+  const num=(v,d=1)=>v.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d}),kWh=j=>j/3.6e6
+  const reloj=t=>'día '+Math.min(3,Math.floor(t/DIA)+1)+', '+String(Math.floor(t>=3*DIA?24:t%DIA/3600)).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0')
+  let cambios={aislante:false,bateria:false,horario:false},version=0;const guardadas={}
+  const llave=c=>Object.keys(CAMBIOS).map(k=>c[k]?1:0).join('')
+  function correr(c=cambios){return guardadas[llave(c)]??=AcopleGenesis.ejemplo({...c})}
+  function cambiar(k,v=!cambios[k]){if(!(k in CAMBIOS))throw Error('Cambio desconocido');cambios={...cambios,[k]:!!v};version++}
+  // Lectura en un instante: energía y temperatura interpoladas dentro del paso, potencias medias del paso.
+  function lectura(r,t){
+    const s=r.serie,i=Math.max(0,Math.min(s.length-1,Math.floor(t/s[0].dt_s))),x=s[i],f=Math.max(0,Math.min(1,(t-x.t_s)/x.dt_s)),W=k=>x[k]/x.dt_s
+    return {T_C:x.T0_K+(x.T_K-x.T0_K)*f-273.15,bateria_J:x.bateria0_J+(x.bateria_J-x.bateria0_J)*f,sol_W:W('generacion_J'),casa_W:W('casa_J'),falta_W:W('casaFalta_J'),pedida_W:W('pedida_J'),calor_W:W('recibida_J'),descarga_W:Math.max(0,(x.bateria0_J-x.bateria_J)/x.dt_s)}
+  }
+  const vacia=r=>r.serie.find(x=>x.bateria_J<=1)
+  const METRICAS=[['Agua por debajo de 50 °C',r=>num(r.bajo_s/3600)+' h'],['Electricidad que le falta a la casa',r=>num(kWh(r.casaFalta_J))+' kWh'],['Calor que llega al agua',r=>num(kWh(r.calor_J),2)+' kWh'],['Agua al final',r=>num(r.T_final_K-273.15)+' °C'],['La batería se vacía',r=>{const x=vacia(r);return x?reloj(x.t_s+x.dt_s):'No'}]]
+  // Frases calculadas a partir de las corridas. No se recomienda ningún cambio.
+  function avisos(c=cambios){
+    const r=correr(c),base=correr({}),l=[]
+    if(!r.serie.some(x=>x.generacion_J>x.casa_J))l.push(c.horario?'Calentar con lo que sobra no cambia nada aquí: en estos tres días el sol nunca da más de lo que gasta la casa.':'En estos tres días el sol nunca da más de lo que gasta la casa.')
+    if(c.aislante&&!r.calor_J&&r.bajo_s>base.bajo_s)l.push('Con más aislante el agua se enfría más despacio, pero el calentador no llega a encenderse antes de que la batería se vacíe. Pasa más horas por debajo de 50 °C.')
+    if(r.casaFalta_J>0)l.push('La casa va primero. Cuando la batería se vacía, el calentador se queda sin nada.')
+    return l
+  }
+
+  function crear(){
+    const T=THREE,{Obra,cartel}=Nucleo,grupo=new T.Group(),o=new Obra(),gris='#59656d',azul='#1d4a63',naranja='#f08a24';grupo.position.set(X,0,Z);grupo.rotation.y=Math.PI
+    const SOL=-3.05,BAT=-1.95,CUA=-.45,AGUA=.85,CASA=2.85
+    o.caja('mate','#dfe6e8',0,0,-.02,ANCHO,4.35,.12).caja('pintura',azul,0,0,.35,ANCHO,.08,.8)
+    // Panel solar en su soporte, cuadro eléctrico y peana de la casa.
+    o.barra('metal',gris,[SOL,.08,.3],[SOL,1.1,.3],.03).caja('metal','#c9d2d6',SOL,1.02,.34,.8,.04,.62,.7).caja('pintura','#17365e',SOL,1.05,.355,.74,.02,.56,.7)
+    o.caja('pintura','#dfe5e8',CUA,.55,.14,.72,1.1,.22).caja('pintura',naranja,CUA,1.65,.14,.72,.05,.24);for(let i=0;i<4;i++)o.caja('pintura','#22303a',CUA-.21+i*.14,.72,.255,.09,.16,.02)
+    o.caja('mate','#9aa6ad',CASA,.08,.38,1.1,.62,.62).caja('pintura','#f3f6f7',CASA,.7,.38,.82,.5,.46).caja('pintura','#7d4a35',CASA,.7,.615,.13,.27,.01);for(const s of [-1,1])o.caja('pintura',azul,CASA+s*.22,1.27,.38,.54,.04,.56,0,0,-s*.5)
+    o.cil('mate','#4a555c',AGUA,.08,.42,.36,.1)
+    // Canalizaciones por encima de los equipos. Los pulsos siguen estas mismas líneas.
+    const rutas={sol:[[SOL,1.3],[SOL,1.9],[CUA-.2,1.9],[CUA-.2,1.7]],descarga:[[BAT,1.56],[BAT,1.8],[CUA-.05,1.8],[CUA-.05,1.7]],calor:[[CUA+.1,1.7],[CUA+.1,1.8],[AGUA,1.8],[AGUA,1.6]],casa:[[CUA+.25,1.7],[CUA+.25,1.9],[CASA,1.9],[CASA,1.45]]}
+    for(const r of Object.values(rutas))for(let i=1;i<r.length;i++)o.barra('metal','#8a979f',[...r[i-1],.12],[...r[i],.12],.014,6)
+    grupo.add(o.grupo())
+    const malla=(g,m,x,y,z)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=true;grupo.add(q);return q},std=(color,x={})=>new T.MeshStandardMaterial({color,roughness:.5,...x}),liso=color=>new T.MeshBasicMaterial({color})
+    // Batería: cinco módulos iguales y un sexto que solo existe con el cambio. Un 20 % más es justo un módulo.
+    const modulos=Array.from({length:6},(_,i)=>{const y=.12+i*.235,g=new T.Group();g.position.set(BAT,y,.36);const c=new T.Mesh(new T.BoxGeometry(.72,.215,.44).translate(0,.11,0),std('#22303a'));c.castShadow=true;const b=new T.Mesh(new T.BoxGeometry(.6,.07,.01).translate(.3,0,0),liso('#5fe3ba'));b.position.set(-.3,.11,.226);const f=new T.Mesh(new T.BoxGeometry(.62,.09,.006),liso('#0c171d'));f.position.set(0,.11,.222);g.add(c,f,b);grupo.add(g);return {g,b}})
+    const d=Termica.derivar(AcopleGenesis.CASA.deposito),R=d.diametro_m/2,H=d.altura_m,agua=std('#e8b04a',{roughness:.42}),chapa=std('#dfe5e8',{roughness:.35,metalness:.3,side:T.DoubleSide}),lana=std('#e5c46a',{roughness:1,side:T.DoubleSide})
+    malla(new T.CylinderGeometry(R,R,H,40),agua,AGUA,.2+H/2,.42)
+    const fundas=[.05,.1].map(e=>{const g=new T.Group(),a=.95,b=2*Math.PI-1.5;g.position.set(AGUA,.2+H/2,.42);g.add(new T.Mesh(new T.CylinderGeometry(R+e,R+e,H+.04,48,1,true,a,b),chapa));for(const s of [-1,1]){const q=new T.Mesh(new T.RingGeometry(R,R+e,48,1,a-Math.PI/2,b),lana);q.rotation.x=-Math.PI/2;q.position.y=s*(H/2+.02);g.add(q)}for(const q of [a,a+b]){const p=new T.Mesh(new T.PlaneGeometry(e,H+.04),lana);p.position.set(Math.sin(q)*(R+e/2),0,Math.cos(q)*(R+e/2));p.rotation.y=q-Math.PI/2;g.add(p)}grupo.add(g);return g})
+    const resistencia=malla(new T.BoxGeometry(.16,.12,.05),liso('#33434b'),AGUA+.02,.34,.42+R),ventanas=[-.25,.25].map(x=>malla(new T.BoxGeometry(.15,.16,.01),liso('#ffd98a'),CASA+x,1,.616))
+    const interruptores=Object.fromEntries(Object.keys(CAMBIOS).map((k,i)=>{const x=X-PUESTOS[k][0],b=malla(new T.BoxGeometry(.3,.42,.08),std('#f3f6f7'),x,1.2,.08),p=new T.Group();p.position.set(x,1.16,.13);const m=new T.Mesh(new T.BoxGeometry(.05,.19,.04).translate(0,.09,0),std(naranja));p.add(m);grupo.add(p);const l=malla(new T.SphereGeometry(.025,12,8),liso('#33434b'),x+.1,1.35,.125),c=cartel(.5,.13,['AISLANTE','BATERÍA','HORARIO'][i],{fondo:'#14394b'});c.position.set(x,1.5,.13);grupo.add(c);return [k,{p,l}]}))
+    const pulsos=Object.fromEntries(Object.entries(rutas).map(([k,r])=>{const tramo=r.slice(1).map((p,i)=>Math.hypot(p[0]-r[i][0],p[1]-r[i][1])),largo=tramo.reduce((a,b)=>a+b);return [k,{largo,en(f){let s=f*largo,i=0;while(i<tramo.length-1&&s>tramo[i])s-=tramo[i++];const q=s/tramo[i];return [r[i][0]+(r[i+1][0]-r[i][0])*q,r[i][1]+(r[i+1][1]-r[i][1])*q]},bolas:Array.from({length:Math.ceil(largo/.45)},()=>malla(new T.SphereGeometry(.03,10,8),liso(k==='calor'?'#ff7a4d':'#ffd24a'),0,0,.14))}]}))
+    const pantalla=(w,h,px,y)=>{const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const m=new T.Mesh(new T.PlaneGeometry(w,h),liso('#ffffff'));m.material.map=t;m.position.set(0,y,.05);grupo.add(m);return {g:c.getContext('2d'),t,W:c.width,H:c.height}}
+    const mural=pantalla(7.1,1.95,190,3.32),tira=pantalla(7.1,.32,190,2.15)
+    const tx=(g,s,x,y,tam,c='#e9f2f4',peso=500,lado='left',ancho=0)=>{g.fillStyle=c;g.textAlign=lado;g.font=peso+' '+tam+'px system-ui,sans-serif';if(ancho)while(g.measureText(s).width>ancho&&s.length>4)s=s.slice(0,-2).trimEnd()+'…';g.fillText(s,x,y)}
+    let t0=0,fase=null,visto=-1,ultimo=-1,lec=null
+    function pintar(t){
+      const g=mural.g,W=mural.W,H_=mural.H,base=correr({}),r=correr(),activos=Object.keys(CAMBIOS).filter(k=>cambios[k]),dos=activos.length?[base,r]:[base],fin=3*DIA;g.fillStyle='#071c26';g.fillRect(0,0,W,H_)
+      tx(g,'Tres días de enero sin red. Simulación con supuestos, sin validar',24,36,25,'#a5bfc7',500,'left',860);tx(g,reloj(t),900,36,28,'#fff',650)
+      const x0=96,x1=860,SX=s=>x0+(x1-x0)*s/fin,graf=(y1,y0,a,b,marcas,u,valor,ini)=>{const Y=v=>y0-(y0-y1)*(v-a)/(b-a);for(const v of marcas){g.strokeStyle=v===50?'#b98a3a':'#24434f';g.lineWidth=1.5;g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();tx(g,v+' '+u,x0-10,Y(v)+7,19,'#a5bfc7',500,'right')}
+        dos.forEach((k,i)=>{g.strokeStyle=dos.length===1?COLOR[1]:COLOR[i];g.lineWidth=4;g.beginPath();g.moveTo(x0,Y(ini(k)));k.serie.forEach((s,j)=>{if(j%4===3)g.lineTo(SX(s.t_s+s.dt_s),Y(valor(s)))});g.stroke()})}
+      graf(66,182,0,30,[0,10,20,30],'kWh',s=>kWh(s.bateria_J),k=>kWh(k.serie[0].bateria0_J));graf(212,318,35,65,[40,50,60],'°C',s=>s.T_K-273.15,k=>k.serie[0].T0_K-273.15)
+      tx(g,'Batería',x1-8,86,21,'#e9f2f4',600,'right');tx(g,'Agua',x1-8,232,21,'#e9f2f4',600,'right');for(let i=0;i<=3;i++)tx(g,i*24+' h',SX(i*DIA),H_-10,18,'#a5bfc7',500,i===3?'right':i?'center':'left')
+      g.strokeStyle='#e9f2f4';g.lineWidth=2;g.beginPath();g.moveTo(SX(t),62);g.lineTo(SX(t),322);g.stroke()
+      const c1=1000,c2=1325;if(dos.length===2){g.fillStyle=COLOR[0];g.fillRect(900,60,22,7);tx(g,'Sin cambios',930,70,21,'#a5bfc7');g.fillStyle=COLOR[1];g.fillRect(1080,60,22,7)}tx(g,dos.length===2?activos.map(k=>({aislante:'aislante',bateria:'batería',horario:'horario'}[k])).join(' + '):'Equipo de partida, sin cambios',dos.length===2?1110:900,70,21,'#a5bfc7',500,'left',dos.length===2?225:430)
+      METRICAS.forEach(([n,f],i)=>{const y=102+i*50;tx(g,n,900,y,19,'#a5bfc7');const a=f(base),b=f(r);tx(g,dos.length===2?a+'  →  '+b+(a===b?'  (igual)':''):a,900,y+25,25,'#fff',650,'left',430)});mural.t.needsUpdate=true
+      const k=tira.g,l=lec,col=[[SOL,'Sol',num(l.sol_W/1000,2)+' kW'],[BAT,'Batería',num(kWh(l.bateria_J))+' kWh'],[CUA,'Calentador',l.calor_W>1?num(l.calor_W/1000,2)+' kW':l.pedida_W>1?'pide y no hay':'apagado'],[AGUA,'Agua',num(l.T_C)+' °C'],[CASA,'Casa',l.falta_W>1?'faltan '+num(l.falta_W/1000,2)+' kW':num(l.casa_W/1000,2)+' kW']]
+      k.fillStyle='#0d2c39';k.fillRect(0,0,tira.W,tira.H);for(const [x,n,v] of col){const u=Math.max(95,Math.min(tira.W-105,tira.W*(x/7.1+.5)));tx(k,n,u,22,19,'#a5bfc7',500,'center');tx(k,v,u,50,25,/falta|pide/.test(v)?'#ffb454':'#fff',650,'center')}tira.t.needsUpdate=true
+    }
+    const frio=new T.Color('#2e7fd0'),tibio=new T.Color('#e8b04a'),cal=new T.Color('#e2472f'),api={grupo,t:0,actualizar,get lectura(){return lec},estado:()=>({modulos:modulos.filter(m=>m.g.visible).length,llenos:modulos.reduce((a,m)=>a+(m.g.visible&&m.b.visible?m.b.scale.x:0),0),funda:fundas.findIndex(f=>f.visible),ventanas:ventanas[0].material.color.getHexString(),pulsos:Object.fromEntries(Object.entries(pulsos).map(([k,p])=>[k,p.bolas[0].visible]))})}
+    function actualizar(t,cerca){
+      if(visto!==version){if(visto<0)fase=null;visto=version;ultimo=-1;const r=correr();fundas.forEach((f,i)=>f.visible=i===(cambios.aislante?1:0));for(const [k,i] of Object.entries(interruptores)){i.p.rotation.z=cambios[k]?-.75:.75;i.l.material.color.set(cambios[k]?'#5fe3ba':'#33434b')}}
+      if(fase===null)fase=t;const s=3*DIA*Math.min(1,((t-fase)%(REPASO+5))/REPASO);api.t=s;lec=lectura(correr(),s);grupo.visible=cerca;if(!cerca)return
+      const cap=AcopleGenesis.CASA.bateria.capacidad*3.6e6/5;modulos.forEach((m,i)=>{m.g.visible=i<5||cambios.bateria;const f=Math.max(0,Math.min(1,lec.bateria_J/cap-i));m.b.visible=f>.002;m.b.scale.x=Math.max(.002,f);m.b.material.color.set(lec.bateria_J<cap?'#ffb454':'#5fe3ba')})
+      const q=Math.max(0,Math.min(1,lec.T_C/80));if(q<.5)agua.color.copy(frio).lerp(tibio,q*2);else agua.color.copy(tibio).lerp(cal,q*2-1)
+      resistencia.material.color.set(lec.calor_W>1?'#ff5a2c':lec.pedida_W>1?'#ffb454':'#33434b');const luz=1-lec.falta_W/Math.max(1,lec.casa_W);ventanas.forEach(v=>v.material.color.set('#2b3940').lerp(tibio,luz))
+      const flujo={sol:lec.sol_W,descarga:lec.descarga_W,calor:lec.calor_W,casa:lec.casa_W-lec.falta_W};for(const [k,p] of Object.entries(pulsos))p.bolas.forEach((b,i)=>{b.visible=flujo[k]>1;if(!b.visible)return;const [x,y]=p.en((t*.45/p.largo+i/p.bolas.length)%1);b.position.x=x;b.position.y=y;b.scale.setScalar(Math.min(1.5,.55+Math.sqrt(flujo[k]/1500)))})
+      if(t-ultimo>.25||t<ultimo){ultimo=t;pintar(s)}
+    }
+    return api
+  }
+
+  function montar(caja){
+    const el=(t,a={},...h)=>{const e=document.createElement(t);for(const [k,v] of Object.entries(a))k.startsWith('on')?e[k]=v:k==='class'?e.className=v:e.setAttribute(k,v);e.append(...h.flat());return e}
+    const salida=el('div',{'aria-live':'polite'}),casillas=Object.entries(CAMBIOS).map(([k,c])=>{const i=el('input',{type:'checkbox',name:k});i.checked=cambios[k];i.onchange=()=>{cambiar(k,i.checked);pintar()};return el('label',{class:'casilla'},i,el('span',{},c.nombre+'. '+c.ahora+' → '+c.luego[0].toLowerCase()+c.luego.slice(1)))})
+    function pintar(){
+      const a=correr({}),b=correr();salida.replaceChildren(el('div',{class:'tabla'},el('table',{},el('tr',{},...['En tres días','Sin cambios','Con lo marcado'].map(x=>el('th',{},x))),...METRICAS.map(([n,f])=>el('tr',{},el('td',{},n),el('td',{},f(a)),el('td',{},f(b)))))),...avisos().map(x=>el('p',{},x)))
+    }
+    const bajar=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({cambios,...correr()},null,1)],{type:'application/json'})),download:'genesis-electricidad-calor-'+llave(cambios)+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    caja.append(el('p',{},'Tres días de enero con poco sol y sin red. La misma batería alimenta la casa y calienta el agua. Cada cambio se ve en la instalación de la sala.'),el('div',{class:'dosColumnas'},el('div',{},el('h3',{},'Prueba un cambio'),...casillas,el('p',{class:'fila'},el('button',{onclick:bajar},'Exportar la serie'))),salida),el('p',{class:'fino'},'Simulación con supuestos, sin validar. Casa, batería y depósito de referencia, con el sol de un año típico a 45° N. Ningún cambio se presenta como el mejor: depende de la casa y del tiempo.'))
+    pintar();return {desmontar(){caja.replaceChildren()}}
+  }
+  return {X,Z,PUESTOS,CAMBIOS,METRICAS,obstaculos,correr,cambiar,lectura,avisos,crear,montar,get cambios(){return cambios}}
+})()
+if(typeof module!=='undefined')module.exports=Instalacion
+
+</script>
+<script>
+'use strict'
 // Recorrido a pie. Colisiones puras en metros, comprobables sin pantalla. Planta: x este, z sur.
 const Paseo=(()=>{
   const LAB=typeof module!=='undefined'?require('./laboratorio'):Laboratorio
   const SEDE=typeof module!=='undefined'?require('./sede'):Sede
   const ENERGIA=typeof module!=='undefined'?require('./energia'):Energia
+  const INSTALACION=typeof module!=='undefined'?require('./instalacion'):Instalacion
   const RADIO=.32,ESCALON=.45,OJOS=1.66,INF=Infinity,px=330,pz=-70
   // Cajas [x0,x1,z0,z1,altura]. Las bajas se suben, las altas cierran el paso.
   const cajas=[
@@ -6627,7 +6994,7 @@ const Paseo=(()=>{
     ...Array.from({length:7},(_,i)=>[-33.5+3.3*i,-30.5+3.3*i,-7.15,-4.85,INF]),
     [-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
-    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas]
+    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas]
   // Discos [x,z,radio].
   const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
     ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos]
@@ -6650,7 +7017,7 @@ const Paseo=(()=>{
   // Interiores con alumbrado propio: límites, dos focos y su intensidad.
   const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]},{caja:[SEDE.X0,SEDE.X1,SEDE.Z0,SEDE.Z1],borde:1.6,focos:[[53.5,3.9,92.5],[69,3.9,92.5]],fuerza:[22,22]},{caja:[ENERGIA.X0,ENERGIA.X1,ENERGIA.Z0,ENERGIA.Z1],borde:1.6,focos:[[-113.5,3.7,14],[-105,3.7,14]],fuerza:[14,14]}]
   function dentro(x,z){let r={f:0,i:0};interiores.forEach((q,i)=>{const c=q.caja,d=Math.max(c[0]-x,x-c[1],c[2]-z,z-c[3]),f=Math.max(0,Math.min(1,.5-d/q.borde));if(f>r.f)r={f,i}});return r}
-  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Energía y observatorio':[-86,11,.55]}
+  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Energía y observatorio':[-86,11,.55]}
   // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
   function mandos(lienzo,palanca,activo){
     const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
@@ -8015,7 +8382,8 @@ const Salas=(()=>{
   const $=id=>document.getElementById(id),salas={
     termica:{titulo:'Laboratorio térmico',lugar:'El ensayo sigue al volver al mundo y mueve los depósitos de la sala.'},
     investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'},
-    energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar}}
+    energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar},
+    instalacion:{titulo:'Electricidad y agua caliente',lugar:'Los cambios se ven en la instalación de la sala térmica.',montar:Instalacion.montar}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
   function quitar(){panel?.desmontar();panel=null;caja?.remove();caja=null}
@@ -8056,7 +8424,7 @@ const Salas=(()=>{
   // --- Reloj civil simulado y Sol. Independientes del reloj de montaje, del de vuelo y del ritmo de dibujo.
   const lugares=[['Costa ecuatorial (5,2° N, 52,8° O)',5.2,-52.8],['Madrid (40,4° N, 3,7° O)',40.4,-3.7],['Ecuador (0°, 0°)',0,0],['Sídney (33,9° S, 151,2° E)',-33.87,151.21],['Tromsø (69,7° N, 19,0° E)',69.65,18.96],['Polo Sur (90° S)',-90,0]]
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
-  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo)
+  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo)
   const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
   const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
   // --- Estado de la misión: una misma configuración para montar y volar.
@@ -8091,7 +8459,7 @@ const Salas=(()=>{
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
-  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía'}[k]||'Centro de control');Salas.abrir(k)}
+  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
   function cercania(e){
     const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
     const ver=(x,z,r,titulo,texto,boton,hacer)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto,boton,hacer]}
@@ -8103,6 +8471,7 @@ const Salas=(()=>{
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
     for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+(w?' · '+w.funcion:'')+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===3){energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
+    if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Comparar los números',()=>abrirSala('instalacion'))}
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
       ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Abrir el cuaderno de ensayos',()=>abrirSala('termica'))
       if(L.corridas)Laboratorio.DEPOSITOS.forEach(([x,z],i)=>ver(x,z,4.6,['Depósito de referencia','Depósito de prueba'][i],()=>{const k=L.corridas[i],q=Laboratorio.instante(k,lab.t);return num(q.T_C,1)+' °C, '+(q.perdida_W<0?'gana ':'pierde ')+num(Math.abs(q.perdida_W))+' W. '+num(k.parametros.volumen_m3*1000)+' L, '+num(k.derivados.diametro_m*100)+' × '+num(k.derivados.altura_m*100)+' cm, aislante de '+num(k.parametros.e_m*1000)+' mm.'},'Ver la hipótesis '+((L.h+1)%L.total+1),()=>lab.siguiente()))
@@ -8268,7 +8637,7 @@ const Salas=(()=>{
     }
   }
   // --- Campus.
-  for(const k in puntos.campus){const b=nodo('button',k);b.onclick=()=>pie&&Paseo.entradas[k]?andar(k):encuadre(k,'campus');$('sitios').append(b)}
+  for(const k of new Set([...Object.keys(puntos.campus),...Object.keys(Paseo.entradas)])){const b=nodo('button',k);b.onclick=()=>Paseo.entradas[k]&&(pie||!puntos.campus[k])?andar(k):encuadre(k,'campus');$('sitios').append(b)}
   // --- Calidad: cambia resolución y sombras, nunca el cálculo.
   const niveles={alta:[2,2048],media:[1.25,1024],ligera:[.8,0]};let nivel,eleccion=params.get('calidad')||'auto'
   function calidad(n){nivel=n;const [d,s]=niveles[n];render.setPixelRatio(Math.min(d,Math.max(1,devicePixelRatio||1)*(n==='ligera'?.8:1)));sol.castShadow=s>0;if(s){sol.shadow.mapSize.set(s,s);sol.shadow.map?.dispose();sol.shadow.map=null}tamano(true)}
@@ -8309,7 +8678,7 @@ const Salas=(()=>{
     const t=ms/1000,dt=Math.min(.1,Math.max(0,t-antes));antes=t
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
-    recinto.animar(t);if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta)energia.actualizar(t,Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120));if(vista==='campus'||Salas.abierta)lab.actualizar(t,Math.hypot(camara.position.x-92,camara.position.z-56)<(pie?45:160));fondo.velo.rotation.y=t*.0008
+    recinto.animar(t);if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta)energia.actualizar(t,Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120));if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
@@ -8363,7 +8732,7 @@ const Salas=(()=>{
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',instalacion:()=>({cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,

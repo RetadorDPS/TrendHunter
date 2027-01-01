@@ -25,6 +25,7 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   cruzar({x:97,z:68,y:0},[[97,60],[95,56.5],[89.5,56.5],[95,56.5],[97.3,53.5]]);cruzar({x:97.3,z:53.5,y:0},[[97,57],[97,70]])
   cruzar({x:60,z:106,y:0},[[60,97],[69,96.8],[69,90]]);cruzar({x:60,z:97,y:0},[[74.2,97],[73.2,92]]);cruzar({x:60,z:97,y:0},[[48,97],[48,90]])
   cruzar({x:-109,z:36,y:0},[[-109,16],[-113.6,12],[-106.4,12],[-103.5,15]])
+  cruzar({x:96.9,z:65,y:0},[[97,59],[92,58.5],[89.1,55.6],[88.6,59.8],[85.8,59.8]])
   const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0).f,1);assert.equal(P.dentro(0,40).f,0);assert.deepEqual(P.dentro(92,57),{f:1,i:1});assert.deepEqual(P.dentro(60,92),{f:1,i:2});assert.deepEqual(P.dentro(-109,14),{f:1,i:3})
   assert.equal(M.CARRIL_ROBOT,-9.4);M.piezas.forEach((p,i)=>assert(!P.libre(...p.ranura,0),'Pieza '+i+' sin colisión'))
 }
@@ -49,4 +50,10 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   let t='';for(let i=0;i<30;i++)t=E.anadir(t,A.investigar({...A.ejemplo,bateria:400+i})).texto;let l=E.leerCuaderno(t);assert.equal(l.lista.length,24);assert.equal(l.lista[0].informe.entrada.bateria,429);for(const d of JSON.parse(t))A.replicar(d.informe)
   const raro=JSON.stringify([{fecha:'2026-12-31T00:00:00Z',informe:{...r,plan:r.control}},{fecha:'2026-12-31T00:00:00Z',informe:r}]);l=E.leerCuaderno(raro);assert.equal(l.lista.length,1);assert.equal(JSON.parse(E.anadir(raro,r).texto).length,3);assert.equal(E.anadir('{roto',r).apartar,'{roto')
 }
-console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, 06 y 07 intactas')
+{ // Electricidad y agua: la serie es la de B y las frases del mundo se cumplen en ella.
+  const I=require('./instalacion'),B=require('../../investigacion/acople'),G=globalThis.AcopleGenesis=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../investigacion/mundo/electricidad-calor.js'),'utf8')+';AcopleGenesis',{console,TextEncoder}),igual=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b))
+  const base=I.correr(),c=G.CASA,otra=B.simular({horas:Array.from({length:72},(_,i)=>{const s=base.serie[i*12];return [s.generacion_J*12/3.6e6,i%24>=8&&i%24<20?1.1:.65]}),bateria:c.bateria,deposito:c.deposito,calentador_W:c.calentador_W,guardar:true}).serie;assert.equal(otra.length,864);base.serie.forEach((x,i)=>{for(const k in x)assert(Math.abs(x[k]-otra[i][k])<=1e-9*3.6e6,k+' en '+i)})
+  for(const t of [0,300,86400,200100]){const l=I.lectura(base,t),s=base.serie[t/300];assert(Math.abs(l.T_C+273.15-s.T0_K)<1e-9&&l.bateria_J===s.bateria0_J&&Math.abs(l.casa_W*300-s.casa_J)<1e-6)}assert.equal(I.lectura(base,259200).bateria_J,base.bateria_J)
+  I.cambiar('horario');igual({...I.correr(),serie:0},{...base,serie:0});assert.match(I.avisos()[0],/no cambia nada/);I.cambiar('horario');I.cambiar('aislante');assert(I.avisos().some(x=>/no llega a encenderse/.test(x)));const r=I.correr(),vacia=r.serie.findIndex(x=>x.bateria_J<=1);assert(r.serie.slice(0,vacia).every(x=>x.pedida_J===0));I.cambiar('aislante');assert.throws(()=>I.cambiar('otro'))
+}
+console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, electricidad y agua con la serie de B, 06 y 07 intactas')

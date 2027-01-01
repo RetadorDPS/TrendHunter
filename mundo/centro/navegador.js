@@ -94,6 +94,14 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     // La versión 06, sin tocarla, lee el mismo ensayo.
     const guardado=await p.evaluate(()=>JSON.parse(localStorage.getItem('genesis.apagones.06')));assert.equal(guardado.length,1);Ap.replicar(guardado[0].informe);await p.goto(pathToFileURL(path.join(__dirname,'../../Genesis-06.html')).href);await p.waitForFunction(()=>document.getElementById('historial').options.length===1);assert.deepEqual(e,[]);await p.close()
   }
+  // Electricidad y agua caliente: lo dibujado sigue la serie de B y cada interruptor cambia su equipo.
+  const acople=async()=>{
+    const I=require('./instalacion');globalThis.AcopleGenesis=require('node:vm').runInNewContext(require('node:fs').readFileSync(path.join(__dirname,'../../investigacion/mundo/electricidad-calor.js'),'utf8')+';AcopleGenesis',{console,TextEncoder})
+    const [p,e]=await abrir({viewport:{width:1100,height:700}}),sigue=async()=>{const s=await p.evaluate(()=>GENESIS.instalacion()),l=I.lectura(I.correr(s.cambios),s.t);assert.deepEqual(s.lectura,JSON.parse(JSON.stringify(l)));const E=s.estado,C=24.1*3.6e6/5;assert(Math.abs(E.llenos-l.bateria_J/C)<.01);assert.equal(E.modulos,s.cambios.bateria?6:5);assert.equal(E.funda,s.cambios.aislante?1:0);assert.deepEqual(E.pulsos,{sol:l.sol_W>1,descarga:l.descarga_W>1,calor:l.calor_W>1,casa:l.casa_W-l.falta_W>1});return s}
+    await p.evaluate(()=>GENESIS.ir('campus'));await p.click('#sitios button:has-text("Electricidad y agua caliente")');await p.waitForFunction(()=>GENESIS.instalacion().t>0);await foto(p,'instalacion');for(let i=0;i<5;i++){await sigue();await p.waitForTimeout(700)}
+    for(const [k,x] of [['bateria',89.8],['aislante',86.98]]){await p.evaluate(x=>GENESIS.pie({x,z:59.6,yaw:Math.PI,pitch:0}),x);await p.waitForFunction(()=>/Probar el cambio/.test(document.getElementById('usar').textContent));await p.keyboard.press('KeyE');await p.waitForFunction(k=>GENESIS.instalacion().cambios[k],k);await marco(p);await sigue()}
+    await p.evaluate(()=>GENESIS.abrir('instalacion'));await p.uncheck('#panel [name=aislante]');assert.match(await p.locator('#panel table').textContent(),/34,5 kWh/);await foto(p,'instalacion-panel');await p.click('#cerrarPanel');await marco(p);assert.equal((await sigue()).cambios.aislante,false);assert.deepEqual(e,[]);await p.close()
+  }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
     const ancho=await p.evaluate(()=>document.documentElement.scrollWidth);assert(ancho<=390,'Desborde horizontal '+ancho)
@@ -104,8 +112,8 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     await p.tap('[data-ir=campus]');await p.tap('#andar');const q=await p.locator('#palanca').boundingBox(),z=(await p.evaluate(()=>GENESIS.pie())).z,X=q.x+q.width/2,Y=q.y+q.height/2;await g('touchStart',[{x:X,y:Y}]);await g('touchMove',[{x:X,y:Y-45}]);await p.waitForFunction(z=>GENESIS.pie().z<z-.5,z,{timeout:15000});await g('touchEnd',[]);assert.deepEqual(e,[]);await p.close()
   }
   // Dos a la vez como máximo: sin GPU, más páginas 3D simultáneas agotan los tiempos por carga y no por fallos.
-  let limite='';const cola=[['ciencia',ciencia],['energia',energia],['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
+  let limite='';const cola=[['ciencia',ciencia],['energia',energia],['acople',acople],['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
   await Promise.all([0,1].map(async()=>{while(cola.length){const [n,f]=cola.shift(),t=Date.now();try{await f()}catch(x){x.message=n+': '+x.message;throw x}console.log('  '+n+' '+((Date.now()-t)/1000).toFixed(0)+' s')}}));await b.close()
   if(process.argv[3])return console.log('OK parcial · '+hechas)
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, ensayo térmico y equipo de investigación dentro del mundo sin marcos, recarga a mitad, bancos de energía y cuaderno de la 06, móvil emulado y gesto táctil')
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, ensayo térmico y equipo de investigación dentro del mundo sin marcos, recarga a mitad, bancos de energía y cuaderno de la 06, instalación acoplada, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

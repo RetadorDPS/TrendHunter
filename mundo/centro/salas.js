@@ -5,7 +5,8 @@ const Salas=(()=>{
   const $=id=>document.getElementById(id),salas={
     termica:{titulo:'Laboratorio térmico',lugar:'El ensayo sigue al volver al mundo y mueve los depósitos de la sala.'},
     investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'},
-    energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar}}
+    energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar},
+    instalacion:{titulo:'Electricidad y agua caliente',lugar:'Los cambios se ven en la instalación de la sala térmica.',montar:Instalacion.montar}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
   function quitar(){panel?.desmontar();panel=null;caja?.remove();caja=null}
