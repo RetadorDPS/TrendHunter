@@ -1,0 +1,62 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "cortes-reales",
+ "pregunta": "¿Acierta el motor de apagones con cortes de luz reales?",
+ "necesidad": "Hasta ahora todos los cortes eran simulados",
+ "valor": "Dice cuánto fiarse de las fichas de apagones",
+ "criterios": {
+  "incluir": [
+   "Cortes de 2 horas o más con sol, consumo y carga de la batería medidos"
+  ],
+  "excluir": [
+   "Lecturas sin tensión de red: estado desconocido"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "24679133",
+  "titulo": "Field Telemetry Dataset for Data-Driven Resilience Assessment and Outage-Aware Energy Management of PV-Battery Systems under Contrasting Supply-Scarcity Regimes",
+  "doi": "10.5281/zenodo.24679133",
+  "licencia": "cc-by-4.0",
+  "publicado": "2026-11-30",
+  "autores": [
+   "zin lin, ohn",
+   "Štěpanec, Libor",
+   "Juchelkova, Dagmar",
+   "Aye, HninYiAye"
+  ]
+ },
+ "estado": "evaluado",
+ "detalle": "Dos archivos descargados y verificados. Parte 21 evaluada",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 21",
+  "commit": "224f3fa"
+ },
+ "archivos": [
+  {
+   "nombre": "Site2-InverterDetail_5min_6mo_Mar-Aug2026.csv",
+   "bytes": 41380837,
+   "md5": "cc99e562d68a84543b4448a20c1cd076",
+   "url": "https://zenodo.org/api/records/24679133/files/Site2-InverterDetail_5min_6mo_Mar-Aug2026.csv/content",
+   "sha256": "54adbb808e20216e582e2eb59e455d4d0b9e6f3301325e5c711dbb726a103855",
+   "verificado_en": "2027-01-01T04:50:52.788Z"
+  },
+  {
+   "nombre": "Site1-InverterDetail_5min_6mo_Mar-Aug2026.csv",
+   "bytes": 46329101,
+   "md5": "cb666308bccebe38a6afba955c2faea3",
+   "url": "https://zenodo.org/api/records/24679133/files/Site1-InverterDetail_5min_6mo_Mar-Aug2026.csv/content",
+   "sha256": "b45ea732791a10c3cf624ff5b560a9314a5f0f6c1b1ec68bf7ab3ed5196b27e2",
+   "verificado_en": "2027-01-01T04:51:12.787Z"
+  },
+  {
+   "nombre": "README-PV_BESS_Resilience_Two_Site.txt",
+   "bytes": 11756,
+   "md5": "28bf3300990dc8c4b8399f679878af66",
+   "url": "https://zenodo.org/api/records/24679133/files/README-PV_BESS_Resilience_Two_Site.txt/content",
+   "tipo": "documentacion",
+   "sha256": "8bcd829c2b8105a93ac001e17a146a1c80ad6a9093d2c273c993212b79eb327f",
+   "verificado_en": "2027-01-01T04:51:13.289Z"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "nota": "Descriptivo, después del juicio",
+ "Site1": {
+  "bajadas": 4,
+  "caidaMediana": 26,
+  "previstoSobreMedido": -0.008829,
+  "errorRelativoMediano": 0.04322,
+  "p90": 0.08141,
+  "cortesQueSeVacian": 0,
+  "cargaMinima": 14,
+  "consumoMedio_kW": 4.697
+ },
+ "Site2": {
+  "bajadas": 127,
+  "caidaMediana": 26,
+  "previstoSobreMedido": -0.03425,
+  "errorRelativoMediano": 0.03564,
+  "p90": 0.09193,
+  "cortesQueSeVacian": 0,
+  "cargaMinima": 29,
+  "consumoMedio_kW": 6.542
+ }
+}

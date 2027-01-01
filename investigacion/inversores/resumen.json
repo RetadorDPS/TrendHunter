@@ -1,0 +1,84 @@
+{
+ "fuente": "Comisión de Energía de California, tabla Sandia, en pvlib 0.16.2",
+ "url": "https://pypi.org/project/pvlib/0.16.2/",
+ "sha256": "c192252f0d61204df58fb0df95514a2aa529d88b45a236db7f16737661d616d8",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 20",
+  "commit": "224f3fa"
+ },
+ "filasDescartadas": 0,
+ "modelos": 768,
+ "pso_W": {
+  "p10": 17.66,
+  "mediana": 28.8,
+  "p90": 51.39
+ },
+ "medidas": {
+  "N1": 28.8,
+  "N2": 1.165,
+  "N3": 0.7778,
+  "N4": 0.9333
+ },
+ "N1": true,
+ "N2": true,
+ "N3": true,
+ "N4": true,
+ "porTipo": {
+  "Utility Interactive": {
+   "modelos": 712,
+   "mediana_W": 29.19
+  },
+  "Grid Support": {
+   "modelos": 56,
+   "mediana_W": 25.02
+  }
+ },
+ "parteDeLaPotencia": 0.006744,
+ "superados": [
+  {
+   "gasto_W": 0,
+   "con3kW": 0.9778,
+   "con5kW": 1
+  },
+  {
+   "gasto_W": 5,
+   "con3kW": 0.9556,
+   "con5kW": 1
+  },
+  {
+   "gasto_W": 10,
+   "con3kW": 0.9556,
+   "con5kW": 1
+  },
+  {
+   "gasto_W": 20,
+   "con3kW": 0.9333,
+   "con5kW": 0.9778
+  },
+  {
+   "gasto_W": 30,
+   "con3kW": 0.7778,
+   "con5kW": 0.9778
+  },
+  {
+   "gasto_W": 40,
+   "con3kW": 0.6889,
+   "con5kW": 0.9667
+  },
+  {
+   "gasto_W": 50,
+   "con3kW": 0.6333,
+   "con5kW": 0.8667
+  },
+  {
+   "gasto_W": 75,
+   "con3kW": 0.4889,
+   "con5kW": 0.7556
+  },
+  {
+   "gasto_W": 100,
+   "con3kW": 0.2,
+   "con5kW": 0.6111
+  }
+ ]
+}

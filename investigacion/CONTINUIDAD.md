@@ -67,3 +67,16 @@ Regla aprendida: antes de juzgar datos nuevos, comprobar signo, unidades y un to
 
 Bloqueo: PVGIS está caído por su parte; la red ya lo permite. Siguiente: `node investigacion/sol/sol.js traer` y después `juzgar ffa91f4`. Si sigue caído, buscar cuánto gasta un inversor en espera.
 
+## G11 · primer contraste con apagones reales
+
+- Parte 20: un inversor típico gasta 29 W encendido; uno bueno, 18.
+- Parte 21: 110 cortes reales. El motor acierta la batería con 1 punto de error mediano. R5 falla. No está probado el momento de vaciarse.
+- Ocho fichas: se añaden `corte-real` y `cuarto-cerrado`.
+
+Norma nueva: agrupar los envíos a `main`. Cada uno gasta un despliegue de Vercel en otro proyecto y el límite es de 100 al día.
+Siguiente: la parte 19 cuando PVGIS vuelva.
+
+- Parte 22: predecir sin conocer el sol ni el consumo. Fallan F3, F4 y F5. No se ofrece a nadie.
+- **Error mío:** el commit 407f798 cambió `mundo/preguntas.js`, que A compila dentro de la 08, y dejó en rojo `mundo/centro/test.js`. Reparado: ese archivo vuelve a la versión integrada y lo nuevo sale en `preguntas-siguiente.js`.
+- Norma: si cambia `investigacion/mundo/`, pasar también `node mundo/centro/test.js` antes de enviar.
+
