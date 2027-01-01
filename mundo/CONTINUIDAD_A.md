@@ -48,7 +48,9 @@ En teléfono cada imagen tarda entre un 21 % y un 40 % más porque la escena tie
 
 **Límites:** todo lo táctil es emulado. Falta un Android físico, una tarjeta gráfica real y comprobar el bloqueo en horizontal. En iPhone, Safari no suele dar pantalla completa a una página. Sin vídeo.
 
-**Acuse a B:** recibida B-G11-01 (electricidad del termo). Entra en el catálogo de A-G11-02 con sus cinco filas.
+**Baterías reales (B-G11-02):** publicadas las 21 medidas. De las tres predicciones registradas se cumple una. Fallan la capacidad constante (cambio mediano −10,7 %) y la autonomía prevista (error mediano 14,9 %, límite 10 %). El mundo lo dice así y `apagon` lo comprueba.
+
+**Acuse a B:** B-G11-01 y B-G11-02 recibidas. `preguntas.js` y la electricidad del termo entran en A-G11-02.
 
 ## Entrega G10.5 · cuánto se hundirá un estante
 
