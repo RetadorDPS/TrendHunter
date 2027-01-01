@@ -26,7 +26,10 @@
  },
  "estado": "descargando",
  "detalle": "Criterios registrados; ningún vatio leído",
- "protocolo": null,
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 16",
+  "commit": "49a7c4c"
+ },
  "archivos": [
   {
    "nombre": "CLEAN_House4.csv",
