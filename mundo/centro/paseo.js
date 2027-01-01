@@ -13,9 +13,10 @@ const Paseo=(()=>{
     ...Array.from({length:7},(_,i)=>[-33.5+3.3*i,-30.5+3.3*i,-7.15,-4.85,INF]),
     [-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
+    ...[-3,1.5].flatMap(a=>Array.from({length:13},(_,i)=>[px+a,px+a+1.5,-61.5+2*i,-59.5+2*i,2.1*(1-(i+.5)/13)])),
     [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas]
   // Discos [x,z,radio].
-  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
+  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
     ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos]
   const LIMITE=[-225,690,-235,195]
   function altura(x,z,y){let h=0;for(const c of cajas)if(c[4]<=y+ESCALON&&c[4]>h&&x>=c[0]&&x<=c[1]&&z>=c[2]&&z<=c[3])h=c[4];return h}

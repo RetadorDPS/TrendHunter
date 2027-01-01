@@ -19,8 +19,18 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: traslado visible del vehículo a la plataforma y telescopio dentro del observatorio.
+Siguiente tarea de A: telescopio dentro del observatorio, y panel de baterías de B cuando esté entregado.
 ```
+
+## Entrega G10.1 · traslado a la plataforma
+
+- Un solo vehículo desde el montaje hasta el despegue: al terminar la nave, pasa a «Traslado» y de ahí a «Vuelo».
+- `fisica/traslado.js`: veinte maniobras, unos 29 min simulados, y el límite de viento contra el vuelco. Hipótesis y resultados en `fisica/PROTOCOLO_TRASLADO.md`.
+- `mundo/centro/porte.js`: transportador de 24 ruedas que giran todas, gatos, brazos con cierres y cuatro personas de escolta.
+- Con margen 1,5: 21 km/h de racha si solo va apoyado, 117 con cierres en el peor punto. Si el viento pasa del límite, la maniobra se detiene.
+- Cambios en el recinto: dos pistas en rampa, un pararrayos desplazado 14 m y la ronda del camión más corta.
+- Corregido: los motores salían encendidos con el vehículo en reposo.
+- Falta: resistencia de los brazos y vibración por el viento. Telescopio dentro del observatorio.
 
 ## Entrega G09.3 · tres soles para la instalación
 

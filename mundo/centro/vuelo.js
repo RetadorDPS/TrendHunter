@@ -57,7 +57,8 @@ const Vuelo=(()=>{
       mitades.forEach((m,i)=>{const s=i?-1:1,a=Math.max(0,k);m.position.set(0,0,s*a*2.1);m.position.y=-a*a*.35;m.rotation.x=s*Math.min(1.9,a*.3)})
     }
     const centro=(t)=>ref?1.1:t>=sep?yE2+3.2:M.alturaTotal/2
-    return {nave,humo,cargar,actualizar,centro,origen,tam(k){humo.material.uniforms.k.value=k},get sep(){return sep}}
+    const apagar=()=>{f1.visible=f2.visible=f3.visible=false;luz.intensity=0},encendido=()=>f1.visible||f2.visible||f3.visible||luz.intensity>0
+    return {apagar,encendido,nave,humo,cargar,actualizar,centro,origen,tam(k){humo.material.uniforms.k.value=k},get sep(){return sep}}
   }
   return {crear}
 })()

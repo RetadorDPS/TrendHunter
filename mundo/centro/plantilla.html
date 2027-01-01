@@ -13,6 +13,7 @@
   <strong class="marca">GÉNESIS <span>08</span></strong>
   <nav aria-label="Áreas del centro">
     <button data-ir="taller" aria-pressed="true">Montaje</button>
+    <button data-ir="traslado" aria-pressed="false">Traslado</button>
     <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
     <button data-ir="campus" aria-pressed="false">Campus</button>
     <button data-lugar="Laboratorio térmico">Laboratorio térmico</button>
@@ -31,6 +32,13 @@
         <div><small>Montaje</small><b id="relojM">0 h 00 min</b></div>
         <div class="ancho"><small id="piezaAhora">Pieza</small><b id="tareaAhora">—</b></div>
         <div><small>Ritmo</small><b id="ritmoM">×1</b></div>
+      </div>
+      <div class="lectura" id="hudTraslado">
+        <div><small>Traslado</small><b id="relojT">0 min</b></div>
+        <div class="ancho"><small>Maniobra</small><b id="tAhora">—</b></div>
+        <div><small>Velocidad</small><b id="tVel">0 km/h</b></div>
+        <div class="extra"><small>Recorrido cargado</small><b id="tCamino">0 m</b></div>
+        <div class="extra"><small>Ritmo</small><b id="ritmoT">×1</b></div>
       </div>
       <div class="lectura" id="hudVuelo">
         <div><small>Vuelo</small><b id="relojV">T+00:00</b></div>
@@ -73,7 +81,7 @@
       <p class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
       <ol id="piezas"></ol>
       <div id="revision" class="aviso" hidden></div>
-      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma y lanzar</button>
+      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma</button>
       <h2>Registro</h2>
       <ol id="registroM" class="registro"></ol>
       <details><summary>Cambiar el ensayo</summary>
@@ -82,6 +90,24 @@
         <button id="reiniciarM">Empezar de cero</button> <button id="exportarM">Exportar plan JSON</button>
       </details>
       <p class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
+    </section>
+    <section data-panel="traslado" hidden>
+      <h1>Traslado a la plataforma</h1>
+      <p class="entrada">El vehículo viaja vacío y de pie, apoyado en dos brazos. Cambia el viento y mira si puede salir.</p>
+      <div id="tEstado" class="aviso" role="status"></div>
+      <button id="tLanzar" class="principal grande" hidden>Lanzar</button>
+      <label>Racha de viento <output id="oRacha"></output><input id="racha" type="range" min="0" max="150" step="5" value="30"></label>
+      <label class="casilla"><input id="tCierres" type="checkbox" checked> Cierres de los brazos puestos</label>
+      <div class="tabla"><table><tbody>
+        <tr><th>Racha límite con cierres</th><td id="tCon"></td></tr>
+        <tr><th>Racha límite sin cierres</th><td id="tSin"></td></tr>
+        <tr><th>Lo que aguantan los cierres</th><td id="tFuerza"></td></tr>
+      </tbody></table></div>
+      <h2>Maniobras</h2>
+      <ol id="tEtapas" class="registro"></ol>
+      <p class="fila"><button id="tReiniciar">Empezar de cero</button></p>
+      <p class="fino">Solo se calcula el vuelco, con el viento de lado, una frenada de emergencia y medio grado de inclinación. La regla pide que lo que sujeta sea 1,5 veces lo que vuelca. No se calcula si los brazos resisten, ni la vibración, ni la flexión.</p>
+      <p class="fino">Masas, velocidades y coeficiente del viento son supuestos. No sirve para autorizar un traslado real. Al abrir esta vista se da por terminado el montaje.</p>
     </section>
     <section data-panel="vuelo" hidden>
       <h1>Ensayo de vuelo</h1>
@@ -155,6 +181,7 @@
 <script src="../../motor.js"></script>
 <script src="../../fisica/ascenso.js"></script>
 <script src="../../fisica/montaje.js"></script>
+<script src="../../fisica/traslado.js"></script>
 <script src="../../fisica/geo.js"></script>
 <script src="../../fisica/astros.js"></script>
 <script src="../../termica/modelo.js"></script>
@@ -164,6 +191,7 @@
 <script src="nucleo.js"></script>
 <script src="vehiculo.js"></script>
 <script src="personal.js"></script>
+<script src="porte.js"></script>
 <script src="taller.js"></script>
 <script src="recinto.js"></script>
 <script src="cielo.js"></script>

@@ -216,7 +216,7 @@ const Taller=(()=>{
     for(let i=0;i<4;i++)x.caja('metal','#9aa6ad',-31+i*5.2,13.6,-4+(i%2)*7,2.2,1.3,2.2).cil('metal','#7d8a92',-31+i*5.2,14.9,-4+(i%2)*7,.6,.4,.6,16)
     casco.add(x.grupo());const c1=cartel(13,3.2,'GÉNESIS',{fondo:null,color:'#14394b',alto:.85});c1.position.set(13.5,26,0);c1.rotation.y=Math.PI/2;casco.add(c1)
     const c2=cartel(14,2.4,'GÉNESIS  ·  CENTRO AEROESPACIAL',{fondo:null,color:'#14394b',alto:.5});c2.position.set(-25,11,13.45);casco.add(c2)
-    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
+    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},vaciar(v){piezas.forEach((p,i)=>{if(v)p.visible=false;else if(i!==5)p.visible=true})},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
   }
   return {crear}
 })()

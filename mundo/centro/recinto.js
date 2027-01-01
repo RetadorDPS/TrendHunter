@@ -20,11 +20,13 @@ const Recinto=(()=>{
     o.caja('mate','#a3abab',px,0,pz,17,2.1,17).caja('mate','#3a3f41',px,2.05,pz+3.5,3.6,.1,10.2).caja('mate','#22272a',px,2.1,pz,4.6,.06,4.6)
     for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;o.caja('pintura','#59656d',px+Math.cos(a)*1.75,2.1,pz+Math.sin(a)*1.75,.55,MESA-2.1+.2,.55,0,-a)}
     for(let i=0;i<8;i++)o.caja('mate','#b6bdbd',px-8.5-.45*i,0,pz,.5,2.1-.26*i,3)
+    // Dos pistas en rampa, una por cada fila de ruedas. Entre ellas queda libre el foso.
+    for(const s of [-1,1]){const g=new T.BoxGeometry(1.5,2.1,26),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>0&&p.getZ(i)>0)p.setY(i,-1.01);g.computeVertexNormals();o.poner('mate','#8d9696',g,px+s*2.25,1.05,pz+21.5)}
     const tx=px-6
     o.celosia('#c04a36',[tx,2,pz],[tx,33,pz],3,11,.12);for(let y=5;y<33;y+=4.4)o.caja('metal','#7d8a92',tx,y,pz,3.8,.14,3.8)
     for(const y of [10.5,18.6,25.4]){o.celosia('#8796a0',[tx+1.5,y,pz+(y>12?0:.9)],[px-1.35,y,pz+(y>12?0:.9)],.7,5,.05)}
     o.caja('pintura',claro,tx,33,pz,4,.3,4).cil('pintura',naranja,tx,33.3,pz,.15,7,.05,8)
-    for(const [a,b] of [[-34,-30],[34,-30],[0,38]]){o.celosia('#aab5bb',[px+a,0,pz+b],[px+a,52,pz+b],1.8,16,.09).cil('pintura',claro,px+a,52,pz+b,.35,9,.05,10)}
+    for(const [a,b] of [[-34,-30],[34,-30],[14,38]]){o.celosia('#aab5bb',[px+a,0,pz+b],[px+a,52,pz+b],1.8,16,.09).cil('pintura',claro,px+a,52,pz+b,.35,9,.05,10)}
     for(const [a,b,c] of [[-42,14,'#f2f5f6'],[-42,26,'#f2f5f6'],[42,18,'#e8edef']]){o.esfera('pintura',c,px+a,6,pz+b,4.6,32);for(let i=0;i<8;i++){const k=i*Math.PI/4;o.barra('metal','#7d8a92',[px+a+Math.cos(k)*4.1,0,pz+b+Math.sin(k)*4.1],[px+a+Math.cos(k)*4.1,6,pz+b+Math.sin(k)*4.1],.14,8)}}
     o.barra('metal','#c5cdd1',[px-37,.6,pz+20],[px-9,.6,pz+4],.18,10).barra('metal','#c5cdd1',[px+37,.6,pz+18],[px+9,.6,pz+4],.18,10)
     o.cil('pintura',claro,px+30,0,pz-32,.9,26,.8,16).esfera('pintura',claro,px+30,29,pz-32,5,28).cil('pintura',naranja,px+30,28.6,pz-32,5.06,.7,5.06,32)
@@ -73,10 +75,10 @@ const Recinto=(()=>{
     const antena=new T.Group(),an=new Obra();an.poner('pintura',claro,new T.SphereGeometry(4.2,28,10,0,2*Math.PI,0,.95).scale(1,.8,1).translate(0,-3.36,0),0,0,0,Math.PI/2+.5);an.barra('metal','#8f9aa1',[0,0,0],[0,2,2.9],.08,6);antena.add(an.grupo());antena.position.set(88,9,96);grupo.add(antena)
     const pie=new Obra();pie.cil('pintura',claro,88,0,96,1.7,6.8,.9,20);grupo.add(pie.grupo())
     const telas=['#f08a24','#1d4a63','#4fb79a'].map((c,i)=>{const g=new T.PlaneGeometry(3,1.8,10,4),b=new T.Mesh(g,new T.MeshStandardMaterial({color:c,side:T.DoubleSide,roughness:.9}));b.position.set(31.55+i*4,10.9,70);grupo.add(b);return b})
-    const ronda=[[-60,62],[-60,10],[-34,24],[18,38],[326,38],[326,-8],[326,38],[18,38],[2,62],[-60,62]],tramos=ronda.slice(1).map((p,i)=>Math.hypot(p[0]-ronda[i][0],p[1]-ronda[i][1])),total=tramos.reduce((a,b)=>a+b)
+    const ronda=[[-60,62],[-60,10],[-34,24],[18,38],[326,38],[326,18],[326,38],[18,38],[2,62],[-60,62]],tramos=ronda.slice(1).map((p,i)=>Math.hypot(p[0]-ronda[i][0],p[1]-ronda[i][1])),total=tramos.reduce((a,b)=>a+b)
     let giro=0
-    function animar(t){
-      let d=t*9%total,i=0;while(d>tramos[i])d-=tramos[i++];const a=ronda[i],b=ronda[i+1],f=d/tramos[i],g=Math.atan2(a[0]-b[0],a[1]-b[1])
+    function animar(t,quieto){
+      let d=quieto?0:t*9%total,i=0;while(d>tramos[i])d-=tramos[i++];const a=ronda[i],b=ronda[i+1],f=d/tramos[i],g=Math.atan2(a[0]-b[0],a[1]-b[1])
       camion.position.set(mezcla(a[0],b[0],f),.04,mezcla(a[1],b[1],f));let dg=(g-giro)%(2*Math.PI);if(dg>Math.PI)dg-=2*Math.PI;if(dg<-Math.PI)dg+=2*Math.PI;giro+=dg*.09;camion.rotation.y=giro
       antena.rotation.y=t*.12;telas.forEach((b,i)=>{const p=b.geometry.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j)+1.5;p.setZ(j,Math.sin(x*2.2-t*4.5+i)*.16*x)}p.needsUpdate=true})
     }

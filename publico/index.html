@@ -30,7 +30,7 @@ h1{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:650}h2{font-size:15
 .lectura>div{padding:0 13px;border-right:1px solid var(--linea)}.lectura>div:last-child{border:0}
 .lectura small{display:block;font-size:12px;color:var(--suave)}.lectura b{font-size:18px;font-weight:620;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lectura .ancho b{white-space:normal;font-size:16px}
-[data-vista=campus] #hudCampus,[data-vista=espacio] #hudEspacio,[data-vista=taller] #hudTaller,[data-vista=vuelo] #hudVuelo{display:flex}
+[data-vista=campus] #hudCampus,[data-vista=espacio] #hudEspacio,[data-vista=taller] #hudTaller,[data-vista=traslado] #hudTraslado,[data-vista=vuelo] #hudVuelo{display:flex}
 #fase{display:none;width:fit-content;margin:8px 0 0;padding:5px 12px;border-radius:7px;background:rgba(9,26,35,.86);font-weight:600}[data-vista=vuelo] #fase{display:block}
 #fase.bien{background:#0f5b46}#fase.mal{background:#8a3420}
 #camaras{position:absolute;right:12px;bottom:74px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}#camaras button{background:rgba(9,26,35,.86);min-height:38px;padding:6px 12px}#camaras button[aria-pressed=true]{background:#e9f2f4}
@@ -75,6 +75,7 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
   <strong class="marca">GÉNESIS <span>08</span></strong>
   <nav aria-label="Áreas del centro">
     <button data-ir="taller" aria-pressed="true">Montaje</button>
+    <button data-ir="traslado" aria-pressed="false">Traslado</button>
     <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
     <button data-ir="campus" aria-pressed="false">Campus</button>
     <button data-lugar="Laboratorio térmico">Laboratorio térmico</button>
@@ -93,6 +94,13 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
         <div><small>Montaje</small><b id="relojM">0 h 00 min</b></div>
         <div class="ancho"><small id="piezaAhora">Pieza</small><b id="tareaAhora">—</b></div>
         <div><small>Ritmo</small><b id="ritmoM">×1</b></div>
+      </div>
+      <div class="lectura" id="hudTraslado">
+        <div><small>Traslado</small><b id="relojT">0 min</b></div>
+        <div class="ancho"><small>Maniobra</small><b id="tAhora">—</b></div>
+        <div><small>Velocidad</small><b id="tVel">0 km/h</b></div>
+        <div class="extra"><small>Recorrido cargado</small><b id="tCamino">0 m</b></div>
+        <div class="extra"><small>Ritmo</small><b id="ritmoT">×1</b></div>
       </div>
       <div class="lectura" id="hudVuelo">
         <div><small>Vuelo</small><b id="relojV">T+00:00</b></div>
@@ -135,7 +143,7 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       <p class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
       <ol id="piezas"></ol>
       <div id="revision" class="aviso" hidden></div>
-      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma y lanzar</button>
+      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma</button>
       <h2>Registro</h2>
       <ol id="registroM" class="registro"></ol>
       <details><summary>Cambiar el ensayo</summary>
@@ -144,6 +152,24 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
         <button id="reiniciarM">Empezar de cero</button> <button id="exportarM">Exportar plan JSON</button>
       </details>
       <p class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
+    </section>
+    <section data-panel="traslado" hidden>
+      <h1>Traslado a la plataforma</h1>
+      <p class="entrada">El vehículo viaja vacío y de pie, apoyado en dos brazos. Cambia el viento y mira si puede salir.</p>
+      <div id="tEstado" class="aviso" role="status"></div>
+      <button id="tLanzar" class="principal grande" hidden>Lanzar</button>
+      <label>Racha de viento <output id="oRacha"></output><input id="racha" type="range" min="0" max="150" step="5" value="30"></label>
+      <label class="casilla"><input id="tCierres" type="checkbox" checked> Cierres de los brazos puestos</label>
+      <div class="tabla"><table><tbody>
+        <tr><th>Racha límite con cierres</th><td id="tCon"></td></tr>
+        <tr><th>Racha límite sin cierres</th><td id="tSin"></td></tr>
+        <tr><th>Lo que aguantan los cierres</th><td id="tFuerza"></td></tr>
+      </tbody></table></div>
+      <h2>Maniobras</h2>
+      <ol id="tEtapas" class="registro"></ol>
+      <p class="fila"><button id="tReiniciar">Empezar de cero</button></p>
+      <p class="fino">Solo se calcula el vuelco, con el viento de lado, una frenada de emergencia y medio grado de inclinación. La regla pide que lo que sujeta sea 1,5 veces lo que vuelca. No se calcula si los brazos resisten, ni la vibración, ni la flexión.</p>
+      <p class="fino">Masas, velocidades y coeficiente del viento son supuestos. No sirve para autorizar un traslado real. Al abrir esta vista se da por terminado el montaje.</p>
     </section>
     <section data-panel="vuelo" hidden>
       <h1>Ensayo de vuelo</h1>
@@ -5077,6 +5103,76 @@ if(typeof module!=='undefined')module.exports=Montaje
 </script>
 <script>
 'use strict'
+// Traslado del vehículo vacío, de pie, de la nave a la plataforma. Unidades SI. Protocolo en PROTOCOLO_TRASLADO.md.
+const Traslado=(()=>{
+  const M=typeof module==='object'?require('./montaje'):Montaje,G=9.80665,rad=Math.PI/180
+  const S=Object.freeze({rho:1.2,Cd:.8,D:2.4,alfa:.14,masaCarro:30000,zCarro:1,frenada:.3,inclinacion:.5,margen:1.5,apoyo:1.25*Math.SQRT1_2,areaCarro:12,CdCarro:1.2})
+  // Medias medidas del transportador respecto al eje del vehículo: lados, morro abierto y cola con la viga.
+  const CARRO=Object.freeze({via:2.25,ancho:2.75,morro:2.7,cola:4.7,brazo:1.3})
+  const BASE=M.SOPORTE,MESA=3.2,PAD=[330,-70],MONTICULO=2.1,RAMPA=[-61.5,-35.5],H=M.alturaTotal
+  const masa=M.piezas.reduce((s,p)=>s+p.masa,0),zCM=M.piezas.reduce((s,p)=>s+p.masa*(p.base-BASE+p.alto/2),0)/masa
+  const suelo=(x,z)=>Math.abs(x-PAD[0])>8.5||z<PAD[1]-8.5||z>RAMPA[1]?0:z<=RAMPA[0]?MONTICULO:MONTICULO*(RAMPA[1]-z)/(RAMPA[1]-RAMPA[0])
+  // Momento del viento sobre un cilindro entre z0 y z0+H respecto a la altura p, para racha 1 m/s a 10 m.
+  function momento1(z0,p,s=S,h=H){const e=2*s.alfa,I=(z,n)=>z**(e+n)/(e+n);return .5*s.rho*s.Cd*s.D*10**-e*(I(z0+h,2)-I(z0,2)-p*(I(z0+h,1)-I(z0,1)))}
+  // suelo: altura del terreno bajo el transportador. rel: altura de la base del vehículo sobre ese terreno.
+  function cargas({suelo:y=0,rel,brazos=true},s=S){
+    const k=s.frenada/G+Math.tan(s.inclinacion*rad)
+    if(!brazos)return {sujeta:masa*G*s.apoyo,inercia:masa*G*zCM*k,viento1:momento1(y+rel,y+rel,s)}
+    const v1=((y+1)/10)**(2*s.alfa)
+    return {sujeta:(masa+s.masaCarro)*G*CARRO.via,inercia:G*k*(masa*(rel+zCM)+s.masaCarro*s.zCarro),viento1:momento1(y+rel,y,s)+.5*s.rho*s.CdCarro*s.areaCarro*v1}
+  }
+  const margen=(q,racha,s=S)=>{const c=cargas(q,s);return c.sujeta/(c.inercia+c.viento1*racha*racha)}
+  const limite=(q,f=S.margen,s=S)=>{const c=cargas(q,s);return Math.sqrt(Math.max(0,c.sujeta/f-c.inercia)/c.viento1)}
+  // Momento que deben sostener los cierres, lo que el peso propio no compensa.
+  const cierres=(q,racha,s=S)=>{const c=cargas({...q,brazos:false},s);return Math.max(0,c.inercia+c.viento1*racha*racha-c.sujeta)}
+  // --- Maniobra: cada etapa lleva un solo conjunto de mandos de un valor a otro con arranque y frenada suaves.
+  const ALTA=3,VIAJE=1.4,acel=.05
+  const guion=[
+    ['plataforma','Sube la plataforma de trabajo',{plat:26.1},.06],
+    ['entrar','El transportador abraza el soporte',{z:0},.3],
+    ['cerrar','Se cierran los brazos',{brazos:1},60],
+    ['elevar','Los gatos levantan el vehículo',{rel:ALTA},.02],
+    ['salir','Sale de la nave',{z:38},.3],
+    ['bajar','Baja el vehículo para viajar',{rel:VIAJE},.02],
+    ['girar','Giran las ruedas, no el vehículo',{rueda:90},20],
+    ['carretera','Carretera hacia la plataforma',{x:326},.8],
+    ['girar','Giran las ruedas, no el vehículo',{rueda:0},20],
+    ['recinto','Entra en el recinto',{z:-18},.8],
+    ['girar','Giran las ruedas, no el vehículo',{rueda:-45},20],
+    ['alinear','Se alinea con la mesa',{x:330,z:-22},.3],
+    ['girar','Giran las ruedas, no el vehículo',{rueda:0},20],
+    ['elevar','Los gatos levantan el vehículo',{rel:ALTA},.02],
+    ['rampa','Sube la rampa nivelado',{z:-70},.3],
+    ['posar','Posa el vehículo en la mesa',{rel:MESA-MONTICULO},.02],
+    ['abrir','Se abren los brazos',{brazos:0},60],
+    ['retirar','El transportador se retira',{z:-22},.4],
+    ['retirar','El transportador se retira',{x:326,z:-18},.4],
+    ['retirar','El transportador se retira',{z:4},.8]]
+  function planificar(){
+    let a={x:0,z:27,rel:BASE,plat:19.05,brazos:0,rueda:0},t=0,camino=0;const etapas=[]
+    for(const [id,nombre,cambio,v] of guion){
+      const b={...a,...cambio},avance=Math.hypot(b.x-a.x,b.z-a.z),L=avance||Math.abs((b.rel-a.rel)||(b.plat-a.plat)),fijo=!L,vm=fijo?0:Math.min(v,Math.sqrt(L*acel)),dur=fijo?v:L/vm+vm/acel
+      etapas.push({id,nombre,a,b,L,vm,dur,inicio:t,fin:t+dur,camino,avance});camino+=avance;t+=dur;a=b
+    }
+    const i=etapas.findIndex(e=>e.id==='elevar'),j=etapas.findIndex(e=>e.id==='posar')
+    return {etapas,duracion:t,cargado:[etapas[i].inicio,etapas[j].fin],viaje:etapas[j].camino-etapas[i].camino}
+  }
+  function estado(plan,t){
+    t=Math.max(0,Math.min(plan.duracion,t));const e=plan.etapas.find(k=>t<k.fin)||plan.etapas.at(-1),u=t-e.inicio,{a,b,L,vm,dur}=e
+    let f,v=0
+    if(!L){const k=u/dur;f=k*k*(3-2*k)}else{const r=vm/acel,w=Math.min(u,dur-u);v=Math.min(vm,acel*w);f=(u<r?acel*u*u/2:u>dur-r?L-acel*(dur-u)**2/2:vm*(u-r/2))/L}
+    const q={t,indice:plan.etapas.indexOf(e),etapa:e.id,nombre:e.nombre,v:e.avance?v:0,camino:e.camino+e.avance*f};for(const k in a)q[k]=a[k]+(b[k]-a[k])*f
+    q.suelo=suelo(q.x,q.z);q.cargado=t>=plan.cargado[0]&&t<plan.cargado[1];q.fuera=q.cargado&&(q.x>1||q.z>11);q.terminado=t>=plan.duracion
+    q.vehiculo=t<plan.cargado[0]?[0,BASE,0]:t>=plan.cargado[1]?[PAD[0],MESA,PAD[1]]:[q.x,q.suelo+q.rel,q.z]
+    return q
+  }
+  return Object.freeze({version:'traslado-1.0',SUPUESTOS:S,CARRO,PAD,MESA,BASE,MONTICULO,RAMPA,ALTA,VIAJE,H,masa,zCM,suelo,momento1,cargas,margen,limite,cierres,planificar,estado})
+})()
+if(typeof module==='object')module.exports=Traslado
+
+</script>
+<script>
+'use strict'
 // Georreferencia y Sol. SI y radianes salvo que el nombre diga otra cosa. Sin pantalla ni red.
 // Campus: x = este, y = arriba, z = sur. El tiempo civil (UTC) se guarda en milisegundos desde 1970.
 const Geo=(()=>{
@@ -5918,6 +6014,55 @@ const Personal=(()=>{
 </script>
 <script>
 'use strict'
+// Transportador del vehículo. Posición, altura de los gatos, ruedas y brazos salen de Traslado.estado.
+const Porte=(()=>{
+  const T=THREE,{Obra,cartel}=Nucleo,C=Traslado.CARRO,RUEDA=.42,EJES=[-2.2,-1,.2,1.4,2.6,3.8]
+  function crear(){
+    const grupo=new T.Group(),carro=new T.Group(),marcos=[],naranja='#f08a24',azul='#1d4a63',gris='#39434a',claro='#e3e9eb',o=new Obra()
+    for(const s of [-1,1]){const x=s*C.via
+      o.caja('pintura',naranja,x,1.02,(C.cola-C.morro)/2,.78,.56,C.cola+C.morro).caja('metal','#59656d',x,1.58,(C.cola-C.morro)/2,.6,.05,C.cola+C.morro-.2)
+      for(let i=0;i<9;i++)o.caja('pintura',i%2?'#15191c':'#f2b632',x,1.04,-C.morro-.02+.0*i,.78,.06,.02)
+      for(const z of [-1.35,1.35]){o.caja('pintura',gris,x,1.55,z,.62,.3,.62).cil('pintura',azul,x,1.8,z,.17,3.1,.17,16).cil('metal','#dfe5e8',x,4.9,z,.11,.55,.11,14).caja('pintura','#f2b632',x,4.84,z,.42,.1,.42)}
+      o.barra('pintura',azul,[x,4.7,-1.35],[x,4.7,1.35],.07,8).barra('metal','#8a979f',[x,1.75,-1.35],[x,2.6,-.35],.05,6).barra('metal','#8a979f',[x,1.75,1.35],[x,2.6,.35],.05,6)
+      o.caja('luz','#fff6df',s*(C.via+.1),1.2,-C.morro-.03,.3,.14,.03).caja('luz','#c8452e',x,1.2,C.cola+.02,.34,.12,.03)}
+    o.caja('pintura',naranja,0,1.02,C.cola-.45,2*C.via,.56,.8).caja('pintura',claro,-.95,1.58,C.cola-.5,1.7,1.05,.95).caja('pintura',azul,1,1.58,C.cola-.5,1.5,.75,.95).caja('metal','#15191c',-.95,1.8,C.cola,1.3,.6,.03).cil('metal','#8a979f',-.3,2.63,C.cola-.5,.07,.5,.07,10)
+    for(const x of [-2.25,2.25])o.cil('pintura',naranja,x,1.6,C.cola-.4,.09,.35,.09,12)
+    carro.add(o.grupo());{const c=cartel(1.35,.34,'GÉNESIS',{fondo:'#1d4a63'});c.position.set(1,1.97,C.cola-.015);carro.add(c)}
+    // Cada marco corre por sus dos postes. El brazo es un arco que abraza el aro de la base.
+    for(const s of [-1,1]){
+      const marco=new T.Group(),brazo=new T.Group(),m=new Obra(),b=new Obra(),x=s*C.via
+      for(const z of [-1.35,1.35])m.cil('pintura',naranja,x,-.26,z,.25,.52,.25,16);m.caja('pintura',naranja,x,-.17,0,.26,.34,2.7)
+      const arco=new T.TorusGeometry(1.29,.09,10,24,1.34);arco.rotateX(Math.PI/2);arco.rotateY(s>0?.67:Math.PI+.67);b.poner('metal','#c8d0d4',arco)
+      for(const z of [-.62,.62])b.barra('pintura',azul,[s*1.16,0,z],[s*2.1,0,z],.075,10);b.caja('pintura',gris,s*1.36,-.16,0,.12,.32,1)
+      brazo.add(b.grupo());const k=new Obra();for(const z of [-.78,.78])k.caja('pintura','#f2b632',s*1.02,.08,z,.22,.16,.22);const cierre=k.grupo();brazo.add(cierre)
+      marco.add(m.grupo(),brazo);carro.add(marco);marcos.push({marco,brazo,cierre,s})
+    }
+    // Ruedas instanciadas: giran con la dirección y ruedan lo que avanza el transportador.
+    const n=EJES.length*4,una=new Obra();una.poner('mate','#15191c',new T.CylinderGeometry(RUEDA,RUEDA,.3,22),0,0,0,0,0,Math.PI/2).poner('metal','#c8d0d4',new T.CylinderGeometry(.22,.22,.31,16),0,0,0,0,0,Math.PI/2);for(let i=0;i<5;i++){const a=i*2*Math.PI/5;una.poner('metal','#4a555c',new T.BoxGeometry(.33,.07,.07),0,Math.cos(a)*.14,Math.sin(a)*.14)}
+    const mallas=una.grupo().children.map(k=>{const q=new T.InstancedMesh(k.geometry,k.material,n);q.instanceMatrix.setUsage(T.DynamicDrawUsage);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;grupo.add(q);return q})
+    const ejes=new T.InstancedMesh((()=>{const e=new Obra();e.caja('pintura',gris,0,.05,0,.14,.62,.3);return e.grupo().children[0].geometry})(),Nucleo.mat.pintura,n/2);ejes.instanceMatrix.setUsage(T.DynamicDrawUsage);ejes.castShadow=true;ejes.frustumCulled=false;grupo.add(ejes)
+    const gente=Personal.crear([{rol:'logística'},{rol:'logística'},{rol:'inspección'},{rol:'grúa'}]),sitios=[[-4.3,-1.6],[4.3,-1.6],[-4.3,4.2],[4.3,4.2]];grupo.add(carro,gente.grupo)
+    const M4=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(0,0,0,'YXZ'),P=new T.Vector3(),U=new T.Vector3(1,1,1);let rodado=0,antes=null
+    function actualizar(q,t,dt,cierres=true,conGente=true){
+      const a=q.rueda*Math.PI/180;if(antes){const d=(q.x-antes[0])*-Math.sin(a)+(q.z-antes[1])*-Math.cos(a);rodado=(rodado-d/RUEDA)%(2*Math.PI)}
+      const paso=antes?Math.hypot(q.x-antes[0],q.z-antes[1]):0;antes=[q.x,q.z];carro.position.set(q.x,q.suelo,q.z)
+      for(const k of marcos){k.marco.position.y=q.rel+C.brazo;k.brazo.position.x=k.s*(1-q.brazos)*.55;k.cierre.visible=cierres&&q.brazos>.98}
+      let i=0,j=0;for(const s of [-1,1])for(const e of EJES){const x=q.x+s*C.via,z=q.z+e,y=Traslado.suelo(x,z)+RUEDA+.03;for(const l of [-.24,.24]){E.set(rodado,a,0);P.set(x+Math.cos(a)*l,y,z-Math.sin(a)*l);M4.compose(P,Q.setFromEuler(E),U);for(const m of mallas)m.setMatrixAt(i,M4);i++}E.set(0,a,0);M4.compose(P.set(x,y,z),Q.setFromEuler(E),U);ejes.setMatrixAt(j++,M4)}
+      for(const m of mallas)m.instanceMatrix.needsUpdate=true;ejes.instanceMatrix.needsUpdate=true
+      gente.grupo.visible=conGente;if(!conGente)return
+      gente.lista.forEach((p,i)=>{const x=q.x+sitios[i][0],z=Math.max(q.z+sitios[i][1],-57+i%2*.1),d=Math.hypot(x-p.x,z-p.z);if(d>.003&&d<9){p.paso+=Math.min(.42,d*4.3);p.accion='caminar';p.giro=Math.atan2(p.x-x,p.z-z)}else if(!paso){p.accion=i===3?'tableta':i===0&&q.etapa!=='carretera'?'senalar':'esperar';p.giro=Math.atan2(x-q.x,z-q.z)}p.x=x;p.z=z;p.y=0})
+      gente.dibujar(t)
+    }
+    const discos=q=>[-1,1].flatMap(s=>[-2.2,-1,.2,1.4,2.6,3.8].map(z=>[q.x+s*C.via,q.z+z,.5])).concat([[q.x-1.1,q.z+C.cola-.5,.7],[q.x+1.1,q.z+C.cola-.5,.7]])
+    return {grupo,actualizar,discos,medir:()=>({carro:carro.position.toArray(),marco:marcos[0].marco.position.y,brazo:marcos[1].brazo.position.x,cierre:marcos[0].cierre.visible})}
+  }
+  return {crear,EJES}
+})()
+if(typeof module!=='undefined')module.exports=Porte
+
+</script>
+<script>
+'use strict'
 // Nave de integración. Grúa, carro, robot, plataforma y piezas siguen el estado del planificador.
 const Taller=(()=>{
   const T=THREE,{Obra,lienzo,cartel,azar,grano,limitar,mezcla}=Nucleo,M=Montaje
@@ -6135,7 +6280,7 @@ const Taller=(()=>{
     for(let i=0;i<4;i++)x.caja('metal','#9aa6ad',-31+i*5.2,13.6,-4+(i%2)*7,2.2,1.3,2.2).cil('metal','#7d8a92',-31+i*5.2,14.9,-4+(i%2)*7,.6,.4,.6,16)
     casco.add(x.grupo());const c1=cartel(13,3.2,'GÉNESIS',{fondo:null,color:'#14394b',alto:.85});c1.position.set(13.5,26,0);c1.rotation.y=Math.PI/2;casco.add(c1)
     const c2=cartel(14,2.4,'GÉNESIS  ·  CENTRO AEROESPACIAL',{fondo:null,color:'#14394b',alto:.5});c2.position.set(-25,11,13.45);casco.add(c2)
-    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
+    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},vaciar(v){piezas.forEach((p,i)=>{if(v)p.visible=false;else if(i!==5)p.visible=true})},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
   }
   return {crear}
 })()
@@ -6164,11 +6309,13 @@ const Recinto=(()=>{
     o.caja('mate','#a3abab',px,0,pz,17,2.1,17).caja('mate','#3a3f41',px,2.05,pz+3.5,3.6,.1,10.2).caja('mate','#22272a',px,2.1,pz,4.6,.06,4.6)
     for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;o.caja('pintura','#59656d',px+Math.cos(a)*1.75,2.1,pz+Math.sin(a)*1.75,.55,MESA-2.1+.2,.55,0,-a)}
     for(let i=0;i<8;i++)o.caja('mate','#b6bdbd',px-8.5-.45*i,0,pz,.5,2.1-.26*i,3)
+    // Dos pistas en rampa, una por cada fila de ruedas. Entre ellas queda libre el foso.
+    for(const s of [-1,1]){const g=new T.BoxGeometry(1.5,2.1,26),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>0&&p.getZ(i)>0)p.setY(i,-1.01);g.computeVertexNormals();o.poner('mate','#8d9696',g,px+s*2.25,1.05,pz+21.5)}
     const tx=px-6
     o.celosia('#c04a36',[tx,2,pz],[tx,33,pz],3,11,.12);for(let y=5;y<33;y+=4.4)o.caja('metal','#7d8a92',tx,y,pz,3.8,.14,3.8)
     for(const y of [10.5,18.6,25.4]){o.celosia('#8796a0',[tx+1.5,y,pz+(y>12?0:.9)],[px-1.35,y,pz+(y>12?0:.9)],.7,5,.05)}
     o.caja('pintura',claro,tx,33,pz,4,.3,4).cil('pintura',naranja,tx,33.3,pz,.15,7,.05,8)
-    for(const [a,b] of [[-34,-30],[34,-30],[0,38]]){o.celosia('#aab5bb',[px+a,0,pz+b],[px+a,52,pz+b],1.8,16,.09).cil('pintura',claro,px+a,52,pz+b,.35,9,.05,10)}
+    for(const [a,b] of [[-34,-30],[34,-30],[14,38]]){o.celosia('#aab5bb',[px+a,0,pz+b],[px+a,52,pz+b],1.8,16,.09).cil('pintura',claro,px+a,52,pz+b,.35,9,.05,10)}
     for(const [a,b,c] of [[-42,14,'#f2f5f6'],[-42,26,'#f2f5f6'],[42,18,'#e8edef']]){o.esfera('pintura',c,px+a,6,pz+b,4.6,32);for(let i=0;i<8;i++){const k=i*Math.PI/4;o.barra('metal','#7d8a92',[px+a+Math.cos(k)*4.1,0,pz+b+Math.sin(k)*4.1],[px+a+Math.cos(k)*4.1,6,pz+b+Math.sin(k)*4.1],.14,8)}}
     o.barra('metal','#c5cdd1',[px-37,.6,pz+20],[px-9,.6,pz+4],.18,10).barra('metal','#c5cdd1',[px+37,.6,pz+18],[px+9,.6,pz+4],.18,10)
     o.cil('pintura',claro,px+30,0,pz-32,.9,26,.8,16).esfera('pintura',claro,px+30,29,pz-32,5,28).cil('pintura',naranja,px+30,28.6,pz-32,5.06,.7,5.06,32)
@@ -6217,10 +6364,10 @@ const Recinto=(()=>{
     const antena=new T.Group(),an=new Obra();an.poner('pintura',claro,new T.SphereGeometry(4.2,28,10,0,2*Math.PI,0,.95).scale(1,.8,1).translate(0,-3.36,0),0,0,0,Math.PI/2+.5);an.barra('metal','#8f9aa1',[0,0,0],[0,2,2.9],.08,6);antena.add(an.grupo());antena.position.set(88,9,96);grupo.add(antena)
     const pie=new Obra();pie.cil('pintura',claro,88,0,96,1.7,6.8,.9,20);grupo.add(pie.grupo())
     const telas=['#f08a24','#1d4a63','#4fb79a'].map((c,i)=>{const g=new T.PlaneGeometry(3,1.8,10,4),b=new T.Mesh(g,new T.MeshStandardMaterial({color:c,side:T.DoubleSide,roughness:.9}));b.position.set(31.55+i*4,10.9,70);grupo.add(b);return b})
-    const ronda=[[-60,62],[-60,10],[-34,24],[18,38],[326,38],[326,-8],[326,38],[18,38],[2,62],[-60,62]],tramos=ronda.slice(1).map((p,i)=>Math.hypot(p[0]-ronda[i][0],p[1]-ronda[i][1])),total=tramos.reduce((a,b)=>a+b)
+    const ronda=[[-60,62],[-60,10],[-34,24],[18,38],[326,38],[326,18],[326,38],[18,38],[2,62],[-60,62]],tramos=ronda.slice(1).map((p,i)=>Math.hypot(p[0]-ronda[i][0],p[1]-ronda[i][1])),total=tramos.reduce((a,b)=>a+b)
     let giro=0
-    function animar(t){
-      let d=t*9%total,i=0;while(d>tramos[i])d-=tramos[i++];const a=ronda[i],b=ronda[i+1],f=d/tramos[i],g=Math.atan2(a[0]-b[0],a[1]-b[1])
+    function animar(t,quieto){
+      let d=quieto?0:t*9%total,i=0;while(d>tramos[i])d-=tramos[i++];const a=ronda[i],b=ronda[i+1],f=d/tramos[i],g=Math.atan2(a[0]-b[0],a[1]-b[1])
       camion.position.set(mezcla(a[0],b[0],f),.04,mezcla(a[1],b[1],f));let dg=(g-giro)%(2*Math.PI);if(dg>Math.PI)dg-=2*Math.PI;if(dg<-Math.PI)dg+=2*Math.PI;giro+=dg*.09;camion.rotation.y=giro
       antena.rotation.y=t*.12;telas.forEach((b,i)=>{const p=b.geometry.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j)+1.5;p.setZ(j,Math.sin(x*2.2-t*4.5+i)*.16*x)}p.needsUpdate=true})
     }
@@ -7506,9 +7653,10 @@ const Paseo=(()=>{
     ...Array.from({length:7},(_,i)=>[-33.5+3.3*i,-30.5+3.3*i,-7.15,-4.85,INF]),
     [-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
+    ...[-3,1.5].flatMap(a=>Array.from({length:13},(_,i)=>[px+a,px+a+1.5,-61.5+2*i,-59.5+2*i,2.1*(1-(i+.5)/13)])),
     [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas]
   // Discos [x,z,radio].
-  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
+  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
     ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos]
   const LIMITE=[-225,690,-235,195]
   function altura(x,z,y){let h=0;for(const c of cajas)if(c[4]<=y+ESCALON&&c[4]>h&&x>=c[0]&&x<=c[1]&&z>=c[2]&&z<=c[3])h=c[4];return h}
@@ -7609,7 +7757,8 @@ const Vuelo=(()=>{
       mitades.forEach((m,i)=>{const s=i?-1:1,a=Math.max(0,k);m.position.set(0,0,s*a*2.1);m.position.y=-a*a*.35;m.rotation.x=s*Math.min(1.9,a*.3)})
     }
     const centro=(t)=>ref?1.1:t>=sep?yE2+3.2:M.alturaTotal/2
-    return {nave,humo,cargar,actualizar,centro,origen,tam(k){humo.material.uniforms.k.value=k},get sep(){return sep}}
+    const apagar=()=>{f1.visible=f2.visible=f3.visible=false;luz.intensity=0},encendido=()=>f1.visible||f2.visible||f3.visible||luz.intensity>0
+    return {apagar,encendido,nave,humo,cargar,actualizar,centro,origen,tam(k){humo.material.uniforms.k.value=k},get sep(){return sep}}
   }
   return {crear}
 })()
@@ -8937,23 +9086,26 @@ const Salas=(()=>{
   // --- Reloj civil simulado y Sol. Independientes del reloj de montaje, del de vuelo y del ritmo de dibujo.
   const lugares=[['Costa ecuatorial (5,2° N, 52,8° O)',5.2,-52.8],['Madrid (40,4° N, 3,7° O)',40.4,-3.7],['Ecuador (0°, 0°)',0,0],['Sídney (33,9° S, 151,2° E)',-33.87,151.21],['Tromsø (69,7° N, 19,0° E)',69.65,18.96],['Polo Sur (90° S)',-90,0]]
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
-  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo)
+  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear(),porte=Porte.crear(),tras=Traslado.planificar();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo,porte.grupo)
   const espacio=Espacio.crear($('rotulos'),fondo.tierra.material.map,fondo.velo.material.map),astro=Espacio.cieloCampus(fondo,espacio.S);espacio.ocultar()
   const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
   const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
   // --- Estado de la misión: una misma configuración para montar y volar.
   let vista='taller',plan,tM=0,correM=true,reg,tV=0,correV=false,modo='seguir',caso='nominal',ritmoM='auto',ritmoV='auto'
   const mision={...A.nominal};let semilla=8
+  let tT=0,correT=false,ritmoT='auto',racha=30,cierres=true,parado=false
+  const montado=()=>tM>=plan.duracion,porteAhora=()=>Traslado.estado(tras,vista==='vuelo'?tras.duracion:montado()?tT:0)
   const H=3600,hm=t=>Math.floor(t/H)+' h '+String(Math.floor(t%H/60)).padStart(2,'0')+' min'
   const reloj=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=Math.floor(t%60);return 'T+'+(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
   const metros=h=>h<10000?num(h,h<100&&reg?.modelo==='vertical'?1:0)+' m':num(h/1000,h<1e5?1:0)+' km'
-  function planificar(){plan=M.planificar({semilla,carga:mision.carga,empuje:mision.empuje});tM=Math.min(tM,plan.duracion);registroM();taller.reiniciar()}
+  function planificar(){const listoYa=plan&&montado();plan=M.planificar({semilla,carga:mision.carga,empuje:mision.empuje});tM=listoYa?plan.duracion:Math.min(tM,plan.duracion);registroM();taller.reiniciar()}
   // --- Cámaras.
   const puntos={
     taller:{General:[[17,12,45],[-5.5,12.5,-1]],Grúa:[[9.5,29,17],[-3,26,0]],Robot:null,Plataforma:null,Suelo:[[-15,2.1,10.5],[-3,6,-1]]},
+    traslado:{Seguir:null,Transportador:null,'Salida de la nave':[[30,9,62],[0,13,16]],Carretera:[[190,7,66],[170,11,38]],Plataforma:[[352,13,-22],[330,13,-66]]},
     campus:{'Sol y sombras':[[-95,120,330],[70,38,0]],'Vista general':[[-70,62,175],[70,8,-5]],'Nave de integración':[[62,19,72],[-2,16,0]],'Plataforma de ensayos':[[262,17,18],[332,17,-72]],'Centro de control':[[20,16,140],[62,6,90]],'Laboratorio térmico':[[113,13,86],[92,2,57]],'Centro de energía':[[-92,11,44],[-109,2,13]],'Energía y observatorio':[[-168,26,40],[-104,2,-10]]}
   }
-  let pie=null,sigue=null,camActual={taller:'General',campus:'Sol y sombras',espacio:'Tierra y Luna'}
+  let pie=null,sigue=null,camActual={taller:'General',traslado:'Seguir',campus:'Sol y sombras',espacio:'Tierra y Luna'}
   function mirar(p,t){mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.maxPolarAngle=3.1;camara.position.set(...p);mandos.target.set(...t);mandos.update()}
   // --- A pie: la cámara es una persona de 1,66 m de mirada con colisiones.
   const leerMandos=Paseo.mandos($('lienzo'),$('palanca'),()=>!!pie&&!Salas.abierta)
@@ -8964,7 +9116,7 @@ const Salas=(()=>{
   function dejarPie(){if(!pie)return;pie=null;mandos.enabled=true;document.body.classList.remove('pie');$('cerca').hidden=true;camara.fov=42;camara.near=.3;camara.updateProjectionMatrix();marcaPie()}
   function marcaPie(){poner('andar',pie?'Volver a las cámaras':'Recorrer a pie');$('ayudaPie').hidden=!pie}
   $('andar').onclick=()=>{if(pie)encuadre(camActual.campus in puntos.campus?camActual.campus:'Vista general','campus');else andar()}
-  const movilesPie=e=>{const c=taller.carro.position,t=recinto.camion.position,m=[[c.x,c.z,1.75],[t.x,t.z,2.2],[e.robot.x,M.CARRIL_ROBOT,.85],[0,0,e.plataforma.y<2.3?3.4:2.1]];for(const p of taller.gente.lista)if(p.y<1)m.push([p.x,p.z,.24]);for(const a of recinto.arboles)if(Math.abs(a[0]-pie.x)<3&&Math.abs(a[1]-pie.z)<3)m.push(a);return m}
+  const movilesPie=e=>{const c=taller.carro.position,t=recinto.camion.position,m=[...porte.discos(porteAhora()),[c.x,c.z,1.75],[t.x,t.z,2.2],[e.robot.x,M.CARRIL_ROBOT,.85],[0,0,e.plataforma.y<2.3?3.4:2.1]];for(const p of taller.gente.lista)if(p.y<1)m.push([p.x,p.z,.24]);for(const a of recinto.arboles)if(Math.abs(a[0]-pie.x)<3&&Math.abs(a[1]-pie.z)<3)m.push(a);return m}
   function pasear(dt,e){
     const o=leerMandos();pie.yaw+=o.yaw+o.giro*dt*1.9;pie.pitch=limitar(pie.pitch+o.pitch,-1.35,1.45);let a=o.lado,b=o.frente;const n=Math.hypot(a,b);if(n>1){a/=n;b/=n}
     const v=(o.corre?6.5:2.1)*dt,s=Math.sin(pie.yaw),c=Math.cos(pie.yaw),x=pie.x,z=pie.z;Paseo.mover(pie,(a*c-b*s)*v,(-a*s-b*c)*v,movilesPie(e))
@@ -8982,6 +9134,7 @@ const Salas=(()=>{
     ver(0,0,8,'Vehículo en montaje',()=>e.colocadas+' de '+M.piezas.length+' piezas colocadas. Grúa: '+(iz?faena(iz):'en espera'))
     taller.gente.lista.forEach((p,i)=>{if(p.y<1&&i<M.equipo.length){const k=e.activas.find(k=>k.personal.includes(i));ver(p.x,p.z,3.2,M.equipo[i].nombre,()=>k?faena(k):'Sin tarea asignada')}})
     ver(recinto.PAD[0],recinto.PAD[2],22,'Plataforma 1',()=>'Último ensayo calculado: '+reg.estado.toLowerCase()+'. Salida '+hora(new Date(civil.ms))+' UTC');if(!Paseo.dentro(pie.x,pie.z).f)ver(-116,limitar(pie.z,-60,-6),45,'Campo solar',()=>'Estimado '+num(SolCampus.campo(posSol).potencia/1000)+' kW con el Sol a '+num(posSol.altura)+'°')
+    {const q=porteAhora();ver(q.x,q.z+2,9,'Transportador',()=>q.terminado?'Traslado terminado. Vehículo en la plataforma.':tT?q.nombre+'.':'En espera delante de la nave.','Ver el traslado',()=>ir('traslado'))}
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
     for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+(w?' · '+w.funcion:'')+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===3){energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
@@ -8994,11 +9147,15 @@ const Salas=(()=>{
     }
     const q=$('cerca');q.hidden=!mejor;accion=mejor?.[4]||null;$('usar').hidden=!accion;if(accion)poner('usar',mejor[3]+(matchMedia('(pointer:coarse)').matches?'':' (E)'));if(mejor){const t=mejor[2]();if(q.dataset.t!==mejor[1]+t){q.dataset.t=mejor[1]+t;q.firstElementChild.replaceChildren(nodo('b',mejor[1]),nodo('span',t))}}
   }
+  // Seguimiento del traslado: desde la puerta, por delante en la carretera y de lado en el recinto. Si alguien mueve la cámara, se respeta.
+  let suelta=false;const distancia=q=>{const f=limitar(1.15/camara.aspect,1,1.7);return (q.x<2&&q.etapa!=='carretera'&&q.etapa!=='retirar'?[7,1,45]:q.etapa==='carretera'&&q.x<318?[41,2,8]:[24,2,40]).map(v=>v*f)}
   function encuadre(nombre,zona=vista){
     dejarPie()
     camActual[zona]=nombre;sigue=null
     const c=puntos[zona][nombre]
     if(c){const v=new T.Vector3(...c[0]),t=new T.Vector3(...c[1]),f=limitar(1.25/camara.aspect,1,1.75);v.sub(t).multiplyScalar(f).add(t);mirar(v.toArray(),c[1])}
+    else if(nombre==='Seguir'){sigue='porte';suelta=false;const q=porteAhora(),v=q.vehiculo,o=distancia(q);mirar([v[0]+o[0],v[1]+8+o[1],v[2]+o[2]],[v[0],v[1]+8,v[2]])}
+    else if(nombre==='Transportador'){sigue='carro';const q=porteAhora();mirar([q.x+8.5,q.suelo+4.6,q.z-11.5],[q.x,q.suelo+2.6,q.z+.6])}
     else if(nombre==='Robot'){sigue='robot';const x=taller.medir().robot;mirar([x+5.6,3.5,-10.9],[x-.2,2.3,-7.9])}
     else{sigue='plataforma';const y=taller.medir().plataforma;mirar([7.5,y+3.2,9.5],[0,y+1,0])}
     botones()
@@ -9024,7 +9181,7 @@ const Salas=(()=>{
     const antes=espacio.foco,p0=desde||camara.position.clone();let origen=null;if(!desde){const a=espacio.S.pos(antes,civil.ms);camActual.espacio=nombre;const fin=espacio.vista(nombre,camara.aspect),b=espacio.S.pos(espacio.foco,civil.ms);origen=[p0.add(new T.Vector3((a[0]-b[0])/1000,(a[2]-b[2])/1000,-(a[1]-b[1])/1000)),fin]}else{camActual.espacio=nombre;origen=[p0,espacio.vista(nombre,camara.aspect)]}
     mandos.target.set(0,0,0);const [x,y]=origen;viaje=quieto.matches?null:{t:0,a:x.clone().normalize(),b:y.clone().normalize(),la:Math.log(x.length()),lb:Math.log(y.length())};camara.position.copy(viaje?x:y);textoEscala();botones()
   }
-  mandos.addEventListener('start',()=>viaje=null)
+  mandos.addEventListener('start',()=>{viaje=null;suelta=true})
   function textoEscala(){poner('eEscala',espacio.foco==='sol'?'Distancias a escala. Los puntos marcan dónde está cada planeta, no su tamaño. Las trayectorias cubren una vuelta, o los cuatro años calculados en Júpiter y Saturno.':espacio.aumento>1?'Distancias reales. Tierra y Luna dibujadas diez veces más grandes.':'Tamaños y distancias reales. Cada punto de la órbita de la Luna son seis horas.')}
   const fechaE=ms=>new Date(ms).toLocaleString('es-ES',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
   const CLASE={total:'total',anular:'anular',parcial:'parcial',penumbral:'de penumbra'}
@@ -9050,9 +9207,10 @@ const Salas=(()=>{
     vista=v;civil.ritmo(v==='espacio'?ritmoE:ritmoS);document.body.dataset.vista=v
     document.querySelectorAll('[data-ir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===v));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==v)
     document.querySelector('aside').scrollTop=0
-    const op=v==='espacio'?[[60,'×60'],[1200,'20 min/s'],[21600,'6 h/s'],[86400,'1 día/s'],[604800,'1 semana/s']]:v==='campus'?[[1,'×1'],[60,'×60'],[300,'×300'],[1800,'×1.800']]:v==='vuelo'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Ritmo auto'],[60,'×60'],[240,'×240'],[900,'×900']]
-    $('velocidad').replaceChildren(...op.map(([a,b])=>{const o=nodo('option',b);o.value=a;return o}));$('velocidad').value=v==='espacio'?ritmoE:v==='campus'?ritmoS:v==='vuelo'?ritmoV:ritmoM
-    $('nota').textContent=v==='espacio'?'Posiciones calculadas. Nubes, relieve lunar y brillos ilustrativos':v==='vuelo'?'Fuego, humo y cielo son ilustrativos':v==='taller'?'Pared frontal retirada. Alumbrado interior fijo':'Sol calculado. Cielo y colores ilustrativos'
+    const op=v==='espacio'?[[60,'×60'],[1200,'20 min/s'],[21600,'6 h/s'],[86400,'1 día/s'],[604800,'1 semana/s']]:v==='campus'?[[1,'×1'],[60,'×60'],[300,'×300'],[1800,'×1.800']]:v==='traslado'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[60,'×60']]:v==='vuelo'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Ritmo auto'],[60,'×60'],[240,'×240'],[900,'×900']]
+    $('velocidad').replaceChildren(...op.map(([a,b])=>{const o=nodo('option',b);o.value=a;return o}));$('velocidad').value=v==='espacio'?ritmoE:v==='campus'?ritmoS:v==='traslado'?ritmoT:v==='vuelo'?ritmoV:ritmoM
+    $('nota').textContent=v==='espacio'?'Posiciones calculadas. Nubes, relieve lunar y brillos ilustrativos':v==='vuelo'?'Fuego, humo y cielo son ilustrativos':v==='traslado'?'Maniobra calculada. Las personas y sus pasos son ilustrativos':v==='taller'?'Pared frontal retirada. Alumbrado interior fijo':'Sol calculado. Cielo y colores ilustrativos'
+    if(v==='traslado'){if(!montado()){tM=plan.duracion;taller.reiniciar()}correT=tT<tras.duracion;panelTraslado(porteAhora())}
     textoSalida();botones();luces();if(v==='espacio'){dentroDeFechas();mandos.enablePan=false;espacio.enfocar('tierra');espacio.colocar(civil.ms);listaEclipses();apuntar(camActual.espacio,deCampus?espacio.direccion(sitio.lat,sitio.lon).multiplyScalar(6.9):espacio.vista('Tierra',camara.aspect));panelEspacio()}else if(v==='vuelo')cambiarModo(modo);else{mundo.position.set(0,0,0);if(v!=='medidas')encuadre(camActual[v]);else encuadre('Vista general','campus')}
     play();if(v==='vuelo')graficas();if(v==='medidas')comparar()
     if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)
@@ -9083,15 +9241,15 @@ const Salas=(()=>{
   function luces(){
     if(vista==='taller'){sol.color.set('#fff0d8');cielo.color.set('#cfe6f5');escena.environmentIntensity=.34;render.toneMappingExposure=.96;recinto.noche(0);fondo.alumbrar(dirSol)}else ambiente(dirSol)
     const sala=pie&&Paseo.dentro(pie.x,pie.z),den=sala?sala.f:0;if(den>0){const dia=SolCampus.luz(dirSol.y).dia;recinto.noche(1-Nucleo.suave(.02,.2,dirSol.y),den,Paseo.interiores[sala.i]);cielo.intensity+=den*.28*(1-dia);escena.environmentIntensity+=den*(.3-.26*dia);render.toneMappingExposure+=den*(1-render.toneMappingExposure)}
-    const d=vista==='taller'?new T.Vector3(.34,.86,.62).normalize():dirSol,c=pie?[Math.round(pie.x/4)*4,0,Math.round(pie.z/4)*4]:vista==='taller'?[-10,8,0]:vista==='vuelo'?recinto.PAD:[40,0,20],L=pie?46:vista==='taller'?34:vista==='vuelo'?62:180
+    const d=vista==='taller'?new T.Vector3(.34,.86,.62).normalize():dirSol,c=pie?[Math.round(pie.x/4)*4,0,Math.round(pie.z/4)*4]:vista==='taller'?[-10,8,0]:vista==='vuelo'?recinto.PAD:vista==='traslado'?(v=>[Math.round(v[0]/4)*4,0,Math.round(v[2]/4)*4])(porteAhora().vehiculo):[40,0,20],L=pie||vista==='traslado'?46:vista==='taller'?34:vista==='vuelo'?62:180
     sol.target.position.set(...c);sol.position.set(c[0]+d.x*220,c[1]+d.y*220,c[2]+d.z*220);const s=sol.shadow.camera;s.left=-L;s.right=L;s.top=L;s.bottom=-L;s.near=20;s.far=460;s.updateProjectionMatrix()
     if(vista==='taller'){sol.intensity=1.9;cielo.intensity=.62}solar.grupo.visible=vista==='campus'&&!pie&&$('verArco').checked;taller.casco.visible=vista!=='taller';recinto.sombras(vista!=='taller')
   }
   const enCivil=()=>vista==='campus'||vista==='espacio'
-  function play(){const c=enCivil()?correS:vista==='vuelo'?correV:correM,fin=enCivil()?false:vista==='vuelo'?tV>=reg.t:tM>=plan.duracion;poner('play',fin?'Repetir':c?'Pausar':'Reproducir')}
-  $('play').onclick=()=>{if(enCivil())correS=!correS;else if(vista==='vuelo'){if(tV>=reg.t){tV=0;correV=true;cambiarModo('seguir')}else correV=!correV}else{if(tM>=plan.duracion){tM=0;taller.reiniciar();correM=true}else correM=!correM}play()}
-  $('linea').oninput=e=>{const f=e.target.value/10000;if(vista==='espacio'){const y=new Date(civil.ms).getUTCFullYear(),a=Date.UTC(y,0,1);civil.poner(a+Math.min(f,.9999)*(Date.UTC(y+1,0,1)-a));dentroDeFechas()}else if(vista==='campus'){civil.poner(diaSol.inicio+Math.min(f,.99999)*864e5);situarSol();luces()}else if(vista==='vuelo')tV=deLinea(f);else{tM=f*plan.duracion;taller.reiniciar()}play()}
-  $('velocidad').onchange=e=>{const v=e.target.value==='auto'?'auto':+e.target.value;if(vista==='espacio')civil.ritmo(ritmoE=v);else if(vista==='campus')civil.ritmo(ritmoS=v);else if(vista==='vuelo')ritmoV=v;else ritmoM=v}
+  function play(){const c=enCivil()?correS:vista==='traslado'?correT:vista==='vuelo'?correV:correM,fin=enCivil()?false:vista==='traslado'?tT>=tras.duracion:vista==='vuelo'?tV>=reg.t:tM>=plan.duracion;poner('play',fin?'Repetir':c?'Pausar':'Reproducir')}
+  $('play').onclick=()=>{if(enCivil())correS=!correS;else if(vista==='traslado'){if(tT>=tras.duracion){tT=0;correT=true}else correT=!correT}else if(vista==='vuelo'){if(tV>=reg.t){tV=0;correV=true;cambiarModo('seguir')}else correV=!correV}else{if(tM>=plan.duracion){tM=0;taller.reiniciar();correM=true}else correM=!correM}play()}
+  $('linea').oninput=e=>{const f=e.target.value/10000;if(vista==='espacio'){const y=new Date(civil.ms).getUTCFullYear(),a=Date.UTC(y,0,1);civil.poner(a+Math.min(f,.9999)*(Date.UTC(y+1,0,1)-a));dentroDeFechas()}else if(vista==='campus'){civil.poner(diaSol.inicio+Math.min(f,.99999)*864e5);situarSol();luces()}else if(vista==='traslado')tT=f*tras.duracion;else if(vista==='vuelo')tV=deLinea(f);else{tM=f*plan.duracion;taller.reiniciar()}play()}
+  $('velocidad').onchange=e=>{const v=e.target.value==='auto'?'auto':+e.target.value;if(vista==='espacio')civil.ritmo(ritmoE=v);else if(vista==='campus')civil.ritmo(ritmoS=v);else if(vista==='traslado')ritmoT=v;else if(vista==='vuelo')ritmoV=v;else ritmoM=v}
   document.querySelectorAll('[data-lugar]').forEach(b=>b.onclick=()=>andar(b.dataset.lugar));document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>abrirSala(b.dataset.abrir))
   document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir))
   // La línea de tiempo del vuelo dedica tres cuartos de su longitud al tramo con motor.
@@ -9116,7 +9274,20 @@ const Salas=(()=>{
   }
   $('semilla').oninput=e=>{semilla=+e.target.value;planificar()}
   $('reiniciarM').onclick=()=>{tM=0;correM=true;taller.reiniciar();play()}
-  $('alVuelo').onclick=()=>{simular(caso);ir('vuelo');lanzar()}
+  $('alVuelo').onclick=()=>{tT=0;ir('traslado')}
+  // Traslado. El viento solo decide si se puede salir o seguir; no mueve al vehículo.
+  const MARGEN=Traslado.SUPUESTOS.margen,kmh=v=>num(v*3.6)+' km/h'
+  const expuesto=q=>({suelo:q.fuera?q.suelo:0,rel:q.fuera?q.rel:Traslado.ALTA}),etapasT=tras.etapas.map(e=>{const li=nodo('li'),b=nodo('button');b.append(nodo('time',num(e.inicio/60)+' min'),nodo('span',e.nombre));b.onclick=()=>{tT=e.inicio+.01;play()};li.append(b);$('tEtapas').append(li);return li})
+  const frena=q=>q.cargado&&(q.fuera||q.etapa==='salir'&&q.z>10.5)&&Traslado.margen({...expuesto(q),brazos:cierres},racha/3.6)<MARGEN
+  function panelTraslado(q){
+    const e=expuesto(q),m=Traslado.margen({...e,brazos:cierres},racha/3.6),bien=m>=MARGEN,c=$('tEstado'),peor={suelo:Traslado.MONTICULO,rel:Traslado.ALTA}
+    poner('relojT',num(tT/60)+' min');poner('tAhora',parado?'Parado por el viento':q.nombre);poner('tVel',num(parado?0:q.v*3.6,1)+' km/h');const a=tras.etapas.find(k=>k.id==='elevar').camino;poner('tCamino',num(limitar(q.camino-a,0,tras.viaje))+' m')
+    poner('oRacha',racha+' km/h');poner('tCon',kmh(Traslado.limite({...peor,brazos:true})));poner('tSin',kmh(Traslado.limite({...peor,brazos:false})));poner('tFuerza',cierres?num(Traslado.cierres(e,racha/3.6)/1000)+' kN·m':'Nada');$('linea').value=Math.round(tT/tras.duracion*10000)
+    const clave=[q.terminado,bien,num(m,1),parado,q.cargado].join();if(c.dataset.clave!==clave){c.dataset.clave=clave;const ya=tT>=tras.cargado[1];c.className='aviso '+(ya||bien?'bien':'mal');c.replaceChildren(nodo('b',ya?'Vehículo en la plataforma':bien?'Puede viajar':parado?'Parado por el viento':'No debe salir'),nodo('span',ya?'Ya descansa en la mesa. El transportador '+(q.terminado?'está fuera del recinto.':'se retira.'):'Lo que sujeta es '+num(m,1)+' veces lo que vuelca. Hace falta 1,5.'+(bien?'':cierres?' Hay que esperar a que amaine.':' Con los cierres puestos '+(Traslado.margen(e,racha/3.6)>=MARGEN?'sí podría.':'tampoco podría.'))))}
+    $('tLanzar').hidden=!q.terminado;etapasT.forEach((li,i)=>li.className=tras.etapas[i].inicio<=tT?'ya':'')
+  }
+  $('racha').oninput=e=>{racha=+e.target.value;panelTraslado(porteAhora())};$('tCierres').onchange=e=>{cierres=e.target.checked;panelTraslado(porteAhora())}
+  $('tReiniciar').onclick=()=>{tT=0;correT=true;play()};$('tLanzar').onclick=()=>{simular(caso);ir('vuelo');lanzar()}
   const bajar=(nombre,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
   $('exportarM').onclick=()=>bajar('genesis-08-montaje.json',{contrato:'genesis.montaje/v1',unidades:{t:'s'},procedencia:'Simulación por reglas con duraciones supuestas',piezas:M.piezas,equipo:M.equipo,...plan})
   // Vuelo.
@@ -9213,6 +9384,7 @@ const Salas=(()=>{
   let antes=0,listo=0,midiendo=false,lentos=0,ultimoPanel=0,acum=0
   const objetivo=new T.Vector3(),vPos=new T.Vector3()
   function ritmoMontaje(e){if(ritmoM!=='auto')return ritmoM;return e.activas.some(k=>k.tipo==='izado')?100:e.activas.some(k=>k.tipo==='transporte')?170:e.activas.some(k=>k.tipo==='union')?260:520}
+  const ritmoTraslado=q=>ritmoT!=='auto'?ritmoT:q.etapa==='carretera'?24:q.etapa==='retirar'?16:10
   function ritmoVuelo(q){
     if(ritmoV!=='auto')return ritmoV;if(reg.modelo==='vertical')return 1;if(q.fase==='Encendido'||q.fase==='Abortado'||tV<14)return 1
     if(reg.eventos.some(e=>['meco','separacion','ses','cofia','seco','carga'].includes(e.tipo)&&tV>e.t-3&&tV<e.t+5))return 1.5
@@ -9224,20 +9396,27 @@ const Salas=(()=>{
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
     if(vista==='espacio'){cuadroEspacio(dt,t);return}
-    recinto.animar(t);if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta)energia.actualizar(t,Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120));if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
+    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta)energia.actualizar(t,Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120));if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
       let e=M.estado(plan,tM);const r=ritmoMontaje(e);if(correM&&tM<plan.duracion){tM=Math.min(plan.duracion,tM+dt*r);e=M.estado(plan,tM);if(tM>=plan.duracion)play()}
-      if(vista==='taller'||(pie&&Math.hypot(pie.x+10,pie.z)<120)||(acum+=dt)>.12){taller.actualizar(plan,e,t,vista==='taller'||pie?Math.max(dt,acum):acum);acum=0}
-      vuelo.nave.visible=vuelo.humo.visible=false;if(vista==='campus'||vista==='medidas'){vuelo.nave.visible=reg.modelo==='orbital';vuelo.nave.position.copy(vuelo.origen);vuelo.actualizar(A.en(reg.serie,0),0,t);vuelo.nave.rotation.z=0}
+      if(vista==='traslado'){const q=Traslado.estado(tras,tT);parado=correT&&frena(q);if(correT&&!parado&&tT<tras.duracion){tT=Math.min(tras.duracion,tT+dt*ritmoTraslado(q));if(tT>=tras.duracion)play()}}
+      const q=porteAhora(),fuera=montado()&&q.t>=tras.cargado[0];if(montado())e={...e,plataforma:{...e.plataforma,y:q.plat}}
+      porte.actualizar(q,t,dt,cierres,vista==='traslado'||tT>0&&montado())
+      if(vista==='taller'||vista==='traslado'||(pie&&Math.hypot(pie.x+10,pie.z)<120)||(acum+=dt)>.12){taller.actualizar(plan,e,t,vista==='taller'||pie?Math.max(dt,acum):acum);acum=0;taller.vaciar(fuera)}
+      vuelo.nave.visible=vuelo.humo.visible=false;if(fuera||!montado()&&(vista==='campus'||vista==='medidas')){vuelo.nave.visible=fuera||reg.modelo==='orbital';vuelo.nave.position.copy(vuelo.origen);if(fuera)vuelo.nave.position.set(...q.vehiculo);vuelo.actualizar(A.en(reg.serie,0),0,t);vuelo.apagar();vuelo.nave.rotation.z=0}
       if(panel&&vista==='taller'){panelTaller(e);poner('ritmoM',correM&&!e.terminado?'×'+r:'Pausa')}
+      if(vista==='traslado'){luces();if(panel){panelTraslado(q);poner('ritmoT',correT&&!parado&&!q.terminado?'×'+ritmoTraslado(q):'Pausa')}}
+      if(sigue==='carro'){vPos.set(q.x,q.suelo+2.6,q.z+.6).sub(mandos.target);camara.position.add(vPos);mandos.target.add(vPos)}
+      if(sigue==='porte'){const v=q.terminado||q.t>=tras.cargado[1]?q.vehiculo:q.t<tras.cargado[0]?[0,2,0]:q.vehiculo;vPos.set(v[0],v[1]+8,v[2]).sub(mandos.target);camara.position.add(vPos);mandos.target.add(vPos);if(!suelta){const o=distancia(q),f=Math.min(1,dt*1.1);objetivo.copy(camara.position).sub(mandos.target);const L=objetivo.length(),z=Math.hypot(...o);objetivo.lerp(vPos.set(...o),f).setLength(L+(z-L)*f);camara.position.copy(mandos.target).add(objetivo)}}
       if(sigue==='robot'){const d=taller.medir().robot-.2-mandos.target.x;if(Math.abs(d)<30&&!camara.userData.libre){camara.position.x+=d;mandos.target.x+=d}}
       if(sigue==='plataforma'){const y=taller.medir().plataforma+1;camara.position.y+=y-mandos.target.y;mandos.target.y=y}
-      if(pie){pasear(dt,e);luces();if(panel)cercania(e)}else{mandos.minDistance=vista==='taller'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
+      if(pie){pasear(dt,e);luces();if(panel)cercania(e)}else{mandos.minDistance=vista==='taller'||vista==='traslado'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
       vPos.copy(camara.position);recinto.opacidad(1);escena.fog.near=700;escena.fog.far=vista==='campus'&&dirSol.y<.1?9000:15000;fondo.situar(0,0);fondo.aire(0);fondo.traza.visible=fondo.marca.visible=false
       pintar(vPos);return
     }
+    porte.actualizar(porteAhora(),t,dt,cierres,false)
     let q=A.en(reg.serie,tV);const r=ritmoVuelo(q)
     if(correV&&tV<reg.t){tV=Math.min(reg.t,tV+dt*r);q=A.en(reg.serie,tV);if(tV>=reg.t)play()}
     if(modo==='plataforma'&&(q.h>25000||q.s>40000)){cambiarModo('seguir')}
@@ -9261,14 +9440,14 @@ const Salas=(()=>{
       fondo.globo.visible=fondo.halo.visible=true;fondo.situar(0,0);fondo.aire(4e5);fondo.traza.visible=fondo.marca.visible=true;fondo.marca.position.copy(fondo.punto(q.x,q.y));fondo.marca.scale.setScalar(camara.position.distanceTo(mandos.target)*.008)
       camara.near=50;camara.far=90000;camara.updateProjectionMatrix();fondo.domo.position.copy(camara.position);fondo.astros.position.copy(camara.position);astro.dibujar(camara.position,0,1);render.clear();render.render(fondo.escena,camara);camara.near=.3;camara.far=60000;camara.updateProjectionMatrix();return
     }
-    fondo.aire(q.h);const ver=suave(16000,6500,q.h);recinto.opacidad(ver);recinto.grupo.visible=ver>.01;taller.grupo.visible=ver>.01
+    fondo.aire(q.h);const ver=suave(16000,6500,q.h);recinto.opacidad(ver);porte.grupo.visible=recinto.grupo.visible=ver>.01;taller.grupo.visible=ver>.01
     escena.fog.near=700+q.h*2;escena.fog.far=15000+q.h*2.4;
     fondo.traza.visible=fondo.marca.visible=false;fondo.situar(q.s/A.R,q.h)
     // La luz sigue al vehículo para conservar sus sombras.
     const p=vuelo.nave.position;sol.target.position.copy(p);sol.position.set(p.x+dirV.x*220,p.y+dirV.y*220,p.z+dirV.z*220);pintar(vPos,q.h)
   }
   function pintar(pos,altura=0){
-    fondo.globo.visible=fondo.halo.visible=vista==='vuelo'&&reg.modelo==='orbital'&&altura>2500;recinto.grupo.visible=vista!=='vuelo'||recinto.grupo.visible;if(vista!=='vuelo')taller.grupo.visible=true
+    fondo.globo.visible=fondo.halo.visible=vista==='vuelo'&&reg.modelo==='orbital'&&altura>2500;recinto.grupo.visible=vista!=='vuelo'||recinto.grupo.visible;if(vista!=='vuelo')porte.grupo.visible=taller.grupo.visible=true
     const c=fondo.cam;c.quaternion.copy(camara.quaternion);c.fov=camara.fov;c.aspect=camara.aspect;c.near=.5;c.position.copy(pos).multiplyScalar(.001);c.updateProjectionMatrix()
     fondo.domo.position.copy(c.position);fondo.astros.position.copy(c.position);astro.dibujar(c.position,vista==='vuelo'?A.en(reg.serie,tV).s/A.R:0,1-.55*SolCampus.luz(dirSol.y).dia)
     render.clear();render.render(fondo.escena,c);render.clearDepth();render.render(escena,camara)
@@ -9276,9 +9455,10 @@ const Salas=(()=>{
   // --- Arranque.
   fondo.sitio(sitio);situarSol();simular('nominal');{const k=plan.tareas.find(k=>k.tipo==='izado'&&k.pieza===2);tM=k.inicio+380}
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
-  const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
+  const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
   window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+    traslado:t=>{if(t!==undefined){tT=limitar(t,0,tras.duracion);correT=false;play()}return {...porteAhora(),parado,duracion:tras.duracion,cargado_s:tras.cargado,dibujo:porte.medir(),motores:vuelo.nave.visible&&vuelo.encendido(),nave:vuelo.nave.visible?vuelo.nave.position.toArray():null}},
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,

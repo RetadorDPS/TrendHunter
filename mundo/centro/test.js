@@ -58,4 +58,8 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   // Febrero y julio de B: las frases dicen lo que sale al quitar y poner el horario.
   I.elegir('febrero');I.cambiar('horario');assert.match(I.avisos()[0],/2,9 h menos .* 0,23 kWh más/);I.elegir('julio');assert.match(I.avisos()[0],/^No falta nada\. .* menos de sol/);assert.equal(I.correr().casaFalta_J,0);I.cambiar('horario');assert.match(I.avisos()[0],/^No falta nada/);I.elegir('enero');assert.throws(()=>I.elegir('enero-50'))
 }
-console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, electricidad y agua con la serie de B, 06 y 07 intactas')
+// Traslado: holgura del transportador con todo lo fijo del campus, salvo el soporte y la mesa que abraza.
+{const Tr=require('../../fisica/traslado'),P=Tr.planificar(),Pa=require('./paseo'),C=Tr.CARRO,cajas=Pa.cajas.filter(c=>c[4]>.5&&!(c[0]>=321&&c[1]<=339&&c[2]>=-79&&c[3]<=-35)),discos=Pa.discos.filter(d=>!(d[0]===330&&d[1]===-70));let peor=Infinity
+  for(let t=0;t<=P.duracion;t+=2){const q=Tr.estado(P,t),x0=q.x-C.ancho,x1=q.x+C.ancho,z0=q.z-C.morro,z1=q.z+C.cola;for(const c of cajas){const a=Math.max(c[0]-x1,x0-c[1],0),b=Math.max(c[2]-z1,z0-c[3],0);peor=Math.min(peor,Math.hypot(a,b))}for(const d of discos)peor=Math.min(peor,Math.hypot(Math.max(d[0]-x1,x0-d[0],0),Math.max(d[1]-z1,z0-d[1],0))-d[2])}
+  assert(peor>=.2,'holgura '+peor);globalThis.HOLGURA=peor}
+console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, electricidad y agua con la serie de B, 06 y 07 intactas, transportador a '+HOLGURA.toFixed(2)+' m o más de lo fijo')

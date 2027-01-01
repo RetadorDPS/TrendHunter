@@ -32,3 +32,20 @@ Hechas con una cuenta a mano aproximada.
 - T3. Comprobación independiente con el movimiento de un bloque que pivota, integrado en el tiempo: con un 2 % más de momento que el límite vuelca, con un 2 % menos no se levanta.
 - T4. El recorrido es continuo, no supera las velocidades fijadas y su longitud es la suma de los tramos.
 - T5. El transportador nunca se acerca a menos de 0,2 m de un obstáculo del campus, fuera del soporte y de la mesa que abraza.
+
+## Resultado (2027-01-01)
+
+`node fisica/traslado.test.js` y `node mundo/centro/test.js`. Hipótesis y supuestos sin cambios.
+
+| Racha límite a 10 m, margen 1,5 | Base a 1,4 m | Base a 3,0 m | En lo alto de la rampa |
+|---|---|---|---|
+| Solo apoyado | 21,5 km/h | 21,2 km/h | 21 km/h |
+| Con cierres en los brazos | 128,4 km/h | 119,4 km/h | 117,1 km/h |
+
+- H1 se cumple: 21,5 km/h, menos de 50.
+- H2 se cumple: 117 km/h en el peor punto, más de 80.
+- H3 se cumple: bajar el vehículo sube el límite un 7,5 %, menos del 10 %. Sujetar importa mucho más que bajar.
+- Sensibilidad al coeficiente Cd, entre 0,5 y 1,2, con la base a 1,4 m: de 162 a 105 km/h con cierres y de 27 a 18 km/h sin ellos. La conclusión no cambia.
+- T1 a T5 se cumplen.
+
+**Cómo leerlo.** 128 km/h es solo el límite de vuelco con estos supuestos. Un traslado real se pararía mucho antes: los brazos, la estructura y la vibración no están calculados. Lo que sí muestra es el orden de las causas.
