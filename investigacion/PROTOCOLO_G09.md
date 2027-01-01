@@ -140,3 +140,54 @@ Calculado después de publicar los criterios en `93fefa7`, con `node investigaci
 
 Lectura: a diferencia de la parte 1, aquí el orden no depende de los supuestos probados. Las dos medidas juntas eliminan el tiempo bajo 50 °C en nueve casos; en el depósito de 100 L y con ambiente a 10 °C lo reducen un 83 y un 84 %. Quitar **todas** las fugas es un límite ideal: una instalación real conserva alguna.
 El dato decisivo sigue siendo la fuga real de cada instalación. Se puede medir sin gastar: apagar el calentador una noche, sin usar agua, y anotar temperatura del agua, temperatura de la sala y hora al empezar y al acabar.
+
+---
+# Parte 4 · ¿cuándo sirve calentar con lo que sobra? Criterios antes de calcular
+
+Registrada el 2027-01-01 a petición de A (A-G09-01): en los tres días de enero de la sala el sol nunca sobra y el horario no cambia nada. Mismo motor, mismos supuestos, misma serie PVGIS. Simulación.
+
+Casos nuevos para la sala, elegidos sin mirar su resultado: **julio**, los tres días que empiezan el día 5, la misma regla que enero; y **enero con el doble de paneles**, 50 m².
+
+| Hipótesis | Se cumple si |
+|---|---|
+| S1 | En julio el agua sin cambios pasa 1 h o menos bajo 50 °C: no hay problema que resolver |
+| S2 | En julio el horario reduce la energía solar tirada al menos un 10 % |
+| S3 | En julio el horario no aumenta lo que le falta a la casa en más de un 1 % |
+| S4 | En enero con 50 m² el horario reduce las horas bajo 50 °C |
+| S5 | En los cortes de todo el año, el horario le ahorra al agua 1 h o más en más casos de los que le cuesta a la casa 0,5 kWh o más |
+
+S5 usa todos los inicios cada 7 h de los doce meses. Se publica el recuento por mes, aunque contradiga a la sala. No es una reserva: estos meses ya se usaron en la parte 1.
+Mi pronóstico: S1, S2 y S4 se cumplen; S3 se cumple; S5 falla en invierno y es dudosa en conjunto.
+
+---
+# Resultado de la parte 4
+
+Calculado el 2027-01-01 con `node investigacion/acople.campana.js excedente`, después de publicar los criterios en `f18958e`. Simulación.
+
+| Hipótesis | Veredicto |
+|---|---|
+| S1 · en julio el agua no baja de 50 °C | Se cumple: 0 h |
+| S2 · en julio el horario tira al menos un 10 % menos de sol | Se cumple: de 20,3 a 16,8 kWh, 17 % menos |
+| S3 · en julio no perjudica a la casa | Se cumple: no le falta nada en ninguno de los dos |
+| S4 · en enero con 50 m² ayuda al agua | **Falla**: el sol sobra a ratos, pero el resultado es idéntico |
+| S5 · en todo el año ayuda más veces de las que quita | **Falla**: ayuda en 359 cortes de 1137 y quita en 369; en 257 hace las dos cosas |
+
+Mi pronóstico falló en S4.
+
+| Mes | Ayuda al agua ≥ 1 h | Le quita a la casa ≥ 0,5 kWh | De cortes |
+|---|---:|---:|---:|
+| Enero | 54 | 35 | 97 |
+| Febrero | 72 | 73 | 86 |
+| Marzo | 15 | 26 | 97 |
+| Abril | 29 | 28 | 93 |
+| Mayo | 21 | 26 | 97 |
+| Junio y julio | 0 | 0 | 190 |
+| Agosto | 5 | 13 | 97 |
+| Septiembre | 17 | 33 | 93 |
+| Octubre | 47 | 70 | 97 |
+| Noviembre | 63 | 60 | 93 |
+| Diciembre | 36 | 5 | 97 |
+
+Lectura: en junio y julio da igual para el corte, porque no hay escasez; solo deja el agua más caliente. Cuando hay escasez a medias, cambia electricidad de la casa por agua caliente. No es energía gratis: lo que entra en el agua ya no entra en la batería.
+
+**Caso añadido después de ver la tabla:** febrero, mismo día 5. El horario ahorra 2,9 h de agua fría y le cuesta 0,23 kWh a la casa. Se eligió porque enseña el intercambio, no porque sea representativo.

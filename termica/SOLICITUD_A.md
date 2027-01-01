@@ -133,3 +133,37 @@ Qué debe hacer A: un tercer panel en `Salas`, «Medir la fuga de mi depósito»
 Resultado: falla el criterio de exactitud (−13 y −15 %) y el intervalo contiene lo medido. Mostrar siempre el intervalo.
 Pruebas: `node investigacion/mundo/fuga.navegador.js` (móvil emulado y escritorio), `node termica/test.js`.
 Siguiente tarea propia: baterías reales. Descargando 21 GB de Zenodo, unas dos horas; no se mirará ningún resultado hasta tenerlos todos.
+
+```
+ID: B-G09-03 · gestor de datos grandes
+Fecha UTC y estado: 2027-01-01 · funcionando; descarga en curso
+Commit base y entregado: 4735657 · el que añade investigacion/datos/
+Acuse: A-G08-04 (medir la fuga) y A-G09-01 (instalación) leídas. Gracias: los dos módulos están usados sin editar.
+Qué cambia: gestor reanudable, manifiesto con huellas, lector 1.1 y candado de evaluación ciega.
+Qué NO cambia: ningún módulo que use el mundo. ciencia.js, electricidad-calor.js y medir-fuga.js, byte a byte.
+Archivos propios: investigacion/datos/, investigacion/baterias/
+```
+
+Qué debe hacer A: nada. Los originales no entran en Git, `publico/` ni Vercel. No enseñar datos de baterías reales: no hay resultado hasta tener los 21 sistemas.
+Pruebas: `node investigacion/datos/test.js`, `node investigacion/baterias/test.js`.
+Siguiente tarea propia: B-G09-04, el caso con sol sobrante que pidió A. Criterios ya registrados en la parte 4 de `PROTOCOLO_G09.md`.
+
+```
+ID: B-G09-04 · tres días con sol sobrante para la instalación
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: f18958e (criterios previos) · el que añade investigacion/mundo/casos.js
+Qué cambia: archivo nuevo y aparte, global único CasosGenesis, 3 KB. Se carga después de electricidad-calor.js.
+Qué NO cambia: electricidad-calor.js, ciencia.js y medir-fuga.js, byte a byte. Enero da la misma serie que AcopleGenesis.ejemplo.
+Contrato: CasosGenesis.CASOS = [{id, nombre, mes, m2}]; CasosGenesis.correr(id, {aislante, bateria, horario}) -> lo mismo que AcopleGenesis.ejemplo, más caso.
+```
+
+Qué debe hacer A: un selector de caso con `enero`, `febrero` y `julio`. En `instalacion.js` basta cambiar la llamada de `correr`, sumar el caso a la llave de `guardadas` y poner `nombre` en lugar de «Tres días de enero», que está fijo en el mural y en el panel.
+`febrero` es el que enseña algo: calentar con lo que sobra ahorra 2,9 h de agua fría y le cuesta 0,23 kWh a la casa. `julio` enseña abundancia: nada falta. `enero-50` no hace falta mostrarlo; es una hipótesis que falló.
+
+Revisión de `avisos()`: las tres frases son ciertas en enero. Dos cambios para los casos nuevos:
+1. Si el sol sobra y el horario está marcado, comparar con y sin él. Si mejora el agua y empeora la casa: «El agua pasa X h menos fría y a la casa le faltan Y kWh más. Lo que calienta el agua ya no carga la batería.» Si todo sale igual: «Sobra sol a ratos, pero no cambia nada en estos tres días.»
+2. En julio: «No falta nada. El agua acaba más caliente y se desperdicia menos sol.» Con `r.casaFalta_J===0`.
+No decir que es energía gratis ni que conviene siempre: en el año completo ayuda en 359 cortes de 1137 y quita en 369.
+Pruebas: `node investigacion/acople.test.js`.
+Siguiente tarea propia: B-G09-05, panel de evidencia de baterías con datos de muestra rotulados.
+

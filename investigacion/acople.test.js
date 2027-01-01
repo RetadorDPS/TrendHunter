@@ -14,4 +14,8 @@ for(const o of [{dt_s:7},{dt_s:0},{horas:[]},{calentador_W:-1},{calentador_W:NaN
 // Ningún cambio gana siempre: la conclusión publicada depende de los supuestos.
 const s=Object.values(C.sensibilidad()),gana=x=>['Aislante','Batería','Horario'].sort((p,q)=>x[q]-x[p])[0],n={};for(const x of s)n[gana(x)]=(n[gana(x)]||0)+1;assert.deepEqual(n,{Aislante:4,Batería:4,Horario:4});assert.ok(s.every(x=>x.horarioCasa>.02))
 const f=C.fugas();assert.deepEqual(f.veredictos,{F1:false,F2:true,F3:true,F4:false});assert.equal(f.gana,11);assert.ok(Math.abs(f.casos.referencia['100 mm']-r.reduccion.Aislante)<1e-12)
+// Casos de la sala: enero es el ejemplo ya entregado, los demás salen de la misma serie, y en la página dan lo mismo que aquí.
+{const vm=require('node:vm'),fs=require('node:fs'),K=require('./mundo/casos'),c=vm.createContext({console,TextEncoder});vm.runInContext(require('./mundo/compilar').acople+fs.readFileSync(__dirname+'/mundo/casos.js')+';globalThis.K=CasosGenesis',c);assert.deepEqual(K.correr('enero',{aislante:true}).serie,A.ejemplo({aislante:true}).serie)
+for(const [id,i] of [['febrero',840],['julio',4440]])assert.deepEqual(K.correr(id).serie,A.simular({...C.CONFIG.Base,horas:C.SERIE.slice(i,i+72),guardar:true}).serie);assert.equal(JSON.stringify(c.K.correr('febrero',{horario:true})),JSON.stringify(K.correr('febrero',{horario:true})));assert.throws(()=>K.correr('marte'),/desconocido/)
+const e=C.excedente();assert.deepEqual(e.veredictos,{S1:true,S2:true,S3:true,S4:false,S5:false});assert.deepEqual(e.total,{cortes:1137,ayuda:359,quita:369,ambas:257})}
 console.log('OK · electricidad y calor: controles contra los dos motores, causalidad, prioridad, 60 cortes al azar, entradas imposibles, veredictos y sensibilidad')

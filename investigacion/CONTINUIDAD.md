@@ -34,7 +34,19 @@ Errores encontrados: al fallar una prueba, su servidor local quedaba huérfano y
 
 `acople.js` une `energia/` y `termica/` sin tocarlos. Criterios y resultados en `PROTOCOLO_G09.md`. G1 y G3 fallan; G2 y G4 se cumplen de forma frágil. Prueba: `node investigacion/acople.test.js`.
 
-Pendiente de datos: predicción de baterías P1 a P3, registrada sin abrir el conjunto de Zenodo 12091223.
+## Baterías reales · datos en curso
+
+21 sistemas, 21,12 GB, Zenodo 12091223. Retomar en cualquier máquina:
+
+```sh
+node investigacion/datos/gestor.js estado
+node investigacion/datos/gestor.js seguir
+node investigacion/baterias/juzgar.js      # solo habla con los 21 procesados
+```
+
+La caché de esta sesión (`~/.cache/genesis-datos`) se pierde al cerrar el contenedor. Los resúmenes confirmados en Git no se vuelven a bajar. Zenodo responde 429 al empezar cada archivo: el gestor espera y sigue, con una sola conexión.
+
+P1 a P3 están registradas en `PROTOCOLO_G09.md`. Si fallan: registrar la refutación, ajustar con los impares y evaluar una vez en los pares.
 
 ## Pendiente
 
