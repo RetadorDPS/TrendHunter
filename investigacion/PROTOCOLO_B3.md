@@ -164,3 +164,22 @@ El termo es horizontal y la geometría de `termica/modelo.js` es vertical: no se
 
 La media se hace por volumen de agua a cada altura, no contando sondas. Mi pronóstico: W1 y W4 se cumplen; W2 es dudosa, porque la pérdida crece con la temperatura; W3 falla.
 
+---
+# Adenda 5 · concreción de la adenda 4, con los archivos abiertos solo en su estructura
+
+Registrada el 2027-01-01, antes de ver ninguna temperatura del agua. Recibidos los cuatro archivos; huellas correctas. Solo se han mirado descripciones, plano de sondas, cabeceras, fechas, estados y validez de las lecturas. **W1 a W4 no cambian.** Lo que los archivos obligan a decidir:
+
+1. **Un solo experimento, no dos.** `CoolDownData.csv` es la primera mitad de `Exp3_2-CoolDown_Init50_Amb20.csv`: 1.194.501 lecturas iguales y 10 distintas en las mismas filas. Se juzga con `Exp3_2`, que es el completo: 68.981 filas, 191,6 h. El otro no cuenta como réplica.
+2. **No hay 66 sondas útiles.** Los buses 2 a 6 no dieron lectura. El bus 1 muere en la fila 35.301. Quedan el bus 0 vertical, nueve alturas, y el bus 7, ocho sondas a una misma altura. La media usa **solo el bus 0**, para que no cambie al morir el 1. Buses 1 y 7 sirven para comprobar si un extremo representa a todo el termo.
+3. **Peso por altura.** Cilindro horizontal: cada sonda del bus 0 representa una franja de un noveno del diámetro, con el área de su segmento circular. Las alturas exactas no se publican: se supone el reparto uniforme. Sensibilidad: sondas extremas pegadas a la pared.
+4. **Lecturas.** Válida si es un número bien escrito entre −50 y 85 °C. −127, vacíos y textos como `-127.000127.000` se descartan y se cuentan. Nada se rellena. Mediana cada 10 min; un tramo sin las nueve alturas no se juzga. Falta casi todo entre las filas 35.500 y 35.762, unos 44 min.
+5. **Tiempo.** `Exp3_2` trae minutos y cuatro saltos de un día de ida y vuelta en una sola fila: se corrigen con la fila vecina.
+6. **Ambiente.** Media de las dos sondas de la cámara, variable en el tiempo. En los huecos, recta entre vecinos.
+7. **Fuga.** `k = (T inicial − T final) / ∫(T − ambiente) dt` en el primer tercio. El resto se predice con `dT/dt = −k (T − ambiente)` desde la temperatura media al acabar ese tercio. En W/K se multiplica por la capacidad de 150 L de agua, sin contar el acero.
+8. **W3.** Sonda 0 menos sonda 8 del bus 0, en valor absoluto, en cada tramo de 10 min.
+9. **W4.** «La fuga media de las 66» pasa a ser la del bus 0 ponderado. Entradas que daría una persona: sonda 0 al empezar y al acabar el tercio, ambiente medio, 150 L y diámetro de 45 cm, **supuesto** porque no está publicado. Se enseña también con 40 y 50 cm.
+
+Control añadido, sin veredicto: prever con una recta, alargando el ritmo del primer tercio. Si la ley de enfriamiento no mejora a la recta, acertar W1 no probaría nada.
+
+Limitación conocida: 59 registros de caudal de pocos mL con la válvula cerrada, todos en la segunda mitad. Se suman y se publican; no se corrige nada.
+
