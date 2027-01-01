@@ -82,6 +82,18 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     const s=await p.evaluate(()=>GENESIS.sede()),ev=await memoria(p),k=K.campus(Me.reconstruir(ev));assert(ev.length>s0);assert.equal(s.campus.huella,k.huella);assert.deepEqual(s.campus.tareas,k.tareas);assert.equal(s.libros,6);assert.equal(s.resumen.total,6);await p.waitForFunction(()=>Object.values(GENESIS.sede().acciones).every(a=>a==='esperar'))
     await p.evaluate(()=>GENESIS.pie({x:48.6,z:94,yaw:.25,pitch:.02}));await marco(p);await foto(p,'biblioteca');assert.deepEqual(e,[]);await p.close()
   }
+  // Centro de energía: los bancos obedecen al motor de la 06 y el cuaderno es el mismo.
+  const energia=async()=>{
+    const Ap=require('../apagon'),[p,e]=await abrir({viewport:{width:1100,height:700}});await p.click('nav [data-lugar="Centro de energía"]');await p.waitForFunction(()=>GENESIS.energia().lecturas[1])
+    const igual=async r=>{for(let i=0;i<4;i++){const s=await p.evaluate(()=>GENESIS.energia());assert.deepEqual(s.lecturas[0],Ap.instante(r.entrada,r.control,s.minuto));await p.waitForTimeout(400)}}
+    await igual(Ap.investigar(Ap.ejemplo));await p.evaluate(()=>GENESIS.pie({x:-102.9,z:15,yaw:-1.57,pitch:0}));await p.waitForFunction(()=>document.querySelector('#cerca b')?.textContent==='Mesa de ensayo');await p.keyboard.press('KeyE')
+    const q=await p.evaluate(()=>GENESIS.pie());await p.fill('#panel [name=bateria]','320');await p.click('#probarEnergia');const r=Ap.investigar({...Ap.ejemplo,bateria:320});assert.deepEqual(await p.evaluate(()=>GENESIS.energia().informe),JSON.parse(JSON.stringify(r)))
+    await p.fill('#panel [name=horas]','0');await p.evaluate(()=>document.querySelector('#panel form').requestSubmit());assert.match(await p.locator('#panel [role=alert]').textContent(),/Duración del corte/);assert.equal(await p.evaluate(()=>GENESIS.energia().informe.entrada.horas),8)
+    await p.click('#guardarEnergia');await foto(p,'energia-panel');await p.keyboard.press('Escape');const z=await p.evaluate(()=>GENESIS.pie());assert.deepEqual([z.x,z.z,z.yaw],[q.x,q.z,q.yaw]);await marco(p);await igual(r)
+    const t=await p.evaluate(()=>GENESIS.energia().titulos[1]);await p.evaluate(()=>GENESIS.siguienteEnergia());assert.notEqual(await p.evaluate(()=>GENESIS.energia().titulos[1]),t);await p.evaluate(()=>GENESIS.andar('Centro de energía'));await marco(p);await foto(p,'energia')
+    // La versión 06, sin tocarla, lee el mismo ensayo.
+    const guardado=await p.evaluate(()=>JSON.parse(localStorage.getItem('genesis.apagones.06')));assert.equal(guardado.length,1);Ap.replicar(guardado[0].informe);await p.goto(pathToFileURL(path.join(__dirname,'../../Genesis-06.html')).href);await p.waitForFunction(()=>document.getElementById('historial').options.length===1);assert.deepEqual(e,[]);await p.close()
+  }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
     const ancho=await p.evaluate(()=>document.documentElement.scrollWidth);assert(ancho<=390,'Desborde horizontal '+ancho)
@@ -92,8 +104,8 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     await p.tap('[data-ir=campus]');await p.tap('#andar');const q=await p.locator('#palanca').boundingBox(),z=(await p.evaluate(()=>GENESIS.pie())).z,X=q.x+q.width/2,Y=q.y+q.height/2;await g('touchStart',[{x:X,y:Y}]);await g('touchMove',[{x:X,y:Y-45}]);await p.waitForFunction(z=>GENESIS.pie().z<z-.5,z,{timeout:15000});await g('touchEnd',[]);assert.deepEqual(e,[]);await p.close()
   }
   // Dos a la vez como máximo: sin GPU, más páginas 3D simultáneas agotan los tiempos por carga y no por fallos.
-  let limite='';const cola=[['ciencia',ciencia],['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
+  let limite='';const cola=[['ciencia',ciencia],['energia',energia],['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
   await Promise.all([0,1].map(async()=>{while(cola.length){const [n,f]=cola.shift(),t=Date.now();try{await f()}catch(x){x.message=n+': '+x.message;throw x}console.log('  '+n+' '+((Date.now()-t)/1000).toFixed(0)+' s')}}));await b.close()
   if(process.argv[3])return console.log('OK parcial · '+hechas)
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, ensayo térmico y equipo de investigación dentro del mundo sin marcos, recarga a mitad, móvil emulado y gesto táctil')
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, ensayo térmico y equipo de investigación dentro del mundo sin marcos, recarga a mitad, bancos de energía y cuaderno de la 06, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

@@ -4,14 +4,15 @@
 const Salas=(()=>{
   const $=id=>document.getElementById(id),salas={
     termica:{titulo:'Laboratorio térmico',lugar:'El ensayo sigue al volver al mundo y mueve los depósitos de la sala.'},
-    investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'}}
+    investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'},
+    energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
   function quitar(){panel?.desmontar();panel=null;caja?.remove();caja=null}
   function abrir(k){
     if(!salas[k])throw Error('Sala desconocida');if(!abierta)foco=document.activeElement;quitar();abierta=k
     const mia=caja=document.createElement('div');$('marcoPanel').append(mia)
-    listo.then(()=>{if(caja!==mia)return;if(ciencia)panel=CienciaGenesis.montar(mia,k,{servicio:ciencia,alAbrir:abrir});else mia.textContent='La memoria científica no está disponible en este navegador. '+fallo})
+    if(salas[k].montar)panel=salas[k].montar(mia);else listo.then(()=>{if(caja!==mia)return;if(ciencia)panel=CienciaGenesis.montar(mia,k,{servicio:ciencia,alAbrir:abrir});else mia.textContent='La memoria científica no está disponible en este navegador. '+fallo})
     $('tituloPanel').textContent=salas[k].titulo;$('lugarPanel').textContent=salas[k].lugar;$('panel').hidden=false;$('cerrarPanel').focus()
   }
   function cerrar(){if(!abierta)return;quitar();abierta=null;$('panel').hidden=true;foco?.focus?.()}

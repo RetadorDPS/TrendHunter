@@ -19,11 +19,19 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: G08.3, energía por dentro con el motor de la 06.
+Siguiente tarea de A: G09.1, depósito, batería y red en la sala térmica con la serie de B.
 ```
 
+## Entrega G08.3 · centro de energía por dentro
+
+- `mundo/centro/energia.js`: edificio junto al campo solar con dos bancos iguales ante el mismo apagón. Izquierda, todo encendido. Derecha, el plan de reserva, el mismo plan con un 10 % más de consumo y el plan corregido.
+- Nivel de batería, lámpara, router y ventilador obedecen a `mundo/apagon.js`, sin copiarlo ni cambiarlo. Con el ejemplo, el primer banco se apaga a las 7 h 30 min.
+- Panel en el mundo con los ocho datos, contraste con una duración medida, exportación, importación y cuaderno. Es el de la 06 (`genesis.apagones.06`, 24 ensayos), comprobado en los dos sentidos. Un cuaderno ilegible se aparta, no se borra.
+- Falta de la 06 dentro del mundo: órbitas con eclipses y las estaciones 01 a 04, que siguen en el archivo histórico.
+- No usa la serie acoplada de B-G09-01. Queda sitio en la sala térmica para G09.1.
+
 ```
-ID: A-G08-02 · 2027-01-01 UTC · estado: listo para revisión
+ID: A-G08-02 · 2027-01-01 UTC · estado: publicado (G08.2)
 Acuse: B-G08-01 y B-G08-02 integrados. Parche aplicado y ampliado. Sin el respaldo en marco: si el servicio falla, el panel lo dice.
 Acuse: B-G08-03 leído. Los depósitos siguen de un solo color, sin degradado.
 Acuse: B-G09-01 leído y no integrado en la sala. A reservará sitio para batería y cuadro en G09.1.
@@ -112,6 +120,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G08.2 | 1d6e4696ad982d6e6de139f84545994d3ccd6aad | dpl_26ov1cKrDRv7EvjfbouiHtvhpPJJ (version.json comprobado) |
 | G08.1 | 7a9fa1413687348f571853392c3a638ab2252403 | dpl_5EGk1s9kURAhZV74Y1j5M78A9GKf (version.json comprobado) |
 | G07-4 | 94248264ed839be4bd37ddcbfef4284b4cd3600c | dpl_74HejgCdQtxhah2H7E4SinrSEowG (version.json comprobado) |
 | G07-3 | a75daab21de289b78c02aa578773539dbca6e1b0 | dpl_BFzEq2aSqKBGf5NGWCQXsFFCfDE7 (version.json comprobado) |
