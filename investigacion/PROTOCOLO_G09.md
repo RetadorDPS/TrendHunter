@@ -986,3 +986,45 @@ Decisión: una ficha nueva dejará elegir ciudad, placas e inversor. Si A4 se cu
 
 **Estado, 2027-01-01:** sin datos. PVGIS redirige a su aviso de «indisponibilidad temporal de los servicios». Daniel ya autorizó su web en la red. Programa probado con datos inventados. Cuando vuelva: `node investigacion/sol/sol.js traer` y `node investigacion/sol/sol.js juzgar ffa91f4`.
 
+---
+# Parte 20 · cuánto gasta un inversor por estar encendido
+
+Registrada el 2027-01-01. En la parte 18, 50 W supuestos hundían el resultado. ¿Son 50?
+
+Fuente: inversores ensayados en laboratorio para la Comisión de Energía de California, tabla Sandia, tal como la distribuye el paquete público `pvlib` 0.16.2, sha256 `717e028713e63231329fbe3191ac50a358091c1001fc95a3561c8ba5e5a69ea3`. Leído: cabecera, unidades y cuántos hay de cada tipo. Ningún valor.
+`Pso`: potencia que gasta el propio inversor para funcionar. `Pnt`: la que gasta de noche, parado. Se usan los de 2 a 8 kW. Los modelos repetidos a varias tensiones cuentan una vez, con su media.
+
+| Predicción | Se cumple si |
+|---|---|
+| N1 · 50 W es creíble | Mediana de `Pso` entre 20 y 60 W |
+| N2 · parado gasta poco | Mediana de `Pnt` de 5 W o menos |
+| N3 · en un corte pesa | Parte 18, 3 kW de placas y la mediana de `Pso` todo el día: menos del 90 % de los cortes |
+| N4 · elegir bien lo arregla | Lo mismo con el percentil 10 de `Pso`: 90 % o más |
+
+Mi pronóstico: N1, 35 W. N3 se cumple por poco.
+Límite conocido: son inversores conectados a la red. Uno que funciona sin red y con batería puede gastar más. En un corte da servicio de noche, así que le aplico `Pso` las 24 horas.
+
+---
+# Parte 21 · el motor de apagones, contra apagones de verdad
+
+Registrada el 2027-01-01. Todo lo que Génesis dice de apagones es un corte simulado. Esta es la primera prueba con cortes reales.
+
+Fuente: [Lin y otros](https://doi.org/10.5281/zenodo.24679133), CC BY 4.0. Dos instalaciones de Myanmar con 50 kW de placas y baterías de 82 y 123 kWh, seis meses, cada 5 minutos. Leído: el README, las cabeceras y dos marcas de tiempo por archivo. Ningún valor de potencia ni de carga.
+
+**Corte real:** como lo definen los autores, mediana de la tensión de las tres fases de red por debajo de 180 V, o frecuencia fuera de 45–55 Hz. Sin tensión, estado desconocido. Un corte es una racha de lecturas sin red; un hueco de más de 15 minutos o una lectura con red lo termina. Cuentan los de 2 horas o más.
+**Antes de juzgar** compruebo signo y unidades solo en lecturas **con** red: placas + batería + red debe parecerse al consumo.
+
+**Motor:** el mismo `reserva.js`, sin cambiar. Recibe la carga inicial de la batería, el sol (`DC Power PV1` a `PV4`) y el consumo medidos. Capacidad nominal, 95 % por sentido, sin gasto propio del inversor. Predice la carga al final del corte.
+
+| Predicción | Se cumple si, en las dos instalaciones |
+|---|---|
+| R1 · acierta casi siempre | Error mediano de 5 puntos de carga o menos |
+| R2 · sin grandes fallos | El 90 % de los cortes, 10 puntos o menos |
+| R3 · sirve para algo | Gana a decir «la carga no cambia» en el 80 % de los cortes o más |
+| R4 · es optimista | La mediana de previsto menos medido es mayor que cero |
+| R5 · el gasto del aparato lo explica | Ajustando un gasto fijo del inversor con el primer tercio de los cortes, el error mediano en el resto baja un 20 % o más |
+
+Con menos de 20 cortes, esa instalación queda sin veredicto.
+Mi pronóstico: R1, 4 puntos. R2 falla. R4 y R5 se cumplen.
+Decisión: si R1 o R3 fallan, las fichas de apagones dirán que el motor no acertó con cortes reales. Si R4 y R5 se cumplen, el gasto del inversor pasará a ser un control visible.
+
