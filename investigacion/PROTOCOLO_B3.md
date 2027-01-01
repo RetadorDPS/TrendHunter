@@ -17,3 +17,23 @@ El modelo de temperatura uniforme predice la temperatura media del agua, sin aju
 7. Una sola evaluación con estas reglas. Cualquier cambio posterior es un estudio nuevo y se conserva este resultado, acierte o falle.
 
 Los puntos digitalizados llevan un error propio desconocido: el resultado será, como mucho, «compatible con esta serie».
+
+---
+
+# Adenda 1 · contraste con Fan y Furbo (2009), antes de calcular
+
+Registrada el 2027-01-01. La hoja de datos de Mendeley exige una comprobación anti-robots y **no se ha descargado**: el protocolo anterior sigue pendiente. El artículo original, [ISES Solar World Congress 2009, pp. 341-350](https://backend.orbit.dtu.dk/ws/files/4036196/260%20Fan%20J.pdf), publica medidas suficientes para un contraste parcial.
+
+**No es a ciegas:** los valores medidos se han leído antes de escribir estos criterios. Lo que no se ha hecho es calcular este depósito con el modelo. No se ajustará ningún parámetro.
+
+Datos del artículo: diámetro 0,34 m, altura 1,68 m, 5 cm de lana mineral. Pérdida medida en régimen estable `K = 2,4 + 0,00198·t` W/K (tapa 0,24 + 0,00015·t; pared 1,75 + 0,00148·t; fondo 0,41 + 0,00034·t; t en °C). Enfriamiento desde 80 °C uniformes con ambiente a 23,2 °C: arriba / abajo 79,3 / 74,5 °C a 1 h, 76,5 / 65,6 °C a 6 h, 66,4 / 52,7 °C a 24 h.
+
+| Prueba | Predicción | Se cumple si |
+|---|---|---|
+| A1 | UA con los valores por defecto (λ 0,035, superficie 7,7, puentes 0) | Está a ±20 % de la medida a 76 °C |
+| A2 | Temperatura media con esa UA | Está entre la de abajo y la de arriba en los tres instantes |
+| B | Temperatura media con la UA medida a 76 °C | Igual que A2 |
+| C | Rango explorado por el laboratorio de incertidumbre | Contiene la UA medida |
+| D | Temperatura uniforme | La diferencia arriba-abajo no supera 5 °C en ningún instante |
+
+Reservas ya conocidas: los autores retocaron K dentro del error de medida para igualar la pérdida observada, así que B no es del todo independiente. La temperatura media no se publica; «entre abajo y arriba» es una prueba débil. Se ignora el acero.
