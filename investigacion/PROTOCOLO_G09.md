@@ -823,3 +823,32 @@ Partida: lo que la batería tenía, 40 % imprescindible, y ahorrar solo por deba
 
 Mi pronóstico: W1 con un 80 %. W2 se cumple, porque en invierno el corte suele pillarla ya casi vacía. W3, por poco.
 Decisión: una ficha nueva dejará mover las tres cosas y verá el resultado en las cien casas.
+
+## Resultado de la parte 15
+
+Calculado después de publicar criterios, `d90498e`, y programa, `a57f220`. La partida reproduce la parte 11 casa a casa. `cien-casas/ayuda.json`.
+
+Horas que aguanta lo imprescindible en invierno, mediana de las cien casas:
+
+| | Horas |
+|---|---|
+| Partida | 11 |
+| Batería llena | 18 |
+| Gastar la mitad en lo imprescindible | 20 |
+| Solo lo imprescindible desde el primer minuto | 21 |
+| Las tres juntas | 68 |
+
+| | Veredicto |
+|---|---|
+| W1 · gastar la mitad gana a tenerla llena | Se cumple: en 74 casas de 100 |
+| W2 · ahorrar tarde cuesta poco | **Falla**: empezar antes suma 6,8 h |
+| W3 · las tres juntas pasan la noche y el día | Se cumple con holgura: 68 h |
+
+Descriptivo, sin predicción previa: las dos que no cuestan dinero, gastar la mitad y ahorrar desde el principio, dan juntas 49 h sin llenar la batería.
+
+Me equivoqué en W2 y me quedé muy corto en W3, que esperaba «por poco». Ninguna medida sola llega a un día. Juntas, lo que se gasta cabe en lo que da el sol de invierno, y la batería solo tiene que pasar la noche. Es mi lectura; no la he probado aparte.
+
+Qué permite hacer: comparar medidas antes de gastar dinero. Dos de las tres no cuestan nada.
+Qué no es legítimo concluir: que tu casa aguante 68 h. El 20 % imprescindible es un supuesto, no una medida. Muchas instalaciones se apagan sin red. El corte se detiene a las 72 h, así que los valores altos están recortados.
+Qué pregunta abre: ¿cuánto es de verdad lo imprescindible en una casa? Hace falta consumo medido por aparato.
+

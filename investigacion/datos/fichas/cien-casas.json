@@ -26,8 +26,8 @@
    "Shaw, Marnie"
   ]
  },
- "estado": "descargando",
- "detalle": "Bajando uno a uno; ningún resultado leído",
+ "estado": "evaluado",
+ "detalle": "Cien archivos descargados y verificados. Partes 11 y 15 evaluadas; el primer cálculo se anuló por un signo",
  "protocolo": {
   "archivo": "investigacion/PROTOCOLO_G09.md, parte 11",
   "commit": "bce7241"

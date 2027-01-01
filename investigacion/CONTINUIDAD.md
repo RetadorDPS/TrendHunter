@@ -49,3 +49,14 @@ Errores encontrados: al fallar una prueba, su servidor local quedaba huérfano y
 - Android físico y un modelo de IA local real: sin probar.
 - G09, motor acoplado de electricidad y depósito: esperar a la puerta G08 (A2 + B2) y a la revisión cruzada.
 - Siguiente paso sin bloqueo: registrar la predicción de autonomía de batería de B3 antes de buscar mediciones.
+
+## G11 · cien casas, LFP guardadas y qué ayuda en un apagón
+
+- Parte 11: cien casas reales. V4 falla. El primer cálculo se anuló porque leía el sol con el signo al revés; se conserva como inválido.
+- Parte 14: guardar llena una LFP de casa no la gastó más que al 75 %. L1 y L2 fallan. La tabla de los autores no cuadra con su última medida: se usan las medidas originales.
+- Parte 15: en invierno, 11 h de partida; batería llena 18; las dos medidas gratis 49; las tres 68.
+- Sexta ficha: `casas-reales`.
+
+Regla aprendida: antes de juzgar datos nuevos, comprobar signo, unidades y un total que se sepa creíble, como los kWh de sol al día. Las pruebas con datos inventados heredan mis suposiciones.
+Siguiente: medir cuánto es lo imprescindible con consumo por aparato.
+
