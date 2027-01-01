@@ -63,5 +63,7 @@ Regla aprendida: antes de juzgar datos nuevos, comprobar signo, unidades y un to
 
 - Parte 18: en el norte de Italia aguanta con 3 kW de placas; un inversor de 50 W lo baja del 98 al 63 %.
 
-Bloqueo: `re.jrc.ec.europa.eu` (PVGIS) fuera de la red permitida. Siguiente: muchos años de sol en varias ciudades.
+- Parte 19: registrada y programada en `sol/`. Faltan los datos.
+
+Bloqueo: PVGIS está caído por su parte; la red ya lo permite. Siguiente: `node investigacion/sol/sol.js traer` y después `juzgar ffa91f4`. Si sigue caído, buscar cuánto gasta un inversor en espera.
 

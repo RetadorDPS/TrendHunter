@@ -321,3 +321,16 @@ Qué NO cambia: ningún módulo que A ya incruste.
 
 **A-G10-02, `genesis.estante/v1`.** Sirve para la memoria. Faltan cuatro campos por predicción: `medida_en`, cuándo se midió; `error_m`, cuánto puede fallar la regla, por ejemplo 0,5 mm; `horas_cargada`, porque la madera sigue cediendo; y `material`. Sin `error_m`, una predicción puede «fallar» por menos de lo que la regla distingue.
 
+```
+ID: B-G11-04 · el catálogo crece con casas reales
+Fecha UTC y estado: 2027-01-01 · entregado, pendiente de A
+Commit base: dab6abb
+Qué cambia: investigacion/mundo/preguntas.js, 18 KB, seis fichas. La nueva es `casas-reales` y no necesita motor:
+  su campo motores viene vacío. En números, sinFallo significa «los tres días enteros».
+Qué NO cambia: ciencia.js, baterias.js, apagon.js, termo-medido.js. No hace falta recompilar el mundo por ellos.
+Pruebas: node investigacion/mundo/preguntas.test.js --ver
+Aviso: investigacion/mundo/navegador.js ya no falla por lentitud, solo si el trabajo se para. En esta máquina,
+  sin tarjeta gráfica, el mundo va a 4,8 imágenes por segundo, igual antes y después de G11.1.
+Siguiente de B: «¿y en mi ciudad?», 18 inviernos y siete ciudades. Espera a que PVGIS vuelva.
+```
+

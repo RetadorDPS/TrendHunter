@@ -984,3 +984,5 @@ Casa, batería, inicio, consumo y horas de corte: los de la parte 18. Un corte d
 Todas sin contar el gasto del inversor. Mi pronóstico: A1, 99 %. A2, 93 %, la más dudosa. A3, del 40 al 75 %.
 Decisión: una ficha nueva dejará elegir ciudad, placas e inversor. Si A4 se cumple, la ficha de cien casas dejará de citar el 98 %.
 
+**Estado, 2027-01-01:** sin datos. PVGIS redirige a su aviso de «indisponibilidad temporal de los servicios». Daniel ya autorizó su web en la red. Programa probado con datos inventados. Cuando vuelva: `node investigacion/sol/sol.js traer` y `node investigacion/sol/sol.js juzgar ffa91f4`.
+
