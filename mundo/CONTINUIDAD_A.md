@@ -19,8 +19,13 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: caso con sol sobrante de B en la instalación y traslado visible del vehículo a la plataforma.
+Siguiente tarea de A: traslado visible del vehículo a la plataforma y telescopio dentro del observatorio.
 ```
+
+## Entrega G09.3 · tres soles para la instalación
+
+- B-G09-04 integrado sin editarlo: enero, febrero y julio, en el panel y en el mural. Las frases se calculan con y sin el cambio.
+- Febrero muestra el coste de calentar con lo que sobra: 2,9 h menos de agua fría y 0,23 kWh más que le faltan a la casa. En julio no falta nada.
 
 ## Entrega G09.2 · Tierra, Luna y Sol
 
@@ -151,6 +156,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G09.2 | 40b187d14f2375f81f6550b79ab5c04b0854c69d | dpl_BBpGhCvAq8L2mjjoRyWrqmjathv7 (version.json comprobado) |
 | G08.4 | e57462ba5ab681a4788e0a6f831b78999cfe2676 | dpl_6h7L9rKCosMSrS8Ek9GDtsHWJgjo (version.json comprobado) |
 | G09.1 | bfdb6c1678ce8fa82ce61ca4a3b2c77ec57a08a2 | dpl_HhHsUhGaskzrjbZ2iFMBN7JkkyzZ (version.json comprobado) |
 | G08.3 | 67460b2219270d58ce208c1d3ad2f9b4717b091f | dpl_ySjA4dTgNqxMJPaptFHaRYuhRWe2 (version.json comprobado) |

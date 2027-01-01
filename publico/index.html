@@ -49,7 +49,7 @@ figure{margin:12px 0 0}figcaption{font-size:13.5px;color:var(--suave);display:fl
 details{border-top:1px solid var(--linea);margin-top:16px;padding-top:10px}summary{cursor:pointer;font-weight:620;padding:5px 0}details label,aside>section>label{display:block;margin:10px 0}details label output{float:right;color:var(--acento)}
 .tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--linea);vertical-align:top}td{font-variant-numeric:tabular-nums}
 .lista{display:grid;gap:7px}#sitios{grid-template-columns:1fr 1fr}#sitios button{font-size:14px;line-height:1.25}.lista button{text-align:left}.ficha{display:block;color:var(--texto);text-decoration:none;background:var(--alto);border:1px solid var(--linea);border-radius:8px;padding:11px 13px}.ficha:hover{border-color:var(--suave)}.ficha b{display:block}.ficha span{font-size:13.5px;color:var(--suave)}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-input[type=number],input[type=date]{font:inherit;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:7px;padding:8px 10px;min-height:40px;width:100%}aside label select{width:100%;margin-top:4px}.pareja{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:10px 0}aside .casilla{display:flex;gap:9px;align-items:center;min-height:40px;margin:4px 0}.casilla input{width:20px;height:20px;accent-color:var(--acento)}
+input[type=number],input[type=date]{font:inherit;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:7px;padding:8px 10px;min-height:40px;width:100%}aside label select,#panel label select{width:100%;margin-top:4px}.pareja{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:10px 0}aside .casilla{display:flex;gap:9px;align-items:center;min-height:40px;margin:4px 0}.casilla input{width:20px;height:20px;accent-color:var(--acento)}
 #palanca{display:none;position:absolute;left:18px;bottom:78px;width:112px;height:112px;border-radius:50%;background:rgba(9,26,35,.5);border:2px solid rgba(233,242,244,.55);touch-action:none;z-index:2}#palanca i{position:absolute;inset:33px;border-radius:50%;background:#e9f2f4;opacity:.9}
 #cerca{position:absolute;left:50%;top:84px;transform:translateX(-50%);margin:0;max-width:min(92%,440px);background:rgba(9,26,35,.9);border-radius:9px;padding:9px 14px;pointer-events:none;text-align:center}#cerca p{margin:0}#cerca b{display:block}#cerca button{pointer-events:auto;margin-top:8px}
 .dosColumnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 28px}#panel h3{margin:14px 0 6px;font-size:16px}#panel .mal{color:var(--mal)}#panel .fila{display:flex;flex-wrap:wrap;gap:8px}#panel .pareja label{display:block}#panel .dosColumnas .casilla{display:flex;gap:10px;align-items:flex-start;margin:12px 0}#panel .dosColumnas .casilla input{flex:none}
@@ -7122,6 +7122,26 @@ return Acople})()
 </script>
 <script>
 'use strict'
+// Casos de tres días sin red para la sala de la instalación. Se carga después de electricidad-calor.js y usa su motor sin tocarlo.
+// Casa, batería y depósito son los de AcopleGenesis.CASA. Solo cambian el sol o los paneles.
+const CasosGenesis=(()=>{
+const A=typeof module==='object'?require('../acople'):AcopleGenesis
+// W/m² por hora, año típico PVGIS (45° N, 8° E). Tres días desde el día 5 de cada mes.
+const SOL=Object.freeze({enero:[0,0,0,0,0,0,0,0,38,85,39,89,32,47,38,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,65,60,144,63,32,31,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,21,93,42,44,57,55,22,0,0,0,0,0,0,0,0],
+  febrero:[0,0,0,0,0,0,0,25,133,208,245,284,411,431,323,186,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,91,242,344,452,249,178,215,125,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,47,63,188,64,74,107,60,48,19,0,0,0,0,0,0,0],
+  julio:[0,0,0,0,2,138,312,500,655,796,890,924,927,868,775,619,449,278,102,0,0,0,0,0,0,0,0,0,9,147,301,475,613,771,811,881,821,846,651,558,432,259,81,0,0,0,0,0,0,0,0,0,7,113,172,224,326,380,545,368,869,850,638,576,356,262,62,0,0,0,0,0]})
+const CASOS=Object.freeze([{id:'enero',nombre:'Enero, poco sol',mes:'enero',m2:25},{id:'febrero',nombre:'Febrero, sobra sol a ratos',mes:'febrero',m2:25},{id:'julio',nombre:'Julio, sobra sol',mes:'julio',m2:25},{id:'enero-50',nombre:'Enero, el doble de paneles',mes:'enero',m2:50}].map(Object.freeze))
+function correr(id,{aislante=false,bateria=false,horario=false}={}){
+  const c=CASOS.find(x=>x.id===id);if(!c)throw Error('Caso desconocido: '+id);const {CASA}=A,horas=SOL[c.mes].map((g,i)=>[g*c.m2*.16/1000,i%24>=8&&i%24<20?1.1:.65])
+  return {procedencia:'simulación con supuestos, sin validar',caso:id,...A.simular({...CASA,horas,guardar:true,deposito:{...CASA.deposito,e_m:aislante?.1:.05},bateria:{...CASA.bateria,capacidad:CASA.bateria.capacidad*(bateria?1.2:1)},control:{tipo:horario?'excedente':'termostato'}})}
+}
+return Object.freeze({VERSION:'casos-1.0',CASOS,correr})
+})()
+if(typeof module==='object')module.exports=CasosGenesis
+
+</script>
+<script>
+'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano.
 const FugaGenesis=(()=>{const module=undefined
 // Depósito de agua con temperatura uniforme. Todo en SI: m, s, K, W, J.
@@ -7367,7 +7387,7 @@ return {estimar:FugaTermica.estimar,montar:PanelFuga.montar}})()
 </script>
 <script>
 'use strict'
-// Electricidad y agua caliente en la sala térmica. Cada número sale de AcopleGenesis (sesión B). Aquí solo se dibuja y se compara.
+// Electricidad y agua caliente en la sala térmica. Cada número sale de CasosGenesis y AcopleGenesis (sesión B). Aquí solo se dibuja y se compara.
 const Instalacion=(()=>{
   const X=88.6,Z=61.72,ANCHO=7.3,REPASO=54,DIA=86400,COLOR=['#a5bfc7','#338ced'] // sin cambios, con cambios
   const obstaculos={cajas:[[X-ANCHO/2,X+ANCHO/2,60.75,62,Infinity]],discos:[]}
@@ -7375,9 +7395,10 @@ const Instalacion=(()=>{
   const CAMBIOS={aislante:{nombre:'Más aislante',ahora:'5 cm de aislante',luego:'10 cm de aislante'},bateria:{nombre:'Más batería',ahora:'Batería de 24,1 kWh',luego:'Batería de 28,9 kWh'},horario:{nombre:'Calentar con lo que sobra',ahora:'Calienta cuando el agua se enfría',luego:'Calienta también cuando sobra sol'}}
   const num=(v,d=1)=>v.toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d}),kWh=j=>j/3.6e6
   const reloj=t=>'día '+Math.min(3,Math.floor(t/DIA)+1)+', '+String(Math.floor(t>=3*DIA?24:t%DIA/3600)).padStart(2,'0')+':'+String(Math.floor(t%3600/60)).padStart(2,'0')
-  let cambios={aislante:false,bateria:false,horario:false},version=0;const guardadas={}
+  let cambios={aislante:false,bateria:false,horario:false},version=0,caso='enero';const guardadas={},IDS=['enero','febrero','julio'],nombreCaso=()=>CasosGenesis.CASOS.find(c=>c.id===caso).nombre
   const llave=c=>Object.keys(CAMBIOS).map(k=>c[k]?1:0).join('')
-  function correr(c=cambios){return guardadas[llave(c)]??=AcopleGenesis.ejemplo({...c})}
+  function correr(c=cambios){return guardadas[caso+llave(c)]??=CasosGenesis.correr(caso,{...c})}
+  function elegir(id){if(!IDS.includes(id))throw Error('Caso desconocido');caso=id;version++}
   function cambiar(k,v=!cambios[k]){if(!(k in CAMBIOS))throw Error('Cambio desconocido');cambios={...cambios,[k]:!!v};version++}
   // Lectura en un instante: energía y temperatura interpoladas dentro del paso, potencias medias del paso.
   function lectura(r,t){
@@ -7385,11 +7406,17 @@ const Instalacion=(()=>{
     return {T_C:x.T0_K+(x.T_K-x.T0_K)*f-273.15,bateria_J:x.bateria0_J+(x.bateria_J-x.bateria0_J)*f,sol_W:W('generacion_J'),casa_W:W('casa_J'),falta_W:W('casaFalta_J'),pedida_W:W('pedida_J'),calor_W:W('recibida_J'),descarga_W:Math.max(0,(x.bateria0_J-x.bateria_J)/x.dt_s)}
   }
   const vacia=r=>r.serie.find(x=>x.bateria_J<=1)
-  const METRICAS=[['Agua por debajo de 50 °C',r=>num(r.bajo_s/3600)+' h'],['Electricidad que le falta a la casa',r=>num(kWh(r.casaFalta_J))+' kWh'],['Calor que llega al agua',r=>num(kWh(r.calor_J),2)+' kWh'],['Agua al final',r=>num(r.T_final_K-273.15)+' °C'],['La batería se vacía',r=>{const x=vacia(r);return x?reloj(x.t_s+x.dt_s):'No'}]]
+  const METRICAS=[['Agua por debajo de 50 °C',r=>num(r.bajo_s/3600)+' h'],['Electricidad que le falta a la casa',r=>num(kWh(r.casaFalta_J))+' kWh'],['Calor que llega al agua',r=>num(kWh(r.calor_J),2)+' kWh'],['Agua al final',r=>num(r.T_final_K-273.15)+' °C'],['Sol desperdiciado',r=>num(kWh(r.vertido_J))+' kWh'],['La batería se vacía',r=>{const x=vacia(r);return x?reloj(x.t_s+x.dt_s):'No'}]]
   // Frases calculadas a partir de las corridas. No se recomienda ningún cambio.
   function avisos(c=cambios){
     const r=correr(c),base=correr({}),l=[]
     if(!r.serie.some(x=>x.generacion_J>x.casa_J))l.push(c.horario?'Calentar con lo que sobra no cambia nada aquí: en estos tres días el sol nunca da más de lo que gasta la casa.':'En estos tres días el sol nunca da más de lo que gasta la casa.')
+    else if(c.horario){
+      const o=correr({...c,horario:false}),h=(o.bajo_s-r.bajo_s)/3600,k=kWh(r.casaFalta_J-o.casaFalta_J),v=kWh(o.vertido_J-r.vertido_J)
+      if(r.casaFalta_J===0&&o.casaFalta_J===0)l.push('No falta nada. Al calentar con lo que sobra, el agua acaba a '+num(r.T_final_K-273.15)+' °C en lugar de '+num(o.T_final_K-273.15)+' °C'+(v>.05?' y se desperdician '+num(v)+' kWh menos de sol.':'.'))
+      else if(Math.abs(h)<.05&&Math.abs(k)<.005)l.push('Sobra sol a ratos, pero calentar con él no cambia nada en estos tres días.')
+      else l.push('Calentar con lo que sobra: el agua pasa '+num(Math.abs(h))+' h '+(h>=0?'menos':'más')+' por debajo de 50 °C y a la casa le faltan '+num(Math.abs(k),2)+' kWh '+(k>=0?'más':'menos')+'.'+(k>0?' Lo que calienta el agua ya no carga la batería.':''))
+    }else if(r.casaFalta_J===0)l.push('No falta nada en estos tres días.')
     if(c.aislante&&!r.calor_J&&r.bajo_s>base.bajo_s)l.push('Con más aislante el agua se enfría más despacio, pero el calentador no llega a encenderse antes de que la batería se vacíe. Pasa más horas por debajo de 50 °C.')
     if(r.casaFalta_J>0)l.push('La casa va primero. Cuando la batería se vacía, el calentador se queda sin nada.')
     return l
@@ -7423,14 +7450,14 @@ const Instalacion=(()=>{
     let t0=0,fase=null,visto=-1,ultimo=-1,lec=null
     function pintar(t){
       const g=mural.g,W=mural.W,H_=mural.H,base=correr({}),r=correr(),activos=Object.keys(CAMBIOS).filter(k=>cambios[k]),dos=activos.length?[base,r]:[base],fin=3*DIA;g.fillStyle='#071c26';g.fillRect(0,0,W,H_)
-      tx(g,'Tres días de enero sin red. Simulación con supuestos, sin validar',24,36,25,'#a5bfc7',500,'left',860);tx(g,reloj(t),900,36,28,'#fff',650)
+      tx(g,nombreCaso()+'. Simulación con supuestos, sin validar',24,36,25,'#a5bfc7',500,'left',860);tx(g,reloj(t),900,36,28,'#fff',650)
       const x0=96,x1=860,SX=s=>x0+(x1-x0)*s/fin,graf=(y1,y0,a,b,marcas,u,valor,ini)=>{const Y=v=>y0-(y0-y1)*(v-a)/(b-a);for(const v of marcas){g.strokeStyle=v===50?'#b98a3a':'#24434f';g.lineWidth=1.5;g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();tx(g,v+' '+u,x0-10,Y(v)+7,19,'#a5bfc7',500,'right')}
         dos.forEach((k,i)=>{g.strokeStyle=dos.length===1?COLOR[1]:COLOR[i];g.lineWidth=4;g.beginPath();g.moveTo(x0,Y(ini(k)));k.serie.forEach((s,j)=>{if(j%4===3)g.lineTo(SX(s.t_s+s.dt_s),Y(valor(s)))});g.stroke()})}
-      graf(66,182,0,30,[0,10,20,30],'kWh',s=>kWh(s.bateria_J),k=>kWh(k.serie[0].bateria0_J));graf(212,318,35,65,[40,50,60],'°C',s=>s.T_K-273.15,k=>k.serie[0].T0_K-273.15)
+      graf(66,182,0,30,[0,10,20,30],'kWh',s=>kWh(s.bateria_J),k=>kWh(k.serie[0].bateria0_J));graf(212,318,...(caso==='julio'?[45,70,[50,60]]:[35,65,[40,50,60]]),'°C',s=>s.T_K-273.15,k=>k.serie[0].T0_K-273.15)
       tx(g,'Batería',x1-8,86,21,'#e9f2f4',600,'right');tx(g,'Agua',x1-8,232,21,'#e9f2f4',600,'right');for(let i=0;i<=3;i++)tx(g,i*24+' h',SX(i*DIA),H_-10,18,'#a5bfc7',500,i===3?'right':i?'center':'left')
       g.strokeStyle='#e9f2f4';g.lineWidth=2;g.beginPath();g.moveTo(SX(t),62);g.lineTo(SX(t),322);g.stroke()
       const c1=1000,c2=1325;if(dos.length===2){g.fillStyle=COLOR[0];g.fillRect(900,60,22,7);tx(g,'Sin cambios',930,70,21,'#a5bfc7');g.fillStyle=COLOR[1];g.fillRect(1080,60,22,7)}tx(g,dos.length===2?activos.map(k=>({aislante:'aislante',bateria:'batería',horario:'horario'}[k])).join(' + '):'Equipo de partida, sin cambios',dos.length===2?1110:900,70,21,'#a5bfc7',500,'left',dos.length===2?225:430)
-      METRICAS.forEach(([n,f],i)=>{const y=102+i*50;tx(g,n,900,y,19,'#a5bfc7');const a=f(base),b=f(r);tx(g,dos.length===2?a+'  →  '+b+(a===b?'  (igual)':''):a,900,y+25,25,'#fff',650,'left',430)});mural.t.needsUpdate=true
+      METRICAS.forEach(([n,f],i)=>{const y=98+i*45;tx(g,n,900,y,18,'#a5bfc7');const a=f(base),b=f(r);tx(g,dos.length===2?a+'  →  '+b+(a===b?'  (igual)':''):a,900,y+22,22,'#fff',650,'left',430)});mural.t.needsUpdate=true
       const k=tira.g,l=lec,col=[[SOL,'Sol',num(l.sol_W/1000,2)+' kW'],[BAT,'Batería',num(kWh(l.bateria_J))+' kWh'],[CUA,'Calentador',l.calor_W>1?num(l.calor_W/1000,2)+' kW':l.pedida_W>1?'pide y no hay':'apagado'],[AGUA,'Agua',num(l.T_C)+' °C'],[CASA,'Casa',l.falta_W>1?'faltan '+num(l.falta_W/1000,2)+' kW':num(l.casa_W/1000,2)+' kW']]
       k.fillStyle='#0d2c39';k.fillRect(0,0,tira.W,tira.H);for(const [x,n,v] of col){const u=Math.max(95,Math.min(tira.W-105,tira.W*(x/7.1+.5)));tx(k,n,u,22,19,'#a5bfc7',500,'center');tx(k,v,u,50,25,/falta|pide/.test(v)?'#ffb454':'#fff',650,'center')}tira.t.needsUpdate=true
     }
@@ -7449,15 +7476,16 @@ const Instalacion=(()=>{
 
   function montar(caja){
     const el=(t,a={},...h)=>{const e=document.createElement(t);for(const [k,v] of Object.entries(a))k.startsWith('on')?e[k]=v:k==='class'?e.className=v:e.setAttribute(k,v);e.append(...h.flat());return e}
-    const salida=el('div',{'aria-live':'polite'}),casillas=Object.entries(CAMBIOS).map(([k,c])=>{const i=el('input',{type:'checkbox',name:k});i.checked=cambios[k];i.onchange=()=>{cambiar(k,i.checked);pintar()};return el('label',{class:'casilla'},i,el('span',{},c.nombre+'. '+c.ahora+' → '+c.luego[0].toLowerCase()+c.luego.slice(1)))})
+    const salida=el('div',{'aria-live':'polite'}),lista=el('select',{name:'caso'},IDS.map(i=>{const o=el('option',{value:i},CasosGenesis.CASOS.find(c=>c.id===i).nombre);o.selected=i===caso;return o})),casillas=Object.entries(CAMBIOS).map(([k,c])=>{const i=el('input',{type:'checkbox',name:k});i.checked=cambios[k];i.onchange=()=>{cambiar(k,i.checked);pintar()};return el('label',{class:'casilla'},i,el('span',{},c.nombre+'. '+c.ahora+' → '+c.luego[0].toLowerCase()+c.luego.slice(1)))})
+    lista.onchange=()=>{elegir(lista.value);pintar()}
     function pintar(){
       const a=correr({}),b=correr();salida.replaceChildren(el('div',{class:'tabla'},el('table',{},el('tr',{},...['En tres días','Sin cambios','Con lo marcado'].map(x=>el('th',{},x))),...METRICAS.map(([n,f])=>el('tr',{},el('td',{},n),el('td',{},f(a)),el('td',{},f(b)))))),...avisos().map(x=>el('p',{},x)))
     }
-    const bajar=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({cambios,...correr()},null,1)],{type:'application/json'})),download:'genesis-electricidad-calor-'+llave(cambios)+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-    caja.append(el('p',{},'Tres días de enero con poco sol y sin red. La misma batería alimenta la casa y calienta el agua. Cada cambio se ve en la instalación de la sala.'),el('div',{class:'dosColumnas'},el('div',{},el('h3',{},'Prueba un cambio'),...casillas,el('p',{class:'fila'},el('button',{onclick:bajar},'Exportar la serie'))),salida),el('p',{class:'fino'},'Simulación con supuestos, sin validar. Casa, batería y depósito de referencia, con el sol de un año típico a 45° N. Ningún cambio se presenta como el mejor: depende de la casa y del tiempo.'))
+    const bajar=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({cambios,...correr()},null,1)],{type:'application/json'})),download:'genesis-electricidad-calor-'+caso+'-'+llave(cambios)+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    caja.append(el('p',{},'Tres días sin red. La misma batería alimenta la casa y calienta el agua. Cada cambio se ve en la instalación de la sala.'),el('div',{class:'dosColumnas'},el('div',{},el('h3',{},'Elige el sol'),el('label',{},el('span',{class:'oculto'},'Caso'),lista),el('h3',{},'Prueba un cambio'),...casillas,el('p',{class:'fila'},el('button',{onclick:bajar},'Exportar la serie'))),salida),el('p',{class:'fino'},'Simulación con supuestos, sin validar. Casa, batería y depósito de referencia, con el sol de un año típico a 45° N. Ningún cambio se presenta como el mejor: depende de la casa y del tiempo.'))
     pintar();return {desmontar(){caja.replaceChildren()}}
   }
-  return {X,Z,PUESTOS,CAMBIOS,METRICAS,obstaculos,correr,cambiar,lectura,avisos,crear,montar,get cambios(){return cambios}}
+  return {X,Z,PUESTOS,CAMBIOS,METRICAS,obstaculos,correr,cambiar,elegir,IDS,lectura,avisos,crear,montar,get cambios(){return cambios},get caso(){return caso}}
 })()
 if(typeof module!=='undefined')module.exports=Instalacion
 
@@ -8957,7 +8985,7 @@ const Salas=(()=>{
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
     for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+(w?' · '+w.funcion:'')+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===3){energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
-    if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Comparar los números',()=>abrirSala('instalacion'))}
+    if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Cambiar el sol y comparar',()=>abrirSala('instalacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...Laboratorio.TERMOMETRO,3,'Medir la fuga de un depósito',()=>'Dos lecturas de un termómetro separadas unas horas bastan para saber cuánto calor pierde el tuyo.','Meter mis lecturas',()=>abrirSala('fuga'))
     ver(-96,72,17,'Observatorio',()=>{const l=astro.luna();return l?'Luna '+l.nombre.toLowerCase().replace('luna ','')+', '+(l.altura>0?'a '+num(l.altura)+'° de altura.':'bajo el horizonte.'):'Tierra, Luna y Sol calculados.'},'Mirar al espacio',()=>ir('espacio'))
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
@@ -9250,7 +9278,7 @@ const Salas=(()=>{
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,
