@@ -303,3 +303,29 @@ Se evalúa **una vez** en los pares:
 
 Si Q1 o Q2 fallan, el modelo corregido no entra en Génesis y se publica el fallo. No se probará una curva con más parámetros sobre los mismos pares. Las pendientes por química se enseñan como exploración, sin conclusión.
 
+---
+# Resultado de la parte 6 · el frío y la capacidad
+
+Calculado el 2027-01-01 con `node investigacion/celda-frio/juzgar.js`, después de publicar la predicción en `d0023d9` y el juicio en `18c06a9`. **Medidas reales** de una celda LFP de 280 Ah, una descarga completa por temperatura, a 28 A, unas 11 h. Números en `celda-frio/resumen.json`.
+
+| Cámara | Energía | Frente a 25 °C | Carga frente a 25 °C |
+|---|---:|---:|---:|
+| 15 °C | 964,2 Wh | −1,5 % | −1,1 % |
+| 20 °C | 973,1 Wh | −0,5 % | −0,4 % |
+| 25 °C | 978,4 Wh | | |
+| 30 °C | 983,7 Wh | +0,5 % | +0,4 % |
+| 35 °C | 985,6 Wh | +0,7 % | +0,5 % |
+
+| Predicción | Veredicto |
+|---|---|
+| T1 · sin temperatura, error de 5 % o menos a 15 °C | Se cumple: 1,5 % |
+| T2 · el frío nunca ayuda | Se cumple en los cuatro pasos |
+| T3 · la energía cae más que los amperios hora | Se cumple el criterio, **pero el criterio estaba mal planteado** |
+| T4 · pesa menos que perder un 20 % de capacidad | Se cumple |
+
+**Error de método en T3.** El título decía «es sobre todo tensión, no carga». El criterio solo comprobaba que la tensión cae algo. Los datos dicen lo contrario del título: tres cuartas partes de la pérdida son carga y una cuarta parte tensión. Para la próxima: el criterio tiene que poder refutar el título.
+
+Qué permite comprender: entre 15 y 35 °C y descargando despacio, ignorar la temperatura cuesta un 1,5 %. No justifica añadir ese término al modelo.
+Qué no es legítimo concluir: nada por debajo de 15 °C, donde el frío puede pesar mucho más; ni con descargas rápidas; ni para otras químicas; ni para cargar en frío. Es una sola celda, con una descarga por temperatura: no se conoce la repetibilidad, y los saltos de 0,2 a 0,5 % pueden estar dentro del error del ensayo. La superficie de la celda estuvo unos 1 °C por encima de la cámara.
+Qué pregunta abre: un garaje a 0 °C. Hace falta otra fuente con medidas entre −10 y 10 °C.
+

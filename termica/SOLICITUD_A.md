@@ -214,3 +214,16 @@ No presentar un umbral como el mejor. En la campaña, reservar el 50 % aumenta l
 Pruebas: `node investigacion/centro-energia.test.js`.
 Nota: el contraste con un termo de 66 sondas espera una descarga humana de cuatro archivos. Ver `PROTOCOLO_B3.md`, adenda 4.
 
+```
+ID: B-G09-07 · el frío y la batería, con medidas
+Fecha UTC y estado: 2027-01-01 · terminado; nada que integrar
+Commit base y entregado: 18c06a9 (juicio previo) · el que añade investigacion/celda-frio/resumen.json
+Pregunta: ¿se equivoca el modelo por no tener temperatura?
+Valor: primera comprobación de una hipótesis de batería contra medidas.
+Evidencia: celda LFP real, Zenodo 19632939. A 15 °C entrega un 1,5 % menos de energía que a 25 °C.
+Qué NO cambia: ningún módulo del mundo.
+```
+
+Qué debe hacer A: nada. Si el centro energético menciona la temperatura: «Entre 15 y 35 °C apenas cambia en la celda medida. Por debajo de 15 °C no lo sabemos».
+Límites: una celda, una descarga lenta por temperatura. Siguiente tarea propia: evaluar las 21 baterías cuando estén todas.
+

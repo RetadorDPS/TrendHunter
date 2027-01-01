@@ -1,0 +1,156 @@
+{
+ "fuente": "Zenodo 19632939, LIC cell characterisation, CC BY 4.0",
+ "doi": "10.5281/zenodo.19632939",
+ "origen": {
+  "15": {
+   "bytes": 3396022,
+   "md5": "6004167c025ed5b20edb6db2ceee1c52",
+   "sha256": "bae5fa2223ddf0b999cde54f125e0004c31b3add86d8aeb6b28d74f5466a04c6",
+   "filas": 78960,
+   "ilegibles": 3
+  },
+  "20": {
+   "bytes": 3414584,
+   "md5": "34ffeca232153647a61d8fabf029dcb7",
+   "sha256": "1cfc26d91eef89ec4a5c18dbfb9273e6eb827c6c91fd34359ad1b66fccea341d",
+   "filas": 79386,
+   "ilegibles": 3
+  },
+  "25": {
+   "bytes": 3463058,
+   "md5": "570ba1e0796e30cff73a09333e193414",
+   "sha256": "97288b5e6e012618a13e34225fde6e68a4ea2be5d5ecaedf4682db8167685920",
+   "filas": 80509,
+   "ilegibles": 0
+  },
+  "30": {
+   "bytes": 3436603,
+   "md5": "9c356b11d4e84a15ae4e4d532b46024e",
+   "sha256": "1090fe0e4ba61479195f7aff9ec79422e5f34887b9c7cc565b3ed6e59a345df7",
+   "filas": 79899,
+   "ilegibles": 3
+  },
+  "35": {
+   "bytes": 3441659,
+   "md5": "244cba0f82dbe9b82c0d81e541a3feee",
+   "sha256": "44c5611bf83dce12e08c4e9b3e8e70d11a92d5929e79374e6c7eb4423188d435",
+   "filas": 80013,
+   "ilegibles": 3
+  }
+ },
+ "completas": {
+  "15": [
+   {
+    "inicio_s": 39615,
+    "dura_s": 38445,
+    "Wh": 964.1691,
+    "Ah": 299.0187,
+    "V_media": 3.224444,
+    "A_media": 28.00019,
+    "T_inicio_C": 16.74243,
+    "T_media_C": 16.20015,
+    "T_max_C": 17.81857,
+    "V_fin": 2.501114
+   }
+  ],
+  "20": [
+   {
+    "inicio_s": 39785,
+    "dura_s": 38701,
+    "Wh": 973.1313,
+    "Ah": 301.0098,
+    "V_media": 3.232889,
+    "A_media": 28.00019,
+    "T_inicio_C": 21.44161,
+    "T_media_C": 20.94792,
+    "T_max_C": 22.25707,
+    "V_fin": 2.502754
+   }
+  ],
+  "25": [
+   {
+    "inicio_s": 40742,
+    "dura_s": 38867,
+    "Wh": 978.4048,
+    "Ah": 302.3009,
+    "V_media": 3.236526,
+    "A_media": 28.00019,
+    "T_inicio_C": 26.19946,
+    "T_media_C": 25.82324,
+    "T_max_C": 27.12103,
+    "V_fin": 2.502794
+   }
+  ],
+  "30": [
+   {
+    "inicio_s": 39984,
+    "dura_s": 39015,
+    "Wh": 983.731,
+    "Ah": 303.4521,
+    "V_media": 3.2418,
+    "A_media": 28.00019,
+    "T_inicio_C": 31.09463,
+    "T_media_C": 30.79781,
+    "T_max_C": 32.01611,
+    "V_fin": 2.502832
+   }
+  ],
+  "35": [
+   {
+    "inicio_s": 40063,
+    "dura_s": 39050,
+    "Wh": 985.6095,
+    "Ah": 303.7243,
+    "V_media": 3.24508,
+    "A_media": 28.00019,
+    "T_inicio_C": 35.99648,
+    "T_media_C": 35.77426,
+    "T_max_C": 37.0028,
+    "V_fin": 2.502774
+   }
+  ]
+ },
+ "energia": {
+  "15": {
+   "Wh": 964.1691,
+   "Ah": 299.0187,
+   "energia": -0.01454997,
+   "carga": -0.01085754,
+   "descargas": 1
+  },
+  "20": {
+   "Wh": 973.1313,
+   "Ah": 301.0098,
+   "energia": -0.005389916,
+   "carga": -0.004270975,
+   "descargas": 1
+  },
+  "25": {
+   "Wh": 978.4048,
+   "Ah": 302.3009,
+   "energia": 0,
+   "carga": 0,
+   "descargas": 1
+  },
+  "30": {
+   "Wh": 983.731,
+   "Ah": 303.4521,
+   "energia": 0.005443726,
+   "carga": 0.003807858,
+   "descargas": 1
+  },
+  "35": {
+   "Wh": 985.6095,
+   "Ah": 303.7243,
+   "energia": 0.007363736,
+   "carga": 0.004708364,
+   "descargas": 1
+  }
+ },
+ "veredictos": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true
+ }
+}
