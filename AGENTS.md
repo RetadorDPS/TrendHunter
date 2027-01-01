@@ -1,6 +1,9 @@
 # ORDEN ACTUAL · G08 — mundo único y colaboración continua
 **LEER PRIMERO:** [COORDINACION_GENESIS.md](COORDINACION_GENESIS.md) y [MISION_G08_MUNDO_UNICO.md](MISION_G08_MUNDO_UNICO.md). Orden de Daniel del 01/01/2027: no detenerse al terminar una tarea si hay otra desbloqueada; ambos Claude colaboran por commits, solicitudes y continuidad en main. Un solo mundo recorrible: los experimentos y centros se integran en la escena y paneles de GÉNESIS, no mediante nuevas páginas independientes como experiencia principal. A construye e integra el mundo y publica incrementos; B desarrolla ciencia, memoria y módulos integrables, entrega a A y sigue avanzando. Los HTML autónomos anteriores se conservan para archivo/pruebas. Reutilizar código existente. Publicación de mejoras verificadas en sitio independiente autorizada progresivamente con las condiciones del plan, cero servicios nuevos de pago. Si se agota sesión o hay bloqueo real, dejar estado/commit y siguiente tarea exacta. Esta orden prevalece sobre las recomendaciones históricas de G07 y G06 (incluidas las instrucciones de enlaces, espera y reparto anterior); conservar restricciones científicas y de seguridad.
 
+## Continuidad G09 · datos grandes
+Leer [GESTION_DATOS_G09.md](GESTION_DATOS_G09.md). La descarga de baterías reales no bloquea trabajos independientes. Recuperar proceso y caché comprobables, procesar por flujo con checkpoints, conservar manifiestos/resúmenes y protocolo a ciegas; nunca incluir los 21 GB en Git ni en el sitio. B entrega resultados verificables a A y continúa; A sigue integrando y publicando el mundo. No afirmar progreso ni continuidad en segundo plano sin evidencia.
+
 ---
 
 # Instrucción vigente · 2027-01-01
