@@ -104,3 +104,17 @@ Hechos que corrigen el plan: los datos no incluyen el inversor. P1 lleva la etiq
 Orden de trabajo: el sistema 18 sirve para escribir el lector. Después se procesan todos sin cambiar las definiciones. Si no se pueden descargar los 21, el resultado se publica como parcial, con la lista de los que faltan. Los datos originales, unos 21 GB, no se suben al repositorio: solo los resúmenes y sus huellas.
 
 Añadido el 2027-01-01 tras ver las cuatro primeras líneas de un archivo, antes de calcular: las series traen una columna «Interpolated». Una muestra interpolada **no cuenta como medida** para la cobertura del mes. Se integra solo si el tramo sin medidas reales no supera 5 min; si lo supera, es un hueco. En P3 la descarga va del 1 % al 99 % de la energía neta, para no contar el reposo, y la primera hora empieza en ese 1 %.
+
+---
+# Parte 3 · ¿Fugas o aislante?, registrada antes de calcular
+
+Registrada el 2027-01-01. Mismo motor, casa, cortes de reserva y métrica que la parte 1. **Conocido de antemano:** sin fugas, el caso base baja de 616 a 328 minutos (−47 %) y el aislante de 100 mm reduce un 23 %. No se ha calculado la mitad de las fugas ni las combinaciones.
+
+| Hipótesis | Se cumple si |
+|---|---|
+| F1 | Bajar las fugas de 1,1 a 0,55 W/K reduce los minutos al menos tanto como pasar de 50 a 100 mm |
+| F2 | Quitar todas las fugas gana a 100 mm en al menos 10 de 11 casos: los doce de la parte 1 sin los dos que ya cambian las fugas, más el de referencia |
+| F3 | Hacer las dos cosas, 0 W/K y 100 mm, reduce más que la suma de ambas reducciones, con máximo del 100 % |
+| F4 | Con las fugas sin tocar, pasar de 100 a 200 mm añade menos de 10 puntos |
+
+Mi pronóstico: F1 falla por poco; F2 se cumple salvo en el depósito de 300 L; F3 y F4 se cumplen.
