@@ -110,3 +110,21 @@ Lectura:
 - La mezcla por sí sola explica casi toda la mejora. La ecuación 12 añade poco en este depósito.
 
 Uso permitido: explorar cuánto dura caliente el agua de arriba. No sustituye a `termica/modelo.js` ni entra en los veredictos del equipo. Falta contrastarlo en un depósito distinto, con espesor de pared conocido.
+
+# Adenda 3 · medir la fuga con un termómetro, antes de programarlo
+
+Registrada el 2027-01-01. Objetivo: estimar la fuga real (W/K) de un depósito con dos lecturas de temperatura, sin calefacción ni consumo de agua entre ellas. Es el dato que más cambia las conclusiones y solo se obtiene midiendo.
+
+Método: la sonda suele estar arriba. Se busca la fuga con la que el modelo por capas L2 da la lectura final de la capa superior. El reparto entre tapa, pared y fondo no se conoce, así que se prueban tres: por superficie, con un 40 % por arriba y con un 40 % por abajo. El resultado es un **intervalo**, no un número solo.
+
+Contraste con Fan y Furbo (2009): se dan al método solo el volumen, las medidas, el ambiente y las lecturas de arriba, 80 → 76,5 °C a 6 h y 80 → 66,4 °C a 24 h. No se le da la pérdida medida ni su reparto.
+
+| Criterio | Se cumple si |
+|---|---|
+| M1 | La fuga estimada con el reparto por superficie se desvía ≤ 10 % de la medida, a 6 y a 24 h |
+| M2 | El intervalo contiene la medida en los dos casos |
+| M3 | A 24 h el método mejora al de temperatura uniforme |
+
+Referencia: `K = 2,4 + 0,00198·t` a la temperatura media de arriba en el periodo. Incertidumbres de entrada: termómetro ±0,5 °C por lectura, ambiente ±1 °C, volumen ±5 %, combinadas en cuadratura.
+**No es a ciegas:** ya se sabe que L2 acierta arriba a 0,8 °C en este mismo depósito. Es una prueba de que el método invierte bien, no de que funcione en otros depósitos.
+Reglas de uso: se rechaza si el agua baja menos de 2 °C, si acaba por debajo del ambiente o si pasan más de 7 días. Nunca se llama «validado».
