@@ -1,0 +1,89 @@
+{
+ "contrato": "v1",
+ "unidades": {
+  "tiempo": "s",
+  "temperatura": "K",
+  "energia": "J"
+ },
+ "procedencia": "Simulación de ejemplo con corte a mitad de intervalo. No son mediciones.",
+ "intervalos": [
+  {
+   "runId": "ejemplo",
+   "stepIndex": 0,
+   "tStart_s": 0,
+   "dt_s": 1800,
+   "requested_J": 180000,
+   "delivered_J": 144000,
+   "state": "partial",
+   "temperatureStart_K": 333.15,
+   "temperature_K": 333.19879481115896,
+   "losses_J": 103898.67543853386,
+   "modelVersion": "termica-1.0"
+  },
+  {
+   "runId": "ejemplo",
+   "stepIndex": 1,
+   "tStart_s": 1800,
+   "dt_s": 1800,
+   "requested_J": 180000,
+   "delivered_J": 72000,
+   "state": "partial",
+   "temperatureStart_K": 333.19879481115896,
+   "temperature_K": 333.15989614780517,
+   "losses_J": 103968.31562842808,
+   "modelVersion": "termica-1.0"
+  },
+  {
+   "runId": "ejemplo",
+   "stepIndex": 2,
+   "tStart_s": 3600,
+   "dt_s": 1800,
+   "requested_J": 180000,
+   "delivered_J": 0,
+   "state": "none",
+   "temperatureStart_K": 333.15989614780517,
+   "temperature_K": 333.0337187088385,
+   "losses_J": 103697.14139994243,
+   "modelVersion": "termica-1.0"
+  },
+  {
+   "runId": "ejemplo",
+   "stepIndex": 3,
+   "tStart_s": 5400,
+   "dt_s": 1800,
+   "requested_J": 180000,
+   "delivered_J": 144000,
+   "state": "partial",
+   "temperatureStart_K": 333.0337187088385,
+   "temperature_K": 333.0828802311599,
+   "losses_J": 103597.29906286948,
+   "modelVersion": "termica-1.0"
+  },
+  {
+   "runId": "ejemplo",
+   "stepIndex": 4,
+   "tStart_s": 7200,
+   "dt_s": 1800,
+   "requested_J": 180000,
+   "delivered_J": 144000,
+   "state": "partial",
+   "temperatureStart_K": 333.0828802311599,
+   "temperature_K": 333.1318867149636,
+   "losses_J": 103724.71527291798,
+   "modelVersion": "termica-1.0"
+  },
+  {
+   "runId": "ejemplo",
+   "stepIndex": 5,
+   "tStart_s": 9000,
+   "dt_s": 1800,
+   "requested_J": 180000,
+   "delivered_J": 144000,
+   "state": "partial",
+   "temperatureStart_K": 333.1318867149636,
+   "temperature_K": 333.1807386491881,
+   "losses_J": 103851.72965610318,
+   "modelVersion": "termica-1.0"
+  }
+ ]
+}

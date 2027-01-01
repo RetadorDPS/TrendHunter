@@ -1,0 +1,121 @@
+{
+ "formato": "genesis.campus",
+ "contrato": "v1",
+ "secuencia": 28,
+ "huella": "33409254cd6d733928216fc152890677501b4a52762d19994760c9dcac1a5ab0",
+ "en": "2027-01-01T00:00:00.000Z",
+ "reloj": "tiempo real de cálculo, no tiempo físico simulado",
+ "estado": "investigando",
+ "motivo": "",
+ "trabajadores": [
+  {
+   "nombre": "Atlas",
+   "funcion": "Dirección",
+   "sala": "Centro de control",
+   "agente": "regla",
+   "estado": "espera",
+   "tarea": null,
+   "encargo": null
+  },
+  {
+   "nombre": "Vega",
+   "funcion": "Ingeniería",
+   "sala": "Taller",
+   "agente": "regla",
+   "estado": "espera",
+   "tarea": null,
+   "encargo": null
+  },
+  {
+   "nombre": "Newton",
+   "funcion": "Física",
+   "sala": "Laboratorio térmico",
+   "agente": "regla",
+   "estado": "espera",
+   "tarea": null,
+   "encargo": null
+  },
+  {
+   "nombre": "Euler",
+   "funcion": "Cálculo",
+   "sala": "Sala de cálculo",
+   "agente": "regla",
+   "estado": "espera",
+   "tarea": null,
+   "encargo": null
+  },
+  {
+   "nombre": "Curie",
+   "funcion": "Materiales",
+   "sala": "Zona de ensayos",
+   "agente": "regla",
+   "estado": "trabajando",
+   "tarea": "Aislante 20 % peor: ningún veredicto cambia.",
+   "encargo": "I-b6984649f917"
+  },
+  {
+   "nombre": "Sócrates",
+   "funcion": "Revisión",
+   "sala": "Sala de revisión",
+   "agente": "regla",
+   "estado": "espera",
+   "tarea": null,
+   "encargo": null
+  },
+  {
+   "nombre": "Minerva",
+   "funcion": "Archivo",
+   "sala": "Biblioteca",
+   "agente": "regla",
+   "estado": "espera",
+   "tarea": null,
+   "encargo": null
+  }
+ ],
+ "tareas": [
+  {
+   "id": "I-8fd80beb6856",
+   "laboratorio": "Térmico",
+   "sala": "Laboratorio térmico",
+   "titulo": "¿Cuánto cambia la energía perdida al modificar solo el aislamiento, y compensa más que bajar la temperatura?",
+   "estado": "completa",
+   "responsable": "Atlas",
+   "depende": null,
+   "motivo": "Pregunta de partida sin estudiar: aislar o bajar la temperatura.",
+   "progreso": {
+    "hechos": 12,
+    "limite": 12
+   },
+   "fallos": 0,
+   "resultado": "Hipótesis respaldadas: 1. Refutadas: 2. Sin evaluar: 0. Vale solo para este modelo, sin validación externa."
+  },
+  {
+   "id": "I-b6984649f917",
+   "laboratorio": "Térmico",
+   "sala": "Laboratorio térmico",
+   "titulo": "¿Con qué espesor se cumpliría «reducción de energía perdida ≥ 50 %»?",
+   "estado": "activa",
+   "responsable": "Vega",
+   "depende": "I-8fd80beb6856",
+   "motivo": "Una hipótesis falló por el espesor. Busco el valor que sí la cumpliría.",
+   "progreso": {
+    "hechos": 10,
+    "limite": 12
+   },
+   "fallos": 0,
+   "resultado": null
+  }
+ ],
+ "inventario": [
+  {
+   "id": "deposito-I-b6984649f917",
+   "tipo": "depósito virtual",
+   "volumen_m3": 0.2,
+   "esbeltez": 2.5,
+   "aislamiento_m": 0.05,
+   "temperaturaInicial_K": 333.15,
+   "ambiente_K": 293.15,
+   "encargo": "I-b6984649f917"
+  }
+ ]
+}

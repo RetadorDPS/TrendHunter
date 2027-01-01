@@ -38,7 +38,7 @@ Criterios fijados antes de calcular: error de temperatura ≤ 0,001 K, residuo r
 
 ## Campaña
 
-Hasta 12 ensayos y 3 hipótesis: 3 controles (sin pérdidas, equilibrio, ambiente más cálido), una comparación por hipótesis, una réplica y sensibilidad con lo que quede del presupuesto. «Estable» significa que ningún supuesto probado cambió el veredicto; «frágil», que alguno lo cambió. Con tres hipótesis se prueban cinco variaciones y quedan fuera las del ambiente ±5 °C.
+Hasta 12 ensayos y 3 hipótesis: 3 controles (sin pérdidas, equilibrio, ambiente más cálido), una comparación por hipótesis, una réplica y sensibilidad con lo que quede del presupuesto. «Estable» significa que ningún supuesto probado cambió el veredicto; «frágil», que alguno lo cambió. Con tres hipótesis se prueban cinco variaciones y quedan fuera las del ambiente ±5 °C. **Estable no significa robusta:** solo se cambia un supuesto cada vez. Al variarlos todos a la vez en `investigacion/`, H1 deja de sostenerse en la mayoría de los casos (ver `investigacion/RESULTADOS.md`).
 
 Si una hipótesis falla y depende del espesor, se propone la campaña siguiente, que acota el valor que la cumpliría hasta 5 mm o hasta 500 mm de máximo. La pantalla encadena seis campañas como máximo. Los nombres (Atlas, Newton…) son reglas, no IA.
 

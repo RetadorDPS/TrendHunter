@@ -16,4 +16,4 @@ Node v24.24.0. `node test.js`, `node estacion/test.js`, `node resiliencia/probar
 ## Pendiente
 
 - Validación externa: leer las fuentes marcadas en README.md y contrastar la serie de 150 L con tolerancia fijada antes de abrirla. Necesita permitir `data.mendeley.com` y `tsapps.nist.gov` en la red de la sesión.
-- Siguiente misión de B: B2 en `investigacion/`, memoria persistente y cola de investigación.
+- B2 está en `investigacion/CONTINUIDAD.md`.
