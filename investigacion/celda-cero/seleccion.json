@@ -1,0 +1,173 @@
+{
+ "fuente": "Ruffa y De Capua, Zenodo 23372521, CC BY 4.0",
+ "doi": "10.5281/zenodo.23372521",
+ "ficha": "lfp-cinco-temperaturas",
+ "archivos": [
+  {
+   "T_C": 0,
+   "tipo": "referencia",
+   "archivo": "temperature_0C/standard_discharge/test_2018-04-06T16-31.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "a73e5567f0c92b6eec5ea8bd19f649afa40dd4d6244083b0ca8b5c9d18d18e02"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 1,
+   "tipo": "descarga",
+   "archivo": "temperature_0C/piecewise_cc/discharge/test_2018-04-07T13-12.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "73a28282e0bfa63e97c4f591c84a3d1d0b533bcc813c8e71aa6c0b535f8ea1a0"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 1,
+   "tipo": "carga",
+   "archivo": "temperature_0C/piecewise_cc/charge/test_2018-04-09T07-56.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "7f4208ec7ae932c4bc2ad74a8adf841028d7d7cffc5d6ad63c9b68fae5add2a9"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 1,
+   "tipo": "carga-final",
+   "archivo": "temperature_0C/piecewise_cc/cv_charge/test_2018-04-09T12-55.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "51bcfd53edabe4af7721c502a5c5928887becfc35cf24a37ab10400d0dadc784"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 2,
+   "tipo": "descarga",
+   "archivo": "temperature_0C/piecewise_cc/discharge/test_2018-04-09T16-41.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "f6af2966f1e4ea312cf8e8f25ca402893d1a08fdca40cc22b1d604deaa9910fd"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 2,
+   "tipo": "carga",
+   "archivo": "temperature_0C/piecewise_cc/charge/test_2018-04-10T07-52.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "fba47f00c16118a0a598c0445717dc0d9a13a8cbd5960bb057f1c51f6d94a2e1"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 2,
+   "tipo": "carga-final",
+   "archivo": "temperature_0C/piecewise_cc/cv_charge/test_2018-04-10T12-25.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "842391996f2418e161a0763e2e71c139cd3f3e5b82682f54ef694d57234b059c"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 3,
+   "tipo": "descarga",
+   "archivo": "temperature_0C/piecewise_cc/discharge/test_2018-04-10T16-46.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "5a83734e8dd6626e11643f5f36c7d61988d7698a6f07f8834e7f1a6ffb9f2ed3"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 3,
+   "tipo": "carga",
+   "archivo": "temperature_0C/piecewise_cc/charge/test_2018-04-11T09-17.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "923d48de708db5962c8c450a434be6a46351548c352eddd97ea821eeb2f1f50e"
+  },
+  {
+   "T_C": 0,
+   "ciclo": 3,
+   "tipo": "carga-final",
+   "archivo": "temperature_0C/piecewise_cc/cv_charge/test_2018-04-11T16-10.csv",
+   "zip": "temperature_0C.zip",
+   "sha256": "93b8b87ee00f6b60194cdeb23955da87ed587c08d891acbe4559d44b21ea9e53"
+  },
+  {
+   "T_C": 25,
+   "tipo": "referencia",
+   "archivo": "temperature_25C/standard_discharge/test_2018-02-06T16-58.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "4a4e6023192e3236bc40ad28b3678ad5b97243f41f4365ae7d3c695f64c81c4a"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 1,
+   "tipo": "descarga",
+   "archivo": "temperature_25C/piecewise_cc/discharge/test_2018-02-20T17-11.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "8ad2e254ca06f240a620d8deca32c71dd0f2491eec409850c6a3c2216a343695"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 1,
+   "tipo": "carga",
+   "archivo": "temperature_25C/piecewise_cc/charge/test_2018-02-21T09-20.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "025b8e92e924546b76738ee279afb7610d14013ca68825061d448575093d6bd9"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 1,
+   "tipo": "carga-final",
+   "archivo": "temperature_25C/piecewise_cc/cv_charge/test_2018-02-21T15-53.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "9e9ce968d0030c9286038d53815464fe5e5c1173a0e4b2328f3b6e60b1491626"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 2,
+   "tipo": "descarga",
+   "archivo": "temperature_25C/piecewise_cc/discharge/test_2018-02-21T17-24.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "c472bf8eefd002f9a4f614ba8731ae7c0a73397d798c96ed1849757c5194d36c"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 2,
+   "tipo": "carga",
+   "archivo": "temperature_25C/piecewise_cc/charge/test_2018-02-22T08-32.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "376201b518137ae48ec6a06866ac3db70f5e4ad7c48bc8ffa95e074be3932fac"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 2,
+   "tipo": "carga-final",
+   "archivo": "temperature_25C/piecewise_cc/cv_charge/test_2018-02-22T15-14.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "43037ba16d9a41f4cc34532808c03030412289c8a5842427519a750662535d5b"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 3,
+   "tipo": "descarga",
+   "archivo": "temperature_25C/piecewise_cc/discharge/test_2018-02-23T17-28.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "67012d7c2d00f3c7ad1aec3a60cdf917256dc7afd4afa1ee5e9bc96aaf10afe1"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 3,
+   "tipo": "carga",
+   "archivo": "temperature_25C/piecewise_cc/charge/test_2018-02-24T09-12.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "0e20c11fe2c2796f7ac4792344f2b4f4fc4ff4c6a04970c6417bc3696d2156a3"
+  },
+  {
+   "T_C": 25,
+   "ciclo": 3,
+   "tipo": "carga-final",
+   "archivo": "temperature_25C/piecewise_cc/cv_charge/test_2018-02-24T15-53.csv",
+   "zip": "temperature_25C.zip",
+   "sha256": "2535b5c695b65cff919419c9714a6aa4f2020d011e461d9cd6eef668e33496ba"
+  },
+  {
+   "T_C": 12,
+   "ciclo": 1,
+   "tipo": "descarga",
+   "archivo": "temperature_12C/piecewise_cc/discharge/test_2018-10-16T09-57.csv",
+   "zip": "temperature_12C.zip",
+   "sha256": "0392a74df2842510fd428a24bd599a4c5cb4c0040dad7f0b61c73c0f338e8e4e"
+  }
+ ]
+}

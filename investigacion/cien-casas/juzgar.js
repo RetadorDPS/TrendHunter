@@ -1,0 +1,9 @@
+'use strict'
+// Uso: node juzgar.js → evalúa las casas ya verificadas en la caché. Solo escribe el veredicto cuando están las cien.
+const fs=require('node:fs'),path=require('node:path'),{Worker,isMainThread,parentPort,workerData}=require('node:worker_threads'),{leer,evaluar,juzgar}=require('./casa'),F=require('../datos/fuentes'),os=require('node:os')
+if(!isMainThread){for(const [nombre,r] of workerData){const c=leer(fs.readFileSync(r,'utf8')),e=c.motivos.length?null:evaluar(c);parentPort.postMessage({nombre,capacidad:c.capacidad,potencia:c.potencia,tamanos:c.tamanos,calidad:c.calidad,motivos:c.motivos,r:e})}}
+else(async()=>{
+  const f=F.leerFichas().find(x=>x.id==='cien-casas'),g=new F.Gestor(),l=f.archivos.map(a=>[a,g.ruta(f,a)]).filter(([a,r])=>fs.existsSync(r)&&fs.statSync(r).size===a.bytes).map(([a,r])=>[a.nombre,r]);if(l.length<f.archivos.length){console.log('Verificadas '+l.length+' de '+f.archivos.length+'. Sin veredicto hasta tenerlas todas.');return}
+  const n=Math.min(4,os.availableParallelism()),o=[];await Promise.all(Array.from({length:n},(_,i)=>new Promise((si,no)=>{const w=new Worker(__filename,{workerData:l.filter((_,k)=>k%n===i)});w.on('message',m=>o.push(m));w.on('error',no);w.on('exit',si)})));o.sort((a,b)=>parseInt(a.nombre)-parseInt(b.nombre));if(o.length!==l.length)throw Error('Faltan casas por evaluar')
+  const d={fuente:'Sturmberg y Shaw, Zenodo 14885589, CC BY 4.0',doi:'10.5281/zenodo.14885589',protocolo:{archivo:'investigacion/PROTOCOLO_G09.md, parte 11',commit:f.protocolo.commit},...juzgar(o),detalle:o},t=JSON.stringify(d,(k,v)=>typeof v==='number'&&!Number.isInteger(v)?+v.toPrecision(5):v,1);fs.writeFileSync(path.join(__dirname,'resumen.json'),t+'\n');const {detalle,...v}=JSON.parse(t);console.log(JSON.stringify(v,null,1));console.log(o.filter(x=>x.motivos.length).map(x=>x.nombre+': '+x.motivos.join(', ')+' '+JSON.stringify(x.calidad)).join('\n'))
+})().catch(e=>{console.error(e);process.exit(1)})

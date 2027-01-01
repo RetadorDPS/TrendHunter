@@ -23,3 +23,23 @@ Cada archivo guarda en `manifiestos/` su origen, licencia, tamaño, MD5 de la fu
 Nadie mira resultados de baterías hasta tener los 21 sistemas: `baterias/juzgar.js` se niega a mostrarlos antes.
 
 Conjunto nuevo: ficha en `manifiestos/`, un lector con `VERSION` que acepte `ID original salida.json` y una línea en `CONJUNTOS`. Primero los metadatos, después el protocolo, al final los datos.
+
+## Fuentes nuevas: `fuentes.js`
+
+Busca, describe y trae datos abiertos archivo a archivo. Cada pregunta tiene una ficha en `fichas/`, con criterios escritos antes de abrir resultados.
+
+```sh
+node investigacion/datos/fuentes.js buscar "texto"            # solo fichas, sin resultados
+node investigacion/datos/fuentes.js registro 23372521
+node investigacion/datos/fuentes.js traer FICHA [ARCHIVO]     # se niega si falta el protocolo
+node investigacion/datos/fuentes.js indice FICHA archivo.zip  # lee el índice por tramos
+node investigacion/datos/fuentes.js estado --guardar          # estado-fuentes.json para el mundo
+node investigacion/datos/fuentes.test.js
+```
+
+- Reanuda si el servidor lo admite y comprueba tamaño y huella. Espera ante 429 y 503, con un número máximo de intentos.
+- 401, 403 y páginas de comprobación terminan en «sin acceso». No se insiste ni se rodea.
+- Solo sigue redirecciones a los sitios permitidos. Rechaza ZIP con rutas peligrosas, enlaces o expansión sospechosa.
+- Medido el 2027-01-01: índices de tres ZIP, 524 MB, leídos con 215 KB. 42 ensayos traídos sueltos, cada uno con el SHA-256 de sus autores.
+- Hoy solo Zenodo permite bajar archivos. Mendeley deja leer la ficha, no el archivo.
+

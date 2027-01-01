@@ -86,3 +86,5 @@ Cuando un científico trabaja, `lugar` pasa a ser la sala del encargo y `lugarBa
 
 `termo-medido.js`, aparte, da `TermoGenesis.montar(contenedor)`: serie real de un termo de 150 L con la predicción del modelo encima y un control de horas de medida. `TermoGenesis.serie` trae `[h, media, arriba, abajo, sala]` en °C por hora y `predecir(horas)` devuelve fuga, serie y error máximo. Son **medidas reales**: citar la fuente.
 
+`preguntas.js` da `PreguntasGenesis`, contrato `genesis.preguntas/v1`: `lista()`, `una(id)` y `correr(id, valores)`. Necesita `apagon.js` y `termo-medido.js` cargados antes. Cada ficha trae pregunta, por qué importa, hasta tres controles con límites y unidades, predicción previa, control, incertidumbre, límite, fuente y veredictos con sus fallos. `correr` devuelve `frase`, `numeros`, `comparacion`, `resultado` y `control`, listos para dibujar.
+

@@ -1,0 +1,44 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "guardar-llena",
+ "pregunta": "¿Tener la batería siempre llena por si hay un apagón la desgasta más?",
+ "necesidad": "Génesis enseña a guardar energía, pero no lo que cuesta guardarla",
+ "valor": "Permite elegir cuánto guardar sabiendo las dos cosas",
+ "criterios": {
+  "incluir": [
+   "Celdas reales guardadas al menos un año a 25 o 45 °C",
+   "La misma celda medida al principio y al final con la misma descarga"
+  ],
+  "excluir": [
+   "Ensayo sin una descarga completa de 4,2 a 2,5 V a unos 1,7 A"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "14577286",
+  "titulo": "WMG Calendar Ageing Dataset - LGM50 Commercial Cells (39 Storage Conditions)",
+  "doi": "10.5281/zenodo.14577286",
+  "licencia": "cc-by-4.0",
+  "publicado": "2024-12-30",
+  "autores": [
+   "AK, Jishnu",
+   "Widanage, Widanalge Dhammika"
+  ]
+ },
+ "estado": "evaluado",
+ "detalle": "44 ensayos sueltos de 2.340, leídos por tramos y comprobados con el CRC del ZIP. El archivo completo no se bajó",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+  "commit": "54ffe05"
+ },
+ "archivos": [
+  {
+   "nombre": "Calendar ageing dataset.zip",
+   "bytes": 10340654262,
+   "md5": "b7a393d36976d19b6ae3bbedfeebacb1",
+   "url": "https://zenodo.org/api/records/14577286/files/Calendar%20ageing%20dataset.zip/content",
+   "porTramos": true
+  }
+ ],
+ "leido_B": 94213296
+}

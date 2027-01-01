@@ -1,7 +1,7 @@
 'use strict'
 // Contrato genesis.baterias/v1: lo que el mundo puede enseñar de las baterías. Distingue medida, estimación y modelo.
 // Uso: node evidencia.js  → escribe evidencia.json, solo si los 21 sistemas están procesados (o con --parcial, y lo declara).
-const META=require('./metadatos.json'),{juzgar,permiso}=require('./juzgar'),CONTRATO='genesis.baterias/v1',ANIO=365.25*86400
+const META=require('./metadatos.json'),{juzgar,corregir,permiso}=require('./juzgar'),CONTRATO='genesis.baterias/v1',ANIO=365.25*86400
 const PROCEDENCIAS={medidas:'Medidas en viviendas',muestra:'DATOS DE MUESTRA. Inventados para probar la pantalla'}
 const PREDICCIONES=[
   ['P1','Devuelve el 90 % de la energía que recibe','En continua, sin el inversor. Se cumple si la mediana está entre 85,25 y 95,25 %.'],
@@ -9,11 +9,13 @@ const PREDICCIONES=[
   ['P3','La autonomía se puede prever con la primera prueba','Se cumple si el error mediano es de 10 % o menos.']]
 function construir(resumenes,{procedencia,excluidos=[]}){
   if(!Object.hasOwn(PROCEDENCIAS,procedencia))throw Error('Falta decir de dónde salen los datos')
-  const j=juzgar(resumenes),red=(x,d=4)=>x===null||x===undefined?null:+x.toFixed(d)
+  const j=juzgar(resumenes),red=(x,d=4)=>x===null||x===undefined?null:+x.toFixed(d),k=corregir(j)
   return {contrato:CONTRATO,procedencia,rotulo:PROCEDENCIAS[procedencia],parcial:j.faltan.length>0,faltan:j.faltan,excluidos,
     fuente:procedencia==='medidas'?{titulo:'Figgener y otros (2024), 21 baterías domésticas, RWTH Aachen',doi:'10.5281/zenodo.12091223',licencia:'CC BY 4.0'}:null,
     modelo:{rendimiento:.9025,cambioCapacidad:0,nota:'El modelo de Génesis supone un 95 % por sentido y capacidad constante. No se ha ajustado con estos datos.'},
-    predicciones:PREDICCIONES.map(([id,texto,criterio])=>({id,texto,criterio,mediana:red(j[id].mediana),n:j[id].n,cumple:j[id].cumple})),
+    predicciones:PREDICCIONES.map(([id,texto,criterio])=>({id,texto,criterio,mediana:red(j[id].mediana,6),n:j[id].n,cumple:j[id].cumple})),
+    // Arreglo con la forma registrada de antemano. Solo entra en Génesis si pasa Q1 y Q2.
+    correccion:k.motivo?null:{pierdePorAnio:red(k.a),ajustadas:k.ajuste.length,evaluadas:k.evaluados.length,errorMediano:red(k.Q1.error),errorSinArreglo:red(k.Q1.constante),limite:.05,mejoran:k.Q2.mejoran,cumple:{Q1:k.Q1.cumple,Q2:k.Q2.cumple,Q3:k.Q3.cumple,Q4:k.Q4.cumple},entra:k.Q1.cumple&&k.Q2.cumple},
     sistemas:j.sistemas.map(s=>{const m=META.sistemas.find(x=>x.id===s.id);return {id:s.id,quimica:m.quimica,util_kWh:s.util_kWh,
       medido:{meses:s.meses,mesesValidos:s.mesesValidos,rendimiento:red(s.rendimiento),capacidad:s.capacidades.map(c=>({anios:red((c.desde-m.instalado_s)/ANIO,2),kWh:red(c.kWh,3)})),autonomia_h:s.autonomia.map(a=>red(a.real_h,3))},
       estimado:{rendimientoIncertidumbre:red(s.cota),sensorDudoso:s.dudoso},
@@ -22,6 +24,7 @@ function construir(resumenes,{procedencia,excluidos=[]}){
 function validar(d){
   const no=m=>{throw Error('Evidencia no válida: '+m)};if(d?.contrato!==CONTRATO)no('contrato');if(!Object.hasOwn(PROCEDENCIAS,d.procedencia)||d.rotulo!==PROCEDENCIAS[d.procedencia])no('procedencia')
   if(d.procedencia==='medidas'&&!d.fuente?.doi)no('sin fuente');if(d.parcial!==(d.faltan?.length>0))no('parcialidad');if(!Array.isArray(d.sistemas)||d.predicciones?.length!==3)no('contenido')
+  const c=d.correccion;if(c&&(c.entra!==(c.cumple.Q1&&c.cumple.Q2)||c.cumple.Q1!==(c.errorMediano<=c.limite)))no('corrección')
   const ids=new Set;for(const s of d.sistemas){if(ids.has(s.id))no('sistema repetido');ids.add(s.id);if(s.medido.autonomia_h.length!==s.modelo.autonomia_h.length)no('autonomía');const r=s.medido.rendimiento;if(r!==null&&!(r>0&&r<2))no('rendimiento');for(const c of s.medido.capacidad)if(!(c.kWh>0&&Number.isFinite(c.anios)))no('capacidad')}
   return d
 }

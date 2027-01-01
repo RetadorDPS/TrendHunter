@@ -1,0 +1,42 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "envejecer-en-reposo",
+ "pregunta": "¿Cuánto pierde una celda guardada a 50 o 60 °C según su química y su carga?",
+ "necesidad": "Dar contexto a guardar-llena",
+ "valor": "Seis químicas con el mismo método",
+ "criterios": {
+  "incluir": [
+   "Celdas con 80 días o más de serie"
+  ],
+  "excluir": [
+   "Series más cortas"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "6685365",
+  "titulo": "Experimental Calendar Ageing Data for Lithium-Ion Battery Chemistries",
+  "doi": "10.5281/zenodo.6685365",
+  "licencia": "cc-by-4.0",
+  "autores": [
+   "Christian Geisbauer",
+   "Hans-Georg Schweiger",
+   "Yash Kotak"
+  ]
+ },
+ "estado": "evaluado",
+ "detalle": "Solo exploración: los resultados se vieron antes de escribir criterios, por un error al buscar el archivo «léeme»",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+  "commit": "exploración"
+ },
+ "archivos": [
+  {
+   "nombre": "Experimental Calendar Ageing Data for Lithium-Ion Battery Chemistries.zip",
+   "bytes": 79545,
+   "md5": "2dae24f63fd0abcb08a8809f4156bcad",
+   "url": "https://zenodo.org/api/records/6685365/files/Experimental%20Calendar%20Ageing%20Data%20for%20Lithium-Ion%20Battery%20Chemistries.zip/content",
+   "porTramos": true
+  }
+ ]
+}

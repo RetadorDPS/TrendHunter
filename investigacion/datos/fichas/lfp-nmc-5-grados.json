@@ -1,0 +1,84 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "lfp-nmc-5-grados",
+ "pregunta": "¿Pierde más energía una batería LFP que una NMC a 5 °C, y cuánto despacio?",
+ "necesidad": "Criterios C1 a C4, registrados en la parte 7",
+ "valor": "Separa el efecto del frío del de la velocidad de descarga",
+ "criterios": {
+  "incluir": [
+   "Los ocho archivos exactos, por nombre y SHA-256"
+  ],
+  "excluir": [
+   "Otra versión o copia cuya huella no coincida"
+  ]
+ },
+ "registro": {
+  "repositorio": "mendeley",
+  "id": "kxsbr4x3j2",
+  "titulo": "Experimental data of three lithium-ion batteries under galvanostatic discharge tests",
+  "doi": "10.17632/kxsbr4x3j2.2",
+  "version": "2",
+  "licencia": "cc-by-4.0",
+  "autores": [
+   "Catenaro",
+   "Onori"
+  ]
+ },
+ "estado": "sin acceso",
+ "detalle": "Mendeley pide una comprobación humana al bajar archivos. No se rodea. El DOI 10.17632/68jkb7x6t4.3 tiene los ocho archivos con las mismas huellas, en el mismo sitio y con la misma barrera.",
+ "alternativa": "Se contestó una pregunta distinta con celdas LFP a 0 °C: lfp-cinco-temperaturas. C1 a C4 siguen pendientes.",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 7",
+  "commit": "ab0c9c2"
+ },
+ "archivos": [
+  {
+   "nombre": "LFP_k1_0_05C_05degC.xlsx",
+   "bytes": 5837146,
+   "sha256": "cd8f2099e0f12c11cef557aa183e64aef9650f7043b5d8ab29884ebf959f4f1f",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "LFP_k1_0_05C_25degC.xlsx",
+   "bytes": 5953558,
+   "sha256": "11ba8268479f644f2a05981903a7cf6826bcaac68cac5c2d44e3219a92537ec1",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "LFP_k1_1C_05degC.xlsx",
+   "bytes": 970182,
+   "sha256": "87c082379e4cb1a2097d11371ee1213c4f009f9cc25585df3e498beb5c173a5a",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "LFP_k1_1C_25degC.xlsx",
+   "bytes": 1115392,
+   "sha256": "8c168abff11a800249b9313988e303f0f81f17dc445f9d70437d3a4c47da2228",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "NMC_k1_0_05C_05degC.xlsx",
+   "bytes": 6144093,
+   "sha256": "4849142bdb17640c9a73ab83cb1acea15790d2e390ba7b53f9a443b29f5a662d",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "NMC_k1_0_05C_25degC.xlsx",
+   "bytes": 6096861,
+   "sha256": "e5870c6989c94995de10e053f04efcf96951790e3c26e51d4c537261ba847ec5",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "NMC_k1_1C_05degC.xlsx",
+   "bytes": 1800071,
+   "sha256": "3feab141169dcbd7320f096b39a826dac9f148b9714bd361841d167c8cf5541c",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  },
+  {
+   "nombre": "NMC_k1_1C_25degC.xlsx",
+   "bytes": 1868963,
+   "sha256": "b42a2ad343be13d6baba84ebf149ef79876ef719a067b8dcc8d4f7da9de124f6",
+   "url": "https://data.mendeley.com/datasets/kxsbr4x3j2/2"
+  }
+ ]
+}

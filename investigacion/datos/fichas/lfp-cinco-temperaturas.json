@@ -1,0 +1,117 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "lfp-cinco-temperaturas",
+ "pregunta": "¿Cuánta energía deja de dar una batería LFP cuando hace frío, hasta 0 °C?",
+ "necesidad": "El modelo de casa de Génesis no está comprobado por debajo de 15 °C",
+ "valor": "Decide si una batería en un garaje frío necesita otro cálculo de reserva",
+ "criterios": {
+  "incluir": [
+   "Química LFP declarada por los autores",
+   "Descarga completa de referencia a 25 °C y a una temperatura de 12 °C o menos",
+   "Licencia abierta y huella por archivo"
+  ],
+  "excluir": [
+   "Química no declarada o distinta de LFP",
+   "Resultados sin corriente, tensión y tiempo",
+   "Archivos cuya huella o CRC no cuadre"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "23372521",
+  "titulo": "LiFePO4 two-cell series pack: pulsed charge/discharge, relaxation and reference tests at five ambient temperatures",
+  "doi": "10.5281/zenodo.23372521",
+  "version": null,
+  "licencia": "cc-by-4.0",
+  "publicado": "2026-10-14",
+  "autores": [
+   "RUFFA, FILIPPO",
+   "DE CAPUA, Claudio"
+  ]
+ },
+ "estado": "evaluado",
+ "detalle": "42 ensayos sueltos comprobados con SHA-256. Los ZIP completos no se bajaron",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, partes 8 y 8 b",
+  "commit": "4b5c55a"
+ },
+ "archivos": [
+  {
+   "nombre": "SHA256SUMS.txt",
+   "bytes": 31141,
+   "md5": "1534ab2884cd3cf01be289630e44c6f3",
+   "url": "https://zenodo.org/api/records/23372521/files/SHA256SUMS.txt/content",
+   "tipo": "documentacion",
+   "sha256": "adac67d7c8b1a8178f1416002dc65e9bb33ab1b0cf24a86e8d1840adecc0f4c9",
+   "verificado_en": "2027-01-01T03:45:52.202Z"
+  },
+  {
+   "nombre": "temperature_0C.zip",
+   "bytes": 194440815,
+   "md5": "642725389bf3e3e8b7b39823f234b78b",
+   "url": "https://zenodo.org/api/records/23372521/files/temperature_0C.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "LICENSE",
+   "bytes": 540,
+   "md5": "d09a138450418fe03c762f2f0c892dc1",
+   "url": "https://zenodo.org/api/records/23372521/files/LICENSE/content",
+   "tipo": "documentacion"
+  },
+  {
+   "nombre": "temperature_12C.zip",
+   "bytes": 10972765,
+   "md5": "3ee8886b9babd84b061a217bd9a67233",
+   "url": "https://zenodo.org/api/records/23372521/files/temperature_12C.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "temperature_38C.zip",
+   "bytes": 11875104,
+   "md5": "8f882671f49419987066d33dc8a58161",
+   "url": "https://zenodo.org/api/records/23372521/files/temperature_38C.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "temperature_50C.zip",
+   "bytes": 238530051,
+   "md5": "74d082a10b55a2bdc2cebd73503ba375",
+   "url": "https://zenodo.org/api/records/23372521/files/temperature_50C.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "metadata.zip",
+   "bytes": 30379,
+   "md5": "91117a0734efaddd3d55cd03ac2b15ca",
+   "url": "https://zenodo.org/api/records/23372521/files/metadata.zip/content",
+   "tipo": "documentacion",
+   "sha256": "7e9606ef97b2034c7c4f8c0c8fb241619f53b772e9b10abd176e01e1b9d12fbb",
+   "verificado_en": "2027-01-01T03:45:52.746Z"
+  },
+  {
+   "nombre": "temperature_25C.zip",
+   "bytes": 318584902,
+   "md5": "e169cbfdea6f2f07d3b21ddb40eb2bc8",
+   "url": "https://zenodo.org/api/records/23372521/files/temperature_25C.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "code.zip",
+   "bytes": 18227,
+   "md5": "8dd7eb78cc1c95ac4c02cb48dc539f3a",
+   "url": "https://zenodo.org/api/records/23372521/files/code.zip/content",
+   "tipo": "documentacion"
+  },
+  {
+   "nombre": "README.md",
+   "bytes": 11202,
+   "md5": "ceef4b683ed5b2936eb37cf0e969d8e5",
+   "url": "https://zenodo.org/api/records/23372521/files/README.md/content",
+   "tipo": "documentacion",
+   "sha256": "af66a93e1213eeb32311a30c104773e206b6a952c0b5c7fd832b1468e8f1dc46",
+   "verificado_en": "2027-01-01T03:45:51.649Z"
+  }
+ ],
+ "leido_B": 140995680
+}

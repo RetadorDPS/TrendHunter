@@ -1,0 +1,160 @@
+{
+ "formato": "genesis.fuentes/v1",
+ "generado": "2027-01-01T04:05:34.978Z",
+ "estados": [
+  "buscando",
+  "localizada",
+  "descargando",
+  "sin acceso",
+  "verificado",
+  "procesado",
+  "evaluado",
+  "descartada"
+ ],
+ "preguntas": [
+  {
+   "id": "baterias-domesticas",
+   "pregunta": "¿Cuánto envejecen de verdad las baterías de casa?",
+   "estado": "evaluado",
+   "detalle": "21 de 21 procesadas y juzgadas una vez",
+   "fuente": {
+    "titulo": "21 baterías domésticas medidas en viviendas",
+    "doi": "10.5281/zenodo.12091223",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 21,
+   "verificados": 21,
+   "total_B": 21124404702,
+   "verificado_B": 21124404702,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 2",
+    "commit": "58059b3"
+   }
+  },
+  {
+   "id": "envejecer-en-reposo",
+   "pregunta": "¿Cuánto pierde una celda guardada a 50 o 60 °C según su química y su carga?",
+   "estado": "evaluado",
+   "detalle": "Solo exploración: los resultados se vieron antes de escribir criterios, por un error al buscar el archivo «léeme»",
+   "fuente": {
+    "titulo": "Experimental Calendar Ageing Data for Lithium-Ion Battery Chemistries",
+    "doi": "10.5281/zenodo.6685365",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 1,
+   "verificados": 0,
+   "total_B": 79545,
+   "verificado_B": 0,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+    "commit": "exploración"
+   }
+  },
+  {
+   "id": "frio-despacio",
+   "pregunta": "¿Cuánto pierde una batería con frío si se descarga despacio, como en una casa?",
+   "estado": "evaluado",
+   "detalle": "84 ensayos sueltos leídos por tramos, 180 MB. Zenodo no da SHA-256 de cada uno: se guardó el calculado aquí. El ZIP completo no se bajó",
+   "fuente": {
+    "titulo": "Dataset of \"Low-Temperature Discharging Performance Comparison of Sodium-Ion and Lithium-Ion Cylindrical Batteries\"",
+    "doi": "10.5281/zenodo.17349276",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 2,
+   "verificados": 0,
+   "total_B": 275705763,
+   "verificado_B": 0,
+   "leido_B": 60818255,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 9",
+    "commit": "48f9b1e"
+   }
+  },
+  {
+   "id": "guardar-llena",
+   "pregunta": "¿Tener la batería siempre llena por si hay un apagón la desgasta más?",
+   "estado": "evaluado",
+   "detalle": "44 ensayos sueltos de 2.340, leídos por tramos y comprobados con el CRC del ZIP. El archivo completo no se bajó",
+   "fuente": {
+    "titulo": "WMG Calendar Ageing Dataset - LGM50 Commercial Cells (39 Storage Conditions)",
+    "doi": "10.5281/zenodo.14577286",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 1,
+   "verificados": 0,
+   "total_B": 10340654262,
+   "verificado_B": 0,
+   "leido_B": 94213296,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+    "commit": "54ffe05"
+   }
+  },
+  {
+   "id": "lfp-cinco-temperaturas",
+   "pregunta": "¿Cuánta energía deja de dar una batería LFP cuando hace frío, hasta 0 °C?",
+   "estado": "evaluado",
+   "detalle": "42 ensayos sueltos comprobados con SHA-256. Los ZIP completos no se bajaron",
+   "fuente": {
+    "titulo": "LiFePO4 two-cell series pack: pulsed charge/discharge, relaxation and reference tests at five ambient temperatures",
+    "doi": "10.5281/zenodo.23372521",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 10,
+   "verificados": 3,
+   "total_B": 774495126,
+   "verificado_B": 72722,
+   "leido_B": 140995680,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, partes 8 y 8 b",
+    "commit": "4b5c55a"
+   }
+  },
+  {
+   "id": "lfp-nmc-5-grados",
+   "pregunta": "¿Pierde más energía una batería LFP que una NMC a 5 °C, y cuánto despacio?",
+   "estado": "sin acceso",
+   "detalle": "Mendeley pide una comprobación humana al bajar archivos. No se rodea. El DOI 10.17632/68jkb7x6t4.3 tiene los ocho archivos con las mismas huellas, en el mismo sitio y con la misma barrera.",
+   "fuente": {
+    "titulo": "Experimental data of three lithium-ion batteries under galvanostatic discharge tests",
+    "doi": "10.17632/kxsbr4x3j2.2",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 8,
+   "verificados": 0,
+   "total_B": 29786266,
+   "verificado_B": 0,
+   "leido_B": null,
+   "alternativa": "Se contestó una pregunta distinta con celdas LFP a 0 °C: lfp-cinco-temperaturas. C1 a C4 siguen pendientes.",
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 7",
+    "commit": "ab0c9c2"
+   }
+  },
+  {
+   "id": "tempest-lic",
+   "pregunta": "¿Cuánta capacidad pierde una celda a 5 °C, a C/2, C/5 y C/10?",
+   "estado": "descartada",
+   "detalle": "La ficha dice celdas «LIC» sin declarar la química; puede ser un condensador de ion-litio. No se ha abierto. El registro 15228104 es el mismo archivo.",
+   "fuente": {
+    "titulo": "TEMPEST LIC cell capacity data 1",
+    "doi": "10.5281/zenodo.15773220",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 1,
+   "verificados": 0,
+   "total_B": 7906470,
+   "verificado_B": 0,
+   "leido_B": null,
+   "alternativa": "lfp-cinco-temperaturas",
+   "protocolo": null
+  }
+ ]
+}

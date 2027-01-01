@@ -348,3 +348,284 @@ Descargas completas a C/20, lenta como en una casa, y a 1C, rápida. Una muestra
 Cada título puede salir falso con su criterio: es la corrección que pedía T3. Mi pronóstico: C1 y C2 se cumplen; C3 es dudosa.
 Límite conocido: celdas de 2,5 a 5 Ah, no de 280. El calor propio y la relación entre tamaño y superficie son otros.
 
+---
+# Parte 8 · ¿cuánta energía deja de dar una batería LFP a 0 °C? Antes de bajar los resultados
+
+Registrada el 2027-01-01. C1–C4 de la parte 7 siguen pendientes y sin cambios: esta es **otra pregunta**, no su sustituta. Hay acceso directo y no hace falta ninguna persona.
+
+Fuente: [Ruffa y De Capua (2026)](https://doi.org/10.5281/zenodo.23372521), CC BY 4.0. Dos celdas LFP 26650 de 2,3 Ah en serie. Leído: README, protocolo de ensayo, nombres y fechas. El índice de metadatos contiene resultados y solo se han mirado las columnas de nombre, tipo y temperatura de la cámara.
+
+Por qué no TEMPEST (Zenodo 15773220 y 15228104): su ficha dice celdas «LIC» sin declarar la química. Ese nombre suele usarse para condensadores de ion-litio. Queda descartada por el criterio de química declarada, sin abrirla.
+
+**Problema y control.** Cada temperatura usó un par de celdas distinto. Por eso no se comparan directamente: cada par se divide entre su propia descarga de referencia, siempre a 25 °C y 1C. `R = energía por pulsos a T / energía de referencia a 25 °C del mismo par`. Lo que se juzga es `R(0) / R(25)`.
+
+Se usa la referencia `after_10` de cada par y los tres ciclos completos siguientes, no los primeros: los autores avisan de que la primera referencia a 25 °C es anómala. Lista cerrada en `celda-cero/seleccion.json`. Energía: integral de tensión por corriente en cada archivo. Debe coincidir con el contador del aparato en un 1 %, o ese archivo no se juzga.
+
+| Predicción | Se cumple si |
+|---|---|
+| F1 · el frío quita energía | A 0 °C entrega al menos un 5 % menos que a 25 °C |
+| F2 · no es un derrumbe | Entrega como mucho un 25 % menos |
+| F3 · se pierde más por tensión que por carga | La carga, en Ah, cae menos de la mitad que la energía, en proporción |
+| F4 · ida y vuelta | La eficiencia de un ciclo completo baja 5 puntos o más a 0 °C |
+| F5 · se repite | En cada temperatura, los tres ciclos difieren un 3 % o menos entre sí |
+
+Si falla F5, F1–F4 quedan sin veredicto. Los 12 °C se enseñan sin juzgar: ese par no tiene referencia.
+Mi pronóstico: un 15 % menos de energía. F3 es la más dudosa.
+Decisión: si la pérdida pasa del 10 %, el apagón de Génesis gana un caso «batería a 0 °C».
+Límite conocido: las descargas son a 2C, unas ocho veces más rápidas que una noche en casa, con 30 min de reposo entre pulsos. Despacio, el frío suele quitar menos. Son dos celdas pequeñas y sin equilibrar; no una batería de 280 Ah.
+
+---
+# Resultado de la parte 2 · 21 baterías domésticas reales
+
+Evaluado una sola vez el 2027-01-01, con los 21 sistemas procesados y publicados antes en `58059b3`. 21,12 GB verificados; en Git quedan resúmenes y huellas. `baterias/juzgar.js --corregido`, `baterias/evidencia.json`.
+
+| | Medido | Veredicto |
+|---|---|---|
+| P1 · rendimiento, sin inversor | Mediana 92,4 %, 21 sistemas | **Se cumple, con reservas** |
+| P2 · capacidad constante | Mediana −10,7 % entre la primera y la última prueba, 13 sistemas, de 2 a 5,4 años | **Falla** |
+| P3 · autonomía | Error mediano 14,9 %, 17 sistemas | **Falla** |
+
+**P1, con reservas.** En 14 de los 21 sistemas los amperios hora no cuadran: el sensor es dudoso según el control registrado. Con los siete limpios la mediana es 95,2 %, al borde del límite de 95,25. Y sin inversor no valida el 95 % por sentido de la casa.
+
+**P2.** 12 de 13 perdieron capacidad. La excepción, la 17, sube un 4,6 %.
+
+**P3.** El envejecimiento no explica todo el fallo. Varias pruebas empezaron a plena potencia y siguieron despacio, o al revés, y mi previsión usaba solo la primera hora. En la batería 4 eso da un error del 169 %. La regla no era buena para consumos variables. El veredicto no cambia.
+
+## Modelo corregido: rechazado
+
+Con los impares, `a` = 2,4 % al año. Evaluado una vez en los seis pares:
+
+| | Resultado | Veredicto |
+|---|---|---|
+| Q1 | Error mediano 5,3 %; sin arreglo, 12,5 % | **Falla**: el límite era 5 % |
+| Q2 | Mejora en 5 de 6 | Se cumple |
+| Q3 | Autonomía: 12,6 % frente a 16,2 % | Se cumple |
+| Q4 | 92,1 % frente a 94,3 % | Se cumple |
+
+Según la regla escrita antes, **no entra en Génesis**. Falla por 0,3 puntos y aun así falla; no se prueba otra curva sobre estas baterías. Tampoco vuelve el modelo constante: está refutado. Hasta tener baterías independientes, Génesis debe enseñar el envejecimiento como un intervalo y no como un número.
+
+Exploración, sin conclusión. Pérdida mediana al año: LMO 2,7 % (5), NMC 2,3 % (4), LFP 2,9 % (4, de +1,6 a −8,0).
+
+Qué permite comprender: una batería de casa a los pocos años ya no guarda lo del primer día. En el apagón de Génesis, un 20 % menos de capacidad dejaba un 27 % más de energía sin servir.
+No es legítimo concluir: que una química envejece mejor que otra, ni cuánto perderá una batería nueva.
+Qué pregunta abre: ¿sirve el 2,4 % al año en baterías que no haya visto nadie aquí?
+
+---
+# Resultado de la parte 8 · LFP a 0 °C: sin veredicto
+
+Calculado después de publicar los criterios en `4b94b80`. Un fallo de programa, detectado con datos inventados, se corrigió antes de traer ningún resultado; los criterios no cambiaron. 21 ensayos con huella correcta, leídos sueltos dentro de ZIP de 524 MB.
+
+**F5 falla:** a 0 °C un ciclo se aparta y el reparto es del 4,3 %, por encima del 3 % fijado. Por eso F1 a F4 quedan **sin veredicto**. No se quita el ciclo raro.
+
+Lo medido, como descripción: a 0 °C, un 22 % menos de energía que a 25 °C y un 11 % menos de carga, cada par frente a su referencia. El par de 12 °C dio 12,18 Wh y el de 25 °C unos 12,83, sin control entre pares. El ciclo completo devolvió un 66 % a 0 °C y un 85 % a 25 °C.
+
+# Parte 8 b · la misma pregunta con ciclos que nadie ha abierto
+
+Registrada el 2027-01-01 conociendo lo anterior: por eso usa **otros ciclos** de los mismos pares. Ahora la dispersión entra en el juicio en vez de bloquearlo. Son todas las descargas posteriores a la referencia `after_20` y anteriores a `after_30`: siete a 0 °C y diez a 25 °C. Lista en `celda-cero/seleccion-b.json`. Cada una se divide entre la media de las dos referencias de su par.
+
+| Predicción | Se cumple si |
+|---|---|
+| G1 · separación | La mejor descarga a 0 °C entrega menos que la peor a 25 °C |
+| G2 · tamaño | La mediana a 0 °C queda entre un 15 y un 30 % por debajo de la mediana a 25 °C |
+| G3 · tensión y carga | La carga cae menos de la mitad que la energía, en proporción. Antes salió justo por debajo: puede fallar |
+| G4 · decisión | La pérdida mediana supera el 10 %: el apagón de Génesis gana un caso «batería a 0 °C» |
+
+Límite nuevo: son las mismas celdas. Confirma que se repite, no que valga para otras.
+
+## Resultado de la parte 8 b
+
+Calculado después de publicar los criterios en `4b5c55a`. 17 descargas nuevas y cuatro referencias, todas con huella correcta. `celda-cero/resumen-b.json`.
+
+| | Medido | Veredicto |
+|---|---|---|
+| G1 | A 0 °C, del 68 al 76 % de la referencia; a 25 °C, del 95 al 96 % | Se cumple |
+| G2 | Mediana: **21 % menos de energía** a 0 °C | Se cumple |
+| G3 | La carga cae un 11,0 %, más de la mitad del 21,4 % | **Falla**, por poco |
+| G4 | 21 % supera el 10 % | Se cumple |
+
+G3: se pierde casi lo mismo por carga que por tensión. Mi idea de que mandaba la tensión queda refutada.
+Las tres últimas descargas a 0 °C dan menos que las cuatro primeras, 68–71 % frente a 76 %, y la referencia de ese par bajó un 3 % durante la campaña. Puede haber desgaste además de frío: no se ha estudiado.
+
+**Llevado al apagón**, como simulación: con un 21 % menos de capacidad, en febrero y con un 30 % guardado, lo imprescindible aguanta 50 h en vez de 64. En enero, 30 en vez de 40. En julio no cambia nada. No incluye que cargar en frío cuesta más: aquí el ciclo completo devolvió un 66 % a 0 °C y un 85 % a 25 °C.
+
+Qué permite hacer: preguntar en Génesis qué pasa si la batería está en un garaje helado.
+Límite: celdas de 2,3 Ah a 2C. En una casa se descarga más despacio y suele perderse menos; es un caso duro, no un pronóstico.
+Qué pregunta abre: ¿cuánto se pierde a 0 °C descargando despacio, a C/5 o C/10?
+
+---
+# Parte 9 · el frío a ritmo de casa, y LFP frente a NMC
+
+Registrada el 2027-01-01. Responde a la pregunta que abrió la parte 8 b y a algo parecido a C3, **sin sustituir a C1–C4**: otras celdas y otras velocidades.
+
+Fuente: [Knap y otros (2025)](https://doi.org/10.5281/zenodo.17349276), CC BY 4.0. Celdas 18650: LFP de 1,8 Ah y NMC de 3,5 Ah, **dos de cada una**. Carga siempre a 25 °C; descarga a 25, 0, −10 °C y menos, a 0,3, 1, 1,6, 2,2 y 3C. Leído: README e índice de nombres. Ningún resultado. El lector se escribirá mirando solo las hojas de unidades y de configuración.
+
+Ventaja sobre la parte 8: las **mismas celdas** se miden a todas las temperaturas. Cada una es su propio control.
+
+Energía: integral de tensión por corriente desde el inicio de la descarga hasta la tensión mínima programada. `Pérdida = 1 − E(T) / E(25 °C)`, de la misma celda y a la misma velocidad. Se cruza con la energía que da el aparato: más de un 1 % de diferencia, no se juzga. Una descarga que acabe por temperatura máxima y no por tensión se excluye y se dice.
+
+| Predicción | Se cumple si |
+|---|---|
+| J1 · despacio se pierde menos | A 0 °C, las dos celdas LFP pierden menos a 0,3C que a 1C |
+| J2 · tamaño a ritmo lento | A 0 °C y 0,3C, LFP pierde un 15 % o menos, media de las dos |
+| J3 · química | A 0 °C y 0,3C, las dos LFP pierden más que las dos NMC |
+| J4 · bajo cero | A −10 °C y 0,3C, LFP pierde al menos 1,5 veces lo que a 0 °C |
+| J5 · réplica de la parte 8 | A 0 °C y 2,2C, LFP pierde entre un 11 y un 31 %: el 21 % medido en otras celdas, ± 10 puntos |
+
+Si falta un archivo o no cuadra, la predicción afectada queda sin veredicto.
+Mi pronóstico: un 10 % a 0 °C y 0,3C. J3 es la más dudosa.
+Decisión: la ficha «batería a 0 °C» usará como inicio la pérdida a 0,3C, la más parecida a una casa. El 21 % quedará como caso duro. Se hará salga lo que salga.
+
+### Precisión añadida antes de calcular
+
+Vistas las hojas de configuración de los 84 archivos, ningún resultado. Los ensayos a 25 °C se hicieron en abril de 2025, **en otro aparato y en otros canales** que los de frío: 3 y 4 frente a 5 y 6 en LFP; 1 y 2 frente a 7 y 8 en NMC. Nada dice qué celda es cuál. Retiro por tanto «cada una es su propio control»: está supuesto, no comprobado.
+
+Regla: se emparejan por orden, 3–5 y 4–6, 1–7 y 2–8. Se repite con las parejas cruzadas. **Si un veredicto cambia al cruzarlas, queda sin veredicto.** El 0,3C real es 0,6 A en LFP, 0,33C, y 1,2 A en NMC, 0,34C. La descarga se reconoce por la corriente programada, que debe ser la misma a 25 °C y en frío.
+
+## Resultado de la parte 9
+
+Calculado después de publicar los criterios en `48f9b1e` y la precisión en `c116550`. 84 archivos leídos, 60 descargas. La energía coincide con la del aparato. Cruzar las parejas no cambia ningún veredicto. `celda-despacio/resumen.json`.
+
+Energía perdida respecto a 25 °C, celda a celda:
+
+| | 0,3C | 1C | 2,4C |
+|---|---|---|---|
+| LFP a 0 °C | 23 y 17 % | 27 y 22 % | 21 y 17 % |
+| LFP a −10 °C | 40 y 31 % | 42 y 34 % | una no arrancó |
+| NMC a 0 °C | 11 y 11 % | 11 y 11 % | sin pareja a 25 °C |
+| NMC a −10 °C | 16 y 17 % | 16 y 17 % | sin pareja a 25 °C |
+
+| | Veredicto |
+|---|---|
+| J1 · despacio se pierde menos que a 1C | Se cumple en las dos LFP |
+| J2 · LFP pierde un 15 % o menos a 0,3C | **Falla**: 20 % |
+| J3 · LFP pierde más que NMC | Se cumple: 17 % o más frente a 11 % |
+| J4 · a −10 °C, 1,5 veces más | Se cumple: 1,8 veces |
+| J5 · réplica de la parte 8 | Se cumple: 19 % frente a 21 % |
+
+**Corrijo la parte 8 b.** Allí escribí que despacio «suele perderse menos» y que el 21 % era un caso duro. Para LFP no: a 0,3C se pierde un 20 %, casi lo mismo. Mi pronóstico del 10 % era la mitad de lo medido.
+En LFP, 1C pierde más que 2,4C. La celda subió hasta 20–24 °C a 2,4C y solo a 3–4 °C a 0,3C: encaja con que se calienta sola, pero no lo he probado.
+A −10 °C y 2,4C, una de las dos LFP cayó al mínimo en cinco segundos; la otra dio 4,0 Wh.
+
+Qué permite hacer: elegir en Génesis LFP o NMC, a 0 o a −10 °C, y ver qué cambia en el apagón. En febrero, con un 30 % guardado, lo imprescindible aguanta 64 h templada, 55 con NMC a 0 °C, 51 con LFP a 0 °C y 43 con LFP a −10 °C.
+Límites: dos celdas por química y un solo modelo de cada una. No se sabe qué celda de 25 °C corresponde a cada una de frío, y las dos LFP difieren 6 puntos en frío. NMC y LFP son de marcas distintas: no basta para hablar de toda la química. No es una recomendación de compra.
+Qué pregunta abre: ¿cuánto se enfría de verdad una batería de casa, grande y aislada, durante un corte?
+
+---
+# Parte 10 · ¿guardar la batería siempre llena la desgasta?
+
+Registrada el 2027-01-01. Génesis enseña que guardar energía ayuda en un apagón. Falta decir cuánto cuesta guardarla.
+
+**Error mío, antes de empezar.** Buscando el archivo «léeme» de [Geisbauer y otros (2022)](https://doi.org/10.5281/zenodo.6685365), mi filtro aceptó todos los `.txt` y abrió los resultados completos. Esa fuente ya no sirve para una prueba a ciegas. Queda como exploración en `celda-guardada/exploracion.json`: a 60 °C y 120 días, las LFP llenas perdieron un 15 %, a media carga un 3 % y casi vacías nada. Son temperaturas extremas.
+
+**Confirmación con otra fuente**: [Kuzhiyil y otros, WMG (2024)](https://doi.org/10.5281/zenodo.14577286), CC BY 4.0. Celdas comerciales LG M50 de 5 Ah, NMC, guardadas a 0, 25 y 45 °C con 13 niveles de carga, unos dos años. Leído: descripción, índice, nombres y el programa de un ensayo, sin capacidades ni duraciones.
+
+Capacidad de un ensayo: amperios hora de la primera descarga completa, de 4,05 V o más a 2,51 V o menos, a una corriente mediana de 1,6 a 1,8 A. `Pérdida = 1 − última / primera`, **misma celda**. Tres celdas por condición. Solo revisiones normales, «RPT»:
+
+| | Carga guardada | Primera | Última |
+|---|---|---|---|
+| 25 °C | 30 % | 26-02-2020 | 18-02-2022 |
+| 25 °C | 50 % | 07-03-2020 | 25-02-2022, y 07-04-2021 |
+| 25 °C | 90 y 95 % | 07-03-2020 | 21-02-2022 |
+| 25 °C | 100 %, celdas 616 a 618 | 26-02-2020 | 26-04-2021 |
+| 45 °C | 50 y 95 % | 26-02-2020 | 18-02-2022 |
+
+| Predicción | Se cumple si |
+|---|---|
+| K1 · llena se gasta más | A 25 °C y dos años, las tres celdas al 95 % pierden más que las tres al 50 % |
+| K2 · también al 100 % | A 25 °C y unos 14 meses, las tres al 100 % pierden más que las tres al 50 % |
+| K3 · el calor pesa más | Al 50 %, a 45 °C se pierde al menos el doble que a 25 °C, medianas |
+| K4 · quieta se gasta menos que en casa | A 25 °C y 95 %, mediana de 2,4 % al año o menos: lo medido en las 21 baterías domésticas |
+| K5 · el coste es asumible | A 25 °C y dos años, 95 % frente a 50 %: 5 puntos de diferencia o menos, medianas |
+
+Si falta la descarga de una celda, la condición se queda con las demás y se dice; con menos de dos, sin veredicto.
+Mi pronóstico a dos años y 25 °C: un 3 % al 50 % y un 5 % al 95 %. K2 es la más dudosa: a 14 meses la diferencia puede ser menor que la variación entre celdas.
+Decisión: la ficha para personas enseñará las dos cosas juntas, lo que se gana en un apagón y lo que se pierde al año, salga lo que salga.
+Límites ya conocidos: una sola marca, NMC y sin uso. Muchas baterías de casa son LFP. Parte de la pérdida al guardar una celda es reversible y este método no la separa.
+
+## Resultado de la parte 10
+
+Calculado después de publicar los criterios en `54ffe05`. Hubo dos arreglos del programa antes de ver ningún número: el nombre de una carpeta, y las filas de borde, que llegan sin contador. 45 ensayos leídos de 2.340. `celda-guardada/resumen.json`.
+
+| Guardada a | Tiempo | Capacidad perdida, celda a celda |
+|---|---|---|
+| 25 °C, 30 % | 2 años | 4,4 · 4,2 · 4,2 % |
+| 25 °C, 50 % | 2 años | 4,4 · 4,6 · 4,7 % |
+| 25 °C, 90 % | 2 años | 5,4 · 5,3 · 5,6 % |
+| 25 °C, 95 % | 2 años | 5,4 · 5,2 %; la tercera, excluida |
+| 25 °C, 100 % | 425 días | 3,3 · 3,3 · 3,1 % |
+| 25 °C, 50 % | 396 días | 2,6 · 2,9 · 2,9 % |
+| 45 °C, 50 % | 2 años | 9,6 · 9,5 · 9,7 % |
+| 45 °C, 95 % | 2 años | 9,9 · 15,5 · 9,6 % |
+
+| | Veredicto |
+|---|---|
+| K1 · llena se gasta más | Se cumple, con dos celdas al 95 % |
+| K2 · también al 100 % | Se cumple el criterio, **pero no se sostiene** |
+| K3 · el calor pesa más | Se cumple: 2,1 veces |
+| K4 · 2,4 % al año o menos | **Falla**: 2,7 % |
+| K5 · el coste es asumible | Se cumple: 0,7 puntos en dos años |
+
+**Error de método en K2.** Comparé 425 días con 396 sin corregirlo. Por día transcurrido, la celda al 100 % que menos perdió queda por debajo de la que más perdió al 50 %. No demuestra una diferencia.
+La celda 724 empezó su primera descarga por debajo de 4,05 V y el criterio la excluye. No lo he cambiado.
+K4: una celda quieta a 25 °C perdió algo más al año que el 2,4 % de las baterías domésticas. No significa que usarla la cuide: son otras celdas, otro método, y aquí cada revisión añadió descargas completas.
+
+Qué permite comprender: para estas celdas, tener la batería preparada para un apagón costó poco. **El sitio importa más que el nivel de carga**: a 45 °C se perdió el doble que a 25.
+Qué no es legítimo concluir: nada sobre LFP. En la exploración a 60 °C, las LFP llenas perdieron un 15 % en cuatro meses y a media carga un 3 %: allí sí pesaba. Tampoco nada sobre seguridad ni sobre más de dos años. Una celda a 45 °C y 95 % perdió un 15,5 %: la dispersión con calor es grande y son tres celdas.
+Qué pregunta abre: ¿una LFP llena a 25 °C se comporta como estas NMC, o como las LFP a 60 °C?
+
+---
+# Parte 11 · los apagones de Génesis, en cien casas reales
+
+Registrada el 2027-01-01. Todo lo que Génesis dice sobre apagones sale de una casa supuesta. Necesidad: saber si vale en casas de verdad.
+
+Fuente: [Sturmberg y Shaw (2025)](https://doi.org/10.5281/zenodo.14885589), programa NextGen de Canberra, CC BY 4.0. Cien viviendas con sol y batería, 2018, cada 5 minutos: consumo, sol, potencia y energía guardada en la batería. Leído: descripción, cabecera y tres marcas de tiempo de un archivo, y de esa misma casa el tamaño de su batería, 6,4 kWh. Ningún otro valor.
+
+**Cómo.** Se usa el motor de reserva que ya está en Génesis, sin cambiarlo, con datos horarios medidos. Un corte de 72 h al día, que empieza a la hora `(7 × día) mod 24`, hora UTC+10. La batería empieza con lo que **de verdad tenía** esa casa en ese momento. Su tamaño y su potencia son los del archivo. Siguen siendo supuestos: 95 % de eficiencia por sentido, 40 % de consumo imprescindible, que la instalación pueda funcionar sin red, y que la familia gaste lo mismo durante el corte.
+
+| | Inicio | Durante el corte |
+|---|---|---|
+| A | Lo que tenía | Atiende todo |
+| B | Lo que tenía | Por debajo del 30 %, solo lo imprescindible |
+| C | Lo que tenía, pero nunca menos del 30 % | Igual que B |
+
+Medida: horas hasta que falla por primera vez lo imprescindible; 72 si no falla. Por casa, media de sus cortes.
+
+| Predicción | Se cumple si |
+|---|---|
+| V1 · sin preparar nada, poco | En A, la mediana de las casas de su corte mediano es menor de 24 h hasta que falte algo |
+| V2 · repartir ayuda | B supera a A en el 90 % de las casas o más |
+| V3 · la casa supuesta exagera o no | La mejora de B sobre A, mediana de las casas, está entre el 26 y el 78 %. En la supuesta, febrero, 42 → 64 h: 52 % |
+| V4 · guardar siempre un 30 % | C añade a B 3 horas o más, mediana de las casas |
+| V5 · invierno | En B, junio a agosto aguanta menos que enero, febrero y diciembre en el 90 % de las casas o más |
+
+Casa excluida si tiene menos del 95 % de las horas, batería sin tamaño, consumo negativo en más del 1 % de lecturas, o energía guardada fuera de −5 a 105 % del tamaño en más del 1 %. Un corte con una hora sin datos no se usa. Con menos de 60 casas, sin veredicto.
+Mi pronóstico: V1, unas 8 horas. V3 fallará por abajo: muchas casas vacían la batería cada noche y el corte las pilla sin nada que repartir. V4 es la que más importa para una familia.
+Decisión: si V3 falla, la ficha de apagones dirá cuánto da en casas reales junto a lo que da en la supuesta.
+
+---
+# Parte 12 · el aire de una habitación con gente dentro
+
+Registrada el 2027-01-01. Necesidad: A va a construir hábitats y su primera pregunta es cuánto sube el CO₂ en un cuarto cerrado. Antes de enseñarlo hay que saber si el modelo sencillo acierta en habitaciones de verdad.
+
+Fuente: [Andersen y otros, Aalborg (2024)](https://doi.org/10.5281/zenodo.10761326), CC BY 4.0. Dieciséis habitaciones de cinco pisos daneses, siete días de enero de 2023, cada 15 minutos: CO₂, si había alguien según un diario, y superficie. Leído: descripción y nombres de columnas. Ningún valor.
+
+**Modelo.** Una caja de aire bien mezclado: `dC/dt = E·ocupada − n·(C − 420)`. `E`, en ppm por hora, es lo que añade la gente; `n`, las veces por hora que se renueva el aire. Los dos se ajustan en cada habitación con las primeras 72 horas. Después se predicen los días restantes **sin volver a mirar el CO₂**: solo el primer valor y el diario. Búsqueda en rejilla: `n` de 0,05 a 5, 60 valores en escala logarítmica, y el `E` de 0 o más que mejor ajusta. Paso de 15 minutos con solución exacta.
+
+Comparaciones: la media de las 72 primeras horas, y su media por hora del día.
+
+| Predicción | Se cumple si |
+|---|---|
+| X1 · acierta | Error típico (RMSE) mediano de las habitaciones de 200 ppm o menos |
+| X2 · mejor que la media | Gana en tres de cada cuatro habitaciones o más |
+| X3 · mejor que la rutina | Gana a la media por hora del día en más de la mitad |
+| X4 · emisión creíble | En tres de cada cuatro dormitorios o más, `E × volumen` está entre 8 y 60 L/h |
+| X5 · los dormitorios se cargan | En el dormitorio mediano, más de la mitad del tiempo ocupado del periodo de prueba pasa de 1.000 ppm |
+
+X4: un adulto de 30 a 40 años emite 0,0029 a 0,0037 L/s a 1 met, de 10 a 13 L/h, según [Persily y de Jonge](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=922955), tablas de la versión de Healthy Buildings 2017. El intervalo cubre de una persona dormida a cuatro. Altura supuesta: 2,5 m.
+X5: 1.000 ppm no es un límite de salud. [ASHRAE](https://www.ashrae.org/file%20library/technical%20resources/technical%20faqs/tc-04.03-faq-35.docx) aclara que sus normas no fijan ninguno; aquí solo indica que el aire se renueva poco.
+
+Habitación válida: al menos 24 cuartos de hora ocupados en el ajuste y 24 en la prueba, y menos de un 5 % de huecos. Con menos de 10 habitaciones válidas, o de 4 dormitorios para X4 y X5, sin veredicto.
+Límites ya conocidos: el diario dice si hay alguien, no cuántos; las puertas y ventanas no constan; el aire pasa de una habitación a otra.
+Mi pronóstico: X2 se cumple, X3 es la dudosa: la rutina de una familia predice mucho.
+Decisión: si X1 y X2 se cumplen, B entrega a A este motor para el hábitat con su error real. Si no, se entrega el fallo y se explica qué falta.
+
