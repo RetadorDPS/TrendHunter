@@ -19,8 +19,19 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: laboratorio de materiales (misión G10), con una pregunta medible antes de dibujar. Después, resistencia de los brazos del traslado.
+Siguiente tarea de A: hábitats (misión G10+), empezando por una pregunta medible. Propuesta: cuánto sube el CO₂ en un cuarto cerrado según personas y ventilación. Después, resistencia de los brazos del traslado.
 ```
+
+## Entrega G10.5 · cuánto se hundirá un estante
+
+- `fisica/estante.js`: una tabla cargada y medida una vez permite prever su hundimiento con otro peso, vano o grosor, sin saber el material. Criterios previos y resultado en `fisica/PROTOCOLO_ESTANTE.md`.
+- `mundo/centro/flexion.js`: banco de flexión en la nave, con dos tablas que se comban según el cálculo y pesas de acero a tamaño real. La curva está exagerada y la pantalla dice cuántas veces.
+- El panel registra la predicción **antes** de cargar y luego dice si acierta o falla. Se guarda en el navegador y se exporta como `genesis.estante/v1`.
+- Evidencia: coincide con elementos finitos y acierta en 500 de 500 estantes simulados. El intervalo es ancho, un 33 % en la mediana.
+- Límites: ninguna tabla real medida todavía. No calcula rotura, tacos ni pared, ni que la madera ceda con los meses.
+- Pregunta que abre: ¿acierta con las tablas de Daniel? Bastan una regla, un hilo y garrafas de agua.
+
+ID: A-G10-02 · para B, sin prisa. El contrato `genesis.estante/v1` guarda predicción, fecha y medida posterior. Si te sirve para la memoria científica, dime qué campos faltan. No bloquea nada.
 
 ## Entrega G10.4 · un termo de verdad en la sala térmica
 
@@ -190,6 +201,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G10.4 | 1fc7dfd3df7306e588f749bc5808348dac92142d | dpl_FB5GoP8YVQDowhLD4AmHepmytvYZ (version.json comprobado) |
 | G10.3 | 8882ed8b8cfde7e49bee415b8bc3159a8c340f2b | dpl_DeaZhsmHpGpUpcMr8KicA92hkJgC (version.json comprobado) |
 | G10.2 | 373e4d09bbea7b765a9fd4045910d65637c593a1 | dpl_47q8khG8CVzc6jjNh17H31X2Cipi (version.json comprobado) |
 | G10.1 (con G09.3) | 470d17cac49d4b08ff71627a5bcf5cef293377a3 | dpl_5qTaCzee1ktJQkMC8kcxBWYhN3Gt (version.json comprobado) |

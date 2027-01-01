@@ -198,6 +198,7 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
       <div id="sitios" class="lista"></div>
       <p><button data-abrir="observatorio" class="ancha">Qué se ve esta noche</button></p>
+      <p><button data-abrir="estante" class="ancha">Cuánto se hundirá un estante</button></p>
       <p><button data-abrir="termo" class="ancha">Un termo de verdad</button></p>
       <p><button data-abrir="fuga" class="ancha">Medir la fuga de mi depósito</button></p>
       <p><button data-abrir="reserva" class="ancha">Cuánta batería guardar en un apagón</button></p>
@@ -5379,6 +5380,39 @@ if(typeof module==='object')module.exports=Noche
 </script>
 <script>
 'use strict'
+// Hundimiento de una tabla: una medida da la rigidez y la rigidez predice el resto. Sin pantalla. Criterios en PROTOCOLO_ESTANTE.md.
+const Estante=(()=>{
+  const G=9.80665,TOL=Object.freeze({hundimiento_m:.0005,grosor_m:.0003,vano_m:.003}),ESBELTA=25
+  const inercia=(b,h)=>b*h**3/12
+  // f: parte del momento de empotramiento que llega a los apoyos, 0 libre y 1 empotrada. r = k·L/(2·E·I).
+  const sujecion=r=>r===Infinity?1:r/(1+r)
+  const flecha=(E,{vano_m:L,ancho_m:b,grosor_m:h,peso_kg:m,repartido:q},r=0)=>{const F=m*G,c=F*L**3/(E*inercia(b,h));return q?5*c/384*(1-.8*sujecion(r)):c/48*(1-.75*sujecion(r))}
+  // Forma de la tabla, 0 en los apoyos y 1 en el centro. x de 0 a 1.
+  function forma(x,repartido,r=0){const s=sujecion(r),u=Math.min(x,1-x),y=repartido?16/5*(u-2*u**3+u**4):3*u-4*u**3,m=repartido?.8:.75;return (y-m*s*4*u*(1-u))/(1-m*s)}
+  function valida(c,n){
+    for(const [k,a,b,t] of [['vano_m',.1,4,'El vano'],['ancho_m',.03,1.5,'El ancho'],['grosor_m',.003,.1,'El grosor'],['peso_kg',.05,500,'El peso']])if(!(c[k]>=a&&c[k]<=b))throw Error(t+(n?' nuevo':'')+' está fuera de lo que admite el cálculo')
+    return {...c,repartido:!!c.repartido}
+  }
+  function rigidez(c,d,r=0){return flecha(1,c,r)/d}
+  const igualApoyo=(a,b)=>a.vano_m===b.vano_m&&a.grosor_m===b.grosor_m&&a.ancho_m===b.ancho_m&&a.repartido===b.repartido
+  function predecir(medida,nueva,{hundimiento_m:d,atornillada=false,tol={}}){
+    const a=valida(medida),b=valida(nueva,true),t={...TOL,...tol};if(!(d>0&&d<a.vano_m/5))throw Error('El hundimiento medido no es válido');if(d<=t.hundimiento_m)throw Error('Se hunde menos que el error de la regla. Mide con más peso.')
+    const mismo=(k)=>a[k]===b[k],E0=rigidez(a,d),central=flecha(E0,b),R=atornillada&&!igualApoyo(a,b)?[0,...Array.from({length:61},(_,i)=>10**(-3+i/10)),Infinity]:[0];let min=Infinity,max=0
+    // La sujeción k es del apoyo: no cambia al cambiar la tabla. El error de grosor y vano es el mismo si la pieza es la misma.
+    const signos=(k)=>mismo(k)?[[-1,-1],[1,1]]:[[-1,-1],[-1,1],[1,-1],[1,1]]
+    for(const r of R)for(const sd of [-1,1])for(const [h1,h2] of signos('grosor_m'))for(const [l1,l2] of signos('vano_m')){
+      const A={...a,grosor_m:a.grosor_m+h1*t.grosor_m,vano_m:a.vano_m+l1*t.vano_m},B={...b,grosor_m:b.grosor_m+h2*t.grosor_m,vano_m:b.vano_m+l2*t.vano_m},E=rigidez(A,d+sd*t.hundimiento_m,r),r2=r===Infinity?r:r*B.vano_m/A.vano_m*inercia(A.ancho_m,A.grosor_m)/inercia(B.ancho_m,B.grosor_m),v=flecha(E,B,r2);min=Math.min(min,v);max=Math.max(max,v)}
+    const avisos=[];for(const [c,n] of [[a,'medida'],[b,'nueva']])if(c.vano_m/c.grosor_m<ESBELTA)avisos.push('La tabla '+n+' es corta para su grosor: se hundirá algo más de lo calculado.')
+    if(d>a.vano_m/30||max>b.vano_m/30)avisos.push('Es un hundimiento muy grande: el cálculo deja de valer y la tabla podría romperse.')
+    return {central_m:atornillada&&R.length>1?(min+max)/2:central,min_m:min,max_m:max,rigidez_Pa:E0,avisos}
+  }
+  return Object.freeze({version:'estante-1.0',TOL,ESBELTA,inercia,flecha,forma,rigidez,predecir})
+})()
+if(typeof module==='object')module.exports=Estante
+
+</script>
+<script>
+'use strict'
 // Depósito de agua con temperatura uniforme. Todo en SI: m, s, K, W, J.
 // C dT/dt = P_recibida − UA (T − Tamb). Función pura, sin pantalla ni reloj.
 const Termica=(()=>{
@@ -8153,6 +8187,67 @@ if(typeof module!=='undefined')module.exports=Observatorio
 </script>
 <script>
 'use strict'
+// Banco de flexión en la nave. Cada número sale de Estante. La curva se dibuja exagerada y la pantalla dice cuánto.
+if(typeof module!=='undefined')globalThis.Estante??=require('../../fisica/estante')
+const Flexion=(()=>{
+  const LUGAR=[-24.9,11],CLAVE='genesis.estante.v1',EJEMPLO={medida:{vano_m:.8,ancho_m:.25,grosor_m:.018,peso_kg:10,repartido:false},hundimiento_m:.004,atornillada:false,nueva:{vano_m:.8,ancho_m:.25,grosor_m:.025,peso_kg:20,repartido:false}}
+  const obstaculos={cajas:[[LUGAR[0]-1.6,LUGAR[0]+1.6,LUGAR[1]-.6,LUGAR[1]+.75,Infinity]],discos:[]},num=(v,d=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),mm=v=>num(v*1000)
+  const copia=x=>JSON.parse(JSON.stringify(x));let datos=copia(EJEMPLO),ejemplo=true,version=0,res=Estante.predecir(datos.medida,datos.nueva,datos)
+  function poner(d,propio=true){const r=Estante.predecir(d.medida,d.nueva,d);datos=copia(d);res=r;ejemplo=!propio;version++;return r}
+  const exagera=()=>[50,20,10,5,2,1].find(k=>k*Math.max(datos.hundimiento_m,res.central_m)<=.17)||1
+  function crear(){
+    const T=THREE,{Obra,cartel}=Nucleo,grupo=new T.Group(),o=new Obra(),azul='#1d4a63',gris='#59656d',naranja='#f08a24',ALTO=[1.38,1.86],FONDO=[.32,-.2];grupo.position.set(LUGAR[0],0,LUGAR[1]);grupo.rotation.y=Math.PI
+    o.caja('pintura',azul,0,.02,0,3,.12,1.1).caja('metal','#8a979f',0,.14,0,2.9,.04,1);for(const s of [-1,1]){for(const z of FONDO)o.caja('pintura',naranja,s*1.4,.18,z,.1,2.3,.1);o.caja('pintura',naranja,s*1.4,2.48,.06,.1,.1,.66).caja('metal',gris,s*1.2,0,-.6,.07,3.9,.07)}
+    for(const z of FONDO)o.caja('pintura',naranja,0,2.48,z,2.9,.1,.1).caja('metal','#39434a',0,2.36,z,.24,.12,.16);grupo.add(o.grupo());const c=cartel(2.6,.26,'BANCO DE FLEXIÓN',{fondo:'#14394b'});c.position.set(0,3.9,-.56);grupo.add(c)
+    const mat={tabla:['#c99a5e','#dcb888'].map(x=>new T.MeshStandardMaterial({color:x,roughness:.8})),acero:new T.MeshStandardMaterial({color:'#8d989f',roughness:.35,metalness:.8}),pie:new T.MeshStandardMaterial({color:'#39434a',roughness:.6,metalness:.4}),raya:new T.MeshBasicMaterial({color:'#f2f5f6'})},N=32
+    const fila=ALTO.map((y,i)=>{const g=new T.Group();g.position.set(0,y,FONDO[i]);grupo.add(g);const geo=new T.BoxGeometry(1,1,1,N,1,1),tabla=new T.Mesh(geo,mat.tabla[i]),base=geo.attributes.position.array.slice(),pies=[-1,1].map(()=>{const p=new T.Group(),v=new T.Mesh(new T.BoxGeometry(.06,y-.18,.3),mat.pie),r=new T.Mesh(new T.CylinderGeometry(.02,.02,.32,14),mat.acero);v.position.y=-(y-.18)/2-.04;r.rotation.x=Math.PI/2;r.position.y=-.02;p.add(v,r);g.add(p);return p}),
+      pesas=Array.from({length:7},()=>{const m=new T.Mesh(new T.CylinderGeometry(1,1,1,28),mat.acero);g.add(m);return m}),varilla=new T.Mesh(new T.CylinderGeometry(.008,.008,1,8),mat.acero),hilo=new T.Mesh(new T.BoxGeometry(1,.004,.004),mat.raya);for(const m of [tabla,...pesas])m.castShadow=m.receiveShadow=true;g.add(tabla,varilla,hilo);return {g,y,geo,tabla,base,pies,pesas,varilla,hilo}})
+    const lona=document.createElement('canvas');lona.width=1300;lona.height=520;const tex=new T.CanvasTexture(lona);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;const marco=new T.Mesh(new T.BoxGeometry(2.7,1.12,.06),mat.pie),pantalla=new T.Mesh(new T.PlaneGeometry(2.6,1.04),new T.MeshBasicMaterial({map:tex}));marco.position.set(0,3.18,-.56);pantalla.position.set(0,3.18,-.525);grupo.add(marco,pantalla);const g=lona.getContext('2d')
+    const gente=Personal.crear([{rol:'ciencia',x:1.95,z:.9,giro:-2.5}]);gente.lista[0].accion='tableta';grupo.add(gente.grupo);let vista=-1,carga=0
+    // Curva de la tabla con la carga aplicada en parte: el hundimiento es proporcional.
+    function doblar(f,c,d,p,k){
+      const a=f.geo.attributes.position,b=f.base,L=c.vano_m,total=L*1.08,baja=x=>Estante.forma(Math.max(0,Math.min(1,x/L+.5)),c.repartido)*d*p*k;for(let i=0;i<a.count;i++){const x=b[3*i]*total;a.array[3*i]=x;a.array[3*i+1]=(b[3*i+1]+.5)*c.grosor_m-baja(x);a.array[3*i+2]=b[3*i+2]*c.ancho_m}a.needsUpdate=true;f.geo.computeVertexNormals();f.geo.computeBoundingSphere()
+      f.pies.forEach((q,i)=>q.position.x=(i?1:-1)*L/2);f.hilo.scale.x=total;f.hilo.position.set(0,0,c.ancho_m/2+.012)
+      // Pesas de acero macizo a tamaño real: 7850 kg/m³.
+      const n=c.repartido?7:1,r=c.repartido?Math.min(.05,L/18):Math.min(.1,c.ancho_m*.45),h=c.peso_kg/n/7850/Math.PI/r/r,alza=p>0?0:.06;f.pesas.forEach((m,i)=>{m.visible=i<n;if(i<n){const x=c.repartido?(i-3)*L/7:0;m.scale.set(r,h,r);m.position.set(x,c.grosor_m-baja(x)+h/2+alza,0)}})
+      const y0=c.grosor_m-baja(0)+h+alza,y1=2.36-f.y;f.varilla.scale.y=Math.max(.02,y1-y0);f.varilla.position.y=(y0+y1)/2;f.varilla.visible=!c.repartido
+    }
+    function pintar(){
+      const k=exagera(),tx=(s,x,y,t,c='#e9f2f4',p=500)=>{g.fillStyle=c;g.font=p+' '+t+'px system-ui,sans-serif';g.fillText(s,x,y)},dice=c=>num(c.vano_m*100,0)+' cm de vano, '+num(c.grosor_m*1000,0)+' mm de grosor, '+num(c.peso_kg,1).replace(',0','')+' kg '+(c.repartido?'repartidos':'en el centro');g.fillStyle='#071c26';g.fillRect(0,0,1300,520)
+      tx('Abajo, la tabla medida'+(ejemplo?' (ejemplo inventado)':''),40,64,32,'#a5bfc7');tx('Se hunde '+mm(datos.hundimiento_m)+' mm',40,126,54,'#fff',700);tx(dice(datos.medida),40,172,29)
+      tx('Arriba, lo que cambia',40,256,32,'#a5bfc7');tx('Se hundirá entre '+mm(res.min_m)+' y '+mm(res.max_m)+' mm',40,318,54,'#fff',700);tx(dice(datos.nueva),40,364,29);tx(res.avisos[0]||'Cálculo sin saber el material. No dice si aguanta.',40,436,27,res.avisos.length?'#ffb454':'#e9f2f4');tx(k>1?'Curvas dibujadas '+k+' veces mayores. Pesas a tamaño real, de acero.':'Curvas y pesas a tamaño real.',40,484,27,'#a5bfc7');tex.needsUpdate=true
+    }
+    function actualizar(t,cerca){if(!cerca)return;const c=t%12,q=c<1?0:c<4?(c-1)/3:c<10?1:c<11.5?1-(c-10)/1.5:0;carga=q*q*(3-2*q);if(vista!==version){vista=version;pintar()}const k=exagera();doblar(fila[0],datos.medida,datos.hundimiento_m,carga,k);doblar(fila[1],datos.nueva,res.central_m,carga,k);gente.dibujar(t)}
+    return {grupo,actualizar,get carga(){return carga},medir:()=>{const k=exagera();return fila.map(f=>{const a=f.geo.attributes.position.array;let y=Infinity,x=0;for(let i=0;i<a.length;i+=3){y=Math.min(y,a[i+1]);x=Math.max(x,a[i])}return {hundido:-y/k,largo:2*x}})}}
+  }
+  function leerDiario(){try{const l=JSON.parse(localStorage.getItem(CLAVE)||'[]');return Array.isArray(l)?l.filter(x=>x&&x.medida&&x.nueva&&x.resultado):[]}catch{return []}}
+  const veredicto=e=>e.real_m===undefined?'':e.real_m>=e.resultado.min_m-1e-9&&e.real_m<=e.resultado.max_m+1e-9?'acierta':'falla'
+  function montar(caja){
+    const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k.startsWith('on')?e[k]=a[k]:k==='value'||k==='checked'?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h);return e},campos={},error=el('p',{role:'alert',class:'fino'}),salida=el('div',{'aria-live':'polite'}),diario=el('div')
+    const campo=(n,t,v,min,max,step)=>el('label',{},t,campos[n]=el('input',{type:'number',name:n,value:v,min,max,step,oninput:()=>calcular()})),modo=(n,v)=>el('label',{},'Peso',campos[n]=el('select',{name:n,onchange:()=>calcular()},el('option',{value:'centro'},'en el centro'),el('option',{value:'repartido'},'repartido'))),m=datos.medida,q=datos.nueva
+    const guardar=l=>{try{localStorage.setItem(CLAVE,JSON.stringify(l.slice(-20)))}catch{error.textContent='Este navegador no deja guardar. La predicción se perderá al cerrar.'}pintarDiario()}
+    function leer(){const v=k=>campos[k].value===''?NaN:+campos[k].value,ancho=v('ancho')/100;return {medida:{vano_m:v('vano')/100,ancho_m:ancho,grosor_m:v('grosor')/1000,peso_kg:v('peso'),repartido:campos.modo.value==='repartido'},hundimiento_m:v('baja')/1000,atornillada:campos.tornillos.checked,nueva:{vano_m:v('vano2')/100,ancho_m:ancho,grosor_m:v('grosor2')/1000,peso_kg:v('peso2'),repartido:campos.modo2.value==='repartido'}}}
+    function calcular(propio=true){
+      try{const r=poner(leer(),propio);error.textContent='';registrar.disabled=false;salida.replaceChildren(el('h3',{},'Se hundirá entre '+mm(r.min_m)+' y '+mm(r.max_m)+' mm'),el('p',{},(ejemplo?'Con un ejemplo inventado. Pon tus medidas. ':'')+'Ahora se hunde '+mm(datos.hundimiento_m)+' mm.'),...r.avisos.map(a=>el('p',{},a)))}
+      catch(e){registrar.disabled=true;salida.replaceChildren();error.textContent=e.message}
+    }
+    const registrar=el('button',{class:'principal',onclick:()=>{const l=leerDiario();l.push({id:Date.now(),...copia(datos),resultado:{min_m:res.min_m,max_m:res.max_m},modelo:Estante.version});guardar(l)}},'Registrar antes de cargar')
+    function pintarDiario(){
+      const l=leerDiario(),con=l.filter(veredicto);diario.replaceChildren(...(l.length?[el('h3',{},'Tus predicciones'),el('p',{},con.length?'Comprobadas: '+con.length+'. Aciertan '+con.filter(e=>veredicto(e)==='acierta').length+'.':'Ninguna comprobada todavía. Carga la tabla, mide y escribe el resultado.'),el('div',{class:'tabla'},el('table',{},el('tr',{},...['Predicción','Lo que mediste, mm','Resultado',''].map(x=>el('th',{},x))),...l.slice().reverse().map(e=>{const real=el('input',{type:'number',min:0,step:.1,'aria-label':'Hundimiento medido en milímetros'});return el('tr',{},el('td',{},mm(e.resultado.min_m)+' a '+mm(e.resultado.max_m)+' mm'),el('td',{},e.real_m!==undefined?mm(e.real_m):real),el('td',{},e.real_m!==undefined?veredicto(e)==='acierta'?'✓ Acierta':'✕ Falla':el('button',{onclick:()=>{if(real.value===''||!(+real.value>=0))return;const a=leerDiario(),x=a.find(x=>x.id===e.id);if(x){x.real_m=+real.value/1000;guardar(a)}}},'Comprobar')),el('td',{},el('button',{'aria-label':'Borrar esta predicción',onclick:()=>guardar(leerDiario().filter(x=>x.id!==e.id))},'Borrar')))}))),el('p',{},el('button',{onclick:bajar},'Exportar'))]:[]))
+    }
+    const bajar=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({contrato:'genesis.estante/v1',unidades:'metros y kilogramos',predicciones:leerDiario()},null,1)],{type:'application/json'})),download:'genesis-estante.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    caja.append(el('p',{},'Carga una tabla una vez y mide cuánto se hunde el centro. Con eso se predice cuánto se hundirá con otro peso, otro vano u otro grosor, sin saber de qué es.'),el('div',{class:'dosColumnas'},el('div',{},el('h3',{},'Lo que has medido'),el('div',{class:'pareja'},campo('vano','Entre apoyos, cm',+(m.vano_m*100).toFixed(1),10,400,.5),campo('ancho','Ancho, cm',+(m.ancho_m*100).toFixed(1),3,150,.5),campo('grosor','Grosor, mm',+(m.grosor_m*1000).toFixed(1),3,100,.5),campo('peso','Peso puesto, kg',m.peso_kg,.05,500,'any'),modo('modo'),campo('baja','Se hunde, mm',+(datos.hundimiento_m*1000).toFixed(1),.6,800,.1)),el('label',{class:'marca'},campos.tornillos=el('input',{type:'checkbox',name:'tornillos',checked:datos.atornillada,onchange:()=>calcular()}),' Está atornillada o encajada')),
+      el('div',{},el('h3',{},'Lo que quieres saber'),el('div',{class:'pareja'},campo('vano2','Entre apoyos, cm',+(q.vano_m*100).toFixed(1),10,400,.5),campo('grosor2','Grosor, mm',+(q.grosor_m*1000).toFixed(1),3,100,.5),campo('peso2','Peso, kg',q.peso_kg,.05,500,'any'),modo('modo2')),error,salida,el('p',{},registrar))),diario,
+      el('h3',{},'Cómo medir'),el('p',{},'Tensa un hilo entre los apoyos. Mide del hilo a la tabla en el centro, sin peso y con peso; lo que cuenta es la diferencia. Un litro de agua pesa 1 kg. Lee la medida enseguida.'),el('p',{class:'fino'},'No dice si la tabla, los tacos o la pared aguantan. La madera cargada sigue cediendo durante semanas, y eso no está calculado. Comprobado con 500 estantes simulados; falta medir tablas de verdad. Tus datos se quedan en este navegador.'))
+    campos.modo.value=m.repartido?'repartido':'centro';campos.modo2.value=q.repartido?'repartido':'centro';calcular(!ejemplo);pintarDiario();return {desmontar(){caja.replaceChildren()}}
+  }
+  return {LUGAR,EJEMPLO,CLAVE,obstaculos,poner,montar,crear,veredicto,get datos(){return datos},get resultado(){return res},get ejemplo(){return ejemplo}}
+})()
+if(typeof module!=='undefined')module.exports=Flexion
+
+</script>
+<script>
+'use strict'
 // Recorrido a pie. Colisiones puras en metros, comprobables sin pantalla. Planta: x este, z sur.
 const Paseo=(()=>{
   const LAB=typeof module!=='undefined'?require('./laboratorio'):Laboratorio
@@ -8162,6 +8257,7 @@ const Paseo=(()=>{
   const RESERVA=typeof module!=='undefined'?require('./reserva'):Reserva
   const OBS=typeof module!=='undefined'?require('./observatorio'):Observatorio
   const TERMO=typeof module!=='undefined'?require('./termoreal'):TermoReal
+  const FLEXION=typeof module!=='undefined'?require('./flexion'):Flexion
   const RADIO=.32,ESCALON=.45,OJOS=1.66,INF=Infinity,px=330,pz=-70
   // Cajas [x0,x1,z0,z1,altura]. Las bajas se suben, las altas cierran el paso.
   const cajas=[
@@ -8171,7 +8267,7 @@ const Paseo=(()=>{
     [-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
     ...[-3,1.5].flatMap(a=>Array.from({length:13},(_,i)=>[px+a,px+a+1.5,-61.5+2*i,-59.5+2*i,2.1*(1-(i+.5)/13)])),
-    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas,...RESERVA.obstaculos.cajas,...OBS.obstaculos.cajas,...TERMO.obstaculos.cajas]
+    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas,...RESERVA.obstaculos.cajas,...OBS.obstaculos.cajas,...TERMO.obstaculos.cajas,...FLEXION.obstaculos.cajas]
   // Discos [x,z,radio].
   const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
     ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos,...OBS.obstaculos.discos]
@@ -8194,7 +8290,7 @@ const Paseo=(()=>{
   // Interiores con alumbrado propio: límites, dos focos y su intensidad.
   const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]},{caja:[SEDE.X0,SEDE.X1,SEDE.Z0,SEDE.Z1],borde:1.6,focos:[[53.5,3.9,92.5],[69,3.9,92.5]],fuerza:[22,22]},{caja:[ENERGIA.X0,ENERGIA.X1,ENERGIA.Z0,ENERGIA.Z1],borde:1.6,focos:[[-113.5,3.7,14],[-105,3.7,14]],fuerza:[14,14]},{caja:[OBS.CX-4.9,OBS.CX+4.9,OBS.CZ-4.9,OBS.CZ+4.9],borde:2.4,focos:[[OBS.CX-3.5,2.6,OBS.CZ-3],[OBS.CX+3.5,2.6,OBS.CZ+2]],fuerza:[3.5,3.5]}]
   function dentro(x,z){let r={f:0,i:0};interiores.forEach((q,i)=>{const c=q.caja,d=Math.max(c[0]-x,x-c[1],c[2]-z,z-c[3]),f=Math.max(0,Math.min(1,.5-d/q.borde));if(f>r.f)r={f,i}});return r}
-  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Un termo de verdad':[98.2,59.2,-.2],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Apagón con reserva':[-112.1,14.2,Math.PI/2],Observatorio:[-95.2,66.6,Math.PI+.5],'Energía y observatorio':[-86,11,.55]}
+  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Banco de flexión':[-25.3,8.1,Math.PI+.12],'Un termo de verdad':[98.2,59.2,-.2],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Apagón con reserva':[-112.1,14.2,Math.PI/2],Observatorio:[-95.2,66.6,Math.PI+.5],'Energía y observatorio':[-86,11,.55]}
   // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
   function mandos(lienzo,palanca,activo){
     const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
@@ -9566,6 +9662,7 @@ const Salas=(()=>{
     baterias:{titulo:'Baterías reales',lugar:'Predicciones registradas antes de abrir los datos.',montar:c=>BateriasGenesis.montar(c)},
     observatorio:{titulo:'Qué se ve esta noche',lugar:'El telescopio del observatorio apunta a lo que elijas.',montar:c=>Observatorio.montar(c,Salas.noche)},
     termo:{titulo:'Un termo de verdad',lugar:'Las horas que elijas cambian la pantalla del termo en la sala.',montar:TermoReal.montar},
+    estante:{titulo:'Cuánto se hundirá un estante',lugar:'Las dos tablas del banco de la nave se cargan con tus números.',montar:Flexion.montar},
     fuga:{titulo:'Medir la fuga de mi depósito',lugar:'Con un termómetro y unas horas. Tus lecturas se quedan en este navegador.',panel:(mia,o)=>FugaGenesis.montar(mia,o)}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
@@ -9607,7 +9704,7 @@ const Salas=(()=>{
   // --- Reloj civil simulado y Sol. Independientes del reloj de montaje, del de vuelo y del ritmo de dibujo.
   const lugares=[['Costa ecuatorial (5,2° N, 52,8° O)',5.2,-52.8],['Madrid (40,4° N, 3,7° O)',40.4,-3.7],['Ecuador (0°, 0°)',0,0],['Sídney (33,9° S, 151,2° E)',-33.87,151.21],['Tromsø (69,7° N, 19,0° E)',69.65,18.96],['Polo Sur (90° S)',-90,0]]
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
-  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear(),termo=TermoReal.crear(),reserva=Reserva.crear(),porte=Porte.crear(),tras=Traslado.planificar();recinto.grupo.add(termo.grupo,lab.grupo,sede.grupo,energia.grupo,instalacion.grupo,reserva.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo,porte.grupo)
+  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear(),termo=TermoReal.crear(),flexion=Flexion.crear(),reserva=Reserva.crear(),porte=Porte.crear(),tras=Traslado.planificar();recinto.grupo.add(flexion.grupo,termo.grupo,lab.grupo,sede.grupo,energia.grupo,instalacion.grupo,reserva.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo,porte.grupo)
   const espacio=Espacio.crear($('rotulos'),fondo.tierra.material.map,fondo.velo.material.map),astro=Espacio.cieloCampus(fondo,espacio.S);espacio.ocultar()
   const observa=Observatorio.crear(espacio.S);recinto.grupo.add(observa.grupo)
   Salas.noche={leer:()=>({ms:civil.ms,sitio,noche:observa.calcular(civil.ms,sitio)}),mover:(a,b)=>{mover(a,b);$('lugar').value='propio';$('propio').hidden=false;$('lat').value=a;$('lon').value=b},hoy:()=>$('ahora').onclick()}
@@ -9648,7 +9745,7 @@ const Salas=(()=>{
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
-  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',observatorio:'Observatorio',fuga:'Laboratorio térmico',termo:'Un termo de verdad',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
+  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',observatorio:'Observatorio',fuga:'Laboratorio térmico',termo:'Un termo de verdad',estante:'Banco de flexión',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
   function cercania(e){
     const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
     const ver=(x,z,r,titulo,texto,boton,hacer)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto,boton,hacer]}
@@ -9667,6 +9764,7 @@ const Salas=(()=>{
     if(Paseo.dentro(pie.x,pie.z).i===4&&Paseo.dentro(pie.x,pie.z).f>.1){const a=observa.ahora;ver(...Observatorio.CONSOLA,2.6,'Consola',()=>'Horas, direcciones y qué se ve esta noche desde tu sitio.','Ver la noche',()=>abrirSala('observatorio'));ver(-96,72,5,'Telescopio · '+Noche.NOMBRE[Observatorio.objeto],()=>a?a.altura>0?'Apunta a '+num(a.altura)+'° de altura, hacia el '+Noche.rumbo(a.azimut)+'.':'Está bajo el horizonte. El tubo espera por donde saldrá o se ha puesto.':'Solo hay cálculo de 2025 a 2028.','Apuntar al siguiente',()=>Observatorio.siguiente());ver(...Observatorio.VISOR,4.5,'Pantalla del telescopio',()=>'Fase, tamaño y mejor hora calculados.','Mirar al espacio',()=>ir('espacio'))}
     else ver(-96,72,17,'Observatorio',()=>{const l=astro.luna();return l?'Luna '+l.nombre.toLowerCase().replace('luna ','')+', '+(l.altura>0?'a '+num(l.altura)+'° de altura.':'bajo el horizonte.'):'Tierra, Luna y Sol calculados.'},'Mirar al espacio',()=>ir('espacio'))
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...TermoReal.LUGAR,3.4,'Un termo de verdad',()=>{const l=termo.lectura;return 'Medido: '+num(l.arriba,1)+' °C arriba y '+num(l.abajo,1)+' °C abajo.'+(l.modelo===null?' Se está midiendo la fuga.':' El modelo yerra '+num(Math.abs(l.error),1)+' °C en la media.')},'Ver las medidas',()=>abrirSala('termo'))
+    ver(...Flexion.LUGAR,4,'Banco de flexión',()=>{const r=Flexion.resultado,d=Flexion.datos;return (Flexion.ejemplo?'Ejemplo. ':'')+'La tabla medida se hunde '+num(d.hundimiento_m*1000,1)+' mm. La otra, entre '+num(r.min_m*1000,1)+' y '+num(r.max_m*1000,1)+' mm.'},'Probar con mi tabla',()=>abrirSala('estante'))
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
       ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Abrir el cuaderno de ensayos',()=>abrirSala('termica'))
       if(L.corridas)Laboratorio.DEPOSITOS.forEach(([x,z],i)=>ver(x,z,4.6,['Depósito de referencia','Depósito de prueba'][i],()=>{const k=L.corridas[i],q=Laboratorio.instante(k,lab.t);return num(q.T_C,1)+' °C, '+(q.perdida_W<0?'gana ':'pierde ')+num(Math.abs(q.perdida_W))+' W. '+num(k.parametros.volumen_m3*1000)+' L, '+num(k.derivados.diametro_m*100)+' × '+num(k.derivados.altura_m*100)+' cm, aislante de '+num(k.parametros.e_m*1000)+' mm.'},'Ver la hipótesis '+((L.h+1)%L.total+1),()=>lab.siguiente()))
@@ -9922,7 +10020,7 @@ const Salas=(()=>{
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
     if(vista==='espacio'){cuadroEspacio(dt,t);return}
-    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c);termo.actualizar(t,Math.hypot(camara.position.x-98,camara.position.z-56)<(pie?40:90)||Salas.abierta==='termo');observa.actualizar(t,civil.ms,sitio,Math.hypot(camara.position.x+96,camara.position.z-72)<(pie?60:150)||Salas.abierta==='observatorio')}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
+    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c);flexion.actualizar(t,Math.hypot(camara.position.x+25,camara.position.z-11)<(pie?40:90)||Salas.abierta==='estante');termo.actualizar(t,Math.hypot(camara.position.x-98,camara.position.z-56)<(pie?40:90)||Salas.abierta==='termo');observa.actualizar(t,civil.ms,sitio,Math.hypot(camara.position.x+96,camara.position.z-72)<(pie?60:150)||Salas.abierta==='observatorio')}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
@@ -9983,7 +10081,7 @@ const Salas=(()=>{
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,termo:()=>({...termo.lectura,colores:termo.colores()}),observatorio:k=>{if(k)Observatorio.elegir(k);return {objeto:Observatorio.objeto,ahora:observa.ahora,...observa.medir()}},proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,flexion:()=>({...flexion.medir().reduce((o,f,i)=>({...o,[i?'nueva':'medida']:f}),{}),carga:flexion.carga,datos:Flexion.datos,resultado:Flexion.resultado}),termo:()=>({...termo.lectura,colores:termo.colores()}),observatorio:k=>{if(k)Observatorio.elegir(k);return {objeto:Observatorio.objeto,ahora:observa.ahora,...observa.medir()}},proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     traslado:t=>{if(t!==undefined){tT=limitar(t,0,tras.duracion);correT=false;play()}return {...porteAhora(),parado,duracion:tras.duracion,cargado_s:tras.cargado,dibujo:porte.medir(),motores:vuelo.nave.visible&&vuelo.encendido(),nave:vuelo.nave.visible?vuelo.nave.position.toArray():null}},
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),

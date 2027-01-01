@@ -24,3 +24,20 @@ Referencia: un cálculo por elementos finitos escrito aparte en la prueba. Inclu
 Sin validación externa: falta contrastarlo con tablas medidas.
 
 **Hipótesis.** M1, M2 y M3 se cumplen. M4 es la dudosa, porque el cortante no está en el intervalo.
+
+## Resultado (2027-01-01)
+
+`node fisica/estante.test.js`. Criterios sin cambios.
+
+| | Resultado | Límite | |
+|---|---|---|---|
+| M1 fórmula y elementos finitos | 2,5e-12 | 1e-6 | cumple |
+| M2 predecir lo medido | 2,2e-16 | 1e-12 | cumple |
+| M3 cortante ignorado | 2,4 % | 5 % | cumple |
+| M4 intervalos que aciertan | 500 de 500 | 95 % | cumple |
+
+Mi duda sobre M4 era infundada. Acertar siempre tiene un precio: el intervalo es ancho, un 33 % del valor en la mediana. Para estrecharlo hay que medir mejor, con más peso o con una regla más fina.
+
+Estos 500 estantes son simulados. **No hay todavía ninguna tabla real medida.** El panel permite registrar una predicción antes de cargar y comprobarla después.
+
+Las propiedades de maderas del manual del USDA no se han consultado: su servidor no es accesible desde aquí. El método no las necesita.
