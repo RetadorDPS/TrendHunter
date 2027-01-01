@@ -26,9 +26,12 @@
    "Shaw, Marnie"
   ]
  },
- "estado": "localizada",
- "detalle": "Criterios registrados; ningún resultado leído",
- "protocolo": null,
+ "estado": "descargando",
+ "detalle": "Bajando uno a uno; ningún resultado leído",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 11",
+  "commit": "bce7241"
+ },
  "archivos": [
   {
    "nombre": "47-id_146.csv",
