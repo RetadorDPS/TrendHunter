@@ -80,3 +80,25 @@ Lectura:
 
 Siguiente hipótesis, sin calcular: tapar las fugas de 1,1 W/K iguala a doblar el aislante. Necesita criterios propios.
 Límites: sin consumo de agua, temperatura uniforme, generación repartida por igual dentro de la hora y un solo lugar y año típico.
+
+---
+# Adenda a la parte 2 · definiciones, antes de abrir las series
+
+Registrada el 2027-01-01. Leídos la ficha de Zenodo, los metadatos de los 21 sistemas y las cabeceras de la hoja de pruebas, que solo trae fecha e identificador. Ninguna serie abierta. Se ocultaron las frases de la ficha que podían adelantar resultados.
+
+Fuente: Figgener, J. y otros (2024), *Data for: Multi-year field measurements of home storage systems and their use in capacity estimation*, Zenodo, [doi 10.5281/zenodo.12091223](https://doi.org/10.5281/zenodo.12091223), CC BY 4.0. Corriente, tensión y potencia por segundo **en el lado de continua**, temperatura del armario y de la sala. 21 sistemas de litio, de 2 a 10,5 kWh útiles según catálogo. No hay plomo: la separación plomo–litio prevista no aplica.
+
+Hechos que corrigen el plan: los datos no incluyen el inversor. P1 lleva la etiqueta «sin inversor» y **no puede validar** el 95 % por sentido en el bus de la casa. Como el inversor solo añade pérdidas, el modelo sería incompatible si en continua ya se devolviera menos del 90,25 %.
+
+| | Definición |
+|---|---|
+| Signo | Se deduce de la tensión: sube al cargar |
+| Integración | Por segundo, con la potencia publicada. Un salto entre muestras de más de 5 min es un hueco y no se integra |
+| Mes válido | Al menos el 95 % de las muestras |
+| P1 | Energía descargada entre cargada, sumada en los meses válidos de todo el registro. Se publica la cota por diferencia de carga entre extremos: energía útil de catálogo / energía cargada |
+| Control de P1 | La misma razón en amperios hora. Fuera de 97 a 101 % se marca el sensor como dudoso y el sistema se publica con y sin él |
+| Capacidad | En las 24 h desde cada fecha de prueba, la mayor descarga neta acumulada, en kWh y en Ah. Con un hueco dentro de esa descarga, la prueba se excluye |
+| P2 | Cambio en kWh entre la primera y la última prueba válida, si distan 2 años o más |
+| P3 | Tiempo previsto = kWh de la primera prueba / potencia media de la primera hora de descarga. Tiempo real = del inicio al final de la descarga. Solo pruebas posteriores |
+
+Orden de trabajo: el sistema 18 sirve para escribir el lector. Después se procesan todos sin cambiar las definiciones. Si no se pueden descargar los 21, el resultado se publica como parcial, con la lista de los que faltan. Los datos originales, unos 21 GB, no se suben al repositorio: solo los resúmenes y sus huellas.
