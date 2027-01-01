@@ -26,8 +26,8 @@
    "Aye, HninYiAye"
   ]
  },
- "estado": "localizada",
- "detalle": "Criterios registrados; ningún valor leído",
+ "estado": "evaluado",
+ "detalle": "Dos archivos descargados y verificados. Parte 21 evaluada",
  "protocolo": {
   "archivo": "investigacion/PROTOCOLO_G09.md, parte 21",
   "commit": "224f3fa"

@@ -1004,6 +1004,21 @@ Fuente: inversores ensayados en laboratorio para la Comisión de Energía de Cal
 Mi pronóstico: N1, 35 W. N3 se cumple por poco.
 Límite conocido: son inversores conectados a la red. Uno que funciona sin red y con batería puede gastar más. En un corte da servicio de noche, así que le aplico `Pso` las 24 horas.
 
+## Resultado de la parte 20
+
+768 modelos de 2 a 8 kW. `inversores/resumen.json`.
+
+| | Obtenido | |
+|---|---|---|
+| N1 · 50 W es creíble | Mediana 29 W; de 18 a 51 en los ocho de cada diez centrales | Se cumple |
+| N2 · parado gasta poco | 1,2 W | Se cumple |
+| N3 · en un corte pesa | 78 % de los cortes, frente al 98 % sin contarlo | Se cumple |
+| N4 · elegir bien lo arregla | 93 % con uno de 18 W | Se cumple |
+
+Los 50 W de la parte 18 eran un caso malo, no el normal.
+Qué permite hacer: mirar ese número en la ficha técnica. Entre un inversor de 18 W y uno de 50 hay 0,8 kWh al día, casi lo que gasta una nevera de las medidas.
+Qué no es legítimo concluir: que valga para el tuyo. Son aparatos conectados a la red, ensayados hasta 2019. Muchos no funcionan sin ella.
+
 ---
 # Parte 21 · el motor de apagones, contra apagones de verdad
 
@@ -1027,4 +1042,48 @@ Fuente: [Lin y otros](https://doi.org/10.5281/zenodo.24679133), CC BY 4.0. Dos i
 Con menos de 20 cortes, esa instalación queda sin veredicto.
 Mi pronóstico: R1, 4 puntos. R2 falla. R4 y R5 se cumplen.
 Decisión: si R1 o R3 fallan, las fichas de apagones dirán que el motor no acertó con cortes reales. Si R4 y R5 se cumplen, el gasto del inversor pasará a ser un control visible.
+
+## Resultado de la parte 21
+
+Programa y comprobación de signos en `89d37ef`, antes de mirar ningún corte. 110 cortes reales de 2 horas o más, 4.087 horas; el más largo, 20 días. `cortes-reales/resumen.json`.
+
+| | Instalación 1, 26 cortes | Instalación 2, 84 cortes | |
+|---|---|---|---|
+| R1 · error mediano | 1,0 puntos | 1,3 puntos | Se cumple |
+| R2 · a 10 puntos o menos | 100 % | 99 % | Se cumple |
+| R3 · gana a «no cambia» | 96 % | 88 % | Se cumple |
+| R4 · es optimista | +0,2 puntos | +1,2 puntos | Se cumple |
+| R5 · el gasto del aparato lo explica | Mejora un 26 % con 170 W | No mejora | **Falla** |
+
+Me equivoqué en R2, que daba por perdida, y en R5.
+El peor: 12,5 puntos en un corte de cuatro días. El error de la instalación 2 crece en julio y agosto. No sé por qué.
+
+Exploración posterior, para ver si el acierto era un espejismo: cuando el sol llena la batería, el error se borra solo. En 131 bajadas seguidas, sin llenarse ni vaciarse y de 15 puntos o más, el error relativo mediano es del 4 %, y del 9 % en una de cada diez. El acierto se sostiene.
+Aparte, con red, lo que entra supera a lo que sale en 0,25 y 0,41 kW: del 0,5 al 0,8 % de la potencia. En los inversores de la parte 20, la mediana es el 0,7 %.
+
+Qué permite comprender: las cuentas de batería de Génesis funcionan en cortes de verdad. Es la primera comprobación externa de ese motor.
+Qué no es legítimo concluir: que acierte cuánto dura la luz. Recibió el sol y el consumo **medidos**. Ninguna batería bajó del 14 %, así que el momento de quedarse sin luz sigue sin probar. La carga «medida» es la que calcula el aparato. Son dos instalaciones de 50 kW, no casas.
+Qué pregunta abre: predecir un corte **sin** conocer el sol ni el consumo que vendrán, que es lo que necesita una familia.
+
+---
+# Parte 22 · predecir la batería sin saber el sol que hará
+
+Registrada el 2027-01-01, con la parte 21 ya vista. He visto sus cortes y errores, pero ninguna predicción hecha sin conocer el futuro.
+
+Mismos datos, instalación 2: la 1 no tiene cortes de 12 horas. En cada corte de 12 horas o más se predice desde el principio y cada 12 horas mientras dure, si quedan por delante 12 o 24 horas del mismo corte. Solo se usan lecturas **anteriores** al momento de predecir.
+
+**Método.** Siete futuros posibles: el sol y el consumo de cada uno de los 7 días anteriores, hora a hora, tal como fueron. Cada uno pasa por el motor de la parte 21. Predicción: la mediana de los siete. Rango: del menor al mayor. El consumo solo se toma de lecturas sin red, que es cuando la casa depende de la batería. Un día con menos de 20 horas útiles no se usa; con menos de 5 días no se predice.
+Rivales: «la carga no cambia» y «la misma carga que ayer a esa hora».
+
+| Predicción | Se cumple si |
+|---|---|
+| F1 · a 12 horas | Error mediano de 10 puntos o menos |
+| F2 · a 24 horas | 15 puntos o menos |
+| F3 · sirve para algo | A 12 horas, su error mediano es un 20 % menor, o más, que el del mejor rival |
+| F4 · el rango es honesto | A 12 horas, la carga real cae dentro en el 70 % de los casos o más |
+| F5 · avisa | Cuando el rango a 24 horas baja del 30 %, en la mitad de los casos o más la carga real baja del 40 % en esas horas |
+
+Con menos de 50 predicciones, o de 10 avisos para F5, sin veredicto. Las predicciones de un mismo corte se parecen entre sí: no son independientes.
+Mi pronóstico: F1, 8 puntos. F3 es la más dudosa: «como ayer» es un rival duro. F4, 75 %.
+Decisión: si F1, F3 y F4 se cumplen, Génesis podrá ofrecer «¿llegarás a mañana?» con tus propios datos. Si no, dirá que no sabe.
 

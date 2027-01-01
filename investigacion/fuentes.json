@@ -274,6 +274,42 @@
    "url": "https://doi.org/10.5281/zenodo.5063428",
    "condicionesDeUso": "CC BY 4.0",
    "estado": "usado"
+  },
+  {
+   "id": "inversores-cec",
+   "dato": "Gasto propio de 768 inversores de 2 a 8 kW",
+   "valor": "ver PROTOCOLO_G09.md, parte 20",
+   "unidades": "W",
+   "dominio": "ensayos de laboratorio, lista de 2019",
+   "procedencia": "Comisión de Energía de California, tabla Sandia, en pvlib 0.16.2",
+   "incertidumbre": "no declarada",
+   "url": "https://pypi.org/project/pvlib/0.16.2/",
+   "condicionesDeUso": "pvlib se distribuye con licencia BSD; condiciones de la tabla sin comprobar",
+   "estado": "usado"
+  },
+  {
+   "id": "cortes-reales",
+   "dato": "Sol, consumo, batería y red cada 5 minutos en dos instalaciones",
+   "valor": "ver PROTOCOLO_G09.md, parte 21",
+   "unidades": "W, %, V, Hz",
+   "dominio": "Myanmar, marzo a agosto de 2026, 50 kW",
+   "procedencia": "Zenodo 24679133",
+   "incertidumbre": "la carga es la que estima el aparato",
+   "url": "https://doi.org/10.5281/zenodo.24679133",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "limite-co2",
+   "dato": "Límite de CO₂ en una jornada de trabajo de 8 horas",
+   "valor": 5000,
+   "unidades": "ppm",
+   "dominio": "exposición laboral",
+   "procedencia": "NIOSH y OSHA",
+   "incertidumbre": "no aplica",
+   "url": "https://www.cdc.gov/niosh/npg/npgd0103.html",
+   "condicionesDeUso": "publicación del Gobierno de EE. UU.",
+   "estado": "usado"
   }
  ]
 }

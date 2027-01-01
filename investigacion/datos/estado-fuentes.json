@@ -1,6 +1,6 @@
 {
  "formato": "genesis.fuentes/v1",
- "generado": "2027-01-01T04:41:08.965Z",
+ "generado": "2027-01-01T04:54:01.165Z",
  "estados": [
   "buscando",
   "localizada",
@@ -115,6 +115,27 @@
    "protocolo": {
     "archivo": "investigacion/PROTOCOLO_G09.md, parte 11",
     "commit": "bce7241"
+   }
+  },
+  {
+   "id": "cortes-reales",
+   "pregunta": "¿Acierta el motor de apagones con cortes de luz reales?",
+   "estado": "evaluado",
+   "detalle": "Dos archivos descargados y verificados. Parte 21 evaluada",
+   "fuente": {
+    "titulo": "Field Telemetry Dataset for Data-Driven Resilience Assessment and Outage-Aware Energy Management of PV-Battery Systems under Contrasting Supply-Scarcity Regimes",
+    "doi": "10.5281/zenodo.24679133",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 3,
+   "verificados": 3,
+   "total_B": 87721694,
+   "verificado_B": 87721694,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 21",
+    "commit": "224f3fa"
    }
   },
   {

@@ -1,0 +1,1201 @@
+{
+ "fuente": "Lin y otros, Zenodo 24679133, CC BY 4.0",
+ "doi": "10.5281/zenodo.24679133",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 21",
+  "commit": "224f3fa"
+ },
+ "R1": true,
+ "R2": true,
+ "R3": true,
+ "R4": true,
+ "R5": false,
+ "signosConRed": {
+  "Site1": {
+   "lecturasConRed": 46540,
+   "sol_kW": 4.4065,
+   "bateria_kW": -0.00012376,
+   "red_kW": 0.53534,
+   "consumo_kW": 4.5823,
+   "sobraMediana_kW": 0.243,
+   "sobraAbsMediana_kW": 0.253,
+   "solMinimo": 0,
+   "consumoMinimo": 0,
+   "estados": {
+    "si": 46540,
+    "no": 2749,
+    "?": 0
+   },
+   "malas": 0,
+   "repetidas": 766
+  },
+  "Site2": {
+   "lecturasConRed": 3181,
+   "sol_kW": 0.53178,
+   "bateria_kW": -11.303,
+   "red_kW": 11.376,
+   "consumo_kW": 0.082426,
+   "sobraMediana_kW": 0.408,
+   "sobraAbsMediana_kW": 0.409,
+   "solMinimo": 0,
+   "consumoMinimo": 0,
+   "estados": {
+    "si": 3181,
+    "no": 48307,
+    "?": 0
+   },
+   "malas": 0,
+   "repetidas": 0
+  }
+ },
+ "sitios": {
+  "Site1": {
+   "cortes": 26,
+   "horas": 89.04,
+   "masLargo_h": 10.528,
+   "medidas": {
+    "R1": 0.96623,
+    "R2": 1,
+    "R3": 0.96154,
+    "R4": 0.24817,
+    "R5": 0.26309
+   },
+   "gastoPropio_kW": 0.17,
+   "errorResto": {
+    "sin": 0.99073,
+    "con": 0.73008
+   },
+   "R1": true,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": true,
+   "filas": [
+    {
+     "empieza": "2026-03-08T12:48",
+     "horas": 2.9186,
+     "inicio": 100,
+     "medido": 99,
+     "previsto": 97.323,
+     "error": -1.6771,
+     "igual": 1,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-10T14:00",
+     "horas": 2.4033,
+     "inicio": 74,
+     "medido": 96,
+     "previsto": 96.951,
+     "error": 0.951,
+     "igual": -22,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-13T12:28",
+     "horas": 2.8322,
+     "inicio": 72,
+     "medido": 70,
+     "previsto": 70.147,
+     "error": 0.14712,
+     "igual": 2,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-14T23:27",
+     "horas": 2.2231,
+     "inicio": 64,
+     "medido": 57,
+     "previsto": 57.017,
+     "error": 0.016663,
+     "igual": 7,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-18T03:14",
+     "horas": 2.0453,
+     "inicio": 61,
+     "medido": 54,
+     "previsto": 53.689,
+     "error": -0.31082,
+     "igual": 7,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-01T14:45",
+     "horas": 3.4556,
+     "inicio": 100,
+     "medido": 92,
+     "previsto": 93.883,
+     "error": 1.8831,
+     "igual": 8,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-02T14:27",
+     "horas": 2.3033,
+     "inicio": 98,
+     "medido": 100,
+     "previsto": 100,
+     "error": 0,
+     "igual": -2,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-13T21:32",
+     "horas": 3.935,
+     "inicio": 74,
+     "medido": 61,
+     "previsto": 59.657,
+     "error": -1.3432,
+     "igual": 13,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-25T20:04",
+     "horas": 3.2544,
+     "inicio": 63,
+     "medido": 29,
+     "previsto": 28.997,
+     "error": -0.0027516,
+     "igual": 34,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-25T23:35",
+     "horas": 2.8297,
+     "inicio": 28,
+     "medido": 14,
+     "previsto": 15.175,
+     "error": 1.1747,
+     "igual": 14,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-30T15:17",
+     "horas": 2.2244,
+     "inicio": 99,
+     "medido": 87,
+     "previsto": 86.317,
+     "error": -0.68349,
+     "igual": 12,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-08T22:10",
+     "horas": 7.1992,
+     "inicio": 51,
+     "medido": 15,
+     "previsto": 17.473,
+     "error": 2.4732,
+     "igual": 36,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-10T11:03",
+     "horas": 2.7717,
+     "inicio": 62,
+     "medido": 69,
+     "previsto": 69.177,
+     "error": 0.17707,
+     "igual": -7,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-12T02:14",
+     "horas": 4.9086,
+     "inicio": 26,
+     "medido": 15,
+     "previsto": 16.791,
+     "error": 1.7905,
+     "igual": 11,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-13T14:42",
+     "horas": 3.2542,
+     "inicio": 99,
+     "medido": 88,
+     "previsto": 88.508,
+     "error": 0.50769,
+     "igual": 11,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-15T18:20",
+     "horas": 3.2386,
+     "inicio": 33,
+     "medido": 15,
+     "previsto": 15.319,
+     "error": 0.31928,
+     "igual": 18,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-21T00:23",
+     "horas": 6.5125,
+     "inicio": 36,
+     "medido": 20,
+     "previsto": 18.697,
+     "error": -1.3025,
+     "igual": 16,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-21T09:58",
+     "horas": 3.7869,
+     "inicio": 27,
+     "medido": 56,
+     "previsto": 60.14,
+     "error": 4.1395,
+     "igual": -29,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-23T02:11",
+     "horas": 10.528,
+     "inicio": 55,
+     "medido": 98,
+     "previsto": 100,
+     "error": 2,
+     "igual": -43,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-26T10:06",
+     "horas": 2.1389,
+     "inicio": 77,
+     "medido": 99,
+     "previsto": 100,
+     "error": 1,
+     "igual": -22,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-28T03:40",
+     "horas": 2.0675,
+     "inicio": 56,
+     "medido": 51,
+     "previsto": 50.81,
+     "error": -0.18958,
+     "igual": 5,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-08T04:31",
+     "horas": 2.7583,
+     "inicio": 50,
+     "medido": 45,
+     "previsto": 46.737,
+     "error": 1.7368,
+     "igual": 5,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-08T19:57",
+     "horas": 2.1542,
+     "inicio": 63,
+     "medido": 51,
+     "previsto": 51.981,
+     "error": 0.98145,
+     "igual": 12,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-09T14:23",
+     "horas": 2.0608,
+     "inicio": 45,
+     "medido": 34,
+     "previsto": 34.087,
+     "error": 0.087251,
+     "igual": 11,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-10T00:51",
+     "horas": 2.3175,
+     "inicio": 24,
+     "medido": 15,
+     "previsto": 17.526,
+     "error": 2.5256,
+     "igual": 9,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-16T11:52",
+     "horas": 2.9189,
+     "inicio": 95,
+     "medido": 100,
+     "previsto": 99.979,
+     "error": -0.020639,
+     "igual": -5,
+     "falta_kWh": 0
+    }
+   ]
+  },
+  "Site2": {
+   "cortes": 84,
+   "horas": 3998.3,
+   "masLargo_h": 481.93,
+   "medidas": {
+    "R1": 1.2511,
+    "R2": 0.9881,
+    "R3": 0.88095,
+    "R4": 1.1581,
+    "R5": 0
+   },
+   "gastoPropio_kW": 0,
+   "errorResto": {
+    "sin": 1.8383,
+    "con": 1.8383
+   },
+   "R1": true,
+   "R2": true,
+   "R3": true,
+   "R4": true,
+   "R5": false,
+   "filas": [
+    {
+     "empieza": "2026-03-07T00:20",
+     "horas": 90.191,
+     "inicio": 76,
+     "medido": 35,
+     "previsto": 36.157,
+     "error": 1.157,
+     "igual": 41,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-10T19:28",
+     "horas": 2.8747,
+     "inicio": 31,
+     "medido": 29,
+     "previsto": 29.817,
+     "error": 0.81673,
+     "igual": 2,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-11T05:43",
+     "horas": 481.93,
+     "inicio": 100,
+     "medido": 75,
+     "previsto": 75.111,
+     "error": 0.11099,
+     "igual": 25,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-03-31T07:58",
+     "horas": 82.448,
+     "inicio": 76,
+     "medido": 80,
+     "previsto": 80.987,
+     "error": 0.98667,
+     "igual": -4,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-03T20:21",
+     "horas": 227.74,
+     "inicio": 100,
+     "medido": 87,
+     "previsto": 86.82,
+     "error": -0.17972,
+     "igual": 13,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-04-13T08:21",
+     "horas": 450.56,
+     "inicio": 86,
+     "medido": 86,
+     "previsto": 83.993,
+     "error": -2.007,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-02T12:28",
+     "horas": 33.405,
+     "inicio": 100,
+     "medido": 94,
+     "previsto": 93.981,
+     "error": -0.018915,
+     "igual": 6,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-03T23:04",
+     "horas": 21.053,
+     "inicio": 94,
+     "medido": 54,
+     "previsto": 53.342,
+     "error": -0.65769,
+     "igual": 40,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-04T22:00",
+     "horas": 46.749,
+     "inicio": 65,
+     "medido": 70,
+     "previsto": 69.314,
+     "error": -0.68633,
+     "igual": -5,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-06T23:00",
+     "horas": 42.774,
+     "inicio": 57,
+     "medido": 64,
+     "previsto": 63.322,
+     "error": -0.67796,
+     "igual": -7,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-08T19:40",
+     "horas": 49.044,
+     "inicio": 98,
+     "medido": 89,
+     "previsto": 88.87,
+     "error": -0.12971,
+     "igual": 9,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-10T21:54",
+     "horas": 46.306,
+     "inicio": 89,
+     "medido": 94,
+     "previsto": 93.935,
+     "error": -0.064604,
+     "igual": -5,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-12T21:11",
+     "horas": 47.424,
+     "inicio": 94,
+     "medido": 75,
+     "previsto": 73.864,
+     "error": -1.1359,
+     "igual": 19,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-14T23:25",
+     "horas": 44.845,
+     "inicio": 75,
+     "medido": 76,
+     "previsto": 76.381,
+     "error": 0.38098,
+     "igual": -1,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-16T23:29",
+     "horas": 89.846,
+     "inicio": 76,
+     "medido": 89,
+     "previsto": 90.267,
+     "error": 1.2668,
+     "igual": -13,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-21T09:39",
+     "horas": 58.671,
+     "inicio": 92,
+     "medido": 72,
+     "previsto": 71.951,
+     "error": -0.049067,
+     "igual": 20,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-23T21:05",
+     "horas": 92.537,
+     "inicio": 72,
+     "medido": 36,
+     "previsto": 48.495,
+     "error": 12.495,
+     "igual": 36,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-05-29T06:37",
+     "horas": 155.73,
+     "inicio": 100,
+     "medido": 70,
+     "previsto": 68.758,
+     "error": -1.2418,
+     "igual": 30,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-04T18:56",
+     "horas": 121.33,
+     "inicio": 81,
+     "medido": 100,
+     "previsto": 99.976,
+     "error": -0.024389,
+     "igual": -19,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-09T21:59",
+     "horas": 23.511,
+     "inicio": 100,
+     "medido": 100,
+     "previsto": 99.953,
+     "error": -0.0471,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-10T21:58",
+     "horas": 142.98,
+     "inicio": 100,
+     "medido": 100,
+     "previsto": 99.965,
+     "error": -0.034863,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-16T22:08",
+     "horas": 71.084,
+     "inicio": 100,
+     "medido": 100,
+     "previsto": 99.959,
+     "error": -0.04141,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-19T22:15",
+     "horas": 47.802,
+     "inicio": 100,
+     "medido": 66,
+     "previsto": 65.136,
+     "error": -0.86438,
+     "igual": 34,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-22T03:27",
+     "horas": 16.451,
+     "inicio": 66,
+     "medido": 72,
+     "previsto": 73.06,
+     "error": 1.0601,
+     "igual": -6,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-23T03:02",
+     "horas": 18.473,
+     "inicio": 72,
+     "medido": 69,
+     "previsto": 68.598,
+     "error": -0.40229,
+     "igual": 3,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-24T03:02",
+     "horas": 18.012,
+     "inicio": 69,
+     "medido": 32,
+     "previsto": 36.84,
+     "error": 4.84,
+     "igual": 37,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-25T02:53",
+     "horas": 15.265,
+     "inicio": 32,
+     "medido": 34,
+     "previsto": 37.436,
+     "error": 3.4356,
+     "igual": -2,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-26T07:00",
+     "horas": 82.832,
+     "inicio": 100,
+     "medido": 75,
+     "previsto": 76.618,
+     "error": 1.6184,
+     "igual": 25,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-06-30T04:54",
+     "horas": 13.28,
+     "inicio": 100,
+     "medido": 64,
+     "previsto": 67.269,
+     "error": 3.2692,
+     "igual": 36,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-01T06:03",
+     "horas": 5.0444,
+     "inicio": 100,
+     "medido": 58,
+     "previsto": 56.94,
+     "error": -1.0605,
+     "igual": 42,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-01T11:16",
+     "horas": 6.2603,
+     "inicio": 60,
+     "medido": 60,
+     "previsto": 64.033,
+     "error": 4.0328,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-02T05:21",
+     "horas": 12.002,
+     "inicio": 100,
+     "medido": 70,
+     "previsto": 74.342,
+     "error": 4.3417,
+     "igual": 30,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-02T20:42",
+     "horas": 20.573,
+     "inicio": 100,
+     "medido": 89,
+     "previsto": 90.039,
+     "error": 1.0386,
+     "igual": 11,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-03T21:04",
+     "horas": 20.15,
+     "inicio": 100,
+     "medido": 92,
+     "previsto": 93.541,
+     "error": 1.5406,
+     "igual": 8,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-04T17:33",
+     "horas": 23.504,
+     "inicio": 98,
+     "medido": 90,
+     "previsto": 89.878,
+     "error": -0.12239,
+     "igual": 8,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-05T18:31",
+     "horas": 22.896,
+     "inicio": 100,
+     "medido": 76,
+     "previsto": 76.227,
+     "error": 0.22747,
+     "igual": 24,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-06T18:41",
+     "horas": 22.553,
+     "inicio": 99,
+     "medido": 45,
+     "previsto": 52.095,
+     "error": 7.095,
+     "igual": 54,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-07T21:26",
+     "horas": 13.637,
+     "inicio": 100,
+     "medido": 48,
+     "previsto": 48.866,
+     "error": 0.86566,
+     "igual": 52,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-08T17:40",
+     "horas": 23.238,
+     "inicio": 100,
+     "medido": 62,
+     "previsto": 62.205,
+     "error": 0.20499,
+     "igual": 38,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-09T20:55",
+     "horas": 20.184,
+     "inicio": 99,
+     "medido": 57,
+     "previsto": 63.868,
+     "error": 6.8678,
+     "igual": 42,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-10T19:44",
+     "horas": 22.111,
+     "inicio": 100,
+     "medido": 92,
+     "previsto": 91.558,
+     "error": -0.44246,
+     "igual": 8,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-11T18:47",
+     "horas": 22.381,
+     "inicio": 100,
+     "medido": 52,
+     "previsto": 53.708,
+     "error": 1.7083,
+     "igual": 48,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-12T19:44",
+     "horas": 21.606,
+     "inicio": 99,
+     "medido": 53,
+     "previsto": 55.99,
+     "error": 2.9899,
+     "igual": 46,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-14T03:37",
+     "horas": 37.683,
+     "inicio": 100,
+     "medido": 40,
+     "previsto": 39.676,
+     "error": -0.32439,
+     "igual": 60,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-16T04:06",
+     "horas": 13.22,
+     "inicio": 100,
+     "medido": 42,
+     "previsto": 46.959,
+     "error": 4.9589,
+     "igual": 58,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-16T23:55",
+     "horas": 17.841,
+     "inicio": 100,
+     "medido": 75,
+     "previsto": 82.467,
+     "error": 7.467,
+     "igual": 25,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-17T22:02",
+     "horas": 19.551,
+     "inicio": 100,
+     "medido": 98,
+     "previsto": 97.001,
+     "error": -0.99888,
+     "igual": 2,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-18T19:07",
+     "horas": 42.431,
+     "inicio": 100,
+     "medido": 30,
+     "previsto": 30.286,
+     "error": 0.28635,
+     "igual": 70,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-21T07:51",
+     "horas": 10.724,
+     "inicio": 100,
+     "medido": 42,
+     "previsto": 43.723,
+     "error": 1.7228,
+     "igual": 58,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-22T05:12",
+     "horas": 14.056,
+     "inicio": 100,
+     "medido": 53,
+     "previsto": 58.949,
+     "error": 5.9486,
+     "igual": 47,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-22T21:17",
+     "horas": 8.0917,
+     "inicio": 89,
+     "medido": 89,
+     "previsto": 88.856,
+     "error": -0.14439,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-23T07:36",
+     "horas": 14.326,
+     "inicio": 100,
+     "medido": 33,
+     "previsto": 31.754,
+     "error": -1.246,
+     "igual": 67,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-24T04:46",
+     "horas": 17.242,
+     "inicio": 100,
+     "medido": 42,
+     "previsto": 42.407,
+     "error": 0.40736,
+     "igual": 58,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-25T05:02",
+     "horas": 15.533,
+     "inicio": 100,
+     "medido": 58,
+     "previsto": 58.06,
+     "error": 0.060424,
+     "igual": 42,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-26T06:00",
+     "horas": 14.659,
+     "inicio": 100,
+     "medido": 49,
+     "previsto": 50.159,
+     "error": 1.1591,
+     "igual": 51,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-27T05:50",
+     "horas": 12.259,
+     "inicio": 100,
+     "medido": 50,
+     "previsto": 55.186,
+     "error": 5.1858,
+     "igual": 50,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-28T09:17",
+     "horas": 9.1433,
+     "inicio": 79,
+     "medido": 35,
+     "previsto": 36.801,
+     "error": 1.8012,
+     "igual": 44,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-28T20:29",
+     "horas": 21.09,
+     "inicio": 73,
+     "medido": 59,
+     "previsto": 64.52,
+     "error": 5.5201,
+     "igual": 14,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-29T20:14",
+     "horas": 19.706,
+     "inicio": 100,
+     "medido": 40,
+     "previsto": 41.656,
+     "error": 1.6559,
+     "igual": 60,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-30T18:57",
+     "horas": 8.0006,
+     "inicio": 97,
+     "medido": 30,
+     "previsto": 26.224,
+     "error": -3.7759,
+     "igual": 67,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-07-31T05:54",
+     "horas": 36.218,
+     "inicio": 86,
+     "medido": 87,
+     "previsto": 87.76,
+     "error": 0.75965,
+     "igual": -1,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-01T18:49",
+     "horas": 60.237,
+     "inicio": 96,
+     "medido": 64,
+     "previsto": 65.538,
+     "error": 1.5379,
+     "igual": 32,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-04T07:20",
+     "horas": 11.327,
+     "inicio": 68,
+     "medido": 69,
+     "previsto": 74.833,
+     "error": 5.8328,
+     "igual": -1,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-04T20:07",
+     "horas": 21.011,
+     "inicio": 96,
+     "medido": 33,
+     "previsto": 37.074,
+     "error": 4.0741,
+     "igual": 63,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-05T20:17",
+     "horas": 69.735,
+     "inicio": 92,
+     "medido": 66,
+     "previsto": 68.208,
+     "error": 2.2083,
+     "igual": 26,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-09T02:47",
+     "horas": 38.318,
+     "inicio": 100,
+     "medido": 58,
+     "previsto": 64.35,
+     "error": 6.35,
+     "igual": 42,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-10T19:35",
+     "horas": 21.267,
+     "inicio": 99,
+     "medido": 72,
+     "previsto": 74.308,
+     "error": 2.3084,
+     "igual": 27,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-11T18:38",
+     "horas": 22.632,
+     "inicio": 99,
+     "medido": 63,
+     "previsto": 66.047,
+     "error": 3.0468,
+     "igual": 36,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-13T04:35",
+     "horas": 13.023,
+     "inicio": 100,
+     "medido": 83,
+     "previsto": 88.891,
+     "error": 5.8909,
+     "igual": 17,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-13T18:02",
+     "horas": 22.883,
+     "inicio": 90,
+     "medido": 68,
+     "previsto": 66.825,
+     "error": -1.1753,
+     "igual": 22,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-15T03:12",
+     "horas": 109.71,
+     "inicio": 100,
+     "medido": 39,
+     "previsto": 43.276,
+     "error": 4.2757,
+     "igual": 61,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-19T19:52",
+     "horas": 21.13,
+     "inicio": 97,
+     "medido": 58,
+     "previsto": 62.19,
+     "error": 4.1901,
+     "igual": 39,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-20T19:19",
+     "horas": 21.68,
+     "inicio": 99,
+     "medido": 80,
+     "previsto": 81.875,
+     "error": 1.8754,
+     "igual": 19,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-21T18:49",
+     "horas": 94.211,
+     "inicio": 100,
+     "medido": 55,
+     "previsto": 58.488,
+     "error": 3.4881,
+     "igual": 45,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-25T21:34",
+     "horas": 21.27,
+     "inicio": 100,
+     "medido": 89,
+     "previsto": 90.412,
+     "error": 1.412,
+     "igual": 11,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-26T19:42",
+     "horas": 20.666,
+     "inicio": 100,
+     "medido": 30,
+     "previsto": 32.139,
+     "error": 2.1393,
+     "igual": 70,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-27T20:29",
+     "horas": 20.572,
+     "inicio": 100,
+     "medido": 71,
+     "previsto": 74.475,
+     "error": 3.4752,
+     "igual": 29,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-28T19:02",
+     "horas": 46.195,
+     "inicio": 100,
+     "medido": 85,
+     "previsto": 86.25,
+     "error": 1.25,
+     "igual": 15,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-30T18:25",
+     "horas": 24.089,
+     "inicio": 100,
+     "medido": 43,
+     "previsto": 46.592,
+     "error": 3.5919,
+     "igual": 57,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-08-31T21:30",
+     "horas": 2.4011,
+     "inicio": 99,
+     "medido": 99,
+     "previsto": 98.954,
+     "error": -0.04562,
+     "igual": 0,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-09-01T00:10",
+     "horas": 16.894,
+     "inicio": 99,
+     "medido": 83,
+     "previsto": 88.387,
+     "error": 5.3874,
+     "igual": 16,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-09-01T18:46",
+     "horas": 46.126,
+     "inicio": 100,
+     "medido": 68,
+     "previsto": 73.579,
+     "error": 5.5794,
+     "igual": 32,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-09-03T18:36",
+     "horas": 46.978,
+     "inicio": 99,
+     "medido": 77,
+     "previsto": 78.252,
+     "error": 1.2521,
+     "igual": 22,
+     "falta_kWh": 0
+    },
+    {
+     "empieza": "2026-09-05T18:52",
+     "horas": 2.8967,
+     "inicio": 99,
+     "medido": 99,
+     "previsto": 98.945,
+     "error": -0.054583,
+     "igual": 0,
+     "falta_kWh": 0
+    }
+   ]
+  }
+ }
+}

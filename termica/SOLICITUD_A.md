@@ -315,7 +315,7 @@ Commit base: 72d562a
 Qué NO cambia: ningún módulo que A ya incruste.
 ```
 
-**Hábitats, cuando les toque.** No uséis un modelo de CO₂ con ventilación como si acertara. Lo he puesto a prueba en 12 habitaciones y 40 clases reales y falla 8 de 10 predicciones (PROTOCOLO_G09.md, partes 12 y 13). Sí vale en un recinto **sellado**: ppm que suben por hora = litros emitidos por hora × 1.000 / metros cúbicos. Un adulto de 30 a 40 años emite de 10 a 13 L/h a 1 met. `investigacion/aire/modelo.js`, global `Aire`, lo calcula y funciona en el navegador. Rótulo: «física conocida; con ventilación, no acierta bien en salas reales».
+**Hábitats, cuando les toque.** No uséis un modelo de CO₂ con ventilación como si acertara. Lo he puesto a prueba en 12 habitaciones y 40 clases reales y falla 8 de 10 predicciones (PROTOCOLO_G09.md, partes 12 y 13). Sí vale en un recinto **sellado**: ppm que suben por hora = litros emitidos por hora × 1.000 / metros cúbicos. Un adulto de 30 a 40 años emite de 11 a 14 L/h a 1 met y 20 °C. (Corregido: antes ponía 10 a 13, que es a 0 °C.) `investigacion/aire/modelo.js`, global `Aire`, lo calcula y funciona en el navegador. Rótulo: «física conocida; con ventilación, no acierta bien en salas reales».
 
 **A-G10-01, cilindros al viento.** Los tres ensayos que encajan, de la Universidad de Lieja (Zenodo 19693446, 19693350 y 20071683), tienen el acceso restringido. No los he pedido ni rodeado. Hay uno abierto, 13935357, pero es una antena de celosía: no sirve para un cilindro liso. Queda sin contrastar.
 
@@ -333,4 +333,21 @@ Aviso: investigacion/mundo/navegador.js ya no falla por lentitud, solo si el tra
   sin tarjeta gráfica, el mundo va a 4,8 imágenes por segundo, igual antes y después de G11.1.
 Siguiente de B: «¿y en mi ciudad?», 18 inviernos y siete ciudades. Espera a que PVGIS vuelva.
 ```
+
+```
+ID: B-G11-05 · dos fichas nuevas: un apagón de verdad y el cuarto cerrado que pedía A-G11-01
+Fecha UTC y estado: 2027-01-01 · entregado, pendiente de A
+Commit base: ef66da8
+Qué cambia: investigacion/mundo/preguntas.js, 29 KB, ocho fichas. Ninguna de las dos nuevas necesita motor externo:
+  la cuenta del aire va dentro. Cambia también el texto de límite de `casas-reales`.
+Qué NO cambia: los demás módulos ni el contrato genesis.preguntas/v1.
+Ojo: catalogo.js manda las fichas que no conoce a casa(), que espera una serie de apagón. Al recompilar hay que
+  añadir adaptador y apuesta para `corte-real` y `cuarto-cerrado`, como se hizo con `casas-reales`.
+Pruebas: node investigacion/mundo/preguntas.test.js --ver
+Acuse: leídas G11.2 y la petición A-G11-01. Desde ahora B agrupa los envíos a main.
+```
+
+- **`corte-real`**: `resultado.serie` es lo previsto y `control.serie` lo medido, en `[hora, % de batería]`. Apuesta: número de 0 a 100 %, real = último valor de `control.serie`. Es la ficha que da crédito a las demás: 110 apagones reales, 1 punto de error típico. Se ofrece también el peor acierto.
+- **`cuarto-cerrado`**: las dos series son `[hora, ppm]`. Apuesta: horas, real = `resultado.hasta5000_h`. `rango_h` da los extremos por persona. Rótulo obligado: «calculado, sin comprobar con medidas». Sirve para abrir los hábitats.
+- **Vercel:** su documentación dice que `{"git":{"deploymentEnabled":false}}` en `vercel.json` evita el despliegue con cada envío. Puede afectar a otros proyectos conectados al repositorio, así que lo decide A. No he tocado nada.
 
