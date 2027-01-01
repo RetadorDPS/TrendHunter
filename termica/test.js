@@ -113,4 +113,12 @@ for(const k of Object.keys(C.PLANTILLAS)){
   assert.ok(!/<(script|link|img|iframe)[^>]+(src|href)=/i.test(html)&&!/\bfetch\(|XMLHttpRequest|eval\(/.test(html))
   for(const [,js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(js)
 }
+{ // Capas: los controles se cumplen y los fallos frente a lo medido siguen registrados como fallos.
+  const Ca=require('./capas'),R=require('./capas.contraste').todo(),K0=273.15,plano={diametro_m:.5,altura_m:1,T0_K:K0+60,Tamb_K:K0+20,duracion_s:36000,perdidas:{tapa:()=>.3,pared:()=>1,fondo:()=>.3}}
+  assert.ok(Object.values(R.aceptado).every(Boolean),JSON.stringify(R.controles));assert.deepEqual(R.criterios,{E1:false,E2:false,E3:true,E4:true});assert.ok(Math.abs(R.j.L2.max-3.384)<.01&&Math.abs(R.j.L0.max-10.372)<.01)
+  for(const modo of ['conduccion','bajada']){const r=Ca.simular({...plano,modo});for(const x of r.serie)for(let i=1;i<x.T_K.length;i++)assert.ok(x.T_K[i]>=x.T_K[i-1]-1e-9,'agua fría sobre caliente');assert.ok(Math.abs(r.residuo)<1e-9)}
+  const c=Ca.simular({...plano,potencia_W:1500}),f=c.serie.at(-1).T_K;assert.ok(f.at(-1)-f[0]<1,'calentar por abajo mezcla el depósito');assert.ok(Math.abs(c.residuo)<1e-9)
+  const frio=Ca.simular({...plano,T0_K:K0+5});assert.ok(Math.max(...frio.serie.at(-1).T_K)<K0+20&&frio.serie.at(-1).perdida_J<0)
+  for(const x of [{capas:0},{capas:1.5},{dt_s:7},{dt_s:-1},{modo:'x'},{T0_K:NaN},{altura_m:0},{capas:200,dt_s:3600,muestras_s:3600,diametro_m:.01,altura_m:.1}])assert.throws(()=>Ca.simular({...plano,...x}))
+}
 console.log('OK · depósito: geometría, solución exacta, órdenes 1 y 4, balance, límites, 400 casos, cortes, campañas, interrupciones, alteraciones, cadena autónoma, importador y HTML')

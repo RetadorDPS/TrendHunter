@@ -18,5 +18,5 @@ Node v24.24.0. `node test.js`, `node estacion/test.js`, `node resiliencia/probar
 ## Pendiente
 
 - Contraste parcial hecho con Fan y Furbo (2009); tres de cinco criterios fallan y se conservan. Falta la serie de 150 L a ciegas: una persona debe descargar «Experiment data.xlsx» de Mendeley.
-- Modelo por capas: la temperatura uniforme no se sostiene en un depósito alto.
+- Modelo por capas (`capas.js`): arriba acierta a 0,8 °C; abajo falla hasta 3,4 °C y depende del número de capas. Falta otro depósito con espesor de pared conocido. Resultado en `investigacion/PROTOCOLO_B3.md`, adenda 2.
 - B2 está en `investigacion/CONTINUIDAD.md`.

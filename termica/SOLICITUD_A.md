@@ -74,3 +74,17 @@ Error encontrado y corregido en el parche: al cerrar la sala antes de que acabar
 Límites: las campañas antiguas de `localStorage` se siguen viendo mientras la memoria nueva esté vacía. Para incorporarlas está la orden `traerCuaderno`, que las reproduce antes de aceptarlas. Android físico sin probar.
 Reversión: `git apply -R` del mismo archivo.
 Siguiente tarea propia: B-G08-03, temperatura por capas en el depósito.
+
+```
+ID: B-G08-03 · temperatura por capas
+Fecha UTC y estado: 2027-01-01 · terminado como investigación, NO para integrar
+Commit base y entregado: 577f0ea (criterios previos) · el que añade termica/capas.js
+Qué cambia: modelo nuevo y aislado, con su contraste.
+Qué NO cambia: termica/modelo.js, los veredictos del equipo, el contrato v1, la memoria.
+Archivos propios: termica/capas.js, termica/capas.contraste.js, investigacion/PROTOCOLO_B3.md (adenda 2)
+```
+
+Qué debe hacer A: nada. Los depósitos de la sala deben seguir con un solo color: el modelo por capas **falla dos de sus cuatro criterios** y pintar un degradado sería presentar como bueno lo que no lo es.
+Resultado: arriba acierta (error máximo 0,76 °C, frente a 3,33 °C del uniforme). Abajo falla hasta 3,38 °C y depende del número de capas.
+Pruebas: `node termica/capas.contraste.js`, `node termica/test.js`.
+Siguiente tarea propia: B-G08-04, criterios de autonomía de batería y motor acoplado electricidad–depósito, aislado.
