@@ -22,6 +22,15 @@ Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
 Siguiente tarea de A: A-G11-04, rendimiento y calidad visual. Empezar por las llamadas de dibujo del observatorio (249) y el montaje (187), y medir 390×780. Hábitats y brazos del traslado quedan aplazados.
 ```
 
+## EN PAUSA por orden de Daniel (1/1/2027) · A-G11-04 a medias, sin publicar
+
+Daniel pidió parar hasta nuevo aviso. El trabajo está solo en la rama `claude/serene-tesla-anc1hm`, no en `main`. **No se han pasado las pruebas.**
+
+- Hecho: `detalle.js` (calidad automática por escalones, desgaste de materiales, árboles de hojas, no dibujar lo que no se ve), personas en un solo dibujo por grupo, calidad recordada, sombras una de cada dos imágenes.
+- Medido a 844×390 en ligera, antes → ahora: dibujos del montaje 188 → 125, del vuelo 98 → 41, del campus 384 → 188. Triángulos del montaje 341.000 → 212.000.
+- **Problema abierto:** sin tarjeta gráfica, el cuadro del montaje pasó de 69 a 90 ms, más del 10 % permitido. Después se abarataron las texturas de desgaste, apagadas en el escalón más bajo, pero falta medirlo.
+- Al reanudar: medir otra vez; si sigue por encima del 10 %, mirar el follaje y las personas. Después, pruebas de `automatica` y `seVe` en `test.js`, todas las puertas, capturas y actualizar `mediciones.json`.
+
 ## Entrega G11.3 · quién es quién, un apagón real y un cuarto cerrado (A-G11-03)
 
 **Qué permite ahora:** tocar a un científico y ver qué hace de verdad. Ponerse nombre y aspecto. Comprobar a Génesis con apagones reales. Ver cuánto dura el aire de un cuarto sellado.
@@ -276,6 +285,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
 | G11.2 (con G11.1) | ef66da83746f435b2e7a33b0edc55c549b802f3a | dpl_x5w2wsrRuyATg8ZSux1kxjh7zn16 (version.json comprobado) |
+| G11.3 | 3658cada1b4dbe8b7e98f7b7bb3c6fc0e8ecb501 | dpl_4jbntT6H18i2ANtxJLBARSaRBstz (version.json comprobado) |
 | G10.5 | 9437986bb3b2de098edae4dfb8456c16735ba5d9 | dpl_AtdkCsNzs7Gw1cjgLryxUZmxi1Fh (version.json comprobado) |
 | G10.4 | 1fc7dfd3df7306e588f749bc5808348dac92142d | dpl_FB5GoP8YVQDowhLD4AmHepmytvYZ (version.json comprobado) |
 | G10.3 | 8882ed8b8cfde7e49bee415b8bc3159a8c340f2b | dpl_DeaZhsmHpGpUpcMr8KicA92hkJgC (version.json comprobado) |

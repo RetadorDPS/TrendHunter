@@ -3,7 +3,7 @@ export {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,InstancedMesh,Points,Ob
   BufferGeometry,BufferAttribute,BoxGeometry,CylinderGeometry,SphereGeometry,CapsuleGeometry,LatheGeometry,PlaneGeometry,CircleGeometry,
   RingGeometry,TorusGeometry,ConeGeometry,TubeGeometry,CatmullRomCurve3,Vector2,MeshStandardMaterial,MeshBasicMaterial,ShaderMaterial,
   CanvasTexture,DirectionalLight,HemisphereLight,PointLight,PMREMGenerator,Fog,RepeatWrapping,SRGBColorSpace,ACESFilmicToneMapping,
-  PCFShadowMap,AdditiveBlending,BackSide,DoubleSide,FrontSide,DynamicDrawUsage,REVISION} from 'three'
+  PCFShadowMap,Sphere,DataTexture,FloatType,MeshDepthMaterial,AdditiveBlending,BackSide,DoubleSide,FrontSide,DynamicDrawUsage,REVISION} from 'three'
 export {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 export {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
 export {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'

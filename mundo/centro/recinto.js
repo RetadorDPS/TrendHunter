@@ -7,12 +7,12 @@ const Recinto=(()=>{
     const grupo=new T.Group(),fundido=[]
     const plano=(w,h,mat,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;grupo.add(m);return m}
     const hierba=lienzo(512,512,(g,w,h)=>{g.fillStyle='#5f7d4b';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){g.fillStyle=['rgba(50,84,44,.25)','rgba(150,170,100,.2)','rgba(96,128,70,.3)'][i%3];g.fillRect(azar()*w,azar()*h,1+azar()*3,2+azar()*5)}},[620,1200])
-    const tierra=new T.MeshStandardMaterial({map:hierba,roughness:1,transparent:true});const suelo=new T.Mesh(new T.PlaneGeometry(26715,52000,48,96),tierra);suelo.rotation.x=-Math.PI/2;suelo.position.set(-12642,-.22,0);suelo.receiveShadow=true;grupo.add(suelo);fundido.push(tierra)
+    const tierra=new T.MeshStandardMaterial({map:hierba,roughness:1,transparent:true});Detalle.suelo(tierra,.11,.22,.55);const suelo=new T.Mesh(new T.PlaneGeometry(26715,52000,48,96),tierra);suelo.rotation.x=-Math.PI/2;suelo.position.set(-12642,-.22,0);suelo.receiveShadow=true;grupo.add(suelo);fundido.push(tierra)
     const agua=new T.MeshStandardMaterial({color:'#2d6f92',roughness:.22,metalness:.1,transparent:true});const mar=new T.Mesh(new T.PlaneGeometry(40000,60000),agua);mar.rotation.x=-Math.PI/2;mar.position.set(20720,-.6,0);grupo.add(mar);fundido.push(agua)
     const arena=new T.MeshStandardMaterial({color:'#d8c79a',roughness:1,transparent:true});const playa=new T.Mesh(new T.PlaneGeometry(46,60000),arena);playa.rotation.x=-Math.PI/2;playa.position.set(715,-.1,0);grupo.add(playa);fundido.push(arena)
     const asfalto=new T.MeshStandardMaterial({roughness:.95,map:lienzo(256,256,(g,w,h)=>{g.fillStyle='#4c565c';g.fillRect(0,0,w,h);grano(g,w,h,3000,.12)},[20,2])})
-    const horm=(a,b)=>new T.MeshStandardMaterial({roughness:.9,map:lienzo(512,512,(g,w,h)=>{g.fillStyle='#b9c0c0';g.fillRect(0,0,w,h);grano(g,w,h,6000,.08);g.strokeStyle='rgba(90,100,104,.5)';g.lineWidth=3;g.strokeRect(0,0,w,h)},[a,b])})
-    plano(76,54,horm(9,6),-8,.02,13);plano(330,9,asfalto,165,.03,38);plano(9,118,asfalto,326,.035,-20);plano(9,90,asfalto,-60,.03,40);plano(66,9,asfalto,-30,.031,62);plano(110,110,horm(12,12),PAD[0],.05,PAD[2]);plano(60,40,horm(7,5),60,.04,86)
+    const horm=(a,b)=>new T.MeshStandardMaterial({roughness:.9,map:lienzo(512,512,(g,w,h)=>{g.fillStyle='#b9c0c0';g.fillRect(0,0,w,h);grano(g,w,h,6000,.08);g.strokeStyle='rgba(90,100,104,.5)';g.lineWidth=3;g.strokeRect(0,0,w,h)},[a,b])}),piso=(a,b)=>{const m=horm(a,b);Detalle.suelo(m,.31,.13);return m};Detalle.suelo(asfalto,.27,.16)
+    plano(76,54,piso(9,6),-8,.02,13);plano(330,9,asfalto,165,.03,38);plano(9,118,asfalto,326,.035,-20);plano(9,90,asfalto,-60,.03,40);plano(66,9,asfalto,-30,.031,62);plano(110,110,piso(12,12),PAD[0],.05,PAD[2]);plano(60,40,piso(7,5),60,.04,86)
     const o=new Obra()
     for(let x=14;x<322;x+=9)o.caja('mate','#e9e6d8',x,.04,38,3.6,.01,.2);for(let z=-70;z<34;z+=9)o.caja('mate','#e9e6d8',326,.045,z,.2,.01,3.6)
     // --- Plataforma: mesa, foso, torre, pararrayos y depósitos genéricos.
@@ -53,12 +53,12 @@ const Recinto=(()=>{
     const sol=i=>({x:-150+(i%8)*9.5,z:-60+Math.floor(i/8)*8})
     instancias(new T.BoxGeometry(8.6,.08,4.2),new T.MeshStandardMaterial({map:celda,roughness:.2,metalness:.35}),64,i=>({...sol(i),y:1.9,rx:.45}))
     instancias(new T.BoxGeometry(.14,1.8,.14).translate(0,.9,0),new T.MeshStandardMaterial({color:'#8f9aa1'}),64,i=>sol(i))
-    const copas=(()=>{const a=new T.SphereGeometry(1,9,7);const k=a.attributes.position;for(let i=0;i<k.count;i++){const f=.86+.22*Math.abs(Math.sin(i*12.9));k.setXYZ(i,k.getX(i)*f,k.getY(i)*f,k.getZ(i)*f)}a.computeVertexNormals();return T.mergeGeometries([a.clone().scale(1.9,1.7,1.9).translate(0,4.3,0),a.clone().scale(1.35,1.2,1.35).translate(.95,3.3,.5),a.clone().scale(1.25,1.15,1.25).translate(-.85,3.5,-.6)])})()
+    const copa=Detalle.arbol()
     const sitios=[];while(sitios.length<420){const x=-210+azar()*820,z=-230+azar()*420;const lejos=(a,b,r)=>Math.hypot(x-a,z-b)>r
       if(lejos(px,pz,82)&&!(x>-170&&x<350&&z>-22&&z<112&&!(x>110&&z>56)&&!(x>90&&x<316&&z<26))&&!(x<-60&&x>-165&&z>-72&&z<82)&&!(x>318&&x<334&&z<40)&&x<680&&!(x>208&&x<345&&z>-30&&z<125))sitios.push([x,z,.75+azar()*.9])}
     for(const [x,z] of [[-46,30],[-46,18],[22,62],[30,54],[36,62],[86,72],[92,84],[20,20],[22,8],[-50,52],[-20,54],[0,54]])sitios.push([x,z,.9+azar()*.4])
-    const verde=['#4f7a3d','#5d8a48','#3f6b39','#6e944d'].map(c=>new T.Color(c))
-    instancias(copas,new T.MeshStandardMaterial({roughness:.95}),sitios.length,i=>({x:sitios[i][0],z:sitios[i][1],s:sitios[i][2],ry:i}),i=>verde[i%4])
+    const verde=['#54763a','#637f42','#456634','#748a4c'].map(c=>new T.Color(c))
+    instancias(copa.geometria,copa.material,sitios.length,i=>({x:sitios[i][0],z:sitios[i][1],s:sitios[i][2],ry:i}),i=>verde[i%4])
     instancias(new T.CylinderGeometry(.14,.24,3.2,7).translate(0,1.6,0),new T.MeshStandardMaterial({color:'#6b4f38',roughness:1}),sitios.length,i=>({x:sitios[i][0],z:sitios[i][1],s:sitios[i][2]}))
     // --- Alumbrado nocturno: charcos de luz sin coste y dos focos sobre la plataforma.
     const charco=new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0,polygonOffset:true,polygonOffsetFactor:-2,map:lienzo(128,128,(g,w)=>{g.fillStyle='#000';g.fillRect(0,0,w,w);const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'#ffe2ac');r.addColorStop(.45,'#7c6238');r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(0,0,w,w)})})

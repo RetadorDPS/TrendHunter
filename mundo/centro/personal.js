@@ -6,7 +6,7 @@ const Personal=(()=>{
   const pieles=['#8d5a3b','#c98f6b','#e0ac86','#6b4530','#b77b57'],cascos={grúa:'#f4c430',logística:'#f08a24',soldadura:'#3b7dd8',montaje:'#f4f6f7',inspección:'#3fbf8a',visita:'#f4f6f7',ciencia:'#3a2a20'}
   const ropas={grúa:'#27445c',logística:'#27445c',soldadura:'#4d5861',montaje:'#27445c',inspección:'#dfe6ea',visita:'#4a4f6a',ciencia:'#2c4253'}
   function crear(gente){
-    const n=gente.length,grupo=new T.Group(),blanco=new T.Color('#fff')
+    const n=gente.length,grupo=new T.Group()
     const capa=(r,L)=>new T.CapsuleGeometry(r,L,3,10)
     const unir=f=>{const o=new Obra();f(o);const g=o.grupo().children[0];return g.geometry}
     const def={
@@ -29,19 +29,26 @@ const Personal=(()=>{
     if(todos){delete def.banda;if(!usa(a=>a.pelo==='casco'))delete def.casco;if(!usa(a=>a.prenda!=='chaqueta'))delete def.chaleco}
     const lleva=(a,id)=>!a?!/^(pelo-|faldon|gafas)/.test(id):id==='casco'?a.pelo==='casco':id.startsWith('pelo-')?id==='pelo-'+a.pelo:id==='faldon'?a.prenda==='bata':id==='chaleco'?a.prenda!=='chaqueta':id==='banda'?false:id==='gafas'?!!a.gafas:true
     const color=(a,id)=>id==='cabeza'||id==='mano'?I.PIEL[a.piel]:id.startsWith('pelo-')?I.TINTE[a.tinte]:id==='gafas'?'#14181b':id==='casco'?'#f4f6f7':id==='bota'?'#1d2226':id==='objeto'?'#18242c':['muslo','pierna','cadera'].includes(id)?'#2b3a47':a.prenda==='chaleco'&&id!=='chaleco'?'#4a5560':I.ROPA[a.ropa]
-    const partes={},lista=[]
-    for(const id in def){
-      const [c,g]=def[id],mat=new T.MeshStandardMaterial({roughness:id==='casco'?.35:.82,side:/^(chaleco|banda|faldon|pelo-)/.test(id)?T.DoubleSide:T.FrontSide})
-      const o=new T.InstancedMesh(g,mat,n*c);o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false
-      partes[id]=o;grupo.add(o)
-      gente.forEach((p,i)=>{
-        const tono=p.aspecto?color(p.aspecto,id):id==='cabeza'||id==='mano'?pieles[(i*3+1)%5]:id==='casco'?cascos[p.rol]:id==='chaleco'?(p.rol==='inspección'?'#3fbf8a':p.rol==='ciencia'?'#f4f6f7':'#ff7a1a'):id==='banda'?(p.rol==='ciencia'?'#e3e9ec':'#f5f7c8'):id==='bota'?'#1d2226':id==='objeto'?'#18242c':id==='muslo'||id==='pierna'||id==='cadera'?'#2b3a47':ropas[p.rol]
-        for(let j=0;j<c;j++)o.setColorAt(i*c+j,new T.Color(tono))
-      })
-    }
+    // Todo el grupo se dibuja de una vez: una sola malla con las partes unidas. Una textura guarda la postura y el color de cada parte.
+    const ids=Object.keys(def),partes={},lista=[];let huesos=0;for(const id of ids){partes[id]=huesos;huesos+=def[id][0]}
+    const datos=new Float32Array(huesos*4*n*4),tabla=new T.DataTexture(datos,huesos*4,n,undefined,T.FloatType),geos=[]
+    for(const id of ids)for(let j=0;j<def[id][0];j++){const g=def[id][1].clone(),v=g.attributes.position.count;g.deleteAttribute('uv');g.deleteAttribute('color');g.setAttribute('hueso',new T.BufferAttribute(new Float32Array(v).fill(partes[id]+j),1));geos.push(g)}
+    const unida=T.mergeGeometries(geos);for(const id of ids)def[id][1].dispose();geos.forEach(g=>g.dispose())
+    const postural=(sh,color)=>{sh.uniforms.tabla={value:tabla};sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+attribute float hueso;uniform sampler2D tabla;varying vec4 vRopa;
+vec4 fila(int k){return texelFetch(tabla,ivec2(int(hueso+.5)*4+k,gl_InstanceID),0);}`).replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(dot(fila(0).xyz,normal),dot(fila(1).xyz,normal),dot(fila(2).xyz,normal));').replace('#include <begin_vertex>','vec4 p4=vec4(position,1.);vec3 transformed=vec3(dot(fila(0),p4),dot(fila(1),p4),dot(fila(2),p4));vRopa=fila(3);')
+      if(color)sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vRopa;').replace('#include <color_fragment>','diffuseColor.rgb*=vRopa.rgb;').replace('#include <roughnessmap_fragment>','float roughnessFactor=vRopa.a;')}
+    const material=new T.MeshStandardMaterial({side:T.DoubleSide}),profundo=new T.MeshDepthMaterial({side:T.DoubleSide});material.onBeforeCompile=s=>postural(s,true);profundo.onBeforeCompile=s=>postural(s,false);material.customProgramCacheKey=profundo.customProgramCacheKey=()=>'personal'
+    const malla=new T.InstancedMesh(unida,material,n),nula=new T.Matrix4();for(let i=0;i<n;i++)malla.setMatrixAt(i,nula);malla.customDepthMaterial=profundo;malla.castShadow=malla.receiveShadow=true;malla.boundingSphere=new T.Sphere();malla.userData.lejos=170;grupo.add(malla)
+    const fila=(id,i)=>{const c=def[id][0],j=c>1?i%c:0;return ((c>1?i/c|0:i)*huesos+partes[id]+j)*16}
+    const meter=(id,i,b)=>{const k=fila(id,i),e=b.elements;for(let f=0;f<3;f++)for(let c=0;c<4;c++)datos[k+4*f+c]=e[4*c+f]}
+    for(const id of ids)gente.forEach((p,i)=>{
+      const tono=p.aspecto?color(p.aspecto,id):id==='cabeza'||id==='mano'?pieles[(i*3+1)%5]:id==='casco'?cascos[p.rol]:id==='chaleco'?(p.rol==='inspección'?'#3fbf8a':p.rol==='ciencia'?'#f4f6f7':'#ff7a1a'):id==='banda'?(p.rol==='ciencia'?'#e3e9ec':'#f5f7c8'):id==='bota'?'#1d2226':id==='objeto'?'#18242c':id==='muslo'||id==='pierna'||id==='cadera'?'#2b3a47':ropas[p.rol]
+      const q=new T.Color(tono);for(let j=0;j<def[id][0];j++)datos.set([q.r,q.g,q.b,id==='casco'?.35:.82],fila(id,i*def[id][0]+j)+12)
+    })
     gente.forEach((p,i)=>lista.push({x:p.x||0,y:p.y||0,z:p.z||0,giro:p.giro||0,accion:'esperar',fase:i*1.7,paso:0,mezcla:0}));const nada=new T.Matrix4().makeScale(0,0,0)
     const actual={}
-    const poner=(id,i,base)=>partes[id].setMatrixAt(i,base),vestir=(id,i,base)=>{if(partes[id])partes[id].setMatrixAt(i,lleva(A[i],id)?base:nada)}
+    const poner=meter,vestir=(id,i,base)=>{if(id in partes)meter(id,i,lleva(A[i],id)?base:nada)}
     const giro=(base,x,y,z,a,b=0)=>{r.makeRotationX(a);if(b){k.makeRotationZ(b);r.multiply(k)}r.setPosition(x,y,z);return new T.Matrix4().multiplyMatrices(base,r)}
     // Ángulos: cadera izq/der, rodilla izq/der, hombro izq/der, codo izq/der, inclinación, altura, cabeza.
     function postura(a,t,paso){
@@ -74,7 +81,9 @@ const Personal=(()=>{
         }
         const ca=giro(to,0,.69,0,a[10]);poner('cabeza',i,ca);vestir('gafas',i,ca);for(const id of melenas)vestir(id,i,ca);ca.multiply(k.makeTranslation(0,.035,0));vestir('casco',i,ca)
       })
-      for(const id in partes)partes[id].instanceMatrix.needsUpdate=true
+      tabla.needsUpdate=true
+      // Esfera que envuelve al grupo, para no dibujarlo cuando queda fuera de la vista.
+      let a=1e9,b=-1e9,c=1e9,d=-1e9,e=1e9,f=-1e9;for(const p of lista){a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.y);d=Math.max(d,p.y);e=Math.min(e,p.z);f=Math.max(f,p.z)}malla.boundingSphere.set(v3.set((a+b)/2,(c+d)/2+1,(e+f)/2),Math.hypot(b-a,d-c,f-e)/2+1.3)
     }
     // Desplazamiento ilustrativo hacia el puesto asignado. Devuelve si ha llegado.
     function ir(i,puntos,dt,vel=1.7){
@@ -88,7 +97,7 @@ const Personal=(()=>{
       return true
     }
     function girar(p,g,dt){let d=(g-p.giro)%tau;if(d>Math.PI)d-=tau;if(d<-Math.PI)d+=tau;p.giro+=d*Math.min(1,dt*7)}
-    return {grupo,lista,dibujar,ir,girar,partes:()=>Object.keys(partes),tirar(){for(const id in partes){partes[id].geometry.dispose();partes[id].material.dispose();partes[id].dispose()}grupo.removeFromParent()}}
+    return {grupo,lista,dibujar,ir,girar,partes:()=>Object.keys(partes),tirar(){unida.dispose();material.dispose();profundo.dispose();tabla.dispose();malla.dispose();grupo.removeFromParent()}}
   }
   return {crear}
 })()
