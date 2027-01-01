@@ -29,9 +29,12 @@
    "DE CAPUA, Claudio"
   ]
  },
- "estado": "localizada",
- "detalle": "Solo documentación leída",
- "protocolo": null,
+ "estado": "descargando",
+ "detalle": "Protocolo registrado; se leen 21 ensayos sueltos",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 8",
+  "commit": "4b94b80"
+ },
  "archivos": [
   {
    "nombre": "SHA256SUMS.txt",
@@ -109,5 +112,6 @@
    "sha256": "af66a93e1213eeb32311a30c104773e206b6a952c0b5c7fd832b1468e8f1dc46",
    "verificado_en": "2027-01-01T03:45:51.649Z"
   }
- ]
+ ],
+ "leido_B": 215111
 }
