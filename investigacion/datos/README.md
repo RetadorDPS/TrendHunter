@@ -41,5 +41,6 @@ node investigacion/datos/fuentes.test.js
 - 401, 403 y páginas de comprobación terminan en «sin acceso». No se insiste ni se rodea.
 - Solo sigue redirecciones a los sitios permitidos. Rechaza ZIP con rutas peligrosas, enlaces o expansión sospechosa.
 - Medido el 2027-01-01: índices de tres ZIP, 524 MB, leídos con 215 KB. 42 ensayos traídos sueltos, cada uno con el SHA-256 de sus autores.
+- Lectores propios, sin instalar nada: `deflate64.js` (ZIP método 9), `mat5.js` (MATLAB 5) y `xlsx.js`. Prueba: `lectores.test.js`, con 300 archivos alterados.
+- Antes de juzgar datos nuevos, mirar signo, unidades y un total que se sepa creíble. Una fuente con el sol en negativo ya dio un resultado falso (parte 11).
 - Hoy solo Zenodo permite bajar archivos. Mendeley deja leer la ficha, no el archivo.
-

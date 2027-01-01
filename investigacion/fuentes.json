@@ -142,6 +142,126 @@
    "url": "https://doi.org/10.5281/zenodo.19632939",
    "condicionesDeUso": "CC BY 4.0",
    "estado": "usado"
+  },
+  {
+   "id": "baterias-domesticas",
+   "dato": "21 baterías domésticas medidas durante años",
+   "valor": "ver PROTOCOLO_G09.md, parte 2",
+   "unidades": "kW, kWh",
+   "dominio": "viviendas alemanas",
+   "procedencia": "Zenodo 12091223",
+   "incertidumbre": "14 de 21 con algún sensor dudoso",
+   "url": "https://doi.org/10.5281/zenodo.12091223",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "lfp-pulsos-frio",
+   "dato": "Dos celdas LFP en serie a cinco temperaturas",
+   "valor": "ver PROTOCOLO_G09.md, parte 8 y 8 b",
+   "unidades": "Wh, Ah",
+   "dominio": "0 a 40 °C, 2C",
+   "procedencia": "Zenodo 23372521",
+   "incertidumbre": "repetición con 4,3 % de dispersión a 0 °C",
+   "url": "https://doi.org/10.5281/zenodo.23372521",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "frio-despacio",
+   "dato": "Celdas LFP y NMC de 25 a −40 °C, a varias velocidades",
+   "valor": "ver PROTOCOLO_G09.md, parte 9",
+   "unidades": "Wh, Ah",
+   "dominio": "se usan 25, 0 y −10 °C",
+   "procedencia": "Zenodo 17349276",
+   "incertidumbre": "dos celdas por química",
+   "url": "https://doi.org/10.5281/zenodo.17349276",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "nmc-guardada",
+   "dato": "Celdas NMC guardadas dos años con distinta carga",
+   "valor": "ver PROTOCOLO_G09.md, parte 10",
+   "unidades": "Ah",
+   "dominio": "0, 25 y 45 °C; una marca",
+   "procedencia": "Zenodo 14577286",
+   "incertidumbre": "dos o tres celdas por condición",
+   "url": "https://doi.org/10.5281/zenodo.14577286",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "seis-quimicas-guardadas",
+   "dato": "Seis químicas guardadas a 50 y 60 °C",
+   "valor": "ver PROTOCOLO_G09.md, parte 10, solo exploración",
+   "unidades": "Ah",
+   "dominio": "hasta 152 días",
+   "procedencia": "Zenodo 6685365",
+   "incertidumbre": "resultados vistos antes de fijar criterios",
+   "url": "https://doi.org/10.5281/zenodo.6685365",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "cien-casas",
+   "dato": "Consumo, sol y batería de cien viviendas",
+   "valor": "ver PROTOCOLO_G09.md, parte 11",
+   "unidades": "kW, kWh",
+   "dominio": "Canberra, 2018",
+   "procedencia": "Zenodo 14885589",
+   "incertidumbre": "no declarada en la ficha",
+   "url": "https://doi.org/10.5281/zenodo.14885589",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "aire-habitaciones",
+   "dato": "CO₂ y ocupación en 16 habitaciones",
+   "valor": "ver PROTOCOLO_G09.md, parte 12",
+   "unidades": "ppm",
+   "dominio": "cinco pisos daneses, 7 días",
+   "procedencia": "Zenodo 10761326",
+   "incertidumbre": "ocupación según diario, sin número de personas",
+   "url": "https://doi.org/10.5281/zenodo.10761326",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "aire-aulas",
+   "dato": "CO₂, personas y ventilación en aulas",
+   "valor": "ver PROTOCOLO_G09.md, parte 13",
+   "unidades": "ppm",
+   "dominio": "55 sesiones en Cataluña",
+   "procedencia": "Zenodo 14621677",
+   "incertidumbre": "sensores baratos; una sesión con lecturas imposibles",
+   "url": "https://doi.org/10.5281/zenodo.14621677",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "lfp-guardada",
+   "dato": "LFP estacionarias de 180 Ah guardadas o usadas 850 días",
+   "valor": "ver PROTOCOLO_G09.md, parte 14",
+   "unidades": "Ah",
+   "dominio": "35 y 50 °C; una marca",
+   "procedencia": "Zenodo 22939281",
+   "incertidumbre": "dos celdas por condición",
+   "url": "https://doi.org/10.5281/zenodo.22939281",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
+  },
+  {
+   "id": "co2-por-persona",
+   "dato": "CO₂ que emite una persona según edad y actividad",
+   "valor": "0,0029 a 0,0037 a 1 met, de 30 a 40 años",
+   "unidades": "L/s a 273 K y 101 kPa",
+   "dominio": "adultos en interiores",
+   "procedencia": "Persily y de Jonge, Healthy Buildings 2017, NIST",
+   "incertidumbre": "no anotada aquí",
+   "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=922955",
+   "condicionesDeUso": "publicación de NIST",
+   "estado": "usado"
   }
  ]
 }

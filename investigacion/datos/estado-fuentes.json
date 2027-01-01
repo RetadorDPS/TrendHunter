@@ -1,6 +1,6 @@
 {
  "formato": "genesis.fuentes/v1",
- "generado": "2027-01-01T04:14:09.826Z",
+ "generado": "2027-01-01T04:26:33.837Z",
  "estados": [
   "buscando",
   "localizada",
@@ -78,17 +78,17 @@
   {
    "id": "cien-casas",
    "pregunta": "¿Cuánto aguantarían casas reales con batería si se fuera la luz?",
-   "estado": "descargando",
-   "detalle": "Bajando uno a uno; ningún resultado leído",
+   "estado": "evaluado",
+   "detalle": "Cien archivos descargados y verificados. Partes 11 y 15 evaluadas; el primer cálculo se anuló por un signo",
    "fuente": {
     "titulo": "Select data from the NextGen energy storage trial in the ACT, Australia",
     "doi": "10.5281/zenodo.14885589",
     "licencia": "cc-by-4.0"
    },
    "archivos": 100,
-   "verificados": 0,
+   "verificados": 100,
    "total_B": 915506988,
-   "verificado_B": 0,
+   "verificado_B": 915506988,
    "leido_B": null,
    "alternativa": null,
    "protocolo": {
@@ -178,6 +178,27 @@
    "protocolo": {
     "archivo": "investigacion/PROTOCOLO_G09.md, partes 8 y 8 b",
     "commit": "4b5c55a"
+   }
+  },
+  {
+   "id": "lfp-guardada",
+   "pregunta": "¿Guardar llena una batería LFP de casa la desgasta más?",
+   "estado": "evaluado",
+   "detalle": "Leída la tabla de capacidades de los autores dentro del ZIP. Las medidas originales no se han reprocesado",
+   "fuente": {
+    "titulo": "Research data: Degradation modes of large-format stationary-storage LFP-based lithium-ion cells during calendaric and cyclic aging",
+    "doi": "10.5281/zenodo.22939281",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 2,
+   "verificados": 0,
+   "total_B": 2456148711,
+   "verificado_B": 0,
+   "leido_B": 107803,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 14",
+    "commit": "45c40d1"
    }
   },
   {

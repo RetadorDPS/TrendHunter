@@ -602,6 +602,41 @@ Casa excluida si tiene menos del 95 % de las horas, batería sin tamaño, consum
 Mi pronóstico: V1, unas 8 horas. V3 fallará por abajo: muchas casas vacían la batería cada noche y el corte las pilla sin nada que repartir. V4 es la que más importa para una familia.
 Decisión: si V3 falla, la ficha de apagones dirá cuánto da en casas reales junto a lo que da en la supuesta.
 
+## Primer cálculo de la parte 11: no vale
+
+Calculado con las cien casas: V1, V2 y V3 pasaban; V4 y V5 fallaban. Pero daba **0 kWh de sol en todas**. En el archivo la generación es negativa y mi programa la leía como cero. Había simulado cien casas sin placas. Se conserva en `cien-casas/resumen-invalido-sin-sol.json`. No se cita como resultado.
+
+Las pruebas no lo vieron porque inventé los datos con el signo que yo suponía. Debí comprobar el signo antes de juzgar.
+
+Corrección, escrita antes de repetir y con aquel resultado ya visto:
+1. La generación es el valor cambiado de signo. Comprobado: el máximo cae entre las 10 y las 13 h en UTC+10, en 20 casas de 20. Una casa con generación del signo contrario queda excluida.
+2. Una lectura del 30 de octubre marca el doble de energía guardada en 49 casas. Sospeché un cambio de batería: falso, es un dato suelto. No se toca; las exclusiones ya la toleran.
+
+Los criterios V1–V5 no cambian.
+
+## Resultado de la parte 11
+
+Repetido después de publicar la corrección, `8b09aa2`. Cien casas de cien, 36.300 cortes simulados sobre consumo y sol medidos. `cien-casas/resumen.json`.
+
+| | Obtenido | |
+|---|---|---|
+| V1 · sin preparar nada, poco | A las 9 h falta algo, mediana | Se cumple |
+| V2 · repartir ayuda | En 100 casas de 100 | Se cumple |
+| V3 · la casa supuesta no desentona | Mejora del 41 %, mediana. Supuesta: 52 % | Se cumple |
+| V4 · guardar siempre un 30 % | Añade 1,0 h, no 3 | **Falla** |
+| V5 · invierno | Aguanta menos en 93 de 100 | Se cumple |
+
+Me equivoqué en V3, que daba por perdida, y en V4, que llamé la más importante para una familia.
+
+Lo imprescindible aguanta, mediana de las casas: 24 h sin repartir y 35 h repartiendo. Entre casas hay mucha diferencia: de 14 a 57 h en las 80 centrales. **En invierno, 11 h; en verano, 47 h.**
+
+Descriptivo, sin predicción previa (`curva.json`): con la batería **siempre llena**, 40 h en vez de 35. Las reservas intermedias quedan entre las dos.
+En una casa, guardar el 30 % resta 0,3 h: con el 30 % justo, el motor da una hora más de consumo completo. Es un detalle del motor, no de la casa.
+
+Qué permite comprender: el número de la casa supuesta, 64 h en febrero, es optimista para casas como estas. Su mejora relativa sí se parece.
+Qué no es legítimo concluir: que esas casas aguantaran cortes. Son consumos y soles medidos con un corte simulado encima, en Canberra, y con un 40 % imprescindible que es supuesto.
+Qué pregunta abre: si la batería llena ayuda poco en invierno, ¿qué ayuda más? Parte 15.
+
 ---
 # Parte 12 · el aire de una habitación con gente dentro
 
@@ -697,4 +732,163 @@ Qué puede estar pasando, sin probarlo: «por un lado» no dice cuánto se abre 
 Qué permite comprender: esta ecuación, muy usada, no predice bien un aula concreta con los datos que alguien suele tener. **Para saber cómo está el aire de un cuarto, medirlo es mejor que calcularlo.**
 Decisión: el motor no se entrega como validado. En un hábitat **sellado**, sin renovación, el CO₂ sí es una suma: litros emitidos entre volumen. Eso es conservación de masa, no un ajuste, y es lo que A puede usar.
 Qué pregunta abre: ¿se puede estimar la renovación mirando solo cómo baja el CO₂ cuando se va la gente?
+
+---
+# Parte 14 · guardar llena una batería LFP de las de casa
+
+Registrada el 2027-01-01. Responde a la pregunta que dejó abierta la parte 10: ¿una LFP llena se comporta como aquellas NMC?
+
+Fuente: [Yagci, Richter, Behmann y Bessler](https://doi.org/10.5281/zenodo.22939281), datos del [artículo de 2025](https://doi.org/10.1016/j.est.2025.116774), CC BY 4.0. Doce celdas LFP de 180 Ah para almacenamiento estacionario, unos 850 días. Dos por condición: guardadas al 100 o al 75 %, y otras con 1.500 ciclos completos, a 35 y a 50 °C.
+Leído: resumen del artículo, índice, etiquetas de celda y cabeceras. **El resumen ya dice** que a 50 °C se perdió más que a 35, y una energía de activación de 37,3 kJ/mol: no lo predigo. No dice qué pasó con la carga. Ninguna capacidad vista.
+
+Capacidad: descarga a corriente constante de la tabla de los autores, `max_CC_DIS`. `Pérdida = 1 − última revisión / revisión 0`, misma celda. Si con `max_CCCV_DIS`, la descarga total, cambia un veredicto, queda sin veredicto.
+
+| Predicción | Se cumple si |
+|---|---|
+| L1 · llena se gasta más, 35 °C | Las dos al 100 % pierden más que las dos al 75 % |
+| L2 · y a 50 °C | Lo mismo |
+| L3 · el coste es asumible | A 35 °C, 100 % frente a 75 %: 5 puntos o menos en 850 días, medias |
+| L4 · aguanta más que la NMC | Llevada de 35 a 25 °C con los 37,3 kJ/mol de los autores, la LFP llena pierde menos al año que el 2,7 % de la NMC al 95 % |
+| L5 · usarla gasta más que guardarla | A 35 °C, las dos de 1.500 ciclos pierden más que las dos guardadas al 100 % |
+
+Mi pronóstico: a 35 °C, un 6 % llena y un 5 % al 75 %. L2 es la más segura por la exploración a 60 °C.
+Decisión: la ficha «¿tener la batería siempre llena la desgasta?» añadirá la LFP con su resultado, salga lo que salga.
+Límites ya conocidos: dos celdas por condición, 35 °C como mínimo, 75 % como nivel más bajo, una marca.
+
+## Resultado de la parte 14
+
+Calculado después de publicar criterios, `45c40d1`, y programa, `ec3f23a`. Tabla de capacidades de los autores; las medidas originales no se han reprocesado. `celda-guardada-lfp/resumen.json`.
+
+Capacidad perdida en unos 850 días, celda a celda:
+
+| | 35 °C | 50 °C |
+|---|---|---|
+| Guardada al 100 % | 5,2 · 1,8 % | 9,1 · 8,5 % |
+| Guardada al 75 % | 4,4 · 3,8 % | 8,2 · 10,3 % |
+| 1.500 ciclos completos | 4,4 · 5,3 % | 16,2 · 16,1 % |
+
+| | Veredicto |
+|---|---|
+| L1 · llena se gasta más, 35 °C | **Falla** |
+| L2 · y a 50 °C | **Falla**: era la que daba por más segura |
+| L3 · el coste es asumible | Se cumple: llena perdió 0,6 puntos **menos** de media |
+| L4 · aguanta más que la NMC | Se cumple: 0,9 % al año frente a 2,7 % |
+| L5 · usarla gasta más que guardarla, 35 °C | Sin veredicto: cambia según cómo se mida la capacidad |
+
+Me fie de la exploración a 60 °C, que comparaba 100 con 50 %, y no se repite aquí entre 100 y 75 %. Pueden influir la temperatura, el fabricante o que 75 % ya sea alto. No lo sé.
+L4 traslada de 35 a 25 °C con una fórmula, no con una medida, y las marcas y los ensayos son distintos.
+Las dos celdas al 100 % y 35 °C difieren 3,4 puntos entre sí, más que cualquier efecto de la carga: con dos celdas solo se vería un efecto grande.
+
+Qué permite comprender, junto con la parte 10: en dos tipos de celda comercial, **no aparece un castigo grande por tener la batería llena** para un apagón. El calor sí castiga en las dos.
+Qué no es legítimo concluir: que convenga tenerla siempre al 100 %. El fabricante conoce su batería; esto son cuatro celdas LFP guardadas llenas.
+Qué pregunta abre: a 50 °C, usarla la gastó casi el doble que guardarla. ¿Y a 25?
+
+### Control con las medidas originales, regla fijada antes de mirar las demás
+
+Integré la corriente de las dos celdas guardadas llenas a 35 °C. La revisión 0 coincide con la tabla: 196,375 y 196,379 Ah. **La última no**: la tabla da 186,1 y 189,6 Ah; el ensayo original a 50 A da 183,7 y 185,8. Tampoco coincide con su ensayo a 18 A. No sé de dónde salen esos números de la tabla.
+
+Regla para las doce celdas, escrita con solo esas dos vistas: capacidad a corriente constante de la **última** descarga completa, a 45–60 A, del archivo de formación y del archivo `Checkup_1500cycles`. Se repiten los cinco criterios. Si uno cambia respecto a la tabla, queda sin veredicto, y los números que se enseñan pasan a ser los de las medidas originales.
+
+### Resultado del control: doce celdas, medidas originales
+
+La revisión 0 coincide con la tabla en las doce. La última no coincide en ninguna: la tabla da entre 2 y 12 Ah de más. No sé por qué. A las celdas de 50 °C el archivo se llama `Capacity_check`, no `Checkup_1500cycles`: ajusté el nombre, no la regla.
+
+| Perdido según las medidas originales | 35 °C | 50 °C |
+|---|---|---|
+| Guardada al 100 % | 6,4 · 3,8 % | 12,2 · 10,7 % |
+| Guardada al 75 % | 5,4 · 5,2 % | 11,0 · 13,3 % |
+| 1.500 ciclos completos | 7,6 · 8,8 % | 21,3 · 22,2 % |
+
+L1 y L2 siguen fallando; L3 y L4 se siguen cumpliendo, con 1,35 % al año en vez de 0,9. L5 se cumple aquí y quedaba sin veredicto con la tabla: por la regla, **sigue sin veredicto**. La ficha pasa a usar estos números.
+
+---
+# Parte 15 · en invierno, ¿qué alarga más un apagón?
+
+Registrada el 2027-01-01, con la parte 11 ya vista: no es ciega para el caso de partida. No he calculado ningún caso con otro consumo imprescindible, ni con ahorro desde el principio, ni la batería llena solo en invierno.
+Mismas cien casas, mismos cortes, mismo motor. Junio, julio y agosto.
+
+Partida: lo que la batería tenía, 40 % imprescindible, y ahorrar solo por debajo del 30 %.
+
+| Cambio | Qué es |
+|---|---|
+| Llena | La batería empieza al 100 % |
+| Mitad | Lo imprescindible es el 20 % del consumo |
+| Desde el principio | Solo lo imprescindible desde el primer minuto |
+
+| Predicción | Se cumple si |
+|---|---|
+| W1 · gastar la mitad gana a tenerla llena | En el 70 % de las casas o más, «Mitad» da más horas que «Llena» |
+| W2 · ahorrar tarde cuesta poco | «Desde el principio» añade menos de 3 h a la partida, mediana de las casas |
+| W3 · las tres juntas pasan la noche y el día | 24 h o más, mediana de las casas |
+
+Mi pronóstico: W1 con un 80 %. W2 se cumple, porque en invierno el corte suele pillarla ya casi vacía. W3, por poco.
+Decisión: una ficha nueva dejará mover las tres cosas y verá el resultado en las cien casas.
+
+## Resultado de la parte 15
+
+Calculado después de publicar criterios, `d90498e`, y programa, `a57f220`. La partida reproduce la parte 11 casa a casa. `cien-casas/ayuda.json`.
+
+Horas que aguanta lo imprescindible en invierno, mediana de las cien casas:
+
+| | Horas |
+|---|---|
+| Partida | 11 |
+| Batería llena | 18 |
+| Gastar la mitad en lo imprescindible | 20 |
+| Solo lo imprescindible desde el primer minuto | 21 |
+| Las tres juntas | 68 |
+
+| | Veredicto |
+|---|---|
+| W1 · gastar la mitad gana a tenerla llena | Se cumple: en 74 casas de 100 |
+| W2 · ahorrar tarde cuesta poco | **Falla**: empezar antes suma 6,8 h |
+| W3 · las tres juntas pasan la noche y el día | Se cumple con holgura: 68 h |
+
+Descriptivo, sin predicción previa: las dos que no cuestan dinero, gastar la mitad y ahorrar desde el principio, dan juntas 49 h sin llenar la batería.
+
+Me equivoqué en W2 y me quedé muy corto en W3, que esperaba «por poco». Ninguna medida sola llega a un día. Juntas, lo que se gasta cabe en lo que da el sol de invierno, y la batería solo tiene que pasar la noche. Es mi lectura; no la he probado aparte.
+
+Qué permite hacer: comparar medidas antes de gastar dinero. Dos de las tres no cuestan nada.
+Qué no es legítimo concluir: que tu casa aguante 68 h. El 20 % imprescindible es un supuesto, no una medida. Muchas instalaciones se apagan sin red. El corte se detiene a las 72 h, así que los valores altos están recortados.
+Qué pregunta abre: ¿cuánto es de verdad lo imprescindible en una casa? Hace falta consumo medido por aparato.
+
+---
+# Parte 16 · ¿cuánto es de verdad lo imprescindible en una casa?
+
+Registrada el 2027-01-01. Las partes 5, 11 y 15 suponen que lo imprescindible es un 20 o un 40 % del consumo. Nunca lo he medido, y mueve el resultado más que la batería.
+
+Fuente: [REFIT, Murray y otros](https://doi.org/10.5281/zenodo.5063428), CC BY 4.0. Casas británicas, consumo total y nueve aparatos cada 8 segundos. Esta copia trae seis casas de veinte: 1, 2, 3, 4, 5 y 11. La copia no dice qué aparato es cada canal: lo tomo de los metadatos del paquete público NILMTK 0.4.3, sha256 `2c5a04e132c8d8984fa9fa5d1158e1ed245e2b102f67a33414c40516b5d1cd67`. Leído: descripción, una cabecera y esos metadatos. Ningún vatio.
+
+**Frío** = todas las neveras y congeladores de la casa, medidos. **Imprescindible** = frío medido más 0,6 kWh al día **supuestos** para luz, router y teléfonos.
+Energía: potencia por tiempo hasta la lectura siguiente; un hueco de más de 60 s no cuenta, ni en el frío ni en el total.
+Casa excluida si los nueve aparatos suman más que el total, con margen del 10 % y 20 W, durante más del 5 % del tiempo, o si hay menos de 180 días medidos. Con menos de cuatro casas, sin veredicto.
+
+| Predicción | Se cumple si |
+|---|---|
+| Z1 · el frío pesa | Entre el 10 y el 25 % del consumo, mediana de las casas |
+| Z2 · el 20 % se acerca más que el 40 % | Lo imprescindible es el 30 % o menos, mediana |
+| Z3 · el 40 % deja margen | Lo imprescindible es el 40 % o menos en todas las casas |
+| Z4 · en invierno la nevera gasta menos | El frío de diciembre a febrero, por día, es menor que el de junio a agosto en todas las casas |
+
+Mi pronóstico: Z1, 16 %. Z2, 22 %. Z3 es la más arriesgada: la casa 4 tiene tres aparatos de frío.
+Decisión: si Z2 falla, la ficha `casas-reales` empezará en el 40 %. Si se cumple, seguirá en el 20 %. En los dos casos dirá lo medido.
+Límite de entrada: seis casas de un país donde se suele cocinar y calentar con gas. Una casa toda eléctrica gasta más, y la parte imprescindible sale más pequeña.
+
+---
+# Parte 17 · solo lo imprescindible, dos semanas de invierno
+
+Registrada el 2027-01-01, **antes de conocer el resultado de la parte 16**, del que toma el consumo. En la parte 15 dije que el sol de invierno basta y la batería solo pasa la noche. Era una lectura sin probar.
+
+Las mismas cien casas, junio a agosto, un corte de 14 días al día, mismo motor. La casa solo atiende lo imprescindible: una cantidad **fija** cada hora, igual a la mediana de las casas de la parte 16, en invierno y en kWh al día. Si la parte 16 queda sin veredicto, esta no se calcula. La batería empieza con lo que tenía.
+Por casa: parte de los cortes que llegan a los 14 días sin un solo fallo.
+
+| Predicción | Se cumple si |
+|---|---|
+| T1 · la mayoría llega | Mediana de las casas: 50 % de los cortes o más |
+| T2 · es el sol, no la batería | Con el sol a cero, la mediana de las casas de su corte mediano falla antes de 48 h |
+| T3 · empezar llena importa poco | Empezar al 100 % sube T1 menos de 10 puntos |
+| T4 · el aparato cuenta poco | Un inversor que gasta 50 W siempre baja T1 menos de 10 puntos |
+
+Mi pronóstico: T1, 80 %. T4 es la que más dudo: 50 W son 1,2 kWh al día.
+Decisión: si T1 se cumple, la ficha `casas-reales` podrá decir que, gastando solo lo imprescindible, las placas importan más que llenar la batería. Si falla, dirá cuánto falta.
 

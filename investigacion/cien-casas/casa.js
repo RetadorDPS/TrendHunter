@@ -4,14 +4,15 @@
 const Reserva=require('../reserva'),INICIO=Date.UTC(2018,0,1)/1000-10*3600,HORAS=8760,CORTE=72,COL=['load power','solar power','battery power','battery SoC','solar capacity','battery capacity','battery peak']
 const mediana=x=>{const a=[...x].sort((p,q)=>p-q),n=a.length;return n?n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2:null},media=x=>x.reduce((a,b)=>a+b,0)/x.length
 function leer(texto){
-  const l=texto.split('\n'),h=l[0].split(','),i=COL.map(c=>{const k=h.findIndex(x=>x.trim().startsWith(c));if(k<0)throw Error('Falta la columna '+c);return k}),n=new Uint16Array(HORAS),g=new Float64Array(HORAS),c=new Float64Array(HORAS),b=new Float64Array(HORAS).fill(NaN),cap=new Set,pot=new Set;let filas=0,malas=0,neg=0,fuera=0,repetidas=0,ant=-1
+  const l=texto.split('\n'),h=l[0].split(','),i=COL.map(c=>{const k=h.findIndex(x=>x.trim().startsWith(c));if(k<0)throw Error('Falta la columna '+c);return k}),n=new Uint16Array(HORAS),g=new Float64Array(HORAS),c=new Float64Array(HORAS),b=new Float64Array(HORAS).fill(NaN),cap=new Set,pot=new Set;let filas=0,malas=0,neg=0,fuera=0,repetidas=0,ant=-1,solPos=0,solNeg=0
   for(let k=1;k<l.length;k++){if(!l[k].trim())continue;const v=l[k].split(','),t=+v[0];filas++;if(!Number.isFinite(t))throw Error('Fecha ilegible en la fila '+k);if(t<=ant){repetidas++;continue}ant=t
     const x=i.slice(0,4).map(j=>v[j]?.trim()===''?NaN:+v[j]),C=+v[i[5]],P=+v[i[6]];if(Number.isFinite(C))cap.add(C);if(Number.isFinite(P))pot.add(P);if(![x[0],x[1],x[3]].every(Number.isFinite)){malas++;continue}
-    if(x[0]<0)neg++;if(C>0&&(x[3]<-.05*C||x[3]>1.05*C))fuera++;const u=Math.floor((t-INICIO)/3600);if(u<0||u>=HORAS)continue;if(!n[u])b[u]=x[3];n[u]++;c[u]+=Math.max(0,x[0]);g[u]+=Math.max(0,x[1])}
+    if(x[0]<0)neg++;if(C>0&&(x[3]<-.05*C||x[3]>1.05*C))fuera++;const u=Math.floor((t-INICIO)/3600);if(u<0||u>=HORAS)continue;if(!n[u])b[u]=x[3];n[u]++;c[u]+=Math.max(0,x[0]);g[u]+=Math.max(0,-x[1]);if(x[1]>0)solPos+=x[1];else solNeg-=x[1]}
   const horas=[];for(let u=0;u<HORAS;u++)horas.push(n[u]>=10?[g[u]/n[u],c[u]/n[u]]:null)
-  const utiles=filas-malas||1,cubre=horas.filter(Boolean).length/HORAS,capacidad=Math.max(...cap,0),potencia=Math.max(...pot,0),motivos=[];if(cubre<.95)motivos.push('faltan horas');if(!(capacidad>0)||!(potencia>0))motivos.push('batería sin tamaño o potencia');if(neg/utiles>.01)motivos.push('consumo negativo');if(fuera/utiles>.01)motivos.push('energía guardada imposible')
+  const utiles=filas-malas||1,cubre=horas.filter(Boolean).length/HORAS,capacidad=Math.max(...cap,0),potencia=Math.max(...pot,0),motivos=[];if(cubre<.95)motivos.push('faltan horas');if(!(capacidad>0)||!(potencia>0))motivos.push('batería sin tamaño o potencia');if(neg/utiles>.01)motivos.push('consumo negativo');if(!(solNeg>0)||solPos>.01*solNeg)motivos.push('sol sin el signo esperado');if(fuera/utiles>.01)motivos.push('energía guardada imposible')
   return {horas,guardada:b,capacidad,potencia,tamanos:cap.size,calidad:{filas,malas,repetidas,cubre,negativas:neg/utiles,fuera:fuera/utiles},motivos}
 }
+// La generación es negativa en el archivo.
 function evaluar(casa){
   const o={A:[],B:[],C:[],primeraA:[],inicio:[],mes:[]},K=casa.capacidad;let sinDatos=0
   for(let d=0;d*24+CORTE<HORAS;d++){const u=d*24+7*d%24;if(u+CORTE>HORAS)break;const h=casa.horas.slice(u,u+CORTE),q=casa.guardada[u];if(h.some(x=>!x)||!Number.isFinite(q)){sinDatos++;continue}

@@ -67,11 +67,11 @@ ${leer('termo-panel.js')}
 return TermoMedido})()
 `
 // Experimentos para cualquier persona. Lleva solo los números medidos que usan las fichas.
-const gd=require('../celda-guardada/resumen.json').condiciones,guardada=Object.fromEntries(['25/50','25/95','45/50','45/95'].map(k=>[k,{dias:gd[k].dias,pierde:gd[k].celdas.map(c=>c.pierde)}])),despacio=require('../celda-despacio/resumen.json').perdidas,frio=require('../celda-cero/resumen-b.json'),jb=require('../baterias/evidencia.json'),viejas=jb.sistemas.filter(s=>s.medido.capacidad.length>1).map(s=>{const a=s.medido.capacidad[0],b=s.medido.capacidad.at(-1);return {id:s.id,anios:+(b.anios-a.anios).toFixed(2),cambio:+(b.kWh/a.kWh-1).toFixed(4)}}).filter(x=>x.anios>=2)
+const gd=require('../celda-guardada/resumen.json').condiciones,gl=require('../celda-guardada-lfp/control.json').perdida,guardada=Object.fromEntries([['nmc25',gd['25/95'],gd['25/50'],95,50],['nmc45',gd['45/95'],gd['45/50'],95,50]].map(([k,a,b,x,y])=>[k,{dias:b.dias,llena:{nivel:x,pierde:a.celdas.map(c=>c.pierde)},media:{nivel:y,pierde:b.celdas.map(c=>c.pierde)}}]).concat([35,50].map(t=>['lfp'+t,{dias:850,llena:{nivel:100,pierde:gl[t+'/100']},media:{nivel:75,pierde:gl[t+'/75']}}]))),despacio=require('../celda-despacio/resumen.json').perdidas,frio=require('../celda-cero/resumen-b.json'),jb=require('../baterias/evidencia.json'),viejas=jb.sistemas.filter(s=>s.medido.capacidad.length>1).map(s=>{const a=s.medido.capacidad[0],b=s.medido.capacidad.at(-1);return {id:s.id,anios:+(b.anios-a.anios).toFixed(2),cambio:+(b.kWh/a.kWh-1).toFixed(4)}}).filter(x=>x.anios>=2)
 const preguntas=`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano. Fuentes de datos en cada ficha.
 const PreguntasGenesis=(()=>{
-const DATOS_PREGUNTAS=${JSON.stringify({frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},guardada,viejas,medianaViejas:jb.predicciones[1].mediana})}
+const DATOS_PREGUNTAS=${JSON.stringify({frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},guardada,casas:{tabla:require('../cien-casas/ayuda.json').tabla},viejas,medianaViejas:jb.predicciones[1].mediana})}
 ${leer('preguntas-nucleo.js')}
 return Preguntas})()
 `
