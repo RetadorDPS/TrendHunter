@@ -17,7 +17,7 @@
   // --- Reloj civil simulado y Sol. Independientes del reloj de montaje, del de vuelo y del ritmo de dibujo.
   const lugares=[['Costa ecuatorial (5,2° N, 52,8° O)',5.2,-52.8],['Madrid (40,4° N, 3,7° O)',40.4,-3.7],['Ecuador (0°, 0°)',0,0],['Sídney (33,9° S, 151,2° E)',-33.87,151.21],['Tromsø (69,7° N, 19,0° E)',69.65,18.96],['Polo Sur (90° S)',-90,0]]
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
-  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear();recinto.grupo.add(lab.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo)
+  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear();recinto.grupo.add(lab.grupo,sede.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo)
   const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
   const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
   // --- Estado de la misión: una misma configuración para montar y volar.
@@ -52,7 +52,7 @@
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
-  function abrirSala(k){if(k==='termica'&&!pie)andar('Laboratorio térmico');Salas.abrir(k)}
+  function abrirSala(k){if(!pie)andar(k==='termica'?'Laboratorio térmico':'Centro de control');Salas.abrir(k)}
   function cercania(e){
     const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
     const ver=(x,z,r,titulo,texto,boton,hacer)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto,boton,hacer]}
@@ -62,6 +62,7 @@
     taller.gente.lista.forEach((p,i)=>{if(p.y<1&&i<M.equipo.length){const k=e.activas.find(k=>k.personal.includes(i));ver(p.x,p.z,3.2,M.equipo[i].nombre,()=>k?faena(k):'Sin tarea asignada')}})
     ver(recinto.PAD[0],recinto.PAD[2],22,'Plataforma 1',()=>'Último ensayo calculado: '+reg.estado.toLowerCase()+'. Salida '+hora(new Date(civil.ms))+' UTC');ver(-116,limitar(pie.z,-60,-6),45,'Campo solar',()=>'Estimado '+num(SolCampus.campo(posSol).potencia/1000)+' kW con el Sol a '+num(posSol.altura)+'°')
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
+    for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+' · '+(Contrato.ROLES[n][0])+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
       ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Abrir el cuaderno de ensayos',()=>abrirSala('termica'))
       if(L.corridas)Laboratorio.DEPOSITOS.forEach(([x,z],i)=>ver(x,z,4.6,['Depósito de referencia','Depósito de prueba'][i],()=>{const k=L.corridas[i],q=Laboratorio.instante(k,lab.t);return num(q.T_C,1)+' °C, '+(q.perdida_W<0?'gana ':'pierde ')+num(Math.abs(q.perdida_W))+' W. '+num(k.parametros.volumen_m3*1000)+' L, '+num(k.derivados.diametro_m*100)+' × '+num(k.derivados.altura_m*100)+' cm, aislante de '+num(k.parametros.e_m*1000)+' mm.'},'Ver la hipótesis '+((L.h+1)%L.total+1),()=>lab.siguiente()))
@@ -268,7 +269,7 @@
     const t=ms/1000,dt=Math.min(.1,Math.max(0,t-antes));antes=t
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
-    recinto.animar(t);if(vista==='campus'||Salas.abierta)lab.actualizar(t,Math.hypot(camara.position.x-92,camara.position.z-56)<(pie?45:160));fondo.velo.rotation.y=t*.0008
+    recinto.animar(t);if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Fuente.campus,true);if(vista==='campus'||Salas.abierta)lab.actualizar(t,Math.hypot(camara.position.x-92,camara.position.z-56)<(pie?45:160));fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
@@ -322,7 +323,7 @@
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,

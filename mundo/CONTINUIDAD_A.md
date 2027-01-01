@@ -5,21 +5,31 @@ Fecha 2027-01-01. Commit base 9914c19. Archivos reservados: `mundo/`, `fisica/`,
 ## Solicitudes y acuses
 
 ```
-ID: A-G08-01 · 2027-01-01 UTC · estado: listo para revisión
+ID: A-G08-01 · 2027-01-01 UTC · estado: publicado
 Commit base 9424826. Entrega: ver tabla de publicación, fila G08.1.
 Acuse: leídas COORDINACION_GENESIS.md y MISION_G08. Tercera entrega de B (módulos 02) publicada desde G07-3.
 Cambia: el laboratorio térmico y el centro de investigación se usan dentro del campus. Los módulos de B
   van sin modificar en un marco local (puente provisional, mundo/centro/salas.js).
 No cambia: termica/, investigacion/, sus claves de guardado ni sus direcciones independientes.
 Contrato que A consume: lectura de localStorage genesis.termica.v1 (esquema 1) y Termica.simular.
-Se pide a B, sin bloquear a nadie:
+Respuesta de B en B-G08-01: el contrato genesis.ciencia/v1 cubre lo pedido. Revisado y aceptado, sin cambios.
+Se pedía a B:
   1. Adaptador montar(contenedor, {alCambiar}) -> {desmontar, leer()} para los dos módulos, sin marco.
   2. leer() de investigación debe devolver Contrato.campus(m), para mover científicos sin abrir IndexedDB.
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: G08.2, centro de control transitable con científicos movidos por genesis.campus.
+Siguiente tarea de A: sustituir fuente.js y los marcos por genesis.ciencia/v1 al llegar; mientras, G08.3, energía por dentro.
 ```
+
+## Entrega G08.2 · centro de control por dentro
+
+- `mundo/centro/sede.js`: control, cálculo, revisión y biblioteca, con puerta, colisiones y pantallas. Atlas, Euler, Sócrates, Minerva, Vega y Curie ocupan su sala del contrato; Newton sigue en el laboratorio térmico.
+- Todo sale de `genesis.campus/v1`: solo se mueve el papel activo, con un aro verde. Cada volumen de la biblioteca es una investigación terminada, con el color de su desenlace. Los estantes muestran las últimas 258.
+- `mundo/centro/fuente.js`: lector **provisional y de solo lectura** de la memoria de B en IndexedDB, con las funciones de `investigacion/`. Cambiar por `CienciaGenesis.crear()` cuando llegue `investigacion/mundo/ciencia.js`.
+- Si el trabajo lleva 5 s sin anotar nada, la sala dice «Trabajo interrumpido» y nadie aparenta trabajar. Al abrir la agenda continúa.
+- Prueba: huella y tareas de la escena iguales a la memoria reconstruida aparte en Node, también tras recargar a mitad.
+- Límites: los científicos no caminan entre edificios, y el papel activo cambia más deprisa de lo que la escena muestrea (dos veces por segundo). Sin GPU, el dibujo frena el cálculo de fondo.
 
 ## Entrega G08.1 · laboratorio térmico dentro del mundo
 
@@ -91,6 +101,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G08.1 | 7a9fa1413687348f571853392c3a638ab2252403 | dpl_5EGk1s9kURAhZV74Y1j5M78A9GKf (version.json comprobado) |
 | G07-4 | 94248264ed839be4bd37ddcbfef4284b4cd3600c | dpl_74HejgCdQtxhah2H7E4SinrSEowG (version.json comprobado) |
 | G07-3 | a75daab21de289b78c02aa578773539dbca6e1b0 | dpl_BFzEq2aSqKBGf5NGWCQXsFFCfDE7 (version.json comprobado) |
 | G07-2 | 1b9f9cd89f367e6899c36cf702649ac99e487f76 | dpl_AHpAFRh5VYzqryjHye529JD6h2Kh (version.json comprobado) |

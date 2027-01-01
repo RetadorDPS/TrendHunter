@@ -66,8 +66,22 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
       assert(Math.abs(C.METRICAS[h.metrica].calcular(...r)-l.valor)<1e-9);r.forEach((x,k)=>{assert(Math.abs(l.corridas[k].metricas.T_final_K-x.metricas.T_final_K)<1e-9);assert(Math.abs(l.medidas[k].radio-x.derivados.diametro_m/2)<1e-9)});await p.evaluate(()=>GENESIS.siguiente())}
     // Entrar y salir muchas veces no crea marcos ni campañas.
     for(let i=0;i<8;i++){await p.evaluate(()=>GENESIS.abrir('termica'));await p.evaluate(()=>GENESIS.cerrar())}assert.equal(await p.locator('#marcoPanel iframe').count(),1);assert.equal((await lee()).length,1);await foto(p,'laboratorio-campana')
-    await p.click('nav [data-abrir=investigacion]');const g=p.frameLocator('#marcoPanel iframe[title="Centro de investigación"]');await g.locator('#empezar').click();await g.locator('#pausa').waitFor();await p.keyboard.press('Escape');assert(await p.locator('#panel').isHidden());await p.click('nav [data-abrir=investigacion]')
-    assert(await g.locator('#pausa').isVisible(),'La investigación se reinició');assert.equal(await p.locator('#marcoPanel iframe').count(),2);assert.deepEqual(e,[]);await p.close()
+    assert.deepEqual(e,[]);await p.close()
+  }
+  // El equipo de B trabaja mientras se recorre el campus.
+  const ciencia=async()=>{
+    const [p,e]=await abrir({viewport:{width:1100,height:700}})
+    await p.click('nav [data-abrir=investigacion]');const g=p.frameLocator('#marcoPanel iframe[title="Centro de investigación"]');await g.locator('#limite').selectOption('6');await g.locator('#empezar').click();await g.locator('#pausa').waitFor();await p.keyboard.press('Escape');assert(await p.locator('#panel').isHidden());await p.click('nav [data-abrir=investigacion]')
+    assert(await g.locator('#pausa').isVisible(),'La investigación se reinició');assert.equal(await p.locator('#marcoPanel iframe').count(),1)
+    // El centro de control refleja esa misma memoria. Se contrasta reconstruyéndola aparte en Node.
+    await p.keyboard.press('Escape');const quieta=()=>p.waitForFunction(()=>{const c=GENESIS.sede().campus;return c&&c.estado==='parada'&&c.tareas.length>=6},null,{timeout:60000})
+    await p.waitForFunction(()=>Object.values(GENESIS.sede().acciones).some(a=>a!=='esperar'),null,{timeout:20000});await p.evaluate(()=>GENESIS.pie({x:60.4,z:97.2,yaw:.1,pitch:0}));await marco(p);await foto(p,'sede')
+    const Me=require('../../investigacion/memoria'),K=require('../../investigacion/contrato'),memoria=()=>p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.open('genesis-investigacion');r.onsuccess=()=>{const q=r.result.transaction('eventos').objectStore('eventos').getAll();q.onsuccess=()=>{r.result.close();ok(q.result)}};r.onerror=no}))
+    await quieta();let s=await p.evaluate(()=>GENESIS.sede()),k=K.campus(Me.reconstruir(await memoria()));assert.equal(s.campus.huella,k.huella);assert.deepEqual(s.campus.tareas,k.tareas);assert.equal(s.libros,s.resumen.total);assert(Object.values(s.acciones).every(a=>a==='esperar'),'Alguien finge trabajar');await p.evaluate(()=>GENESIS.pie({x:48.6,z:94,yaw:.25,pitch:.02}));await marco(p);await foto(p,'biblioteca')
+    // Recargar a mitad: la escena lo dice, nadie finge trabajar y al abrir la agenda sigue sin duplicar.
+    await p.evaluate(()=>GENESIS.abrir('investigacion'));await g.locator('#limite').selectOption('6');await g.locator('#empezar').click();await p.waitForFunction(n=>GENESIS.sede().campus.secuencia>n+5,k.secuencia,{timeout:20000});await p.reload();await p.waitForFunction(()=>window.GENESIS&&document.getElementById('espera').hidden,null,{timeout:60000});await p.click('[data-ir=campus]')
+    await p.waitForFunction(()=>GENESIS.sede().campus?.estado==='interrumpida',null,{timeout:20000});s=await p.evaluate(()=>GENESIS.sede());assert(s.campus.trabajadores.every(w=>w.estado==='espera'));await p.click('nav [data-abrir=investigacion]');await quieta()
+    k=K.campus(Me.reconstruir(await memoria()));assert.equal(new Set(k.tareas.map(t=>t.titulo+t.id)).size,k.tareas.length);assert(k.secuencia>s.campus.secuencia);assert.deepEqual(e,[]);await p.close()
   }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
@@ -79,8 +93,8 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     await p.tap('[data-ir=campus]');await p.tap('#andar');const q=await p.locator('#palanca').boundingBox(),z=(await p.evaluate(()=>GENESIS.pie())).z,X=q.x+q.width/2,Y=q.y+q.height/2;await g('touchStart',[{x:X,y:Y}]);await g('touchMove',[{x:X,y:Y-45}]);await p.waitForFunction(z=>GENESIS.pie().z<z-.5,z,{timeout:15000});await g('touchEnd',[]);assert.deepEqual(e,[]);await p.close()
   }
   // Dos a la vez como máximo: sin GPU, más páginas 3D simultáneas agotan los tiempos por carga y no por fallos.
-  let limite='';const cola=[['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
+  let limite='';const cola=[['ciencia',ciencia],['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
   await Promise.all([0,1].map(async()=>{while(cola.length){const [n,f]=cola.shift(),t=Date.now();try{await f()}catch(x){x.message=n+': '+x.message;throw x}console.log('  '+n+' '+((Date.now()-t)/1000).toFixed(0)+' s')}}));await b.close()
   if(process.argv[3])return console.log('OK parcial · '+hechas)
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, campaña térmica y centro de investigación dentro del mundo, móvil emulado y gesto táctil')
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, campaña térmica y centro de investigación dentro del mundo, recarga a mitad, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

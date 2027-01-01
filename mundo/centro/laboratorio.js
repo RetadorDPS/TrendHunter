@@ -71,7 +71,7 @@ const Laboratorio=(()=>{
           for(const q of [a,a+b])pon(new T.PlaneGeometry(e,H+2*e),aislante,e+H/2,Math.sin(q)*(R+e/2),Math.cos(q)*(R+e/2),q-Math.PI/2)}
         return m})
     }
-    const gente=Personal.crear([{rol:'inspección',x:MESA[0]-.2,z:MESA[1]+.78,giro:0}]);grupo.add(gente.grupo)
+    const gente=Personal.crear([{rol:'ciencia',x:MESA[0]-.2,z:MESA[1]+.78,giro:0}]);grupo.add(gente.grupo)
     const frio=new T.Color('#2e7fd0'),tibio=new T.Color('#e8b04a'),cal=new T.Color('#e2472f');const color=(c,T_C)=>{const f=Math.max(0,Math.min(1,T_C/80));return f<.5?c.copy(frio).lerp(tibio,f*2):c.copy(tibio).lerp(cal,f*2-1)}
     let crudo=null,quiere=null,dato=null,ultimo=-1,fase=0,visto='',revisado=-9
     // Relee el cuaderno compartido. La reproducción solo vuelve a empezar si cambia la campaña o la hipótesis.
