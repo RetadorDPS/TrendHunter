@@ -1,0 +1,20 @@
+'use strict'
+// Panel de baterías: sin datos, con datos de muestra rotulados y con una evidencia alterada. Móvil emulado y escritorio.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os'),{baterias,panelBaterias}=require('./compilar'),E=require('../baterias/evidencia'),dir=process.argv[2]||os.tmpdir()
+;(async()=>{
+  const m=E.muestra(),b=await chromium.launch(),pag=js=>'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;padding:12px;background:#102833}</style><body><div id="c"></div><script>'+js+';window.teclas=0;addEventListener("keydown",()=>teclas++)</script>'
+  const uno=async(n,op)=>{
+    const x=await b.newContext(op),p=await x.newPage(),mal=[];p.on('pageerror',e=>mal.push(e.message));p.on('request',r=>mal.push(r.url()))
+    await p.setContent(pag(panelBaterias(null)));await p.evaluate(()=>{window.p=BateriasGenesis.montar(document.getElementById('c'))});assert.match(await p.evaluate(()=>window.p.elemento.shadowRoot.textContent),/Todavía no hay resultado/);assert.equal(await p.locator('.chip').allInnerTexts().then(t=>t.join()),'Sin evaluar,Sin evaluar,Sin evaluar');assert.equal(await p.locator('svg').count(),0);await p.screenshot({path:path.join(dir,'baterias-vacio-'+n+'.png'),fullPage:true})
+    await p.evaluate(d=>{window.p.desmontar();window.p=BateriasGenesis.montar(document.getElementById('c'),{datos:d})},m);assert.match(await p.locator('.muestra').innerText(),/DATOS DE MUESTRA/);assert.equal(await p.locator('figure').count(),3)
+    const cap=p.locator('figure').nth(0),puntos=m.sistemas.reduce((a,s)=>a+s.medido.capacidad.length,0);assert.equal(await cap.locator('.graf .dato').count(),puntos);assert.equal(await p.locator('figure').nth(1).locator('.graf .dato').count(),21);assert.equal(await p.locator('figure').nth(1).locator('.graf .duda').count(),1)
+    // Cada punto queda donde dice su dato: la altura es lineal con la capacidad relativa.
+    const ys=await cap.locator('.graf .dato').evaluateAll(l=>l.map(c=>+c.getAttribute('cy'))),v=m.sistemas.flatMap(s=>s.medido.capacidad.map(c=>c.kWh/s.util_kWh)),k=(ys[1]-ys[0])/(v[1]-v[0]);v.forEach((a,i)=>assert.ok(Math.abs(ys[0]+k*(a-v[0])-ys[i])<.5))
+    await cap.locator('.g').first().focus();assert.match(await cap.locator('.nota').innerText(),/Batería \d+ .*\n.*años: .* kWh/s);await p.keyboard.press('w');assert.equal(await p.evaluate(()=>teclas),0);await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>teclas),1)
+    await p.locator('summary').first().click();assert.equal(await cap.locator('tr').count(),1+m.sistemas.filter(s=>s.medido.capacidad.length).length);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'desborda');await p.locator('summary').first().click();await p.screenshot({path:path.join(dir,'baterias-'+n+'.png'),fullPage:true})
+    for(const f of ['d.rotulo="Medidas en viviendas"','d.procedencia="medidas"','d.contrato="x"','d.parcial=true'])assert.ok(await p.evaluate(([d,f])=>{new Function('d',f)(d);try{BateriasGenesis.montar(document.getElementById('c'),{datos:d});return false}catch(e){return /no válida/.test(e.message)}},[m,f]),f)
+    await p.evaluate(d=>{for(let i=0;i<20;i++){window.p.desmontar();window.p=BateriasGenesis.montar(document.getElementById('c'),{datos:d})}window.p.desmontar()},m);assert.equal(await p.locator('.ciencia-genesis').count(),0);assert.deepEqual(mal,[]);await x.close()
+  }
+  try{await Promise.all([uno('movil',{viewport:{width:390,height:780},isMobile:true,hasTouch:true}),uno('escritorio',{viewport:{width:1100,height:760}})])}finally{await b.close()}
+  assert.equal(require('node:fs').readFileSync(path.join(__dirname,'baterias.js'),'utf8'),baterias,'recompilar baterias.js');console.log('OK · baterías en el mundo: sin resultado, muestra rotulada, posiciones, teclado, tabla, evidencia alterada y 20 montajes, móvil emulado y escritorio')
+})().catch(e=>{console.error(e);process.exit(1)})
