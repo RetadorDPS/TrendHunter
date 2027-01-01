@@ -1,3 +1,9 @@
+# Instrucción vigente · 2027-01-01
+
+Antes de trabajar, leer [PLAN_CONSTRUCCION_GENESIS.md](PLAN_CONSTRUCCION_GENESIS.md). Hay dos sesiones Claude Code: A (mundo físico) y B (investigación). Elegir rol explícito; no ejecutar ambos encargos ni asumir el reparto histórico Codex/Claude. El plan maestro prevalece en coordinación y próximas misiones. El contenido siguiente se conserva como contexto histórico y requisitos técnicos compatibles.
+
+---
+
 # GÉNESIS · Encargo a Claude Code · G-03
 
 Trabaja exclusivamente en main de RetadorDPS/TrendHunter. Lee AGENTS.md, CONTINUIDAD.md, README.md y estacion/ antes de editar. La misión G-02 ya tiene una implementación local por reglas. Ejecuta node test.js y node estacion/test.js con Node 24. Conserva el ZIP, el historial y la estación 01. Sin cambios en la otra rama, despliegues, servicios de pago, credenciales ni conexiones a otros proyectos.
