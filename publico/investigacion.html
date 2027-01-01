@@ -26,8 +26,9 @@ details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;mi
 <p id="motivo"></p><p id="aviso" role="alert"></p>
 <div id="ahora" hidden><p><b id="titulo" style="color:var(--t)"></b></p><p id="porque"></p><progress id="avance" max="12" value="0"></progress><p id="ultima" class="fino" aria-live="off"></p><button id="cancelar">Descartar este encargo</button></div>
 <div id="equipo"></div><p class="fino">Cada nombre es un papel que ejecuta reglas escritas. No hay inteligencia artificial conectada.</p></section>
-<section class="card"><h2>Lo que se sostiene y lo que no</h2><p class="fino">Cada afirmación se prueba en depósitos distintos. Un solo fallo basta para saber dónde deja de valer. Son predicciones del modelo, sin validación externa.</p><ul id="general"></ul></section>
+<section class="card"><h2>Lo que se sostiene y lo que no</h2><p class="fino">Cada afirmación se prueba en depósitos distintos. Un solo fallo basta para saber dónde deja de valer. Son predicciones del modelo, no mediciones.</p><ul id="general"></ul></section>
 <section class="card"><h2>Lo que habría que medir</h2><p class="fino">Aquí el cálculo ya no puede decidir. Una medición real vale más que otra simulación.</p><ul id="medir"></ul></section>
+<section class="card"><h2>Contrastado con la realidad</h2><p id="real"></p><p class="fino" id="realFuente"></p></section>
 <section class="card"><div class="row entre"><h2>Investigaciones</h2><select id="filtro" aria-label="Filtrar investigaciones"><option value="todas">Todas</option><option value="refutadas">Con hipótesis refutadas</option><option value="fallos">Con fallos o canceladas</option><option value="dudas">De incertidumbre</option><option value="pendientes">Pendientes</option></select></div><p id="cuantas" class="fino"></p><div id="lista"></div><button id="mas" hidden>Ver más</button></section>
 <section class="card"><h2>Memoria</h2><p id="memoria"></p><div class="row"><button id="comprobar">Comprobar la memoria</button><button id="exportar">Exportar copia</button><button id="importar">Cargar una copia</button><button id="traer">Traer mi cuaderno térmico</button></div><input type="file" id="archivo" accept=".json,application/json" hidden><p id="resultado" aria-live="polite"></p>
 <p class="fino" id="limites"></p></section>
@@ -465,6 +466,27 @@ if(typeof module==='object')module.exports=CampanaTermica
 </script>
 <script>
 'use strict'
+// Contraste con medidas publicadas. Criterios previos en investigacion/PROTOCOLO_B3.md, adenda 1. No ajusta el modelo.
+const EvidenciaTermica=(()=>{
+  const M=typeof module==='object'?require('./modelo'):Termica,K0=M.KELVIN
+  const MEDIDO={fuente:'Fan, J. y Furbo, S. (2009), ISES Solar World Congress 2009, págs. 341-350',url:'https://backend.orbit.dtu.dk/ws/files/4036196/260%20Fan%20J.pdf',
+    descripcion:'Depósito real de 152 L, 0,34 × 1,68 m, con 5 cm de lana mineral. De 80 °C con ambiente a 23,2 °C.',K:t=>2.4+.00198*t,enfriamiento:[[1,74.5,79.3],[6,65.6,76.5],[24,52.7,66.4]]}
+  const D=.34,Z=1.68,base=Object.freeze({...M.BASE,volumen_m3:Math.PI/4*D*D*Z,esbeltez:Z/D,T0_K:K0+80,Tamb_K:K0+23.2,e_m:.05,duracion_s:86400})
+  const FUGA_REAL=1.1 // W/K que faltan al modelo ideal en ese depósito, redondeado
+  function evaluar(rangos){
+    const ua=p=>M.derivar(p).UA_W_K,ideal=ua(base),medida=MEDIDO.K(76)
+    const curva=puentes=>{const r=M.simular({...base,puentes_W_K:puentes});return MEDIDO.enfriamiento.map(([h,abajo,arriba])=>{const T=r.serie.find(x=>Math.abs(x.tStart_s+x.dt_s-h*3600)<1e-6).temperature_K-K0;return {h,abajo,arriba,modelo:T,dentro:T>=abajo&&T<=arriba}})}
+    const defecto=curva(0),conMedida=curva(medida-ideal),salto=Math.max(...MEDIDO.enfriamiento.map(x=>x[2]-x[1]))
+    const ext=s=>ua({...base,h_W_m2K:base.h_W_m2K*rangos.h_W_m2K[s],k_W_mK:base.k_W_mK*rangos.k_W_mK[s],puentes_W_K:rangos.puentes_W_K[s]}),rango=rangos?[ext('a'),ext('b')]:null
+    return {ideal,medida,desvio:ideal/medida-1,falta:medida-ideal,defecto,conMedida,salto,rango,
+      veredictos:{A1:Math.abs(ideal/medida-1)<=.2,A2:defecto.every(x=>x.dentro),B:conMedida.every(x=>x.dentro),C:rango?medida>=rango[0]&&medida<=rango[1]:null,D:salto<=5}}
+  }
+  return {MEDIDO,FUGA_REAL,base,evaluar}
+})()
+if(typeof module==='object')module.exports=EvidenciaTermica
+</script>
+<script>
+'use strict'
 // Propaga los supuestos dudosos a una conclusión. Muestreo con semilla, reproducible por lotes.
 // El resultado es una fracción de combinaciones de supuestos, no una probabilidad del mundo real.
 const Incertidumbre=(()=>{
@@ -625,10 +647,10 @@ if(typeof module==='object')module.exports=Memoria
 // Reglas que deciden qué investigar después. Solo proponen: el cálculo es de Laboratorios.
 const Investigadores=(()=>{
   const nodo=typeof module==='object',C=nodo?require('../termica/campana'):CampanaTermica,T=nodo?require('../termica/modelo'):Termica,
-    L=nodo?require('./laboratorios'):Laboratorios,I=nodo?require('./incertidumbre'):Incertidumbre,H=nodo?require('../termica/huella'):Huella
+    L=nodo?require('./laboratorios'):Laboratorios,I=nodo?require('./incertidumbre'):Incertidumbre,H=nodo?require('../termica/huella'):Huella,E=nodo?require('../termica/evidencia'):EvidenciaTermica
   const LIMITES=Object.freeze({porRonda:[1,60],nivel:6,reintentos:3})
   const CONDICIONES=[['un depósito pequeño, de 50 L',{volumen_m3:.05}],['un depósito grande, de 1000 L',{volumen_m3:1}],['un garaje en invierno, a 5 °C',{Tamb_K:T.KELVIN+5}],
-    ['un día completo',{duracion_s:86400}],['un aislamiento delgado, de 20 mm',{e_m:.02}]]
+    ['un día completo',{duracion_s:86400}],['un aislamiento delgado, de 20 mm',{e_m:.02}],['un depósito con la fuga medida en uno real, +1,1 W/K',{puentes_W_K:E.FUGA_REAL}]]
   // La familia agrupa la misma afirmación probada en depósitos distintos.
   const familia=h=>H.de({texto:h.texto,metrica:h.metrica,op:h.op,umbral:h.umbral}).slice(0,16)
   const semilla=x=>parseInt(H.de(x).slice(0,8),16)
@@ -681,7 +703,7 @@ const Investigadores=(()=>{
     }
     return r
   }
-  const describirBase=b=>Math.round(b.volumen_m3*1000)+' L, de '+Math.round(b.T0_K-T.KELVIN)+' °C con ambiente a '+Math.round(b.Tamb_K-T.KELVIN)+' °C, '+(b.duracion_s/3600)+' h'+(b.potencia_W?', '+b.potencia_W+' W':'')+', '+Math.round(b.e_m*1000)+' mm'
+  const describirBase=b=>Math.round(b.volumen_m3*1000)+' L, de '+Math.round(b.T0_K-T.KELVIN)+' °C con ambiente a '+Math.round(b.Tamb_K-T.KELVIN)+' °C, '+(b.duracion_s/3600)+' h'+(b.potencia_W?', '+b.potencia_W+' W':'')+', '+Math.round(b.e_m*1000)+' mm'+(b.puentes_W_K?', +'+b.puentes_W_K.toLocaleString('es-ES')+' W/K de fuga':'')
   // ¿La misma afirmación se sostiene en todos los depósitos probados?
   function generalizaciones(m){
     const g={}
@@ -935,6 +957,9 @@ $('traer').onclick=async()=>{
   const antes=Object.keys(m.trabajos).length,r=m.rechazos.length;for(const x of c.reverse())await mandar({accion:'importar',campana:x})
   $('resultado').textContent=Object.keys(m.trabajos).length-antes+' campañas añadidas y '+(m.rechazos.length-r)+' no aceptadas, por repetidas o por no reproducirse.'
 }
+{const v=EvidenciaTermica.evaluar(Incertidumbre.RANGOS),d=EvidenciaTermica.MEDIDO
+  $('real').textContent='El depósito ideal del modelo perdía '+num(v.ideal,2)+' W/K; uno real parecido, '+num(v.medida,2)+'. Faltaban '+num(v.falta)+' W/K, que el equipo atribuye a tuberías y soportes: el primer dato que había pedido medir. Ahora también investiga con esa fuga.'
+  $('realFuente').textContent=d.descripcion+' '+d.fuente+'. Contraste parcial, no una validación.'}
 $('donde').textContent=servidor?'servidor local':'en este navegador'
 $('limites').textContent=servidor?'Sigue trabajando aunque cierres el navegador, mientras este equipo y el servidor estén encendidos.':'Trabaja mientras esta página esté abierta. Si la cierras, al volver continúa donde estaba, sin repetir nada. Borrar los datos del navegador borra la memoria: exporta una copia de vez en cuando.'
 if(servidor)$('importar').hidden=$('traer').hidden=true

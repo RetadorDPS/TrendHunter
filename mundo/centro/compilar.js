@@ -4,10 +4,10 @@ const fs=require('node:fs'),path=require('node:path')
 const leer=n=>fs.readFileSync(path.join(__dirname,n),'utf8')
 // Módulos de la sesión B. Se copian tal cual, sin editarlos. La página solo enlaza los que existen.
 const modulos=[
-  {archivo:'termica.html',origen:'termica/Genesis-termica-01.html',nombre:'Térmica',titulo:'Laboratorio térmico',
-    texto:'¿Cuánto calor ahorra aislar un depósito? Campaña por reglas con hipótesis que se refutan. Sin validación externa.'},
-  {archivo:'investigacion.html',origen:'investigacion/Genesis-investigacion-01.html',nombre:'Investigación',titulo:'Centro de investigación',
-    texto:'Memoria, agenda y revisión por reglas que intentan tumbar cada conclusión. Sin IA conectada ni validación externa.'},
+  {archivo:'termica.html',origen:'termica/Genesis-termica-02.html',nombre:'Térmica',titulo:'Laboratorio térmico',
+    texto:'¿Cuánto calor ahorra aislar un depósito? Campaña por reglas con hipótesis que se refutan. Contraste parcial con un depósito real, no validado.'},
+  {archivo:'investigacion.html',origen:'investigacion/Genesis-investigacion-02.html',nombre:'Investigación',titulo:'Centro de investigación',
+    texto:'Memoria, agenda y revisión por reglas que intentan tumbar cada conclusión. Sin IA conectada. Contraste parcial con un depósito real, no validado.'},
   {archivo:'genesis-06.html',origen:'Genesis-06.html',nombre:'Experimentos 06',titulo:'Experimentos 06',
     texto:'Apagón doméstico, órbitas, energía y cuaderno de ensayos.',dato:' data-v06'}
 ]

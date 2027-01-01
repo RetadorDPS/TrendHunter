@@ -37,6 +37,7 @@ Laboratorio térmico (`/termica.html`) y centro de investigación (`/investigaci
 - `fisica/geo.js`: geodésicas WGS84, ECEF, ENU e inversas, reloj UTC simulado, posición solar (serie corta de Meeus), orto y ocaso, irradiancia **estimada** de cielo despejado. No hay irradiancia medida.
 - `fisica/referencia.py` genera `referencia-geo.json` con Astropy 8.0.3 y pyproj 3.8.0. Es un cálculo independiente, no una observación. Regenerar solo si cambian los casos.
 - Campus: Sol, sombras, crepúsculo, noche y alumbrado según fecha, hora y lugar. Seis emplazamientos públicos o coordenadas libres. El vuelo usa la hora elegida y el Sol gira con el ángulo recorrido. Los colores del cielo y el terreno son ilustrativos.
+- Módulos de B en versión 02 (`termica/SOLICITUD_A.md`, tercera entrega), copiados byte a byte. Retorno: rutas 01 en `mundo/centro/compilar.js`.
 
 | Contraste | Tolerancia previa | Peor caso |
 | --- | --- | --- |
