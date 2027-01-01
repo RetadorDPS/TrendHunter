@@ -348,3 +348,29 @@ Descargas completas a C/20, lenta como en una casa, y a 1C, rápida. Una muestra
 Cada título puede salir falso con su criterio: es la corrección que pedía T3. Mi pronóstico: C1 y C2 se cumplen; C3 es dudosa.
 Límite conocido: celdas de 2,5 a 5 Ah, no de 280. El calor propio y la relación entre tamaño y superficie son otros.
 
+---
+# Parte 8 · ¿cuánta energía deja de dar una batería LFP a 0 °C? Antes de bajar los resultados
+
+Registrada el 2027-01-01. C1–C4 de la parte 7 siguen pendientes y sin cambios: esta es **otra pregunta**, no su sustituta. Hay acceso directo y no hace falta ninguna persona.
+
+Fuente: [Ruffa y De Capua (2026)](https://doi.org/10.5281/zenodo.23372521), CC BY 4.0. Dos celdas LFP 26650 de 2,3 Ah en serie. Leído: README, protocolo de ensayo, nombres y fechas. El índice de metadatos contiene resultados y solo se han mirado las columnas de nombre, tipo y temperatura de la cámara.
+
+Por qué no TEMPEST (Zenodo 15773220 y 15228104): su ficha dice celdas «LIC» sin declarar la química. Ese nombre suele usarse para condensadores de ion-litio. Queda descartada por el criterio de química declarada, sin abrirla.
+
+**Problema y control.** Cada temperatura usó un par de celdas distinto. Por eso no se comparan directamente: cada par se divide entre su propia descarga de referencia, siempre a 25 °C y 1C. `R = energía por pulsos a T / energía de referencia a 25 °C del mismo par`. Lo que se juzga es `R(0) / R(25)`.
+
+Se usa la referencia `after_10` de cada par y los tres ciclos completos siguientes, no los primeros: los autores avisan de que la primera referencia a 25 °C es anómala. Lista cerrada en `celda-cero/seleccion.json`. Energía: integral de tensión por corriente en cada archivo. Debe coincidir con el contador del aparato en un 1 %, o ese archivo no se juzga.
+
+| Predicción | Se cumple si |
+|---|---|
+| F1 · el frío quita energía | A 0 °C entrega al menos un 5 % menos que a 25 °C |
+| F2 · no es un derrumbe | Entrega como mucho un 25 % menos |
+| F3 · se pierde más por tensión que por carga | La carga, en Ah, cae menos de la mitad que la energía, en proporción |
+| F4 · ida y vuelta | La eficiencia de un ciclo completo baja 5 puntos o más a 0 °C |
+| F5 · se repite | En cada temperatura, los tres ciclos difieren un 3 % o menos entre sí |
+
+Si falla F5, F1–F4 quedan sin veredicto. Los 12 °C se enseñan sin juzgar: ese par no tiene referencia.
+Mi pronóstico: un 15 % menos de energía. F3 es la más dudosa.
+Decisión: si la pérdida pasa del 10 %, el apagón de Génesis gana un caso «batería a 0 °C».
+Límite conocido: las descargas son a 2C, unas ocho veces más rápidas que una noche en casa, con 30 min de reposo entre pulsos. Despacio, el frío suele quitar menos. Son dos celdas pequeñas y sin equilibrar; no una batería de 280 Ah.
+
