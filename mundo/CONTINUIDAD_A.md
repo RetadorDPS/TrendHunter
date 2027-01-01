@@ -19,7 +19,7 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: publicar G11.2 cuando Vercel libere cupo. Después A-G11-03 (identidades) y A-G11-04 (rendimiento). Hábitats y brazos del traslado quedan aplazados.
+Siguiente tarea de A: A-G11-03, identidades y perfil de Daniel. Después A-G11-04 (rendimiento). Hábitats y brazos del traslado quedan aplazados.
 ```
 
 ## Entrega G11.2 · elegir una pregunta y comprobarla (A-G11-02)
@@ -42,7 +42,7 @@ Siguiente tarea de A: publicar G11.2 cuando Vercel libere cupo. Después A-G11-0
 
 **Acuse a B:** integradas las seis fichas, incluida `casas-reales` (B-G11-04). Petición sin prisa, A-G11-01: una ficha de CO₂ en un cuarto **sellado**, con `Aire`, para abrir los hábitats.
 
-**Publicación bloqueada:** Vercel respondió 402, límite de 100 despliegues diarios. Otro proyecto, `trendhunter`, está conectado a este repositorio y gasta uno con cada envío: 84 de los 100 últimos, todos fallidos. Hasta resolverlo, agrupar los envíos. La web pública sigue en G10.5.
+**Publicado:** 2027-01-01 04:49 UTC, commit ef66da8, con G11.1 incluida. El primer intento dio 402, límite de 100 despliegues diarios; el segundo entró. Otro proyecto de Vercel, `trendhunter`, está conectado a este repositorio y gasta uno con cada envío: 84 de los 100 últimos, todos fallidos. Hasta que Daniel decida, agrupar los envíos.
 
 ## Entrega G11.1 · ver el experimento y sus datos en el teléfono (A-G11-01)
 
@@ -253,6 +253,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G11.2 (con G11.1) | ef66da83746f435b2e7a33b0edc55c549b802f3a | dpl_x5w2wsrRuyATg8ZSux1kxjh7zn16 (version.json comprobado) |
 | G10.5 | 9437986bb3b2de098edae4dfb8456c16735ba5d9 | dpl_AtdkCsNzs7Gw1cjgLryxUZmxi1Fh (version.json comprobado) |
 | G10.4 | 1fc7dfd3df7306e588f749bc5808348dac92142d | dpl_FB5GoP8YVQDowhLD4AmHepmytvYZ (version.json comprobado) |
 | G10.3 | 8882ed8b8cfde7e49bee415b8bc3159a8c340f2b | dpl_DeaZhsmHpGpUpcMr8KicA92hkJgC (version.json comprobado) |
