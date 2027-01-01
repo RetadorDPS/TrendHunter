@@ -1,0 +1,25 @@
+'use strict'
+// Dieciséis habitaciones reales: ajusta con tres días y predice el resto. Criterios en PROTOCOLO_G09.md, parte 12.
+const A=require('./modelo'),AJUSTE=288,H=.25,REJILLA=Array.from({length:60},(_,i)=>.05*100**(i/59)),media=x=>x.reduce((a,b)=>a+b,0)/x.length,mediana=x=>{const a=[...x].sort((p,q)=>p-q),n=a.length;return n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2},rmse=(p,y)=>{let s=0,n=0;y.forEach((v,i)=>{if(Number.isFinite(v)){s+=(p[i]-v)**2;n++}});return Math.sqrt(s/n)}
+function leer(t){
+  const l=t.replace(/^\uFEFF/,'').trim().split(/\r?\n/),h=l[0].split(/[;,]/),sep=l[0].includes(';')?';':',',c=n=>{const i=h.indexOf(n);if(i<0)throw Error('Falta '+n);return i},k=['datetime','indoor_co2_concentration','occupancy_ground_truth','floor_area','room_number','room_type','apartment_number','bedroom'].map(c),R=new Map
+  for(const f of l.slice(1)){const v=f.split(sep),[d,co2,oc,m2,r,tipo,piso,dorm]=k.map(i=>v[i]),m=/^(\d\d)-(\d\d)-(\d\d(?:\d\d)?) (\d\d?):(\d\d)/.exec(d);if(!m)throw Error('Fecha ilegible: '+d);const q=Math.round(Date.UTC(2000+m[3]%100,m[2]-1,+m[1],+m[4],+m[5])/9e5);if(!R.has(r))R.set(r,{id:+r,tipo,piso:+piso,m2:+m2,dormitorio:+dorm===1,puntos:new Map});R.get(r).puntos.set(q,[co2===''?NaN:+co2,+oc])}
+  return [...R.values()].map(({puntos,...r})=>{const a=Math.min(...puntos.keys()),z=Math.max(...puntos.keys()),co2=[],gente=[];let huecos=0;for(let q=a;q<=z;q++){const p=puntos.get(q);if(!p||!Number.isFinite(p[0]))huecos++;co2.push(p?p[0]:NaN);gente.push(p&&p[1]?1:0)}return {...r,hora0:(a/4)%24,co2,gente,huecos:huecos/co2.length}}).sort((a,b)=>a.id-b.id)
+}
+// E entra de forma lineal: para cada n se resuelve por mínimos cuadrados y se recorta a 0.
+function ajustar(co2,gente){
+  let mejor=null;const inicial=co2.find(Number.isFinite);for(const n of REJILLA){const base=A.seguir({inicial,E:0,n,gente,h:H}),uno=A.seguir({inicial:0,E:1,n,gente,h:H,fuera:0});let a=0,b=0;co2.forEach((y,i)=>{if(Number.isFinite(y)){a+=uno[i]*(y-base[i]);b+=uno[i]**2}});const E=b?Math.max(0,a/b):0,e=rmse(base.map((x,i)=>x+E*uno[i]),co2);if(!mejor||e<mejor.error)mejor={n,E,error:e}}return mejor
+}
+function habitacion(r){
+  const cy=r.co2.slice(0,AJUSTE),cg=r.gente.slice(0,AJUSTE),py=r.co2.slice(AJUSTE),pg=r.gente.slice(AJUSTE),suma=x=>x.reduce((a,b)=>a+b,0),valida=suma(cg)>=24&&suma(pg)>=24&&r.huecos<.05,b={id:r.id,tipo:r.tipo,piso:r.piso,m2:r.m2,dormitorio:r.dormitorio,cuartos:r.co2.length,huecos:r.huecos,ocupada:[suma(cg),suma(pg)],valida};if(!valida)return b
+  const k=ajustar(cy,cg),pred=A.seguir({inicial:py.find(Number.isFinite),E:k.E,n:k.n,gente:pg,h:H}),buenos=cy.filter(Number.isFinite),m=media(buenos),porHora=Array.from({length:24},(_,h)=>{const x=cy.filter((y,i)=>Number.isFinite(y)&&Math.floor(r.hora0+i*H)%24===h);return x.length?media(x):m}),rut=py.map((_,i)=>porHora[Math.floor(r.hora0+(i+AJUSTE)*H)%24]),oc=py.filter((y,i)=>pg[i]&&Number.isFinite(y))
+  return {...b,n:k.n,E:k.E,emite_L_h:A.litrosHora(k.E,r.m2*A.ALTO),errorAjuste:k.error,error:rmse(pred,py),errorMedia:rmse(py.map(()=>m),py),errorRutina:rmse(rut,py),sobre1000:oc.filter(x=>x>1000).length/oc.length,maximo:Math.max(...py.filter(Number.isFinite)),nEnBorde:k.n===REJILLA[0]||k.n===REJILLA.at(-1)}
+}
+function juzgar(l){
+  const v=l.filter(x=>x.valida),d=v.filter(x=>x.dormitorio),s=v.length>=10,sd=s&&d.length>=4,p=(x,f)=>x.filter(f).length/x.length,o={X1:v.length?mediana(v.map(x=>x.error)):null,X2:p(v,x=>x.error<x.errorMedia),X3:p(v,x=>x.error<x.errorRutina),X4:p(d,x=>x.emite_L_h>=8&&x.emite_L_h<=60),X5:d.length?mediana(d.map(x=>x.sobre1000)):null}
+  return {habitaciones:l.length,validas:v.length,dormitorios:d.length,medidas:o,X1:s?o.X1<=200:null,X2:s?o.X2>=.75:null,X3:s?o.X3>.5:null,X4:sd?o.X4>=.75:null,X5:sd?o.X5>.5:null}
+}
+if(require.main===module)(async()=>{
+  const fs=require('node:fs'),path=require('node:path'),F=require('../datos/fuentes'),f=F.leerFichas().find(x=>x.id==='aire-habitaciones'),{ruta}=await new F.Gestor({red:new F.Red({hosts:['zenodo.org']}),avisar:console.error}).traer(f,f.archivos.find(a=>/csv$/.test(a.nombre))),l=leer(fs.readFileSync(ruta,'utf8')).map(habitacion),red4=(k,v)=>typeof v==='number'&&!Number.isInteger(v)?+v.toPrecision(5):v,d={fuente:'Andersen y otros, Aalborg, Zenodo 10761326, CC BY 4.0',doi:'10.5281/zenodo.10761326',protocolo:{archivo:'investigacion/PROTOCOLO_G09.md, parte 12',commit:f.protocolo.commit},modelo:A.VERSION,...juzgar(l),detalle:l};fs.writeFileSync(path.join(__dirname,'resumen.json'),JSON.stringify(d,red4,1)+'\n');f.estado='evaluado';f.detalle='Archivo completo comprobado y juzgado una vez';F.guardarFicha(f);const {detalle,...v}=d;console.log(JSON.stringify(v,red4));console.table(l.map(x=>x.valida?{id:x.id,tipo:x.tipo,m2:x.m2,oc:x.ocupada.join('/'),n:x.n.toFixed(2),L_h:x.emite_L_h.toFixed(1),aj:x.errorAjuste.toFixed(0),error:x.error.toFixed(0),media:x.errorMedia.toFixed(0),rutina:x.errorRutina.toFixed(0),s1000:x.sobre1000.toFixed(2),max:x.maximo.toFixed(0)}:{id:x.id,tipo:x.tipo,m2:x.m2,oc:x.ocupada.join('/'),hue:x.huecos}))
+})().catch(e=>{console.error(e);process.exit(1)})
+module.exports={leer,ajustar,habitacion,juzgar,AJUSTE}

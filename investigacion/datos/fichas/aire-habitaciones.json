@@ -30,7 +30,10 @@
  },
  "estado": "localizada",
  "detalle": "Criterios registrados; ningún resultado leído",
- "protocolo": null,
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 12",
+  "commit": "ffd265c"
+ },
  "archivos": [
   {
    "nombre": "Dataset description.docx",
