@@ -1,3 +1,9 @@
+# Instrucción vigente · 2027-01-01
+
+Antes de trabajar, leer [PLAN_CONSTRUCCION_GENESIS.md](PLAN_CONSTRUCCION_GENESIS.md). Hay dos sesiones Claude Code: A (mundo físico) y B (investigación). Elegir rol explícito; no ejecutar ambos encargos ni asumir el reparto histórico Codex/Claude. El plan maestro prevalece en coordinación y próximas misiones. El contenido siguiente se conserva como contexto histórico y requisitos técnicos compatibles.
+
+---
+
 # Continuidad para el nuevo chat · GÉNESIS
 
 GÉNESIS se desarrolla en RetadorDPS/TrendHunter, rama main. Es un laboratorio científico autónomo y visual en español. Lee CONTINUIDAD.md. La aplicación antigua queda en claude/awesome-clarke-0x4x3b. No mezclar sus archivos o secretos. No heredar autorizaciones de despliegue de Laberinto ni contratar servicios.
