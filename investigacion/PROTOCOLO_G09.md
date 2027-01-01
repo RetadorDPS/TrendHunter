@@ -432,3 +432,23 @@ Registrada el 2027-01-01 conociendo lo anterior: por eso usa **otros ciclos** de
 
 Límite nuevo: son las mismas celdas. Confirma que se repite, no que valga para otras.
 
+## Resultado de la parte 8 b
+
+Calculado después de publicar los criterios en `4b5c55a`. 17 descargas nuevas y cuatro referencias, todas con huella correcta. `celda-cero/resumen-b.json`.
+
+| | Medido | Veredicto |
+|---|---|---|
+| G1 | A 0 °C, del 68 al 76 % de la referencia; a 25 °C, del 95 al 96 % | Se cumple |
+| G2 | Mediana: **21 % menos de energía** a 0 °C | Se cumple |
+| G3 | La carga cae un 11,0 %, más de la mitad del 21,4 % | **Falla**, por poco |
+| G4 | 21 % supera el 10 % | Se cumple |
+
+G3: se pierde casi lo mismo por carga que por tensión. Mi idea de que mandaba la tensión queda refutada.
+Las tres últimas descargas a 0 °C dan menos que las cuatro primeras, 68–71 % frente a 76 %, y la referencia de ese par bajó un 3 % durante la campaña. Puede haber desgaste además de frío: no se ha estudiado.
+
+**Llevado al apagón**, como simulación: con un 21 % menos de capacidad, en febrero y con un 30 % guardado, lo imprescindible aguanta 50 h en vez de 64. En enero, 30 en vez de 40. En julio no cambia nada. No incluye que cargar en frío cuesta más: aquí el ciclo completo devolvió un 66 % a 0 °C y un 85 % a 25 °C.
+
+Qué permite hacer: preguntar en Génesis qué pasa si la batería está en un garaje helado.
+Límite: celdas de 2,3 Ah a 2C. En una casa se descarga más despacio y suele perderse menos; es un caso duro, no un pronóstico.
+Qué pregunta abre: ¿cuánto se pierde a 0 °C descargando despacio, a C/5 o C/10?
+

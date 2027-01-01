@@ -66,6 +66,15 @@ const CSS_PANEL=${estilo}
 ${leer('termo-panel.js')}
 return TermoMedido})()
 `
+// Experimentos para cualquier persona. Lleva solo los números medidos que usan las fichas.
+const frio=require('../celda-cero/resumen-b.json'),jb=require('../baterias/evidencia.json'),viejas=jb.sistemas.filter(s=>s.medido.capacidad.length>1).map(s=>{const a=s.medido.capacidad[0],b=s.medido.capacidad.at(-1);return {id:s.id,anios:+(b.anios-a.anios).toFixed(2),cambio:+(b.kWh/a.kWh-1).toFixed(4)}}).filter(x=>x.anios>=2)
+const preguntas=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Fuentes de datos en cada ficha.
+const PreguntasGenesis=(()=>{
+const DATOS_PREGUNTAS=${JSON.stringify({frio:{pierdeEnergia:frio.pierdeEnergia,R_Wh:frio.frio.R_Wh},templado:{R_Wh:frio.templado.R_Wh},viejas,medianaViejas:jb.predicciones[1].mediana})}
+${leer('preguntas-nucleo.js')}
+return Preguntas})()
+`
 // Baterías reales. Sin evidencia.json el panel dice que no hay resultado. El validador es el mismo que usa Node.
 const evidencia=require('../baterias/evidencia.js'),hay=path.join(__dirname,'../baterias/evidencia.json'),panelBaterias=datos=>`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano.
@@ -78,5 +87,5 @@ const CSS_PANEL=${estilo}
 ${leer('baterias-panel.js')}
 return {contrato:${JSON.stringify(evidencia.CONTRATO)},montar:PanelBaterias.montar}})()
 `,baterias=panelBaterias(fs.existsSync(hay)?JSON.parse(fs.readFileSync(hay)):null)
-if(require.main===module){fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople,fuga,apagon,termo,baterias,panelBaterias}
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'preguntas.js'),preguntas);fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople,fuga,apagon,termo,preguntas,baterias,panelBaterias}

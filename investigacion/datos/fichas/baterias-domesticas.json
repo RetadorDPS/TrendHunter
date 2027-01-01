@@ -1,0 +1,201 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "baterias-domesticas",
+ "pregunta": "¿Cuánto envejecen de verdad las baterías de casa?",
+ "necesidad": "El modelo de Génesis suponía que no envejecen",
+ "valor": "Decide cuánta energía queda en un apagón tras unos años",
+ "criterios": {
+  "incluir": [
+   "Los 21 sistemas del registro"
+  ],
+  "excluir": [
+   "Archivo cuya huella no coincida"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "12091223",
+  "titulo": "21 baterías domésticas medidas en viviendas",
+  "doi": "10.5281/zenodo.12091223",
+  "licencia": "cc-by-4.0",
+  "autores": [
+   "Figgener y otros"
+  ]
+ },
+ "estado": "evaluado",
+ "detalle": "21 de 21 procesadas y juzgadas una vez",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 2",
+  "commit": "58059b3"
+ },
+ "archivos": [
+  {
+   "nombre": "Data_ID_18.zip",
+   "bytes": 333321035,
+   "md5": "f2b6b81e168acc8d56b13e5f0f1d6325",
+   "sha256": "32d1aae7aca6b60983de5a648d732c54d4601aa29ca5486b29fc907ecc714886",
+   "verificado_en": "2027-01-01T02:32:00.169Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_18.zip/content"
+  },
+  {
+   "nombre": "Data_ID_17.zip",
+   "bytes": 576230771,
+   "md5": "36d5af3d77c3176bd20b6a4c884a05ae",
+   "sha256": "2ff166c4e49111ba8a1bfb44fea5006f52f147747b19bb16a3c7bcbaf10718c3",
+   "verificado_en": "2027-01-01T02:32:01.468Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_17.zip/content"
+  },
+  {
+   "nombre": "Data_ID_13.zip",
+   "bytes": 596341739,
+   "md5": "76aba4b4d36d893753bbb1b7d29b16d6",
+   "sha256": "4bdfe8e5deef4304712bb44f8ec6817827179986d4f3c7c58fc1ba6f5519c049",
+   "verificado_en": "2027-01-01T02:32:02.755Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_13.zip/content"
+  },
+  {
+   "nombre": "Data_ID_19.zip",
+   "bytes": 632928731,
+   "md5": "58894900461aa379921ab605b1c9e2bd",
+   "sha256": "b068f95f7314c1a27116e873062a7410eb01b24c2f860ba1e609cedf15710a64",
+   "verificado_en": "2027-01-01T02:32:04.129Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_19.zip/content"
+  },
+  {
+   "nombre": "Data_ID_12.zip",
+   "bytes": 766641530,
+   "md5": "729b0565c7c9404844bd304805db794c",
+   "sha256": "293ba334d830937a0d3c3954c92c445670bf9810c937cf4368d631ef540fc9dd",
+   "verificado_en": "2027-01-01T02:32:05.789Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_12.zip/content"
+  },
+  {
+   "nombre": "Data_ID_10.zip",
+   "bytes": 785190153,
+   "md5": "001078f3a37f2d2b28f2bebbab45e2db",
+   "sha256": "de0f01a9ee5e68c7af5483c52b50310d7e59ec5ecd8cc5d45f7322a634d5ef04",
+   "verificado_en": "2027-01-01T02:32:07.450Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_10.zip/content"
+  },
+  {
+   "nombre": "Data_ID_16.zip",
+   "bytes": 796158915,
+   "md5": "f21ee396d938fbb370fe33979a9a8ed7",
+   "sha256": "62fc307e3a528e0234beaeaa3ce46e3c4aaefdbed0cb7b511573abfb329aac33",
+   "verificado_en": "2027-01-01T02:36:06.215Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_16.zip/content"
+  },
+  {
+   "nombre": "Data_ID_15.zip",
+   "bytes": 814182405,
+   "md5": "2fe4921f22003f866074f99d647374b0",
+   "sha256": "8b1ece47c97a0000f5410cc2b7f6163f21ea0a8732d510fb3d411d6c4c62414b",
+   "verificado_en": "2027-01-01T02:39:33.880Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_15.zip/content"
+  },
+  {
+   "nombre": "Data_ID_05.zip",
+   "bytes": 855955141,
+   "md5": "56a18e3491a39da227b89b4c0656da59",
+   "sha256": "534869ba19ec0885103c2366d802ae7d4f19fe4157988dd6ec314404084a5539",
+   "verificado_en": "2027-01-01T02:44:15.421Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_05.zip/content"
+  },
+  {
+   "nombre": "Data_ID_11.zip",
+   "bytes": 865844212,
+   "md5": "fb7ebf1b5cde25badd7709282b6254d8",
+   "sha256": "ad54c7c18e086865cd1d8aa7e1bdc8bae2e4b08e0bfabaf395787b7c6fed3d82",
+   "verificado_en": "2027-01-01T02:47:21.364Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_11.zip/content"
+  },
+  {
+   "nombre": "Data_ID_04.zip",
+   "bytes": 907687347,
+   "md5": "17e4ba0c9a7dab64c8ae0ca3556e33ac",
+   "sha256": "5700cd360a59dde59a6d07e1a2a1549390900aebd96b7aba0be93dedb65f7b02",
+   "verificado_en": "2027-01-01T02:50:07.696Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_04.zip/content"
+  },
+  {
+   "nombre": "Data_ID_01.zip",
+   "bytes": 973143312,
+   "md5": "a66d7eef3ad371a157519cc3eda9cbed",
+   "sha256": "1333fd8755ae60e51031fff18851190d6b3161750335dc9cdf436c2f54c89838",
+   "verificado_en": "2027-01-01T02:54:52.679Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_01.zip/content"
+  },
+  {
+   "nombre": "Data_ID_06.zip",
+   "bytes": 999553292,
+   "md5": "27f4c1d5d4fb85bd9105fd2b027dc9dc",
+   "sha256": "69c7bceed114bee9ab462d36e20477814c78de8bc9c6d6ec8b5edeae1d6c7afa",
+   "verificado_en": "2027-01-01T02:58:18.146Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_06.zip/content"
+  },
+  {
+   "nombre": "Data_ID_08.zip",
+   "bytes": 1024608389,
+   "md5": "51979a1b808421e1c950253aad0c4bde",
+   "sha256": "de1d4234528494df1e4003cbb91a99a1c8c44da4a3fd6179f7a19413e5c56c74",
+   "verificado_en": "2027-01-01T03:02:08.109Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_08.zip/content"
+  },
+  {
+   "nombre": "Data_ID_20.zip",
+   "bytes": 1100352657,
+   "md5": "834cbc6ac123053f20887c97de34a40f",
+   "sha256": "f4c7240f83207812ab8f83756e65a7c101cc2ba3b856ea9cef0ba81b94cfd6b0",
+   "verificado_en": "2027-01-01T03:05:13.119Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_20.zip/content"
+  },
+  {
+   "nombre": "Data_ID_02.zip",
+   "bytes": 1103425538,
+   "md5": "de74d3e7e273806b2860014ecc989cbb",
+   "sha256": "08d21580ef0ae1d34e59c0863535ff0f81be5eff0a003bf242bb20d014e454aa",
+   "verificado_en": "2027-01-01T03:09:31.053Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_02.zip/content"
+  },
+  {
+   "nombre": "Data_ID_03.zip",
+   "bytes": 1153981898,
+   "md5": "55039f1b5f512267987614b5093ab78a",
+   "sha256": "745dd7f4d6930f6e73ba08877e84daef71bf77b8ec4c8f08e401a3b233513cdd",
+   "verificado_en": "2027-01-01T03:14:27.051Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_03.zip/content"
+  },
+  {
+   "nombre": "Data_ID_21.zip",
+   "bytes": 1253118231,
+   "md5": "472b9fedf8b6fe6d4f35ea61a69603e9",
+   "sha256": "5629cc0356c8cba84688fd58bc10b59e146b32e234d04a351f308481df863439",
+   "verificado_en": "2027-01-01T03:21:37.025Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_21.zip/content"
+  },
+  {
+   "nombre": "Data_ID_09.zip",
+   "bytes": 1596772723,
+   "md5": "115752411d830b904a67ec8ba824b45d",
+   "sha256": "20de5461e39b21d1d422b18f00118ca1cd30a73febf0bf55bddee8512bc76527",
+   "verificado_en": "2027-01-01T03:31:00.129Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_09.zip/content"
+  },
+  {
+   "nombre": "Data_ID_14.zip",
+   "bytes": 1841781891,
+   "md5": "c9a2cd377ba747601b51ff02a8f421f7",
+   "sha256": "027ff8520ff9c2d0b49ec3b2ab1f7e46602fa24a22d13cf34bd42354a3d61184",
+   "verificado_en": "2027-01-01T03:38:26.760Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_14.zip/content"
+  },
+  {
+   "nombre": "Data_ID_07.zip",
+   "bytes": 2147184792,
+   "md5": "e59f6d9bc8f593f003f14d1b28a4245e",
+   "sha256": "9e08bc1c7779147077520dfd827224faa507435ef6ee41dc79e3606e3af6bcda",
+   "verificado_en": "2027-01-01T03:46:48.500Z",
+   "url": "https://zenodo.org/api/records/12091223/files/Data_ID_07.zip/content"
+  }
+ ]
+}

@@ -281,3 +281,28 @@ Idea visual con datos medidos: las tres franjas del termo durante esas horas, co
 Límite: no usar 3,81 kWh/día como gasto diario. Ni sugerir bajar la consigna: la legionela no se estudia aquí.
 Siguiente paso de B: adenda 8 registrada, ¿manda la temperatura del agua o la de la sala?
 
+```
+ID: B-G11-02 · baterías reales: ya hay resultado, y experimentos listos para el catálogo
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+ATENCIÓN: cambia baterias.js. mundo/centro/test.js queda en rojo hasta ejecutar node mundo/centro/compilar.js. Comprobado en una copia: con eso vuelve a verde.
+Commit base y entregado: 7a4b9fd · el que añade investigacion/mundo/preguntas.js
+Pregunta: ¿qué puede aprender una persona sin formación de lo que Génesis ha medido y de lo que ha fallado?
+Valor: cubre la parte de B en A-G11-02 y B-G11-03.
+Qué cambia: baterias.js trae ya las 21 baterías medidas. Nuevo preguntas.js, global PreguntasGenesis, 10 KB.
+Qué NO cambia: ciencia.js, electricidad-calor.js, apagon.js, medir-fuga.js, termo-medido.js y casos.js, byte a byte.
+Contratos: genesis.preguntas/v1 (mundo/README.md) y genesis.fuentes/v1 (datos/estado-fuentes.json).
+```
+
+Qué debe hacer A, lo más útil primero:
+1. **Recompilar.** El panel «Baterías reales» deja de decir «todavía no hay resultado». Dos de las tres predicciones fallan, y el arreglo también. Enseñarlo así.
+2. **Catálogo Experimentos:** cuatro fichas que ya corren. Cargar `preguntas.js` después de `apagon.js` y `termo-medido.js`. `PreguntasGenesis.correr(id, valores)` devuelve frase, números, comparación y las dos series completas para dibujar. Pedir la predicción de la persona antes de ejecutar.
+   - `apagon-reserva`: lo imprescindible aguanta 64 h; sin reserva, 42.
+   - `termo-real`: 0,3 °C de error en cinco días.
+   - `bateria-frio`: a 0 °C, 50 h en vez de 64.
+   - `bateria-vieja`: se elige una de las 13 baterías medidas.
+3. `valor: null` con `sinFallo: true` significa que no llega a faltar. No escribir «0 h».
+4. `estado-fuentes.json` da el estado real de cada búsqueda: evaluado, sin acceso o descartada. Solo cuenta bytes comprobados. `leido_B` es lo leído por partes.
+
+Rótulos obligatorios: «medido», «simulado» o la mezcla que dice `evidencia`. `bateria-frio` une una pérdida medida en celdas pequeñas con una casa supuesta.
+Pruebas: `node investigacion/mundo/preguntas.test.js --ver`, `node investigacion/mundo/baterias.navegador.js`, `node investigacion/datos/fuentes.test.js`.
+

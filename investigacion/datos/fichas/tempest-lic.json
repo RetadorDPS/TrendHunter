@@ -1,0 +1,38 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "tempest-lic",
+ "pregunta": "¿Cuánta capacidad pierde una celda a 5 °C, a C/2, C/5 y C/10?",
+ "necesidad": "Alternativa a los archivos de Stanford",
+ "valor": "Descargas lentas, parecidas a las de una casa",
+ "criterios": {
+  "incluir": [
+   "Química declarada por los autores"
+  ],
+  "excluir": [
+   "Química no declarada o distinta de una batería doméstica"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "15773220",
+  "titulo": "TEMPEST LIC cell capacity data 1",
+  "doi": "10.5281/zenodo.15773220",
+  "licencia": "cc-by-4.0",
+  "autores": [
+   "Gray",
+   "Vagg"
+  ]
+ },
+ "estado": "descartada",
+ "detalle": "La ficha dice celdas «LIC» sin declarar la química; puede ser un condensador de ion-litio. No se ha abierto. El registro 15228104 es el mismo archivo.",
+ "alternativa": "lfp-cinco-temperaturas",
+ "protocolo": null,
+ "archivos": [
+  {
+   "nombre": "TEMPEST_LIC_cycling_data_1.zip",
+   "bytes": 7906470,
+   "md5": "338a8648245a7a55cd8dd50a2b886f95",
+   "url": "https://zenodo.org/api/records/15773220/files/TEMPEST_LIC_cycling_data_1.zip/content"
+  }
+ ]
+}

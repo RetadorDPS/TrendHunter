@@ -34,23 +34,18 @@ Errores encontrados: al fallar una prueba, su servidor local quedaba huérfano y
 
 `acople.js` une `energia/` y `termica/` sin tocarlos. Criterios y resultados en `PROTOCOLO_G09.md`. G1 y G3 fallan; G2 y G4 se cumplen de forma frágil. Prueba: `node investigacion/acople.test.js`.
 
-## Baterías reales · datos en curso
+## Baterías reales · evaluadas
 
-21 sistemas, 21,12 GB, Zenodo 12091223. Retomar en cualquier máquina:
+21 de 21 procesadas y juzgadas una vez. P1 se cumple con reservas; P2 y P3 fallan; el modelo corregido falla Q1 y no entra. Comprobar: `node investigacion/datos/gestor.js comprobar`. Los originales están solo en la caché de la sesión, que se pierde al cerrar; los resúmenes, en Git.
 
-```sh
-node investigacion/datos/gestor.js estado
-node investigacion/datos/gestor.js seguir
-node investigacion/baterias/juzgar.js      # solo habla con los 21 procesados
-```
+## Fuentes abiertas
 
-La caché de esta sesión (`~/.cache/genesis-datos`) se pierde al cerrar el contenedor. Los resúmenes confirmados en Git no se vuelven a bajar. Zenodo responde 429 al empezar cada archivo: el gestor espera y sigue, con una sola conexión.
-
-P1 a P3 están registradas en `PROTOCOLO_G09.md`. Si fallan: registrar la refutación, ajustar con los impares y evaluar una vez en los pares.
+`datos/fuentes.js`: fichas, lectura por tramos y huellas. Ver `datos/README.md`. Zenodo funciona; Mendeley no deja bajar archivos sin una persona y no se rodea.
 
 ## Pendiente
 
-- **B3.** Termo real de 150 L juzgado: W1, W2 y W4 se cumplen, W3 falla. Siguiente prueba a ciegas, adenda 7: faltan los cinco ensayos de `termo-150/ensayos.json`, que debe bajar una persona. Después: `node investigacion/termo-150/calentar.js CARPETA`.
+- **B3, adenda 7:** juzgada. H2 se cumple en 3 de 3, H4 falla, H1 y H3 sin veredicto. **Adenda 8:** registrada; petición a ChatGPT en `datos/entregas/PETICION_ADENDA_8.md`. Daniel no tiene que bajar nada.
+- **C1–C4, 5 °C:** sin acceso. Los ocho archivos exactos están también en 10.17632/68jkb7x6t4.3, tras la misma barrera.
 - Android físico y un modelo de IA local real: sin probar.
 - G09, motor acoplado de electricidad y depósito: esperar a la puerta G08 (A2 + B2) y a la revisión cruzada.
 - Siguiente paso sin bloqueo: registrar la predicción de autonomía de batería de B3 antes de buscar mediciones.
