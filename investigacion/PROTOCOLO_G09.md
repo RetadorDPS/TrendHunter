@@ -329,3 +329,5 @@ Qué permite comprender: entre 15 y 35 °C y descargando despacio, ignorar la te
 Qué no es legítimo concluir: nada por debajo de 15 °C, donde el frío puede pesar mucho más; ni con descargas rápidas; ni para otras químicas; ni para cargar en frío. Es una sola celda, con una descarga por temperatura: no se conoce la repetibilidad, y los saltos de 0,2 a 0,5 % pueden estar dentro del error del ensayo. La superficie de la celda estuvo unos 1 °C por encima de la cámara.
 Qué pregunta abre: un garaje a 0 °C. Hace falta otra fuente con medidas entre −10 y 10 °C.
 
+**Control con el análisis de los autores**, abierto después de publicar lo anterior en `a7c661b`. Su capacidad en Ah y la nuestra difieren 0,008 Ah, un 0,003 %, en las cinco temperaturas. Comprueba nuestra integración, no la repetibilidad del ensayo: parten de las mismas series.
+
