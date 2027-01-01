@@ -28,7 +28,10 @@
  },
  "estado": "localizada",
  "detalle": "Criterios registrados; ninguna capacidad leída",
- "protocolo": null,
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 14",
+  "commit": "45c40d1"
+ },
  "archivos": [
   {
    "nombre": "Data.zip",
