@@ -1,0 +1,51 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "frio-despacio",
+ "pregunta": "¿Cuánto pierde una batería con frío si se descarga despacio, como en una casa?",
+ "necesidad": "La parte 8 solo midió descargas rápidas",
+ "valor": "Ajusta el caso de garaje frío en el apagón",
+ "criterios": {
+  "incluir": [
+   "LFP o NMC declaradas",
+   "Descarga hasta la tensión mínima programada",
+   "La misma celda medida a 25 °C y en frío"
+  ],
+  "excluir": [
+   "Descarga cortada por temperatura máxima",
+   "Energía que no cuadre en un 1 %"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "17349276",
+  "titulo": "Dataset of \"Low-Temperature Discharging Performance Comparison of Sodium-Ion and Lithium-Ion Cylindrical Batteries\"",
+  "doi": "10.5281/zenodo.17349276",
+  "licencia": "cc-by-4.0",
+  "publicado": "2025-10-08",
+  "autores": [
+   "Knap, Václav",
+   "Kasper, Jan",
+   "Bouzek, Karel",
+   "Paušová, Šárka"
+  ]
+ },
+ "estado": "localizada",
+ "detalle": "Criterios registrados; ningún resultado leído",
+ "protocolo": null,
+ "archivos": [
+  {
+   "nombre": "VZ1_043_021_CVUT_D_v1.zip",
+   "bytes": 275698359,
+   "md5": "60b33d23dcef381b8a0d70b8f3571ec1",
+   "url": "https://zenodo.org/api/records/17349276/files/VZ1_043_021_CVUT_D_v1.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "ReadMeFile_v1.txt",
+   "bytes": 7404,
+   "md5": "87c5a464d106bed847a661ce381f182f",
+   "url": "https://zenodo.org/api/records/17349276/files/ReadMeFile_v1.txt/content",
+   "tipo": "documentacion"
+  }
+ ]
+}

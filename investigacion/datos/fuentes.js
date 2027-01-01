@@ -71,6 +71,8 @@ async function indiceZip(f,{maxEntradas=20000,maxTotal=20e9,maxRazon=200}={}){
   }
   if(new Set(l.map(x=>x.nombre)).size!==l.length)throw fallo('zip','Nombres repetidos');return l
 }
+// Entradas seguidas en una sola petición: menos carga para el servidor que pedirlas una a una.
+async function bloque(f,entradas,{max=100e6}={}){const a=Math.min(...entradas.map(e=>e.posicion)),z=Math.min(f.bytes,Math.max(...entradas.map(e=>e.posicion+e.comprimido))+66000),n=z-a;if(n>max)throw fallo('tamano','El bloque pasa del límite');const b=await f.leer(a,n);return {bytes:f.bytes,leer:async(i,k)=>{if(i<a||i+k>z)throw fallo('rango','Fuera del bloque');return b.subarray(i-a,i-a+k)}}}
 async function entradaZip(f,e,{max=200e6}={}){
   if(e.cifrado)throw fallo('zip','Entrada cifrada');if(e.bytes>max)throw fallo('zip','La entrada pasa del límite');if(e.metodo!==0&&e.metodo!==8)throw fallo('zip','Compresión no admitida: '+e.metodo);const c=await f.leer(e.posicion,30);if(c.readUInt32LE(0)!==0x04034b50)throw fallo('zip','Entrada dañada');const i=e.posicion+30+c.readUInt16LE(26)+c.readUInt16LE(28),b=e.comprimido?await f.leer(i,e.comprimido):Buffer.alloc(0);let o;try{o=e.metodo?zlib.inflateRawSync(b,{maxOutputLength:e.bytes||1}):b}catch(x){throw fallo('zip','No se puede descomprimir: '+x.message)}
   if(o.length!==e.bytes||zlib.crc32(o)!==e.crc)throw fallo('zip','La entrada no cuadra con su CRC');return o
@@ -93,4 +95,4 @@ async function principal(){
   else throw Error('Órdenes: buscar TEXTO, registro ID, traer FICHA [ARCHIVO], indice FICHA ARCHIVO, estado [--guardar]')
 }
 if(require.main===module)principal().catch(e=>{console.error((e.codigo?'['+e.codigo+'] ':'')+e.message);process.exit(1)})
-module.exports={ESTADOS,REPOS,Red,Gestor,deDisco,deRed,indiceZip,entradaZip,validarFicha,resumen,leerFichas,guardarFicha,nombreSeguro,huella}
+module.exports={ESTADOS,REPOS,Red,Gestor,deDisco,deRed,indiceZip,entradaZip,bloque,validarFicha,resumen,leerFichas,guardarFicha,nombreSeguro,huella}

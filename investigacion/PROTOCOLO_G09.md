@@ -452,3 +452,26 @@ Qué permite hacer: preguntar en Génesis qué pasa si la batería está en un g
 Límite: celdas de 2,3 Ah a 2C. En una casa se descarga más despacio y suele perderse menos; es un caso duro, no un pronóstico.
 Qué pregunta abre: ¿cuánto se pierde a 0 °C descargando despacio, a C/5 o C/10?
 
+---
+# Parte 9 · el frío a ritmo de casa, y LFP frente a NMC
+
+Registrada el 2027-01-01. Responde a la pregunta que abrió la parte 8 b y a algo parecido a C3, **sin sustituir a C1–C4**: otras celdas y otras velocidades.
+
+Fuente: [Knap y otros (2025)](https://doi.org/10.5281/zenodo.17349276), CC BY 4.0. Celdas 18650: LFP de 1,8 Ah y NMC de 3,5 Ah, **dos de cada una**. Carga siempre a 25 °C; descarga a 25, 0, −10 °C y menos, a 0,3, 1, 1,6, 2,2 y 3C. Leído: README e índice de nombres. Ningún resultado. El lector se escribirá mirando solo las hojas de unidades y de configuración.
+
+Ventaja sobre la parte 8: las **mismas celdas** se miden a todas las temperaturas. Cada una es su propio control.
+
+Energía: integral de tensión por corriente desde el inicio de la descarga hasta la tensión mínima programada. `Pérdida = 1 − E(T) / E(25 °C)`, de la misma celda y a la misma velocidad. Se cruza con la energía que da el aparato: más de un 1 % de diferencia, no se juzga. Una descarga que acabe por temperatura máxima y no por tensión se excluye y se dice.
+
+| Predicción | Se cumple si |
+|---|---|
+| J1 · despacio se pierde menos | A 0 °C, las dos celdas LFP pierden menos a 0,3C que a 1C |
+| J2 · tamaño a ritmo lento | A 0 °C y 0,3C, LFP pierde un 15 % o menos, media de las dos |
+| J3 · química | A 0 °C y 0,3C, las dos LFP pierden más que las dos NMC |
+| J4 · bajo cero | A −10 °C y 0,3C, LFP pierde al menos 1,5 veces lo que a 0 °C |
+| J5 · réplica de la parte 8 | A 0 °C y 2,2C, LFP pierde entre un 11 y un 31 %: el 21 % medido en otras celdas, ± 10 puntos |
+
+Si falta un archivo o no cuadra, la predicción afectada queda sin veredicto.
+Mi pronóstico: un 10 % a 0 °C y 0,3C. J3 es la más dudosa.
+Decisión: la ficha «batería a 0 °C» usará como inicio la pérdida a 0,3C, la más parecida a una casa. El 21 % quedará como caso duro. Se hará salga lo que salga.
+
