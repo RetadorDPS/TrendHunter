@@ -1,3 +1,7 @@
+# Prioridad inmediata: [PRIMERA_ENTREGA_G07.md](PRIMERA_ENTREGA_G07.md)
+
+Ejecutar la misión del rol asignado y publicar incrementos verificados cuanto antes según el reparto de despliegue. Esta instrucción complementa el plan maestro.
+
 # Instrucción vigente · 2027-01-01
 
 Antes de trabajar, leer [PLAN_CONSTRUCCION_GENESIS.md](PLAN_CONSTRUCCION_GENESIS.md). Hay dos sesiones Claude Code: A (mundo físico) y B (investigación). Elegir rol explícito; no ejecutar ambos encargos ni asumir el reparto histórico Codex/Claude. El plan maestro prevalece en coordinación y próximas misiones. El contenido siguiente se conserva como contexto histórico y requisitos técnicos compatibles.
