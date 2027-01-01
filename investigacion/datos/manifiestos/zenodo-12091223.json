@@ -556,12 +556,24 @@
    "bytes": 2147184792,
    "md5": "e59f6d9bc8f593f003f14d1b28a4245e",
    "sha256": "9e08bc1c7779147077520dfd827224faa507435ef6ee41dc79e3606e3af6bcda",
-   "estado": "verificado",
+   "estado": "procesado",
    "verificado_en": "2027-01-01T03:46:48.500Z",
-   "procesado_en": null,
-   "lector": null,
-   "resumen": null,
-   "calidad": null,
+   "procesado_en": "2027-01-01T03:48:02.796Z",
+   "lector": "lector-1.1",
+   "resumen": {
+    "archivo": "07.json",
+    "sha256": "60494406b32e04a18b910874fe6b321b1461d620b7517e084a5c12d3e7c73362",
+    "bytes": 355008
+   },
+   "calidad": {
+    "meses": 76,
+    "filas": 192560350,
+    "medidas": 188039906,
+    "interpoladas": 4520106,
+    "ilegibles": 338,
+    "desordenadas": 0,
+    "huecos": 13
+   },
    "errores": []
   }
  ]
