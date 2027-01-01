@@ -287,7 +287,7 @@ Mi pronóstico: se cumplen las cuatro. Reglas: una celda no es una batería comp
 ---
 # Parte 2, modelo corregido · forma fijada antes de ver ningún resultado
 
-Registrada el 2027-01-01 con ocho de los 21 sistemas procesados y **ninguna evaluación ejecutada**. Solo se usa si P1, P2 o P3 fallan. Así la forma del arreglo no se elige mirando la respuesta.
+Registrada el 2027-01-01 con ocho de los 21 sistemas procesados y **ninguna evaluación ejecutada**. Del sistema 18 se vio un mes al escribir el lector; no tiene pruebas de capacidad. Solo se usa si P1, P2 o P3 fallan. Así la forma del arreglo no se elige mirando la respuesta.
 
 - **Envejecimiento**, si falla P2 o P3: la capacidad baja en línea recta con los años, `C(t) = C₀ · (1 − a · años desde la primera prueba)`. Un solo número `a`, igual para todas las químicas: con seis o siete baterías por química no se puede sostener uno para cada una. `a` es la mediana de las pendientes de los sistemas **impares** entre su primera y su última prueba válida.
 - **Rendimiento**, si falla P1: la mediana medida en los impares.
