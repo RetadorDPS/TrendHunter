@@ -573,3 +573,32 @@ Qué permite comprender: para estas celdas, tener la batería preparada para un 
 Qué no es legítimo concluir: nada sobre LFP. En la exploración a 60 °C, las LFP llenas perdieron un 15 % en cuatro meses y a media carga un 3 %: allí sí pesaba. Tampoco nada sobre seguridad ni sobre más de dos años. Una celda a 45 °C y 95 % perdió un 15,5 %: la dispersión con calor es grande y son tres celdas.
 Qué pregunta abre: ¿una LFP llena a 25 °C se comporta como estas NMC, o como las LFP a 60 °C?
 
+---
+# Parte 11 · los apagones de Génesis, en cien casas reales
+
+Registrada el 2027-01-01. Todo lo que Génesis dice sobre apagones sale de una casa supuesta. Necesidad: saber si vale en casas de verdad.
+
+Fuente: [Sturmberg y Shaw (2025)](https://doi.org/10.5281/zenodo.14885589), programa NextGen de Canberra, CC BY 4.0. Cien viviendas con sol y batería, 2018, cada 5 minutos: consumo, sol, potencia y energía guardada en la batería. Leído: descripción, cabecera y tres marcas de tiempo de un archivo, y de esa misma casa el tamaño de su batería, 6,4 kWh. Ningún otro valor.
+
+**Cómo.** Se usa el motor de reserva que ya está en Génesis, sin cambiarlo, con datos horarios medidos. Un corte de 72 h al día, que empieza a la hora `(7 × día) mod 24`, hora UTC+10. La batería empieza con lo que **de verdad tenía** esa casa en ese momento. Su tamaño y su potencia son los del archivo. Siguen siendo supuestos: 95 % de eficiencia por sentido, 40 % de consumo imprescindible, que la instalación pueda funcionar sin red, y que la familia gaste lo mismo durante el corte.
+
+| | Inicio | Durante el corte |
+|---|---|---|
+| A | Lo que tenía | Atiende todo |
+| B | Lo que tenía | Por debajo del 30 %, solo lo imprescindible |
+| C | Lo que tenía, pero nunca menos del 30 % | Igual que B |
+
+Medida: horas hasta que falla por primera vez lo imprescindible; 72 si no falla. Por casa, media de sus cortes.
+
+| Predicción | Se cumple si |
+|---|---|
+| V1 · sin preparar nada, poco | En A, la mediana de las casas de su corte mediano es menor de 24 h hasta que falte algo |
+| V2 · repartir ayuda | B supera a A en el 90 % de las casas o más |
+| V3 · la casa supuesta exagera o no | La mejora de B sobre A, mediana de las casas, está entre el 26 y el 78 %. En la supuesta, febrero, 42 → 64 h: 52 % |
+| V4 · guardar siempre un 30 % | C añade a B 3 horas o más, mediana de las casas |
+| V5 · invierno | En B, junio a agosto aguanta menos que enero, febrero y diciembre en el 90 % de las casas o más |
+
+Casa excluida si tiene menos del 95 % de las horas, batería sin tamaño, consumo negativo en más del 1 % de lecturas, o energía guardada fuera de −5 a 105 % del tamaño en más del 1 %. Un corte con una hora sin datos no se usa. Con menos de 60 casas, sin veredicto.
+Mi pronóstico: V1, unas 8 horas. V3 fallará por abajo: muchas casas vacían la batería cada noche y el corte las pilla sin nada que repartir. V4 es la que más importa para una familia.
+Decisión: si V3 falla, la ficha de apagones dirá cuánto da en casas reales junto a lo que da en la supuesta.
+
