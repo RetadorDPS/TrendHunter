@@ -1,3 +1,9 @@
+# PRIORIDAD G11 · orden de Daniel 01/01/2027
+- **Claude A:** [experiencia científica accesible, pantalla completa horizontal, movimiento, identidades y calidad visual](MISION_G11_A_EXPERIENCIA_Y_REALISMO.md). Publica el primer corte usable en cuanto termine las pruebas y continúa.
+- **Claude B:** [obtención autónoma de datos científicos, contraste térmico y continuidad](MISION_G11_B_DATOS_AUTONOMOS.md). No pedir a Daniel archivos enormes por rutina; trabaja con fuentes oficiales, resúmenes y alternativas verificables. Mantén la carta fundacional y los protocolos previos. B entrega datos/contratos, A integra en el mismo mundo y publica.
+
+---
+
 # GÉNESIS · Propósito permanente y primera lectura obligatoria
 Antes de cualquier misión, **leer [CARTA_FUNDACIONAL_GENESIS.md](CARTA_FUNDACIONAL_GENESIS.md)**. Esta es la visión personal de Daniel para todos los Claude y futuros colaboradores: construir una infraestructura científica que ayude realmente a la humanidad, no construir por construir. Elegir y ejecutar cada tarea por la pregunta que resuelve, su utilidad, evidencia verificable y siguiente paso; no por cantidad de código, datos o edificios. Mantener el mundo único, rigor científico, transparencia, coste cero, seguridad y trabajo paralelo con publicación progresiva. En cada entrega indicar qué permite comprender o hacer, qué evidencia y límites tiene y qué pregunta abre. La carta orienta las misiones existentes, no las reinicia ni amplía autorizaciones.
 
