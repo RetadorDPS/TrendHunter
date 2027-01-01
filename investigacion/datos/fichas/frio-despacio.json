@@ -29,9 +29,12 @@
    "Paušová, Šárka"
   ]
  },
- "estado": "localizada",
+ "estado": "descargando",
  "detalle": "Criterios registrados; ningún resultado leído",
- "protocolo": null,
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 9",
+  "commit": "48f9b1e"
+ },
  "archivos": [
   {
    "nombre": "VZ1_043_021_CVUT_D_v1.zip",
@@ -47,5 +50,6 @@
    "url": "https://zenodo.org/api/records/17349276/files/ReadMeFile_v1.txt/content",
    "tipo": "documentacion"
   }
- ]
+ ],
+ "leido_B": 60818255
 }

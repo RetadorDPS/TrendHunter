@@ -475,3 +475,9 @@ Si falta un archivo o no cuadra, la predicción afectada queda sin veredicto.
 Mi pronóstico: un 10 % a 0 °C y 0,3C. J3 es la más dudosa.
 Decisión: la ficha «batería a 0 °C» usará como inicio la pérdida a 0,3C, la más parecida a una casa. El 21 % quedará como caso duro. Se hará salga lo que salga.
 
+### Precisión añadida antes de calcular
+
+Vistas las hojas de configuración de los 84 archivos, ningún resultado. Los ensayos a 25 °C se hicieron en abril de 2025, **en otro aparato y en otros canales** que los de frío: 3 y 4 frente a 5 y 6 en LFP; 1 y 2 frente a 7 y 8 en NMC. Nada dice qué celda es cuál. Retiro por tanto «cada una es su propio control»: está supuesto, no comprobado.
+
+Regla: se emparejan por orden, 3–5 y 4–6, 1–7 y 2–8. Se repite con las parejas cruzadas. **Si un veredicto cambia al cruzarlas, queda sin veredicto.** El 0,3C real es 0,6 A en LFP, 0,33C, y 1,2 A en NMC, 0,34C. La descarga se reconoce por la corriente programada, que debe ser la misma a 25 °C y en frío.
+
