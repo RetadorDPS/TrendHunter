@@ -1,0 +1,16 @@
+'use strict'
+// Panel del termo real: igual al juicio registrado, controles, lectura, teclado y desmontaje. Móvil emulado y escritorio.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os'),{termo}=require('./compilar'),J=require('../termo-150/resumen.json'),dir=process.argv[2]||os.tmpdir()
+;(async()=>{
+  assert.equal(require('node:fs').readFileSync(path.join(__dirname,'termo-medido.js'),'utf8'),termo,'recompilar termo-medido.js');const b=await chromium.launch(),pag='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;padding:12px;background:#102833}</style><body><div id="c"></div><script>'+termo+';window.teclas=0;addEventListener("keydown",()=>teclas++);window.p=TermoGenesis.montar(document.getElementById("c"))</script>'
+  const uno=async(n,op)=>{
+    const x=await b.newContext(op),p=await x.newPage(),mal=[];p.on('pageerror',e=>mal.push(e.message));p.on('request',r=>mal.push(r.url()));await p.setContent(pag)
+    const d=await p.evaluate(()=>window.p.leer());assert.ok(d.registrada);assert.ok(Math.abs(d.errorMaximo_K-J.W1.errorMaximo_K)<.0625,'error '+d.errorMaximo_K); // un punto por hora en vez de seis: menos que un escalón de las sondas
+    assert.ok(Math.abs(d.fuga_W_K-J.fuga.primerTercio_W_K)<.01,'fuga '+d.fuga_W_K);assert.equal(await p.locator('#error').innerText(),'Error máximo: 0,3 °C');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'desborda');await p.screenshot({path:path.join(dir,'termo-'+n+'.png'),fullPage:true})
+    await p.locator('input[type=range]').fill('12');const e=await p.evaluate(()=>window.p.leer());assert.equal(e.registrada,false);assert.match(await p.locator('.caja').innerText(),/No cuenta como prueba/);assert.ok(Math.abs(e.errorMaximo_K)<4&&e.errorMaximo_K!==d.errorMaximo_K);await p.getByText('Volver a las 64 h registradas').click();assert.deepEqual(await p.evaluate(()=>window.p.leer()),d)
+    const c=await p.locator('.graf svg').boundingBox();await p.mouse.move(c.x+c.width*.8,c.y+c.height/2);assert.match(await p.locator('#lectura').innerText(),/Hora \d+: medida .* modelo .*Arriba/);await p.locator('input[type=range]').focus();await p.keyboard.press('w');assert.equal(await p.evaluate(()=>teclas),0);await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>teclas),1)
+    await p.locator('summary').click();assert.equal(await p.locator('tr').count(),9);assert.ok(await p.evaluate(()=>{for(const h of [5,121,NaN])try{TermoGenesis.predecir(h);return false}catch{}return true}));await p.evaluate(()=>{for(let i=0;i<20;i++){window.p.desmontar();window.p=TermoGenesis.montar(document.getElementById('c'))}window.p.desmontar()});assert.equal(await p.locator('.ciencia-genesis').count(),0);assert.deepEqual(mal,[]);await x.close()
+  }
+  try{await Promise.all([uno('movil',{viewport:{width:390,height:780},isMobile:true,hasTouch:true}),uno('escritorio',{viewport:{width:1000,height:760}})])}finally{await b.close()}
+  console.log('OK · termo real en el mundo: igual al juicio, exploración rotulada, lectura, teclado, tabla y 20 montajes, móvil emulado y escritorio')
+})().catch(e=>{console.error(e);process.exit(1)})

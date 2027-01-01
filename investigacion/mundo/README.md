@@ -84,3 +84,5 @@ Cuando un científico trabaja, `lugar` pasa a ser la sala del encargo y `lugarBa
 
 `apagon.js`, aparte, da `ApagonGenesis.correr(caso, cambios)`: 72 h sin red con una parte de la batería reservada para lo imprescindible. `CASOS` y `CAMPOS` traen nombres, unidades y límites para construir los controles. Cada hora de `serie` lleva `bateria0_kWh`, `bateria_kWh`, `sol_kWh`, `imprescindible_kWh`, `resto_kWh`, `faltaImprescindible_kWh`, `faltaResto_kWh`, `vertido_kWh` y `recorta`. Es simulación: mostrar `procedencia`.
 
+`termo-medido.js`, aparte, da `TermoGenesis.montar(contenedor)`: serie real de un termo de 150 L con la predicción del modelo encima y un control de horas de medida. `TermoGenesis.serie` trae `[h, media, arriba, abajo, sala]` en °C por hora y `predecir(horas)` devuelve fuga, serie y error máximo. Son **medidas reales**: citar la fuente.
+

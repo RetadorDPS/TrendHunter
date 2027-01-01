@@ -227,3 +227,21 @@ Se aplica `termica/fuga.js` sin cambios, con la sonda 0 del bus 0, 150 L y 45 cm
 
 Mi pronóstico: N1, N3 y N4 se cumplen; N2 es dudosa. Si N4 se cumple, el panel debe decir que se espere unas horas tras calentar.
 
+## Resultado de la adenda 6
+
+Calculado el 2027-01-01, después de publicar los criterios en `075455e`. `node investigacion/termo-150/noches.js archivo.csv`; las 55 ventanas, en `termo-150/noches.json`.
+
+| Duración | Aceptadas | El intervalo contiene 2,01 W/K | Error mediano del valor central |
+|---|---:|---:|---:|
+| 8 h | 5 de 19 | 4 de 5 | 22 % |
+| 12 h | 10 de 19 | 9 de 10 | 14 % |
+| 24 h | 17 de 17 | 16 de 17 | 6 % |
+
+N1 a N4 se cumplen; **N1 y N2 por muy poco**: 90 % justo y 14,4 % frente al límite de 15.
+
+Las tres ventanas que fallan son las que empiezan al apagar el calentador. A 12 h, esa da 3,23 W/K, un 61 % de más. Comprobado después, como exploración: en esas horas la media del agua pierde a ritmo casi normal, de 2,0 a 2,3 W/K, mientras la diferencia entre arriba y abajo baja de 5,6 a 2,8 °C en 6 h. **No pierde más: la sonda alta baja porque se mezclan las capas.** El método supone que el agua empieza uniforme, y recién calentada no lo está.
+
+Qué permite hacer: el panel «Mide en tu casa» pide ahora esperar unas 6 h. Con 24 h el error baja a menos de la mitad que con 12.
+Límites: las ventanas se solapan, no son pruebas independientes; es un solo termo y las 6 h dependen de él. Las ventanas de 8 h casi nunca sirven: el agua baja menos de 2 °C.
+Qué pregunta abre: si corregir el reparto inicial de temperaturas basta para que el modelo por capas acierte desde la primera hora. Adenda 7.
+

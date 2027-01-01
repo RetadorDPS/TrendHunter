@@ -366,13 +366,25 @@
    "url": "https://zenodo.org/api/records/12091223/files/Data_ID_08.zip/content",
    "bytes": 1024608389,
    "md5": "51979a1b808421e1c950253aad0c4bde",
-   "sha256": null,
-   "estado": "pendiente",
-   "verificado_en": null,
-   "procesado_en": null,
-   "lector": null,
-   "resumen": null,
-   "calidad": null,
+   "sha256": "de1d4234528494df1e4003cbb91a99a1c8c44da4a3fd6179f7a19413e5c56c74",
+   "estado": "procesado",
+   "verificado_en": "2027-01-01T03:02:08.109Z",
+   "procesado_en": "2027-01-01T03:03:10.222Z",
+   "lector": "lector-1.1",
+   "resumen": {
+    "archivo": "08.json",
+    "sha256": "d3c72dae62888ca71e9f1bd0695263a53ba9442cdeb709e0a7c248bdde255be6",
+    "bytes": 267065
+   },
+   "calidad": {
+    "meses": 72,
+    "filas": 165472029,
+    "medidas": 165420782,
+    "interpoladas": 21783,
+    "ilegibles": 29464,
+    "desordenadas": 0,
+    "huecos": 95
+   },
    "errores": []
   },
   {
