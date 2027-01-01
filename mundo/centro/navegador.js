@@ -1,10 +1,10 @@
 'use strict'
-// Prueba en Chromium real. Requiere Playwright instalado. Uso: node mundo/centro/navegador.js [carpeta de capturas]
+// Prueba en Chromium real. Requiere Playwright instalado. Uso: node mundo/centro/navegador.js [carpeta de capturas, o «» para ninguna] [partes separadas por comas]
 const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=require('playwright'),{pathToFileURL}=require('node:url')
 const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=process.argv[2]
 ;(async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
-  const url=pathToFileURL(path.join(__dirname,'../../Genesis-07.html')).href
+  const url=pathToFileURL(path.join(__dirname,'../../Genesis-08.html')).href
   const abrir=async(o)=>{const p=await b.newPage(o),e=[];p.on('pageerror',x=>e.push(x.message));p.on('console',m=>m.type()==='error'&&e.push(m.text()));p.on('request',r=>/^https?:/.test(r.url())&&e.push('red '+r.url()))
     await p.goto(url+'?calidad=ligera');await p.waitForFunction(()=>window.GENESIS&&document.getElementById('espera').hidden,null,{timeout:60000});return [p,e]}
   const foto=(p,n)=>salida&&p.screenshot({path:path.join(salida,n+'.png')}),marco=p=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,130)))))
@@ -29,7 +29,7 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     assert(m,'Búsqueda sin resultado');assert.equal(A.volar({carga:+m[1]}).estado,'Órbita');assert.equal(A.volar({carga:+m[2]}).estado,'Suborbital')
     await p.locator('#carga').fill('2500');await p.waitForTimeout(450);assert.equal(await p.evaluate(()=>GENESIS.registro().estado),'Suborbital')
     await p.click('text=Tierra completa');await marco(p);await foto(p,'tierra');await p.click('[data-ir=campus]');await marco(p);await p.click('[data-ir=medidas]');await marco(p);assert(await p.locator('#comparacion tr').count()>=4);await foto(p,'medidas')
-    assert.deepEqual(e,[]);return m.slice(1).join('–')
+    assert.deepEqual(e,[]);await p.close();return m.slice(1).join('–')
   }
   // La luz que dibuja la escena coincide con el cálculo independiente en Node, de día, de noche y en otros lugares.
   const sol=async()=>{
@@ -42,7 +42,7 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     await p.selectOption('#lugar','propio');await p.fill('#lat','95');await p.dispatchEvent('#lat','change');assert.equal(await p.evaluate(()=>GENESIS.sol().sitio.lat),69.65,'Latitud imposible aceptada')
     // En vuelo, el Sol gira con el ángulo recorrido.
     await p.evaluate(()=>GENESIS.hora(Date.UTC(2027,0,1,13),5.2,-52.8));await p.click('[data-ir=vuelo]');const r=A.volar();await p.evaluate(()=>GENESIS.vuelo(3000));await marco(p)
-    const s=await p.evaluate(()=>GENESIS.sol()),d=G.aCampus(G.sol(s.ms,G.sitio(5.2,-52.8)).enu),a=A.en(r.serie,3000).s/A.R;assert(Math.abs(s.vuelo[1]-(d[0]*Math.sin(a)+d[1]*Math.cos(a)))<1e-4);assert.deepEqual(e,[])
+    const s=await p.evaluate(()=>GENESIS.sol()),d=G.aCampus(G.sol(s.ms,G.sitio(5.2,-52.8)).enu),a=A.en(r.serie,3000).s/A.R;assert(Math.abs(s.vuelo[1]-(d[0]*Math.sin(a)+d[1]*Math.cos(a)))<1e-4);assert.deepEqual(e,[]);await p.close()
   }
   // Paseo: teclado, pared, ficha de la máquina cercana igual al planificador, y salida limpia.
   const paseo=async()=>{
@@ -50,7 +50,24 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     await p.keyboard.down('KeyW');await p.waitForFunction(z=>GENESIS.pie().z<z-1,a.z,{timeout:15000});await p.keyboard.up('KeyW');await marco(p)
     await p.evaluate(()=>GENESIS.pie({x:-20,z:12.4,yaw:Math.PI}));await p.keyboard.down('ArrowUp');await p.waitForTimeout(900);await p.keyboard.up('ArrowUp');assert((await p.evaluate(()=>GENESIS.pie().z))<12.8,'Atraviesa la fachada')
     const r=await p.evaluate(()=>{const e=GENESIS.estado();GENESIS.pie({x:e.robot.x-2.2,z:-10.8,yaw:-1.9});return e.robot.activo});await p.waitForFunction(()=>document.querySelector('#cerca b')?.textContent==='Robot de soldadura',null,{timeout:10000});assert.equal(!(await p.locator('#cerca span').textContent()).includes('En espera'),r)
-    await foto(p,'paseo');await p.click('#andar');assert.equal(await p.evaluate(()=>GENESIS.pie()),null);assert(await p.locator('#cerca').isHidden());await p.click('[data-ir=vuelo]');await marco(p);assert.deepEqual(e,[])
+    await foto(p,'paseo');await p.click('#andar');assert.equal(await p.evaluate(()=>GENESIS.pie()),null);assert(await p.locator('#cerca').isHidden());await p.click('[data-ir=vuelo]');await marco(p);assert.deepEqual(e,[]);await p.close()
+  }
+  // Un solo mundo: la campaña se lanza desde la sala, sigue al volver y es la misma que mueve los depósitos.
+  const laboratorio=async()=>{
+    const [p,e]=await abrir({viewport:{width:1100,height:700}}),M=require('../../termica/modelo'),C=require('../../termica/campana'),lee=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('genesis.termica.v1')||'[]'))
+    await p.click('nav [data-lugar="Laboratorio térmico"]');await p.waitForFunction(()=>GENESIS.laboratorio().corridas);const v=await p.evaluate(()=>GENESIS.laboratorio());assert(v.ejemplo&&v.id===null)
+    v.corridas.forEach((r,i)=>{const d=M.derivar(r.parametros);assert(Math.abs(v.medidas[i].radio-d.diametro_m/2)<1e-9);assert(Math.abs(v.medidas[i].altura-d.altura_m)<1e-9)});await foto(p,'laboratorio')
+    await p.evaluate(()=>GENESIS.pie({x:97.4,z:53.9,yaw:0,pitch:0}));await p.waitForSelector('#usar:visible');const antes=await p.evaluate(()=>GENESIS.pie());await p.keyboard.press('KeyE');assert(await p.locator('#panel').isVisible())
+    const f=p.frameLocator('#marcoPanel iframe');await f.locator('#iniciar').click();await p.waitForFunction(()=>GENESIS.laboratorio().estado==='activa',null,{timeout:10000});await foto(p,'panel');await p.click('#cerrarPanel');assert(await p.locator('#panel').isHidden())
+    const q=await p.evaluate(()=>GENESIS.pie());for(const k of ['x','z','yaw','pitch'])assert.equal(q[k],antes[k],'Volver cambia '+k)
+    const n0=(await lee())[0].ensayos.length;assert(n0<12);await p.waitForFunction(()=>GENESIS.laboratorio().estado==='completa',null,{timeout:30000});const [c,...otras]=await lee();assert.equal(otras.length,0,'Segunda campaña');assert(c.ensayos.length>n0,'La campaña se paró al volver')
+    // La sala enseña la misma campaña y los mismos números que un cálculo independiente en Node.
+    for(let i=0;i<3;i++){const l=await p.evaluate(()=>GENESIS.laboratorio()),h=c.hipotesis[l.h],r=[h.ref,h.prueba].map(o=>M.simular({...c.base,...o}));assert.equal(l.id,c.id);assert.equal(l.coincide,true);assert.equal(l.veredicto,c.veredictos[l.h].estado)
+      assert(Math.abs(C.METRICAS[h.metrica].calcular(...r)-l.valor)<1e-9);r.forEach((x,k)=>{assert(Math.abs(l.corridas[k].metricas.T_final_K-x.metricas.T_final_K)<1e-9);assert(Math.abs(l.medidas[k].radio-x.derivados.diametro_m/2)<1e-9)});await p.evaluate(()=>GENESIS.siguiente())}
+    // Entrar y salir muchas veces no crea marcos ni campañas.
+    for(let i=0;i<8;i++){await p.evaluate(()=>GENESIS.abrir('termica'));await p.evaluate(()=>GENESIS.cerrar())}assert.equal(await p.locator('#marcoPanel iframe').count(),1);assert.equal((await lee()).length,1);await foto(p,'laboratorio-campana')
+    await p.click('nav [data-abrir=investigacion]');const g=p.frameLocator('#marcoPanel iframe[title="Centro de investigación"]');await g.locator('#empezar').click();await g.locator('#pausa').waitFor();await p.keyboard.press('Escape');assert(await p.locator('#panel').isHidden());await p.click('nav [data-abrir=investigacion]')
+    assert(await g.locator('#pausa').isVisible(),'La investigación se reinició');assert.equal(await p.locator('#marcoPanel iframe').count(),2);assert.deepEqual(e,[]);await p.close()
   }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
@@ -59,8 +76,11 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     const c=await p.context().newCDPSession(p),g=(type,x)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:x}),antes=await p.evaluate(()=>GENESIS.camara())
     await g('touchStart',[{x:190,y:250}]);for(let i=1;i<6;i++)await g('touchMove',[{x:190+i*18,y:250}]);await g('touchEnd',[]);await marco(p)
     const luego=await p.evaluate(()=>GENESIS.camara());assert(Math.hypot(...luego.map((v,i)=>v-antes[i]))>1,'El gesto no mueve la cámara');await foto(p,'movil');
-    await p.tap('[data-ir=campus]');await p.tap('#andar');const q=await p.locator('#palanca').boundingBox(),z=(await p.evaluate(()=>GENESIS.pie())).z,X=q.x+q.width/2,Y=q.y+q.height/2;await g('touchStart',[{x:X,y:Y}]);await g('touchMove',[{x:X,y:Y-45}]);await p.waitForFunction(z=>GENESIS.pie().z<z-.5,z,{timeout:15000});await g('touchEnd',[]);assert.deepEqual(e,[])
+    await p.tap('[data-ir=campus]');await p.tap('#andar');const q=await p.locator('#palanca').boundingBox(),z=(await p.evaluate(()=>GENESIS.pie())).z,X=q.x+q.width/2,Y=q.y+q.height/2;await g('touchStart',[{x:X,y:Y}]);await g('touchMove',[{x:X,y:Y-45}]);await p.waitForFunction(z=>GENESIS.pie().z<z-.5,z,{timeout:15000});await g('touchEnd',[]);assert.deepEqual(e,[]);await p.close()
   }
-  const [limite]=await Promise.all([escritorio(),movil(),Promise.resolve(sol()).then(paseo)]);await b.close()
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, móvil emulado y gesto táctil')
+  // Dos a la vez como máximo: sin GPU, más páginas 3D simultáneas agotan los tiempos por carga y no por fallos.
+  let limite='';const cola=[['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
+  await Promise.all([0,1].map(async()=>{while(cola.length){const [n,f]=cola.shift(),t=Date.now();try{await f()}catch(x){x.message=n+': '+x.message;throw x}console.log('  '+n+' '+((Date.now()-t)/1000).toFixed(0)+' s')}}));await b.close()
+  if(process.argv[3])return console.log('OK parcial · '+hechas)
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, campaña térmica y centro de investigación dentro del mundo, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

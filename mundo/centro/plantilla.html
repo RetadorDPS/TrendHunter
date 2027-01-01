@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1f29">
 <meta name="description" content="Centro aeroespacial virtual: montaje por etapas y vuelos reproducidos desde telemetría calculada.">
-<title>GÉNESIS 07 · Centro aeroespacial</title>
+<title>GÉNESIS 08 · Centro aeroespacial</title>
 <style>@@CSS@@</style>
 </head>
 <body data-vista="taller">
 <header>
-  <strong class="marca">GÉNESIS <span>07</span></strong>
+  <strong class="marca">GÉNESIS <span>08</span></strong>
   <nav aria-label="Áreas del centro">
     <button data-ir="taller" aria-pressed="true">Montaje</button>
     <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
     <button data-ir="campus" aria-pressed="false">Campus</button>
+    <button data-lugar="Laboratorio térmico">Laboratorio térmico</button>
+    <button data-abrir="investigacion">Investigación</button>
     <button data-ir="medidas" aria-pressed="false">Medidas</button>
-    @@ENLACES@@
   </nav>
 </header>
 <main>
@@ -46,7 +47,7 @@
       </div>
       <p id="fase" role="status"></p>
     </div>
-    <p id="cerca" role="status" hidden></p>
+    <div id="cerca" hidden><p role="status"></p><button id="usar" class="principal"></button></div>
     <div id="palanca" aria-hidden="true"><i></i></div>
     <div id="camaras" role="group" aria-label="Cámara"></div>
     <p id="nota"></p>
@@ -97,7 +98,7 @@
       <h1>Campus</h1>
       <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
       <button id="andar" class="principal grande">Recorrer a pie</button>
-      <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado en el planificador.</p>
+      <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
       <div id="sitios" class="lista"></div>
       <h2>Sol y sombras</h2>
       <p class="fino" id="resumenDia"></p>
@@ -107,12 +108,12 @@
       <label class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
       <p class="fino" id="energiaDia"></p>
       <p class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
-      <h2>Otros laboratorios</h2><div class="lista">@@LABORATORIOS@@</div>
+      <details><summary>Archivo histórico</summary><p class="fino">Versiones anteriores y módulos sueltos. Se conservan para consulta. Lo vigente está dentro del campus.</p><div class="lista">@@ARCHIVO@@</div></details>
       <p class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
     </section>
     <section data-panel="medidas" hidden>
-      <h1>Versión 06 y versión 07</h1>
-      <div class="tabla"><table><thead><tr><th></th><th>06</th><th>07</th></tr></thead><tbody id="comparacion"></tbody></table></div>
+      <h1>Versión 06 y versión 08</h1>
+      <div class="tabla"><table><thead><tr><th></th><th>06</th><th>08</th></tr></thead><tbody id="comparacion"></tbody></table></div>
       <p class="fino" id="condiciones"></p>
       <h2>En tu dispositivo</h2>
       <p id="equipo" class="fino"></p>
@@ -122,12 +123,16 @@
       <p class="fino">La calidad gráfica no cambia ningún cálculo.</p>
     </section>
   </aside>
+  <div id="panel" role="dialog" aria-modal="true" aria-labelledby="tituloPanel" hidden><header><div><h2 id="tituloPanel"></h2><p id="lugarPanel" class="fino"></p></div><button id="cerrarPanel" class="principal">Volver al mundo</button></header><div id="marcoPanel"></div></div>
 </main>
 <script src="vendor/three.js"></script>
 <script src="../../motor.js"></script>
 <script src="../../fisica/ascenso.js"></script>
 <script src="../../fisica/montaje.js"></script>
 <script src="../../fisica/geo.js"></script>
+<script src="../../termica/modelo.js"></script>
+<script src="../../termica/huella.js"></script>
+<script src="../../termica/campana.js"></script>
 <script src="../tierra.js"></script>
 <script src="nucleo.js"></script>
 <script src="vehiculo.js"></script>
@@ -136,9 +141,11 @@
 <script src="recinto.js"></script>
 <script src="cielo.js"></script>
 <script src="sol.js"></script>
+<script src="laboratorio.js"></script>
 <script src="paseo.js"></script>
 <script src="vuelo.js"></script>
-<script>const MEDICIONES=@@MEDICIONES@@</script>
+<script>const MEDICIONES=@@MEDICIONES@@,MODULOS=@@MODULOS@@</script>
+<script src="salas.js"></script>
 <script src="centro.js"></script>
 </body>
 </html>

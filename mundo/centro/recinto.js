@@ -65,7 +65,7 @@ const Recinto=(()=>{
     for(let x=26;x<318;x+=32)luzEn(x,41,26,22);luzEn(cx,cz+13,48,18);luzEn(-96,62,26,22);for(const x of [-46,-10])luzEn(x,22,40,24)
     const focos=[[-16,-14],[3,20]].map(([a,b])=>{const f=new T.PointLight('#ffeccb',0,75,1.3);f.position.set(px+a,13,pz+b);grupo.add(f);return f})
     // Los dos focos pasan a la nave cuando la persona está dentro.
-    function noche(n,dentro=0){focos.forEach((f,i)=>{if(dentro>0)f.position.set(...[[1,24,4],[-23,9.5,3]][i]);else f.position.set(px+[-16,3][i],13,pz+[-14,20][i])});if(dentro>0){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;focos.forEach((f,i)=>f.intensity=dentro*[120,60][i]);return}
+    function noche(n,dentro=0,sala){focos.forEach((f,i)=>{if(dentro>0)f.position.set(...sala.focos[i]);else f.position.set(px+[-16,3][i],13,pz+[-14,20][i])});if(dentro>0){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;focos.forEach((f,i)=>f.intensity=dentro*sala.fuerza[i]);return}
       charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;for(const f of focos)f.intensity=n*120}
     // --- Movimiento ilustrativo: camión, antena y banderas.
     const camion=new T.Group(),k=new Obra();k.caja('pintura',claro,0,.7,.5,2.3,2.3,4.6).caja('pintura',naranja,0,1.55,.5,2.33,.3,4.63).caja('pintura','#27506a',0,.6,-2.9,2.2,1.7,1.7).caja('metal','#1b2a33',0,1.4,-3.78,1.95,.7,.05);for(const a of [-1,1])for(const b of [-2.8,.4,1.9])k.poner('mate','#15191c',new T.CylinderGeometry(.48,.48,.3,18),a*.98,.48,b,0,0,Math.PI/2)

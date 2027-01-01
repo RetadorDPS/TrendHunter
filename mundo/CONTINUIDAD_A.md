@@ -1,10 +1,38 @@
 # Continuidad · sesión A (mundo físico)
 
-Fecha 2027-01-01. Commit base 9914c19. Archivos reservados: `mundo/`, `fisica/`, `publico/`, `despliegue/`, `probar.js`, `Genesis-07.html`.
+Fecha 2027-01-01. Commit base 9914c19. Archivos reservados: `mundo/`, `fisica/`, `publico/`, `despliegue/`, `probar.js`, `Genesis-08.html`. Versión activa: 08.
+
+## Solicitudes y acuses
+
+```
+ID: A-G08-01 · 2027-01-01 UTC · estado: listo para revisión
+Commit base 9424826. Entrega: ver tabla de publicación, fila G08.1.
+Acuse: leídas COORDINACION_GENESIS.md y MISION_G08. Tercera entrega de B (módulos 02) publicada desde G07-3.
+Cambia: el laboratorio térmico y el centro de investigación se usan dentro del campus. Los módulos de B
+  van sin modificar en un marco local (puente provisional, mundo/centro/salas.js).
+No cambia: termica/, investigacion/, sus claves de guardado ni sus direcciones independientes.
+Contrato que A consume: lectura de localStorage genesis.termica.v1 (esquema 1) y Termica.simular.
+Se pide a B, sin bloquear a nadie:
+  1. Adaptador montar(contenedor, {alCambiar}) -> {desmontar, leer()} para los dos módulos, sin marco.
+  2. leer() de investigación debe devolver Contrato.campus(m), para mover científicos sin abrir IndexedDB.
+  3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
+Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
+Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
+Siguiente tarea de A: G08.2, centro de control transitable con científicos movidos por genesis.campus.
+```
+
+## Entrega G08.1 · laboratorio térmico dentro del mundo
+
+- Edificio de 18 × 12 m junto al centro de control, con puerta, colisiones, mesa, aislantes y calefacción. Acceso a pie o desde la cabecera.
+- Dos depósitos, referencia y prueba, con el diámetro, la altura y el aislante que calcula `termica/modelo.js`. Color y pantallas siguen la serie calculada. 8 h se repasan en 40 s. Si un depósito no cabe, se reduce y la pantalla dice la escala.
+- Newton abre el cuaderno de B en un panel. Volver conserva posición y mirada. La campaña sigue y es la misma que se ve en la sala.
+- El mural compara el valor registrado con uno recalculado y avisa si no coinciden. Sin campaña dice que son condiciones de partida. Una campaña sin avances durante 5 s figura como interrumpida.
+- Térmica e Investigación ya no son enlaces de salida. La 06, la 07 y los módulos sueltos quedan en «Archivo histórico», dentro de Campus.
+- Límites: simulación con contraste parcial, sin validar. El gesto de Newton, el mobiliario y los colores son ilustrativos. En móvil el panel ocupa toda la pantalla.
 
 ## Entrega G07-1 · centro aeroespacial
 
-- `Genesis-07.html` (portátil) y `publico/` (sitio) salen de `mundo/centro/` con `node mundo/centro/compilar.js`. No editar a mano.
+- `Genesis-08.html` (portátil, antes `Genesis-07.html`) y `publico/` (sitio) salen de `mundo/centro/` con `node mundo/centro/compilar.js`. No editar a mano.
 - Montaje: nave de integración, puente grúa, carro, robot con cinemática inversa, plataforma anular, siete piezas, doce técnicos animados con tarea y cuatro de ambiente. Posiciones de máquinas y piezas leídas del planificador.
 - Vuelo: seis ensayos, tres cámaras, telemetría, gráficas, parámetros editables, búsqueda de carga y exportación. Tierra a escala real con costas de Natural Earth.
 - Campus exterior único y continuo en metros. La 06 queda enlazada e intacta.
@@ -63,6 +91,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G07-4 | 94248264ed839be4bd37ddcbfef4284b4cd3600c | dpl_74HejgCdQtxhah2H7E4SinrSEowG (version.json comprobado) |
 | G07-3 | a75daab21de289b78c02aa578773539dbca6e1b0 | dpl_BFzEq2aSqKBGf5NGWCQXsFFCfDE7 (version.json comprobado) |
 | G07-2 | 1b9f9cd89f367e6899c36cf702649ac99e487f76 | dpl_AHpAFRh5VYzqryjHye529JD6h2Kh (version.json comprobado) |
 

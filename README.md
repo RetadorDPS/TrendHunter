@@ -1,6 +1,6 @@
 # GÉNESIS 06 · Energía durante un apagón
 
-> **Versión activa: [GÉNESIS 07 · Centro aeroespacial](Genesis-07.html)**, publicada en [genesis-laboratorio.vercel.app](https://genesis-laboratorio.vercel.app/). Fuentes en `mundo/centro/`, física en [fisica/](fisica/README.md), continuidad en [mundo/CONTINUIDAD_A.md](mundo/CONTINUIDAD_A.md). Compilar con `node mundo/centro/compilar.js` y probar todo con `node probar.js`. La 06 y las anteriores se conservan.
+> **Versión activa: [GÉNESIS 08 · Un solo mundo](Genesis-08.html)**, publicada en [genesis-laboratorio.vercel.app](https://genesis-laboratorio.vercel.app/). Fuentes en `mundo/centro/`, física en [fisica/](fisica/README.md), continuidad en [mundo/CONTINUIDAD_A.md](mundo/CONTINUIDAD_A.md). Compilar con `node mundo/centro/compilar.js` y probar todo con `node probar.js`. La 07 y las anteriores se conservan.
 
 **[Entrar en GÉNESIS](https://genesis-laboratorio.vercel.app/)** · [Genesis-06.html para usar sin conexión](https://github.com/RetadorDPS/TrendHunter/raw/refs/heads/main/Genesis-06.html) · [Experimento y límites](mundo/README.md) · [Continuidad](CONTINUIDAD.md) · [Trabajo de Claude](CLAUDE.md)
 
