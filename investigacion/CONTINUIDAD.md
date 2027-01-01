@@ -50,7 +50,7 @@ P1 a P3 están registradas en `PROTOCOLO_G09.md`. Si fallan: registrar la refuta
 
 ## Pendiente
 
-- **B3.** Primer contraste hecho; resultado en `PROTOCOLO_B3.md`. Sigue pendiente la serie de 150 L a ciegas: el sitio exige una comprobación anti-robots y no se ha eludido. Al recibir el archivo, comprobar el SHA-256 de `fuentes.json` y aplicar el protocolo sin cambiarlo.
+- **B3.** Termo real de 150 L juzgado: W1, W2 y W4 se cumplen, W3 falla. Siguiente prueba a ciegas, adenda 7: faltan los cinco ensayos de `termo-150/ensayos.json`, que debe bajar una persona. Después: `node investigacion/termo-150/calentar.js CARPETA`.
 - Android físico y un modelo de IA local real: sin probar.
 - G09, motor acoplado de electricidad y depósito: esperar a la puerta G08 (A2 + B2) y a la revisión cruzada.
 - Siguiente paso sin bloqueo: registrar la predicción de autonomía de batería de B3 antes de buscar mediciones.

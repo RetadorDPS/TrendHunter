@@ -1,0 +1,42 @@
+{
+ "fuente": "Mendeley Data ddmv4w434g v1, CC BY 4.0",
+ "doi": "10.17632/ddmv4w434g.1",
+ "estado": "pendiente",
+ "archivos": [
+  {
+   "nombre": "Exp2_1-HeatingReg_Amb20_Init20_Set40.csv",
+   "bytes": 9855623,
+   "sha256": "05e501d9d7546a0f82a26755992a8bbafcb5af6fcf69a3549f73ef025b6dbded",
+   "ambiente_C": 20,
+   "consigna_C": 40
+  },
+  {
+   "nombre": "Exp2_2-HeatingRegulating_Amb20_Init15_Set50.csv",
+   "bytes": 10686012,
+   "sha256": "b688c5921896675d3b9e2f5043d93f912b62e04d77f32b4f3f636962a8b6aeb7",
+   "ambiente_C": 20,
+   "consigna_C": 50
+  },
+  {
+   "nombre": "Exp2_3-HeatingRegulating_Amb20_Init15_Set60.csv",
+   "bytes": 4390921,
+   "sha256": "232296b52d983c2b3d5468bfefc93fbefd0894b514ca93c47a174ad94d83fb41",
+   "ambiente_C": 20,
+   "consigna_C": 60
+  },
+  {
+   "nombre": "Exp2_6-HeatingReg_Amb30_Init15_Set60.csv",
+   "bytes": 8233089,
+   "sha256": "b7584f2e914f71a1f2ddd9386807b036f8d46b44457abed91df6215dc61394b9",
+   "ambiente_C": 30,
+   "consigna_C": 60
+  },
+  {
+   "nombre": "Exp2_9-HeatingRegulating_Amb40_Init10_Set60.csv",
+   "bytes": 10604798,
+   "sha256": "d56ece3cc2ac200443e72c3747a77b233fa03a0d93066b2e3e8fa0c96b1a6ecc",
+   "ambiente_C": 40,
+   "consigna_C": 60
+  }
+ ]
+}
