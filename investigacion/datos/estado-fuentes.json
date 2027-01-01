@@ -1,6 +1,6 @@
 {
  "formato": "genesis.fuentes/v1",
- "generado": "2027-01-01T03:58:24.956Z",
+ "generado": "2027-01-01T04:05:34.978Z",
  "estados": [
   "buscando",
   "localizada",
@@ -34,6 +34,27 @@
    }
   },
   {
+   "id": "envejecer-en-reposo",
+   "pregunta": "¿Cuánto pierde una celda guardada a 50 o 60 °C según su química y su carga?",
+   "estado": "evaluado",
+   "detalle": "Solo exploración: los resultados se vieron antes de escribir criterios, por un error al buscar el archivo «léeme»",
+   "fuente": {
+    "titulo": "Experimental Calendar Ageing Data for Lithium-Ion Battery Chemistries",
+    "doi": "10.5281/zenodo.6685365",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 1,
+   "verificados": 0,
+   "total_B": 79545,
+   "verificado_B": 0,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+    "commit": "exploración"
+   }
+  },
+  {
    "id": "frio-despacio",
    "pregunta": "¿Cuánto pierde una batería con frío si se descarga despacio, como en una casa?",
    "estado": "evaluado",
@@ -52,6 +73,27 @@
    "protocolo": {
     "archivo": "investigacion/PROTOCOLO_G09.md, parte 9",
     "commit": "48f9b1e"
+   }
+  },
+  {
+   "id": "guardar-llena",
+   "pregunta": "¿Tener la batería siempre llena por si hay un apagón la desgasta más?",
+   "estado": "evaluado",
+   "detalle": "44 ensayos sueltos de 2.340, leídos por tramos y comprobados con el CRC del ZIP. El archivo completo no se bajó",
+   "fuente": {
+    "titulo": "WMG Calendar Ageing Dataset - LGM50 Commercial Cells (39 Storage Conditions)",
+    "doi": "10.5281/zenodo.14577286",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 1,
+   "verificados": 0,
+   "total_B": 10340654262,
+   "verificado_B": 0,
+   "leido_B": 94213296,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+    "commit": "54ffe05"
    }
   },
   {

@@ -542,3 +542,34 @@ Mi pronóstico a dos años y 25 °C: un 3 % al 50 % y un 5 % al 95 %. K2 es la m
 Decisión: la ficha para personas enseñará las dos cosas juntas, lo que se gana en un apagón y lo que se pierde al año, salga lo que salga.
 Límites ya conocidos: una sola marca, NMC y sin uso. Muchas baterías de casa son LFP. Parte de la pérdida al guardar una celda es reversible y este método no la separa.
 
+## Resultado de la parte 10
+
+Calculado después de publicar los criterios en `54ffe05`. Hubo dos arreglos del programa antes de ver ningún número: el nombre de una carpeta, y las filas de borde, que llegan sin contador. 45 ensayos leídos de 2.340. `celda-guardada/resumen.json`.
+
+| Guardada a | Tiempo | Capacidad perdida, celda a celda |
+|---|---|---|
+| 25 °C, 30 % | 2 años | 4,4 · 4,2 · 4,2 % |
+| 25 °C, 50 % | 2 años | 4,4 · 4,6 · 4,7 % |
+| 25 °C, 90 % | 2 años | 5,4 · 5,3 · 5,6 % |
+| 25 °C, 95 % | 2 años | 5,4 · 5,2 %; la tercera, excluida |
+| 25 °C, 100 % | 425 días | 3,3 · 3,3 · 3,1 % |
+| 25 °C, 50 % | 396 días | 2,6 · 2,9 · 2,9 % |
+| 45 °C, 50 % | 2 años | 9,6 · 9,5 · 9,7 % |
+| 45 °C, 95 % | 2 años | 9,9 · 15,5 · 9,6 % |
+
+| | Veredicto |
+|---|---|
+| K1 · llena se gasta más | Se cumple, con dos celdas al 95 % |
+| K2 · también al 100 % | Se cumple el criterio, **pero no se sostiene** |
+| K3 · el calor pesa más | Se cumple: 2,1 veces |
+| K4 · 2,4 % al año o menos | **Falla**: 2,7 % |
+| K5 · el coste es asumible | Se cumple: 0,7 puntos en dos años |
+
+**Error de método en K2.** Comparé 425 días con 396 sin corregirlo. Por día transcurrido, la celda al 100 % que menos perdió queda por debajo de la que más perdió al 50 %. No demuestra una diferencia.
+La celda 724 empezó su primera descarga por debajo de 4,05 V y el criterio la excluye. No lo he cambiado.
+K4: una celda quieta a 25 °C perdió algo más al año que el 2,4 % de las baterías domésticas. No significa que usarla la cuide: son otras celdas, otro método, y aquí cada revisión añadió descargas completas.
+
+Qué permite comprender: para estas celdas, tener la batería preparada para un apagón costó poco. **El sitio importa más que el nivel de carga**: a 45 °C se perdió el doble que a 25.
+Qué no es legítimo concluir: nada sobre LFP. En la exploración a 60 °C, las LFP llenas perdieron un 15 % en cuatro meses y a media carga un 3 %: allí sí pesaba. Tampoco nada sobre seguridad ni sobre más de dos años. Una celda a 45 °C y 95 % perdió un 15,5 %: la dispersión con calor es grande y son tres celdas.
+Qué pregunta abre: ¿una LFP llena a 25 °C se comporta como estas NMC, o como las LFP a 60 °C?
+

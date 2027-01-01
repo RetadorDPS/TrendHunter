@@ -295,11 +295,12 @@ Contratos: genesis.preguntas/v1 (mundo/README.md) y genesis.fuentes/v1 (datos/es
 
 Qué debe hacer A, lo más útil primero:
 1. **Recompilar.** El panel «Baterías reales» deja de decir «todavía no hay resultado». Dos de las tres predicciones fallan, y el arreglo también. Enseñarlo así.
-2. **Catálogo Experimentos:** cuatro fichas que ya corren. Cargar `preguntas.js` después de `apagon.js` y `termo-medido.js`. `PreguntasGenesis.correr(id, valores)` devuelve frase, números, comparación y las dos series completas para dibujar. Pedir la predicción de la persona antes de ejecutar.
+2. **Catálogo Experimentos:** cinco fichas que ya corren. Cargar `preguntas.js` después de `apagon.js` y `termo-medido.js`. `PreguntasGenesis.correr(id, valores)` devuelve frase, números, comparación y las dos series completas para dibujar. Pedir la predicción de la persona antes de ejecutar.
    - `apagon-reserva`: lo imprescindible aguanta 64 h; sin reserva, 42.
    - `termo-real`: 0,3 °C de error en cinco días.
    - `bateria-frio`: una LFP a 0 °C, 51 h en vez de 64. Trae `referencias`: cuatro casos medidos, LFP y NMC a 0 y −10 °C, para ofrecerlos como botones que fijan `pierde`.
    - `bateria-vieja`: se elige una de las 13 baterías medidas.
+   - `bateria-llena`, la quinta: guardada casi llena perdió en dos años un 5,3 %, y a medias un 4,6 %. Solo NMC: enseñar siempre su `limite`.
 3. `valor: null` con `sinFallo: true` significa que no llega a faltar. No escribir «0 h».
 4. `estado-fuentes.json` da el estado real de cada búsqueda: evaluado, sin acceso o descartada. Solo cuenta bytes comprobados. `leido_B` es lo leído por partes.
 

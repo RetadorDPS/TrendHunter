@@ -1,0 +1,988 @@
+{
+ "fuente": "Kuzhiyil y otros, WMG, Zenodo 14577286, CC BY 4.0",
+ "doi": "10.5281/zenodo.14577286",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+  "commit": "54ffe05"
+ },
+ "condiciones": {
+  "25/30": {
+   "T": "25degC",
+   "carga": 30,
+   "dias": 723,
+   "celdas": [
+    {
+     "celda": 434,
+     "Ah": [
+      4.8218,
+      4.6113
+     ],
+     "pierde": 0.043654
+    },
+    {
+     "celda": 435,
+     "Ah": [
+      4.8351,
+      4.6304
+     ],
+     "pierde": 0.042341
+    },
+    {
+     "celda": 682,
+     "Ah": [
+      4.7809,
+      4.5782
+     ],
+     "pierde": 0.04239
+    }
+   ],
+   "pierde": 0.04239,
+   "porAnio": 0.021415
+  },
+  "25/50": {
+   "T": "25degC",
+   "carga": 50,
+   "dias": 720,
+   "celdas": [
+    {
+     "celda": 732,
+     "Ah": [
+      4.8356,
+      4.622
+     ],
+     "pierde": 0.044172
+    },
+    {
+     "celda": 733,
+     "Ah": [
+      4.834,
+      4.6106
+     ],
+     "pierde": 0.046218
+    },
+    {
+     "celda": 734,
+     "Ah": [
+      4.8354,
+      4.6079
+     ],
+     "pierde": 0.047057
+    }
+   ],
+   "pierde": 0.046218,
+   "porAnio": 0.023446
+  },
+  "25/90": {
+   "T": "25degC",
+   "carga": 90,
+   "dias": 716,
+   "celdas": [
+    {
+     "celda": 720,
+     "Ah": [
+      4.7839,
+      4.5263
+     ],
+     "pierde": 0.053848
+    },
+    {
+     "celda": 721,
+     "Ah": [
+      4.7988,
+      4.5443
+     ],
+     "pierde": 0.05302
+    },
+    {
+     "celda": 722,
+     "Ah": [
+      4.7897,
+      4.5223
+     ],
+     "pierde": 0.055822
+    }
+   ],
+   "pierde": 0.053848,
+   "porAnio": 0.027469
+  },
+  "25/95": {
+   "T": "25degC",
+   "carga": 95,
+   "dias": 716,
+   "celdas": [
+    {
+     "celda": 723,
+     "Ah": [
+      4.7996,
+      4.5395
+     ],
+     "pierde": 0.0542
+    },
+    {
+     "celda": 725,
+     "Ah": [
+      4.8053,
+      4.5544
+     ],
+     "pierde": 0.052223
+    }
+   ],
+   "pierde": 0.053212,
+   "porAnio": 0.027145
+  },
+  "25/100": {
+   "T": "25degC",
+   "carga": 100,
+   "dias": 425,
+   "celdas": [
+    {
+     "celda": 616,
+     "Ah": [
+      4.7189,
+      4.562
+     ],
+     "pierde": 0.033243
+    },
+    {
+     "celda": 617,
+     "Ah": [
+      4.731,
+      4.5752
+     ],
+     "pierde": 0.032934
+    },
+    {
+     "celda": 618,
+     "Ah": [
+      4.7176,
+      4.5731
+     ],
+     "pierde": 0.030626
+    }
+   ],
+   "pierde": 0.032934,
+   "porAnio": 0.028304
+  },
+  "45/50": {
+   "T": "45degC",
+   "carga": 50,
+   "dias": 723,
+   "celdas": [
+    {
+     "celda": 649,
+     "Ah": [
+      4.7378,
+      4.2838
+     ],
+     "pierde": 0.095834
+    },
+    {
+     "celda": 650,
+     "Ah": [
+      4.7643,
+      4.3125
+     ],
+     "pierde": 0.094832
+    },
+    {
+     "celda": 651,
+     "Ah": [
+      4.7298,
+      4.2727
+     ],
+     "pierde": 0.096626
+    }
+   ],
+   "pierde": 0.095834,
+   "porAnio": 0.048414
+  },
+  "45/95": {
+   "T": "45degC",
+   "carga": 95,
+   "dias": 723,
+   "celdas": [
+    {
+     "celda": 652,
+     "Ah": [
+      4.7005,
+      4.2372
+     ],
+     "pierde": 0.098556
+    },
+    {
+     "celda": 653,
+     "Ah": [
+      4.6993,
+      3.9688
+     ],
+     "pierde": 0.15544
+    },
+    {
+     "celda": 654,
+     "Ah": [
+      4.6976,
+      4.2487
+     ],
+     "pierde": 0.095554
+    }
+   ],
+   "pierde": 0.098556,
+   "porAnio": 0.049789
+  }
+ },
+ "corta50": {
+  "T": "25degC",
+  "carga": 50,
+  "dias": 396,
+  "celdas": [
+   {
+    "celda": 732,
+    "Ah": [
+     4.8356,
+     4.7092
+    ],
+    "pierde": 0.026127
+   },
+   {
+    "celda": 733,
+    "Ah": [
+     4.834,
+     4.6935
+    ],
+    "pierde": 0.029073
+   },
+   {
+    "celda": 734,
+    "Ah": [
+     4.8354,
+     4.6942
+    ],
+    "pierde": 0.029211
+   }
+  ],
+  "pierde": 0.029073,
+  "porAnio": 0.026816
+ },
+ "diferencia_95_50": 0.0069933,
+ "K1": true,
+ "K2": true,
+ "K3": true,
+ "K4": false,
+ "K5": true,
+ "sinDescarga": [
+  {
+   "T": "25degC",
+   "carga": 95,
+   "celda": 724,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_95per_25degC/RPT_07032020/_Cell724_RPT_95per_25degC.mat",
+   "sha256": "892285f2ec0a667ffa9673224abc4c8e93bb107ca4c93049cfbbd53ae2e823b7"
+  }
+ ],
+ "ensayos": [
+  {
+   "T": "25degC",
+   "carga": 30,
+   "celda": 434,
+   "fecha": "2020-02-26",
+   "archivo": "25degC/Storage_30per_25degC/RPT_26022020/Cell434_RPT_30per_25degC.mat",
+   "sha256": "134e8be293980eb39b1d8efda3cda117e0a709ce97a47d4210bd21c3000ed4ef",
+   "Ah": 4.8218,
+   "Wh": 17.387,
+   "difiere": 0.00002239,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1188,
+   "muestras": 10396,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 30,
+   "celda": 435,
+   "fecha": "2020-02-26",
+   "archivo": "25degC/Storage_30per_25degC/RPT_26022020/Cell435_RPT_30per_25degC.mat",
+   "sha256": "512ad2af1707f81e98f32145dfd2f63cdc548d1c0d7ad5b8d06c45a3c5757500",
+   "Ah": 4.8351,
+   "Wh": 17.445,
+   "difiere": 7.6163e-7,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1201,
+   "muestras": 10425,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 30,
+   "celda": 682,
+   "fecha": "2020-02-26",
+   "archivo": "25degC/Storage_30per_25degC/RPT_26022020/Cell682_RPT_30per_25degC.mat",
+   "sha256": "1a055409456978feda37b0167e8a2f69848aea65aa9281522a2cd398b40d87dc",
+   "Ah": 4.7809,
+   "Wh": 17.238,
+   "difiere": 0.000017705,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1178,
+   "muestras": 10308,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 30,
+   "celda": 434,
+   "fecha": "2022-02-18",
+   "archivo": "25degC/Storage_30per_25degC/_RPT_18022022/Cell434_RPT_30per_25degC.mat",
+   "sha256": "a324c129bc14fdeab79f0ba921db06ee43767b32c0565f5aa7f3971b1466922e",
+   "Ah": 4.6113,
+   "Wh": 16.682,
+   "difiere": 0.0000030149,
+   "unidad": "s",
+   "corriente_A": 1.67,
+   "inicio_V": 4.1174,
+   "muestras": 9942,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 30,
+   "celda": 435,
+   "fecha": "2022-02-18",
+   "archivo": "25degC/Storage_30per_25degC/_RPT_18022022/Cell435_RPT_30per_25degC.mat",
+   "sha256": "158ad67bbea13cc5ddf0a7d21daa794f4bf8f4cac35936b0515dc490a049df88",
+   "Ah": 4.6304,
+   "Wh": 16.771,
+   "difiere": 0.0000056987,
+   "unidad": "s",
+   "corriente_A": 1.67,
+   "inicio_V": 4.1208,
+   "muestras": 9983,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 30,
+   "celda": 682,
+   "fecha": "2022-02-18",
+   "archivo": "25degC/Storage_30per_25degC/_RPT_18022022/Cell682_RPT_30per_25degC.mat",
+   "sha256": "3424a1d7130046630dbec7cf44e5e2e3cd7eefc8c752faecff3bf563a14ff125",
+   "Ah": 4.5782,
+   "Wh": 16.562,
+   "difiere": 0.0000086837,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1285,
+   "muestras": 9871,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 732,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_50per_25degC/RPT_07032020/Cell732_RPT_50per_25degC.mat",
+   "sha256": "ac6f2751e2c2a452f2409dadc45c9d5cb94b21526592464a4303d49f7723b182",
+   "Ah": 4.8356,
+   "Wh": 17.45,
+   "difiere": 0.000021729,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1222,
+   "muestras": 10426,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 733,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_50per_25degC/RPT_07032020/Cell733_RPT_50per_25degC.mat",
+   "sha256": "ae73aa97b08c316eeb6acb09d886d478eaa657e48f373b25840c074618dfa63d",
+   "Ah": 4.834,
+   "Wh": 17.444,
+   "difiere": 0.0000084956,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1216,
+   "muestras": 10422,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 734,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_50per_25degC/RPT_07032020/Cell734_RPT_50per_25degC.mat",
+   "sha256": "cc93235e2d1db24ae9d4064cd9db37db6f48078ea47f30ceacdddeec8b2f4714",
+   "Ah": 4.8354,
+   "Wh": 17.453,
+   "difiere": 0.000019588,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1218,
+   "muestras": 10425,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 732,
+   "fecha": "2022-02-25",
+   "archivo": "25degC/Storage_50per_25degC/RPT_25022022/Cell732_RPT_50per_25degC.mat",
+   "sha256": "5d2d14e0e824f6cc514455a6577b2bd3a0cc0ef09473d72187b1e132bf737350",
+   "Ah": 4.622,
+   "Wh": 16.723,
+   "difiere": 0.0000043013,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.124,
+   "muestras": 9965,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 733,
+   "fecha": "2022-02-25",
+   "archivo": "25degC/Storage_50per_25degC/RPT_25022022/Cell733_RPT_50per_25degC.mat",
+   "sha256": "b7d2fff7d9b12d6f7deb7fc29003688b96e989e92a4994738612c87c3f786259",
+   "Ah": 4.6106,
+   "Wh": 16.698,
+   "difiere": 0.0000050439,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1208,
+   "muestras": 9941,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 734,
+   "fecha": "2022-02-25",
+   "archivo": "25degC/Storage_50per_25degC/RPT_25022022/Cell734_RPT_50per_25degC.mat",
+   "sha256": "bb3f3f2d1cf4143b9d1c19ba7a232bb4dd674c05c9acef304421cd6f6ad2d51a",
+   "Ah": 4.6079,
+   "Wh": 16.651,
+   "difiere": 0.0000091194,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1204,
+   "muestras": 9935,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 732,
+   "fecha": "2021-04-07",
+   "archivo": "25degC/Storage_50per_25degC/RPT_07042021/Cell732_RPT_50per_25degC.mat",
+   "sha256": "9d700c7cccb0d7b9c55c7ea212c9dc9c7cee30cd8df3c10bea4ab00c374cd899",
+   "Ah": 4.7092,
+   "Wh": 17.024,
+   "difiere": 0.0000028952,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1195,
+   "muestras": 10154,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 733,
+   "fecha": "2021-04-07",
+   "archivo": "25degC/Storage_50per_25degC/RPT_07042021/Cell733_RPT_50per_25degC.mat",
+   "sha256": "268b3c86eea60d0a34a9a80e6d1d6b71f19f3240b45cc9753736647d95460844",
+   "Ah": 4.6935,
+   "Wh": 16.98,
+   "difiere": 0.000056515,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.122,
+   "muestras": 10120,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 50,
+   "celda": 734,
+   "fecha": "2021-04-07",
+   "archivo": "25degC/Storage_50per_25degC/RPT_07042021/Cell734_RPT_50per_25degC.mat",
+   "sha256": "d521d0fc1fc6683ed90ee3a7ba324524fa9911b1400010f3b76d1bbbc169a8cb",
+   "Ah": 4.6942,
+   "Wh": 16.974,
+   "difiere": 0.000059308,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1225,
+   "muestras": 10121,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 90,
+   "celda": 720,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_90per_25degC/RPT_07032020/Cell720_RPT_90per_25degC.mat",
+   "sha256": "294d88d83c0d2b8f3438e94a179c03af24e81d374c876f3f174fb5868b393828",
+   "Ah": 4.7839,
+   "Wh": 17.261,
+   "difiere": 0.000021899,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1209,
+   "muestras": 10314,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 90,
+   "celda": 721,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_90per_25degC/RPT_07032020/Cell721_RPT_90per_25degC.mat",
+   "sha256": "5db921eb9706c96d56787791deb7ee6b23981aefcb7e3a844ce85ed3cc2e735a",
+   "Ah": 4.7988,
+   "Wh": 17.318,
+   "difiere": 0.0000027599,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1211,
+   "muestras": 10347,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 90,
+   "celda": 722,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_90per_25degC/RPT_07032020/Cell722_RPT_90per_25degC.mat",
+   "sha256": "914ce917e744cd46d6761365b426c5168788b315e4bfcc9f5e10dcd2db4c90bf",
+   "Ah": 4.7897,
+   "Wh": 17.283,
+   "difiere": 0.0000037104,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1208,
+   "muestras": 10327,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 90,
+   "celda": 720,
+   "fecha": "2022-02-21",
+   "archivo": "25degC/Storage_90per_25degC/RPT_21022022/Cell720_RPT_90per_25degC.mat",
+   "sha256": "e187aad1b872a4283e8b0dee01e49380f884558a1e2876d4b8c9957efc0baf92",
+   "Ah": 4.5263,
+   "Wh": 16.397,
+   "difiere": 0.0000049771,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1179,
+   "muestras": 9759,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 90,
+   "celda": 721,
+   "fecha": "2022-02-21",
+   "archivo": "25degC/Storage_90per_25degC/RPT_21022022/Cell721_RPT_90per_25degC.mat",
+   "sha256": "964ed6921396c3bf30e9e5d175f731a468af60b6ed16c790984f0baf29f6289a",
+   "Ah": 4.5443,
+   "Wh": 16.466,
+   "difiere": 0.000015584,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1122,
+   "muestras": 9798,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 90,
+   "celda": 722,
+   "fecha": "2022-02-21",
+   "archivo": "25degC/Storage_90per_25degC/RPT_21022022/Cell722_RPT_90per_25degC.mat",
+   "sha256": "cfbabb06ae1db09e8c849dff01130786a347e7ed13af1f77d3ebecf8a5bed4ef",
+   "Ah": 4.5223,
+   "Wh": 16.379,
+   "difiere": 0.0000010506,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1148,
+   "muestras": 9750,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 95,
+   "celda": 723,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_95per_25degC/RPT_07032020/Cell723_RPT_95per_25degC.mat",
+   "sha256": "fb1e6c60be963b415fa0ed4efb0aee0dfe6aaaab9d25d76ca0e5cc70c919efbd",
+   "Ah": 4.7996,
+   "Wh": 17.304,
+   "difiere": 0.000016302,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1193,
+   "muestras": 10348,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 95,
+   "celda": 725,
+   "fecha": "2020-03-07",
+   "archivo": "25degC/Storage_95per_25degC/RPT_07032020/Cell725_RPT_95per_25degC.mat",
+   "sha256": "c361b6ea6e299a6f2ac2879e89a143317fc98f735f2e8784fd37c555f731fae2",
+   "Ah": 4.8053,
+   "Wh": 17.329,
+   "difiere": 0.000024414,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1204,
+   "muestras": 10360,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 95,
+   "celda": 723,
+   "fecha": "2022-02-21",
+   "archivo": "25degC/Storage_95per_25degC/RPT_21022022/Cell723_RPT_95per_25degC.mat",
+   "sha256": "5bdb145d4d8a5d7061c1fb94b6e88413afc386eca87cc7bf7460ad65cc04c93e",
+   "Ah": 4.5395,
+   "Wh": 16.442,
+   "difiere": 0.0000048526,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1172,
+   "muestras": 9787,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 95,
+   "celda": 724,
+   "fecha": "2022-02-21",
+   "archivo": "25degC/Storage_95per_25degC/RPT_21022022/Cell724_RPT_95per_25degC.mat",
+   "sha256": "b9c5fa8d7f5a91483e6b42b4f4dc28d21e5a1553055580124f0021558cc5ea08",
+   "Ah": 4.5664,
+   "Wh": 16.544,
+   "difiere": 0.00000255,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1192,
+   "muestras": 9846,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 95,
+   "celda": 725,
+   "fecha": "2022-02-21",
+   "archivo": "25degC/Storage_95per_25degC/RPT_21022022/Cell725_RPT_95per_25degC.mat",
+   "sha256": "fce1f06c6f2c399d7f1f265a346dbcea59e840eabc5f2afbb5b7e5961a9c0e17",
+   "Ah": 4.5544,
+   "Wh": 16.479,
+   "difiere": 0.000010194,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1146,
+   "muestras": 9819,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 100,
+   "celda": 616,
+   "fecha": "2020-02-26",
+   "archivo": "25degC/Storage_100per_25degC/RPT_26022020/Cell616_RPT_100per_25degC.mat",
+   "sha256": "74827e3a052f546514146791cb1e13bc5d9bbe2757765def0676989f8eee8576",
+   "Ah": 4.7189,
+   "Wh": 16.978,
+   "difiere": 0.000021679,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0841,
+   "muestras": 10174,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 100,
+   "celda": 617,
+   "fecha": "2020-02-26",
+   "archivo": "25degC/Storage_100per_25degC/RPT_26022020/Cell617_RPT_100per_25degC.mat",
+   "sha256": "612796d358cb1c1f8228d43cc822e6f804dc1917516ab483c11c688d5a79c6a1",
+   "Ah": 4.731,
+   "Wh": 17.02,
+   "difiere": 0.0000078276,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0832,
+   "muestras": 10200,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 100,
+   "celda": 618,
+   "fecha": "2020-02-26",
+   "archivo": "25degC/Storage_100per_25degC/RPT_26022020/Cell618_RPT_100per_25degC.mat",
+   "sha256": "05c43271e00b5bee7cd7d5af26c7c3d02b9b7492c9c32735916a197397a87d2b",
+   "Ah": 4.7176,
+   "Wh": 16.969,
+   "difiere": 2.1716e-7,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0856,
+   "muestras": 10171,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 100,
+   "celda": 616,
+   "fecha": "2021-04-26",
+   "archivo": "25degC/Storage_100per_25degC/RPT_26042021/Cell616_RPT_100per_25degC.mat",
+   "sha256": "576f3d342ed22da1bb44481075a3dd9a52bd3b50278f1921fcab908b4a22160d",
+   "Ah": 4.562,
+   "Wh": 16.475,
+   "difiere": 4.2624e-8,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0903,
+   "muestras": 9836,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 100,
+   "celda": 617,
+   "fecha": "2021-04-26",
+   "archivo": "25degC/Storage_100per_25degC/RPT_26042021/Cell617_RPT_100per_25degC.mat",
+   "sha256": "dc17a409bdd68e61082e35dd605068500dc98ee6e49390adf467ba9b8d29827f",
+   "Ah": 4.5752,
+   "Wh": 16.521,
+   "difiere": 0.0000081887,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.093,
+   "muestras": 9864,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "25degC",
+   "carga": 100,
+   "celda": 618,
+   "fecha": "2021-04-26",
+   "archivo": "25degC/Storage_100per_25degC/RPT_26042021/Cell618_RPT_100per_25degC.mat",
+   "sha256": "1a5ee86a25b808a0f9701a3965f8c0c10543ca1d544d8c5b986bcc0fc2dca41c",
+   "Ah": 4.5731,
+   "Wh": 16.508,
+   "difiere": 0.000025507,
+   "unidad": "s",
+   "corriente_A": 1.67,
+   "inicio_V": 4.0943,
+   "muestras": 9859,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 50,
+   "celda": 649,
+   "fecha": "2020-02-26",
+   "archivo": "45degC/Storage_50per_45degC/RPT_26022020/Cell649_RPT_50per_45degC.mat",
+   "sha256": "eae827aa0c476f1e6181851fb05d5a2ac987fb952d1d378234443389609c9121",
+   "Ah": 4.7378,
+   "Wh": 17.098,
+   "difiere": 0.0000058669,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1192,
+   "muestras": 10215,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 50,
+   "celda": 650,
+   "fecha": "2020-02-26",
+   "archivo": "45degC/Storage_50per_45degC/RPT_26022020/Cell650_RPT_50per_45degC.mat",
+   "sha256": "197368585966aae054c88c503b31642aa9113dfbb8e8e56d1bab6ad258a6b0ab",
+   "Ah": 4.7643,
+   "Wh": 17.191,
+   "difiere": 0.0000027776,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1214,
+   "muestras": 10272,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 50,
+   "celda": 651,
+   "fecha": "2020-02-26",
+   "archivo": "45degC/Storage_50per_45degC/RPT_26022020/Cell651_RPT_50per_45degC.mat",
+   "sha256": "c41da779b9180b98005f5376bd27650c67d3b7c0ffed48f70adecc57f1ac760e",
+   "Ah": 4.7298,
+   "Wh": 17.06,
+   "difiere": 0.000013236,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1183,
+   "muestras": 10198,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 50,
+   "celda": 649,
+   "fecha": "2022-02-18",
+   "archivo": "45degC/Storage_50per_45degC/_RPT_18022022/Cell649_RPT_50per_45degC.mat",
+   "sha256": "7c9c6185a932bfbb840dc45e76de3e3fb2aff13ed0fae8765b2aba4ee96e9862",
+   "Ah": 4.2838,
+   "Wh": 15.483,
+   "difiere": 2.3868e-7,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1176,
+   "muestras": 9236,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 50,
+   "celda": 650,
+   "fecha": "2022-02-18",
+   "archivo": "45degC/Storage_50per_45degC/_RPT_18022022/Cell650_RPT_50per_45degC.mat",
+   "sha256": "33b12ee4eb99cfc34e90df678b8b99f62bf5d656b9a2672c07a16a85904132f7",
+   "Ah": 4.3125,
+   "Wh": 15.576,
+   "difiere": 0.000014077,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1144,
+   "muestras": 9298,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 50,
+   "celda": 651,
+   "fecha": "2022-02-18",
+   "archivo": "45degC/Storage_50per_45degC/_RPT_18022022/Cell651_RPT_50per_45degC.mat",
+   "sha256": "732a57088734d96f82904aeb785fc4b2280a9fba41df68980a8e5680d7024aec",
+   "Ah": 4.2727,
+   "Wh": 15.445,
+   "difiere": 0.0000074084,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1177,
+   "muestras": 9213,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 95,
+   "celda": 652,
+   "fecha": "2020-02-26",
+   "archivo": "45degC/Storage_95per_45degC/RPT_26022020/Cell652_RPT_95per_45degC.mat",
+   "sha256": "7349ace6169ba93813d23f77a49f679c197c284568bfbae664656536d7fdf1ba",
+   "Ah": 4.7005,
+   "Wh": 16.987,
+   "difiere": 0.0000029761,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.1194,
+   "muestras": 10135,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 95,
+   "celda": 653,
+   "fecha": "2020-02-26",
+   "archivo": "45degC/Storage_95per_45degC/RPT_26022020/Cell653_RPT_95per_45degC.mat",
+   "sha256": "78515c4de7e139225bd5b3f122fc78c83a11192ef0f1c94175841c181b794e48",
+   "Ah": 4.6993,
+   "Wh": 16.986,
+   "difiere": 0.000026024,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.119,
+   "muestras": 10132,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 95,
+   "celda": 654,
+   "fecha": "2020-02-26",
+   "archivo": "45degC/Storage_95per_45degC/RPT_26022020/Cell654_RPT_95per_45degC.mat",
+   "sha256": "81ef8192ef28d33365d6f18e82bf9d2ecf2b9fb1515ad49822fc4688696b4cd0",
+   "Ah": 4.6976,
+   "Wh": 16.979,
+   "difiere": 0.000023364,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.119,
+   "muestras": 10128,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 95,
+   "celda": 652,
+   "fecha": "2022-02-18",
+   "archivo": "45degC/Storage_95per_45degC/RPT_18022022/_Cell652_RPT_95per_45degC.mat",
+   "sha256": "2f4529d10120fe28e72d68393cbaaab317e7af5d2ee0cb2e2024a4fa51f4c201",
+   "Ah": 4.2372,
+   "Wh": 15.303,
+   "difiere": 0.0000062568,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0958,
+   "muestras": 9136,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 95,
+   "celda": 653,
+   "fecha": "2022-02-18",
+   "archivo": "45degC/Storage_95per_45degC/RPT_18022022/Cell653_RPT_95per_45degC.mat",
+   "sha256": "08988c289dd3700cde49766421f6b1264632dde4ca04c41a69cf6943d98b43fc",
+   "Ah": 3.9688,
+   "Wh": 14.204,
+   "difiere": 0.000061643,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0555,
+   "muestras": 8557,
+   "programa": "LTA_LG50_RPT_All"
+  },
+  {
+   "T": "45degC",
+   "carga": 95,
+   "celda": 654,
+   "fecha": "2022-02-18",
+   "archivo": "45degC/Storage_95per_45degC/RPT_18022022/Cell654_RPT_95per_45degC.mat",
+   "sha256": "b37067d9c35cf414d5a4c9a615c276492c02a00684a4ab18ff9f3f5033d78b20",
+   "Ah": 4.2487,
+   "Wh": 15.336,
+   "difiere": 0.000055749,
+   "unidad": "s",
+   "corriente_A": 1.6699,
+   "inicio_V": 4.0945,
+   "muestras": 9161,
+   "programa": "LTA_LG50_RPT_All"
+  }
+ ]
+}
