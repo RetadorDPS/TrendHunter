@@ -9,7 +9,8 @@ async function mundo(b,url,op,n){
   const x=await b.newContext({...op,acceptDownloads:true}),p=await x.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>fallos.push(n+': '+e.message));p.on('console',q=>q.type()==='error'&&fallos.push(n+': '+q.text()));p.on('request',r=>{if(!r.url().startsWith(url)&&!/^(blob|data):/.test(r.url()))fallos.push(n+' red: '+r.url())})
   const entrar=async()=>{await p.goto(url+'?calidad=ligera');await p.waitForFunction(()=>document.getElementById('espera').hidden);if(await p.evaluate(()=>typeof CienciaGenesis==='undefined'))await p.addScriptTag({content:js});await p.addScriptTag({content:anfitrion});await p.waitForFunction(()=>window.PRUEBA)};await entrar();return {x,p,entrar}
 }
-const quieto=p=>p.waitForFunction(()=>['parada','agotada'].includes(PRUEBA.s.instantanea().estado))
+// Sin tarjeta gráfica avanza a uno o dos pasos por segundo: falla si deja de avanzar 20 s o pasa de 150 s, no por ir despacio.
+const quieto=async p=>{let ant=-1,cambio=Date.now();const t0=cambio;for(;;){const x=await p.evaluate(()=>{const i=PRUEBA.s.instantanea();return {e:i.estado,n:i.secuencia,h:i.activo?.progreso.hechos??-1}}),n=x.n+':'+x.h;if(['parada','agotada'].includes(x.e))return;if(n!==ant){ant=n;cambio=Date.now()}if(Date.now()-cambio>20000)throw Error('La investigación se ha parado: '+JSON.stringify(x));if(Date.now()-t0>150000)throw Error('La investigación no acaba: '+JSON.stringify(x));await p.waitForTimeout(250)}}
 async function movil(b,url){
   const {x,p,entrar}=await mundo(b,url,devices['Pixel 7'],'movil'),dentro=s=>p.locator('#panelCiencia '+s)
   // ir andando, abrir, ensayar y volver al mismo sitio
