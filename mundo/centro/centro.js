@@ -1,0 +1,261 @@
+'use strict'
+;(()=>{
+  const $=id=>document.getElementById(id),T=THREE,A=Ascenso,M=Montaje,{limitar,suave}=Nucleo
+  const num=(v,d=0)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})
+  const poner=(id,t)=>{const n=$(id);if(n.textContent!==t)n.textContent=t}
+  const nodo=(tag,texto,clase)=>{const n=document.createElement(tag);if(texto!==undefined)n.textContent=texto;if(clase)n.className=clase;return n}
+  const inicioCarga=performance.now(),params=new URLSearchParams(location.search)
+  const fallar=m=>{$('espera').hidden=false;$('espera').replaceChildren(nodo('p',m))}
+  let render
+  try{render=new T.WebGLRenderer({canvas:$('lienzo'),antialias:true,powerPreference:'high-performance'})}
+  catch{fallar('Este navegador no puede mostrar la escena 3D (WebGL 2). La versión 06 funciona sin aceleración gráfica.');return}
+  render.toneMapping=T.ACESFilmicToneMapping;render.toneMappingExposure=.96;render.shadowMap.enabled=true;render.shadowMap.type=T.PCFShadowMap;render.autoClear=false
+  const escena=new T.Scene(),camara=new T.PerspectiveCamera(42,1,.3,60000),mundo=new T.Group();escena.add(mundo)
+  {const p=new T.PMREMGenerator(render);escena.environment=p.fromScene(new T.RoomEnvironment(),.04).texture;escena.environmentIntensity=.34;p.dispose()}
+  escena.fog=new T.Fog('#a9c6d2',700,15000)
+  const dirSol=new T.Vector3(.48,.72,.5).normalize()
+  const cielo=new T.HemisphereLight('#cfe6f5','#8d927c',.85),sol=new T.DirectionalLight('#fff0d8',2.9);sol.castShadow=true;sol.shadow.bias=-.0004;sol.shadow.normalBias=.05;escena.add(cielo,sol,sol.target)
+  const SITIO={lat:5.2,lon:-52.8}
+  const fondo=Cielo.crear(dirSol,SITIO),taller=Taller.crear(),recinto=Recinto.crear();mundo.add(taller.grupo,recinto.grupo)
+  const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
+  const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
+  // --- Estado de la misión: una misma configuración para montar y volar.
+  let vista='taller',plan,tM=0,correM=true,reg,tV=0,correV=false,modo='seguir',caso='nominal',ritmoM='auto',ritmoV='auto'
+  const mision={...A.nominal};let semilla=8
+  const H=3600,hm=t=>Math.floor(t/H)+' h '+String(Math.floor(t%H/60)).padStart(2,'0')+' min'
+  const reloj=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=Math.floor(t%60);return 'T+'+(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+  const metros=h=>h<10000?num(h,h<100&&reg?.modelo==='vertical'?1:0)+' m':num(h/1000,h<1e5?1:0)+' km'
+  function planificar(){plan=M.planificar({semilla,carga:mision.carga,empuje:mision.empuje});tM=Math.min(tM,plan.duracion);registroM();taller.reiniciar()}
+  // --- Cámaras.
+  const puntos={
+    taller:{General:[[17,12,45],[-5.5,12.5,-1]],Grúa:[[9.5,29,17],[-3,26,0]],Robot:null,Plataforma:null,Suelo:[[-15,2.1,10.5],[-3,6,-1]]},
+    campus:{'Vista general':[[-70,62,175],[70,8,-5]],'Nave de integración':[[62,19,72],[-2,16,0]],'Plataforma de ensayos':[[262,17,18],[332,17,-72]],'Centro de control':[[20,16,140],[62,6,90]],'Energía y observatorio':[[-168,26,40],[-104,2,-10]]}
+  }
+  let sigue=null,camActual={taller:'General',campus:'Vista general'}
+  function mirar(p,t){mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.maxPolarAngle=3.1;camara.position.set(...p);mandos.target.set(...t);mandos.update()}
+  function encuadre(nombre,zona=vista){
+    camActual[zona]=nombre;sigue=null
+    const c=puntos[zona][nombre]
+    if(c){const v=new T.Vector3(...c[0]),t=new T.Vector3(...c[1]),f=limitar(1.25/camara.aspect,1,1.75);v.sub(t).multiplyScalar(f).add(t);mirar(v.toArray(),c[1])}
+    else if(nombre==='Robot'){sigue='robot';const x=taller.medir().robot;mirar([x+5.6,3.5,-10.9],[x-.2,2.3,-7.9])}
+    else{sigue='plataforma';const y=taller.medir().plataforma;mirar([7.5,y+3.2,9.5],[0,y+1,0])}
+    botones()
+  }
+  function botones(){
+    const c=$('camaras');c.replaceChildren()
+    const lista=vista==='vuelo'?[['seguir','Seguimiento'],['plataforma','Desde tierra'],['global','Tierra completa']]:Object.keys(puntos[vista]||{}).map(k=>[k,k])
+    if(vista==='campus')return
+    for(const [id,t] of lista){const b=nodo('button',t);b.setAttribute('aria-pressed',vista==='vuelo'?modo===id:camActual[vista]===id);b.onclick=()=>vista==='vuelo'?cambiarModo(id):encuadre(id);c.append(b)}
+  }
+  function cambiarModo(m){
+    modo=m;const f=limitar(1.1/camara.aspect,1,1.8),chico=reg.modelo==='vertical'
+    if(m==='seguir'){const y=vuelo.centro(tV);if(chico)mirar([2.9*f,1.5,4.6*f],[0,y,0]);else mirar([30*f,y-3,46*f],[0,y,0])}
+    if(m==='global'){const e=A.en(reg.serie,tV),a=e.s/A.R,R=fondo.R;mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.target.set(0,-R,0);camara.position.set(Math.sin(a+.15)*R*2.6*f,-R+Math.cos(a+.15)*R*1.9*f,R*1.5*f);mandos.update()}
+    botones()
+  }
+  // --- Paneles.
+  function ir(v){
+    vista=v;document.body.dataset.vista=v
+    document.querySelectorAll('[data-ir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===v));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==v)
+    document.querySelector('aside').scrollTop=0
+    const op=v==='vuelo'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Ritmo auto'],[60,'×60'],[240,'×240'],[900,'×900']]
+    $('velocidad').replaceChildren(...op.map(([a,b])=>{const o=nodo('option',b);o.value=a;return o}));$('velocidad').value=v==='vuelo'?ritmoV:ritmoM
+    $('nota').textContent=v==='vuelo'?'Fuego, humo y cielo son ilustrativos':v==='taller'?'Pared frontal retirada para ver el interior':''
+    botones();luces();if(v==='vuelo')cambiarModo(modo);else{mundo.position.set(0,0,0);if(v!=='medidas')encuadre(camActual[v]);else encuadre('Vista general','campus')}
+    play();if(v==='vuelo')graficas();if(v==='medidas')comparar()
+    if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)
+  }
+  function luces(){
+    const d=vista==='taller'?new T.Vector3(.34,.86,.62).normalize():dirSol,c=vista==='taller'?[-10,8,0]:vista==='vuelo'?recinto.PAD:[40,0,20],L=vista==='taller'?34:vista==='vuelo'?62:180
+    sol.target.position.set(...c);sol.position.set(c[0]+d.x*220,c[1]+d.y*220,c[2]+d.z*220);const s=sol.shadow.camera;s.left=-L;s.right=L;s.top=L;s.bottom=-L;s.near=20;s.far=460;s.updateProjectionMatrix()
+    sol.intensity=vista==='taller'?1.9:2.7;cielo.intensity=vista==='taller'?.62:.7;taller.casco.visible=vista!=='taller';recinto.sombras(vista!=='taller')
+  }
+  function play(){const c=vista==='vuelo'?correV:correM,fin=vista==='vuelo'?tV>=reg.t:tM>=plan.duracion;poner('play',fin?'Repetir':c?'Pausar':'Reproducir')}
+  $('play').onclick=()=>{if(vista==='vuelo'){if(tV>=reg.t){tV=0;correV=true;cambiarModo('seguir')}else correV=!correV}else{if(tM>=plan.duracion){tM=0;taller.reiniciar();correM=true}else correM=!correM}play()}
+  $('linea').oninput=e=>{const f=e.target.value/10000;if(vista==='vuelo')tV=deLinea(f);else{tM=f*plan.duracion;taller.reiniciar()}play()}
+  $('velocidad').onchange=e=>{const v=e.target.value==='auto'?'auto':+e.target.value;if(vista==='vuelo')ritmoV=v;else ritmoM=v}
+  document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir))
+  // La línea de tiempo del vuelo dedica tres cuartos de su longitud al tramo con motor.
+  const tCorte=()=>{const e=reg.eventos.find(e=>e.tipo==='seco');return e?Math.min(reg.t,e.t+30):reg.t}
+  const deLinea=f=>{const c=tCorte();return c>=reg.t?f*reg.t:f<.75?f/.75*c:c+(f-.75)/.25*(reg.t-c)}
+  const aLinea=t=>{const c=tCorte();return c>=reg.t?t/reg.t:t<c?t/c*.75:.75+(t-c)/(reg.t-c)*.25}
+  // Montaje.
+  const filas=M.piezas.map(p=>{const li=nodo('li');li.append(nodo('b',p.nombre),nodo('span','En espera'),nodo('i'));$('piezas').append(li);return li})
+  let itemsM=[]
+  function registroM(){itemsM=plan.eventos;claveM='';$('oSemilla').textContent=semilla;$('semilla').value=semilla}
+  let claveM=''
+  function panelTaller(e){
+    poner('relojM',hm(tM));const k=e.activas.find(k=>['izado','union','correccion','inspeccion','final'].includes(k.tipo))||e.activas.at(-1)
+    poner('piezaAhora',k?(k.pieza===null?'Vehículo completo':M.piezas[k.pieza].nombre):'Estado');poner('tareaAhora',k?k.nombre:e.terminado?'Montaje terminado':'Preparando')
+    $('linea').value=Math.round(tM/plan.duracion*10000)
+    const clave=[e.hechas,e.activas.map(k=>k.id).join(),Math.floor(tM/90)].join();if(clave===claveM)return;claveM=clave
+    M.piezas.forEach((p,i)=>{const q=e.piezas[i],ok=q.inspeccion==='aprobada',mal=q.inspeccion==='rechazada',f=q.previo*.25+(q.modo==='colocado'?.35:q.modo==='gancho'?.22:q.modo==='transporte'?.1:0)+q.union*.25+(ok?.15:0)
+      const [,s,b]=filas[i].children;s.textContent=mal?'Rechazada, en corrección':ok?'Aprobada':q.union>0?'Apretando uniones':q.modo==='colocado'?'Posicionada':q.modo==='gancho'?'En la grúa':q.modo==='transporte'?'En el carro':q.previo>=1?'Lista en almacén':q.previo>0?'En preparación':'En espera';s.className=ok?'ok':mal?'no':'';b.style.setProperty('--f',Math.round(f*100)+'%');filas[i].className=ok?'hecha':''})
+    $('registroM').replaceChildren(...itemsM.filter(x=>x.t<=tM+1e-6).slice(-7).reverse().map(x=>{const li=nodo('li','',x.rechazo?'no':'');const t=nodo('time',hm(x.t).replace(' min',''));li.append(t,nodo('span',x.texto));return li}))
+    const fin=e.terminado,r=plan.tareas.at(-1).resultado,box=$('revision');box.hidden=$('alVuelo').hidden=!fin
+    if(fin){box.className='aviso '+(r.empujePeso>1?'bien':'mal');box.replaceChildren(nodo('b',r.empujePeso>1?'Revisión superada':'Empuje insuficiente'),nodo('span','Masa al despegue '+num(r.masaDespegue_kg/1000,1)+' t. Centro de gravedad en seco a '+num(r.centroGravedad_m,1)+' m de la base. Relación empuje-peso '+num(r.empujePeso,2)+'. Incremento de velocidad ideal '+num(r.deltaV_ms/1000,2)+' km/s. El vuelo se calcula aparte.'))}
+  }
+  $('semilla').oninput=e=>{semilla=+e.target.value;planificar()}
+  $('reiniciarM').onclick=()=>{tM=0;correM=true;taller.reiniciar();play()}
+  $('alVuelo').onclick=()=>{simular(caso);ir('vuelo');lanzar()}
+  const bajar=(nombre,o)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+  $('exportarM').onclick=()=>bajar('genesis-07-montaje.json',{contrato:'genesis.montaje/v1',unidades:{t:'s'},procedencia:'Simulación por reglas con duraciones supuestas',piezas:M.piezas,equipo:M.equipo,...plan})
+  // Vuelo.
+  const casos={nominal:['Nominal, 400 kg',{}],exceso:['Carga excesiva, 2.000 kg',{carga:2000}],fallo:['Fallo de la segunda etapa',{fallo:120}],flojo:['Empuje al 70 %',{empuje:.7}],ref0:['Cohete de referencia 06, 12 kg',0],ref2:['Referencia 06, empuje bajo',2]}
+  for(const k in casos){const b=nodo('button',casos[k][0]);b.dataset.caso=k;b.onclick=()=>{simular(k);cambiarModo('seguir');lanzar()};$('casos').append(b)}
+  function simular(k){
+    caso=k;const c=casos[k]
+    if(typeof c?.[1]==='number')reg=A.referencia(c[1],{estudio})
+    else{if(c)Object.assign(mision,A.nominal,c[1]);reg=A.volar(mision);planificar()}
+    vuelo.cargar(reg);fondo.trazar(reg.serie,reg.estado);tV=0;peor=0
+    document.querySelectorAll('[data-caso]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.caso===k))
+    const ref=reg.modelo==='vertical';$('ajustes').hidden=document.querySelector('.depositos').hidden=ref
+    for(const [id,v] of [['carga',mision.carga],['empuje',mision.empuje*100],['alturaObj',mision.altura/1000],['fallo',mision.fallo]])$(id).value=v
+    etiquetas();$('sucesos').replaceChildren(...reg.eventos.map(e=>{const li=nodo('li'),b=nodo('button');li.dataset.t=e.t;b.append(nodo('time',reloj(e.t)),nodo('span',e.texto));b.onclick=()=>{tV=e.t;play()};li.append(b);return li}))
+    $('limitesV').textContent=ref?'Modelo vertical de motor.js, el mismo de las versiones anteriores. Termina en el punto más alto y no calcula la caída. Dibujo a tamaño ilustrativo.':
+      'Modelo plano de masa puntual con parámetros ilustrativos, atmósfera estándar de 1976 y Tierra esférica sin rotación. No incluye viento, calor de reentrada ni límites estructurales. Sin validación con un vuelo real.'
+    graficas();veredicto()
+  }
+  function etiquetas(){poner('oCarga',num(mision.carga)+' kg');poner('oEmpuje',num(mision.empuje*100)+' %');poner('oAltura',num(mision.altura/1000)+' km');poner('oFallo',mision.fallo?'a los '+mision.fallo+' s':'sin fallo')}
+  function lanzar(){tV=0;correV=true;play()}
+  let espera;for(const [id,k,f] of [['carga','carga',1],['empuje','empuje',.01],['alturaObj','altura',1000],['fallo','fallo',1]])$(id).oninput=e=>{mision[k]=+(e.target.value*f).toFixed(4);etiquetas();clearTimeout(espera);espera=setTimeout(()=>{simular('propio');correV=true;if(modo!=='global')cambiarModo('seguir');play()},250)}
+  $('buscar').onclick=()=>{ // Bisección: cada prueba es un vuelo completo.
+    let a=50,b=4000,n=0;const ok=c=>{n++;return A.volar({...mision,carga:c,fallo:0}).estado==='Órbita'}
+    if(!ok(a)){poner('busqueda','Ni siquiera 50 kg llegan a esa órbita con este empuje.');return}
+    while(b-a>10){const c=Math.round((a+b)/2);if(ok(c))a=c;else b=c}
+    poner('busqueda','Carga máxima calculada: '+num(a)+' kg llegan y '+num(b)+' kg no, tras '+n+' vuelos simulados, sin fallo impuesto.')}
+  $('exportarV').onclick=()=>bajar('genesis-07-telemetria.json',A.exportar(reg))
+  function veredicto(){
+    const fin=tV>=reg.t-1e-6||(reg.estado==='Órbita'&&reg.eventos.some(e=>e.tipo==='carga'&&tV>=e.t))||(reg.estado==='Sin despegue'&&tV>=(reg.eventos.find(e=>e.tipo==='aborto')?.t??0))
+    const bien=reg.estado==='Órbita'||reg.estado==='Apogeo',box=$('resultado'),clave=fin+reg.estado+reg.motivo;if(box.dataset.clave===clave)return;box.dataset.clave=clave
+    box.className='aviso '+(fin?bien?'bien':'mal':'');const titulo={Órbita:'Órbita alcanzada',Suborbital:'No alcanza la órbita','Sin despegue':'Sin despegue',Apogeo:'Apogeo alcanzado'}[reg.estado]
+    box.replaceChildren(nodo('b',fin?titulo:'Vuelo en curso'),nodo('span',fin?reg.motivo+(reg.orbita&&reg.estado==='Órbita'?'. Apogeo '+num(reg.orbita.apogeo/1000,1)+' km. Periodo '+num(reg.orbita.periodo/60,1)+' min.':'.'):'El resultado aparece cuando la reproducción llega a él.'))
+  }
+  let peor=0
+  function panelVuelo(q){
+    poner('relojV',reloj(tV));poner('vAltura',metros(q.h));poner('vVel',q.v<3000?num(q.v)+' m/s':num(q.v/1000,2)+' km/s');poner('vAcel',num(q.a/A.G0,2)+' g');poner('vDist',num(q.s/1000,q.s<1e5?1:0)+' km')
+    const f=$('fase'),fin=tV>=reg.t-1e-6,mal=['Abortado'].includes(q.fase)||(fin&&reg.estado!=='Órbita'&&reg.estado!=='Apogeo'),bien=reg.estado==='Órbita'&&q.fase==='Vuelo libre'
+    poner('fase',bien?'En órbita':fin&&reg.estado==='Suborbital'?'Caída al mar':q.fase);f.className=mal?'mal':bien?'bien':''
+    $('linea').value=Math.round(aLinea(tV)*10000)
+    if(reg.modelo==='orbital'){const a=q.p1/A.vehiculo.e1.propelente,b=q.p2/A.vehiculo.e2.propelente;$('m1').value=a;$('m2').value=b;poner('o1',num(a*100)+' %');poner('o2',num(b*100)+' %')}
+    document.querySelectorAll('#sucesos li').forEach(li=>li.className=+li.dataset.t<=tV+1e-6?'ya':'');veredicto();dibujarGraficas(q)
+  }
+  // --- Gráficas: una magnitud por lienzo, con cursor en el instante reproducido.
+  const g2=[['grafH','h','lecturaH',v=>v/1000,'km'],['grafV','v','lecturaVg',v=>v/1000,'km/s']];let puntero=null
+  function graficas(){g2.forEach(g=>{const c=$(g[0]);c.onpointermove=e=>{const r=c.getBoundingClientRect();puntero=limitar((e.clientX-r.left-34)/(r.width-40),0,1)};c.onpointerleave=()=>puntero=null;c.onclick=()=>{if(puntero!==null){tV=puntero*alcance();play()}}})}
+  const alcance=()=>{const c=tCorte();return tV>c?reg.t:c}
+  function dibujarGraficas(q){
+    const fin=alcance(),metro=reg.modelo==='vertical'
+    for(const [id,k,l,f0,u0] of g2){
+      const f=metro?v=>v:f0,u=metro?(k==='h'?'m':'m/s'):u0,c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)continue
+      if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+      const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const x0=34,x1=w-6,y0=h-18,y1=8
+      let max=0;for(const s of reg.serie){if(s.t>fin)break;max=Math.max(max,f(s[k]))}
+      const e=10**Math.floor(Math.log10(max||1)),paso=[.2,.5,1,2,5].map(a=>a*e).find(a=>max/a<=3.5)||e*5,tope=Math.max(paso,Math.ceil(max/paso-1e-9)*paso),X=t=>x0+(x1-x0)*t/fin,Y=v=>y0-(y0-y1)*v/tope
+      g.font='11.5px system-ui';g.fillStyle='#a5bfc7';g.strokeStyle='#24434f';g.lineWidth=1;g.textAlign='right';g.textBaseline='middle'
+      for(let v=0;v<=tope*1.001;v+=paso){g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();g.fillText(num(v,paso<1?1:0),x0-5,Y(v))}
+      g.textBaseline='alphabetic';g.textAlign='left';g.fillText('0',x0,h-4);g.textAlign='right';g.fillText(fin>600?num(fin/60)+' min':num(fin)+' s',x1,h-4)
+      g.strokeStyle='#4a90a4';g.beginPath();for(const a of reg.eventos)if(a.t<=fin){g.moveTo(X(a.t),y0);g.lineTo(X(a.t),y0+4)}g.stroke()
+      const linea=(a,b,color)=>{g.strokeStyle=color;g.lineWidth=2;g.lineJoin='round';g.beginPath();let n=0;for(const s of reg.serie){if(s.t<a)continue;if(s.t>b)break;n++?g.lineTo(X(s.t),Y(f(s[k]))):g.moveTo(X(s.t),Y(f(s[k])))}if(b<fin)g.lineTo(X(q.t),Y(f(q[k])));g.stroke()}
+      linea(0,fin,'#35606d');linea(0,Math.min(tV,fin),'#ffb454')
+      const z=puntero===null?q:A.en(reg.serie,puntero*fin);g.strokeStyle='#e9f2f4';g.lineWidth=1;g.beginPath();g.moveTo(X(z.t),y1);g.lineTo(X(z.t),y0);g.stroke();g.fillStyle='#ffb454';g.beginPath();g.arc(X(z.t),Y(f(z[k])),4,0,7);g.fill()
+      poner(l,(puntero===null?'':reloj(z.t)+' · ')+num(f(z[k]),metro?1:2)+' '+u)
+    }
+  }
+  // --- Campus.
+  for(const k in puntos.campus){const b=nodo('button',k);b.onclick=()=>encuadre(k,'campus');$('sitios').append(b)}
+  // --- Calidad: cambia resolución y sombras, nunca el cálculo.
+  const niveles={alta:[2,2048],media:[1.25,1024],ligera:[.8,0]};let nivel,eleccion=params.get('calidad')||'auto'
+  function calidad(n){nivel=n;const [d,s]=niveles[n];render.setPixelRatio(Math.min(d,Math.max(1,devicePixelRatio||1)*(n==='ligera'?.8:1)));sol.castShadow=s>0;if(s){sol.shadow.mapSize.set(s,s);sol.shadow.map?.dispose();sol.shadow.map=null}tamano(true)}
+  $('calidad').onchange=e=>{eleccion=e.target.value;calidad(eleccion==='auto'?'media':eleccion)}
+  function tamano(f){const r=$('escena'),w=r.clientWidth,h=r.clientHeight;if(!w||!h)return;const c=render.domElement,d=render.getPixelRatio();if(!f&&c.width===Math.floor(w*d)&&c.height===Math.floor(h*d))return
+    render.setSize(w,h,false);camara.aspect=w/h;camara.updateProjectionMatrix();const k=h*d/2;taller.tam(k);vuelo.tam(k)}
+  // --- Medidas.
+  const equipoTexto=()=>{const g=render.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'gráfica no identificada'}
+  function comparar(){
+    const f=[['Motor gráfico','CPU, caras planas','WebGL 2, luz y sombras'],['Tareas de montaje observables','0',String(plan.tareas.length)],['Etapas de vuelo registradas','0 en 3D',String(A.volar().eventos.length)+' sucesos'],['Trabajadores animados','0 (3 figuras fijas)',String(M.equipo.length)+' con tarea y 4 de ambiente'],
+      ...(MEDICIONES.filas||[])]
+    $('comparacion').replaceChildren(...f.map(r=>{const tr=nodo('tr');tr.append(nodo('th',r[0]),nodo('td',r[1]),nodo('td',r[2]));return tr}));poner('condiciones',MEDICIONES.condiciones||'')
+    poner('equipo','Pantalla '+innerWidth+'×'+innerHeight+', densidad '+num(devicePixelRatio,2)+', calidad '+nivel+'. Gráfica: '+equipoTexto()+'. Esta página quedó lista en '+num(listo/1000,2)+' s'+(peor?'. Mayor diferencia entre altura dibujada y registro: '+num(peor,3)+' m':'')+'.')
+  }
+  const contar=(ms,w=window)=>new Promise(r=>{const d=[];let a=0,u=0;const k=t=>{if(!a)a=t;else d.push(t-u);u=t;if(t-a>=ms){d.sort((x,y)=>x-y);r({fps:d.length/((t-a)/1000),p95:d[Math.floor(d.length*.95)]})}else w.requestAnimationFrame(k)};w.requestAnimationFrame(k)})
+  async function medir(){
+    $('medir').disabled=true;poner('medicion','Midiendo la 07 en el taller…');midiendo=true;const antes=[vista,correM];ir('taller');correM=true
+    const a=await contar(4000);ir('medidas');correM=antes[1];let t='07: '+num(a.fps)+' imágenes por segundo, 95 % por debajo de '+num(a.p95,1)+' ms.'
+    if(location.protocol.startsWith('http')&&document.querySelector('a[data-v06]'))try{
+      poner('medicion',t+' Midiendo la 06…');const f=document.createElement('iframe');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20';const t0=performance.now();f.src='genesis-06.html'
+      await new Promise((r,x)=>{f.onload=r;f.onerror=x;document.body.append(f);setTimeout(x,15000)});const carga=performance.now()-t0,w=f.contentWindow,tecla=e=>{const o={code:'KeyW',key:'w',bubbles:true};(w.document.getElementById('vista')||w.document).dispatchEvent(new w.KeyboardEvent(e,o))}
+      tecla('keydown');const b=await contar(4000,w);tecla('keyup');f.remove();t+=' 06: '+num(b.fps)+' imágenes por segundo, 95 % por debajo de '+num(b.p95,1)+' ms, carga en '+num(carga/1000,2)+' s.'
+    }catch{document.querySelector('iframe')?.remove();t+=' No se pudo medir la 06 aquí.'}
+    poner('medicion',t);midiendo=false;$('medir').disabled=false;return a
+  }
+  $('medir').onclick=medir
+  // --- Bucle.
+  let antes=0,listo=0,midiendo=false,lentos=0,ultimoPanel=0,acum=0
+  const objetivo=new T.Vector3(),vPos=new T.Vector3()
+  function ritmoMontaje(e){if(ritmoM!=='auto')return ritmoM;return e.activas.some(k=>k.tipo==='izado')?100:e.activas.some(k=>k.tipo==='transporte')?170:e.activas.some(k=>k.tipo==='union')?260:520}
+  function ritmoVuelo(q){
+    if(ritmoV!=='auto')return ritmoV;if(reg.modelo==='vertical')return 1;if(q.fase==='Encendido'||q.fase==='Abortado'||tV<14)return 1
+    if(reg.eventos.some(e=>['meco','separacion','ses','cofia','seco','carga'].includes(e.tipo)&&tV>e.t-3&&tV<e.t+5))return 1.5
+    return q.fase==='Segunda etapa'?16:q.fase==='Vuelo libre'?(reg.estado==='Órbita'?150:q.h<130000?12:30):tV<40?2:5}
+  function fotograma(ms){
+    requestAnimationFrame(fotograma);tamano()
+    const t=ms/1000,dt=Math.min(.1,Math.max(0,t-antes));antes=t
+    if(!dt)return
+    if(eleccion==='auto'&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
+    recinto.animar(t);fondo.velo.rotation.y=t*.0008
+    const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
+    if(vista!=='vuelo'){
+      let e=M.estado(plan,tM);const r=ritmoMontaje(e);if(correM&&tM<plan.duracion){tM=Math.min(plan.duracion,tM+dt*r);e=M.estado(plan,tM);if(tM>=plan.duracion)play()}
+      if(vista==='taller'||(acum+=dt)>.12){taller.actualizar(plan,e,t,vista==='taller'?dt:acum);acum=0}
+      vuelo.nave.visible=vuelo.humo.visible=false;if(vista==='campus'||vista==='medidas'){vuelo.nave.visible=reg.modelo==='orbital';vuelo.nave.position.copy(vuelo.origen);vuelo.actualizar(A.en(reg.serie,0),0,t);vuelo.nave.rotation.z=0}
+      if(panel&&vista==='taller'){panelTaller(e);poner('ritmoM',correM&&!e.terminado?'×'+r:'Pausa')}
+      if(sigue==='robot'){const d=taller.medir().robot-.2-mandos.target.x;if(Math.abs(d)<30&&!camara.userData.libre){camara.position.x+=d;mandos.target.x+=d}}
+      if(sigue==='plataforma'){const y=taller.medir().plataforma+1;camara.position.y+=y-mandos.target.y;mandos.target.y=y}
+      mandos.minDistance=vista==='taller'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()
+      vPos.copy(camara.position);recinto.opacidad(1);escena.fog.near=700;escena.fog.far=15000;fondo.situar(0,0);fondo.aire(0);fondo.traza.visible=fondo.marca.visible=false
+      pintar(vPos);return
+    }
+    let q=A.en(reg.serie,tV);const r=ritmoVuelo(q)
+    if(correV&&tV<reg.t){tV=Math.min(reg.t,tV+dt*r);q=A.en(reg.serie,tV);if(tV>=reg.t)play()}
+    if(modo==='plataforma'&&(q.h>25000||q.s>40000)){cambiarModo('seguir')}
+    vuelo.nave.visible=vuelo.humo.visible=modo!=='global';vuelo.actualizar(q,tV,t)
+    const giro=vuelo.nave.rotation.z,c=vuelo.centro(tV);objetivo.set(-Math.sin(giro)*c,Math.cos(giro)*c,0)
+    if(modo==='plataforma'){
+      mundo.position.set(0,0,0);vuelo.nave.position.set(vuelo.origen.x+q.s,vuelo.origen.y+q.h,vuelo.origen.z);const chico=reg.modelo==='vertical'
+      camara.position.set(vuelo.origen.x+(chico?-24:-95),chico?2.2:5,vuelo.origen.z+(chico?34:165));objetivo.add(vuelo.nave.position);if(!chico)objetivo.y-=9*suave(260,20,q.h);camara.lookAt(objetivo);camara.fov=limitar(2*Math.atan((chico?7:30)/camara.position.distanceTo(objetivo))*57.3,.6,42);camara.updateProjectionMatrix()
+      vPos.copy(camara.position).sub(vuelo.nave.position)
+    }else{
+      if(camara.fov!==42){camara.fov=42;camara.updateProjectionMatrix()}
+      vuelo.nave.position.set(0,0,0);mundo.position.set(-vuelo.origen.x-q.s,-vuelo.origen.y-q.h,-vuelo.origen.z)
+      if(modo==='seguir'){vPos.copy(objetivo).sub(mandos.target);camara.position.add(vPos);mandos.target.copy(objetivo);mandos.minDistance=reg.modelo==='vertical'?1.6:12;mandos.maxDistance=reg.modelo==='vertical'?60:700;mandos.maxPolarAngle=3.05;mandos.update()
+        camara.position.y=Math.max(camara.position.y,-vuelo.origen.y-q.h+1.4);vPos.copy(camara.position)}
+      else{mandos.minDistance=fondo.R*1.15;mandos.maxDistance=fondo.R*9;mandos.maxPolarAngle=3.1;mandos.update()}
+    }
+    const dibujada=vuelo.nave.position.y-mundo.position.y-vuelo.origen.y;peor=Math.max(peor,Math.abs(dibujada-q.h))
+    if(panel){panelVuelo(q);poner('ritmoV',correV&&tV<reg.t?'×'+num(r,r%1?1:0):'Pausa')}
+    if(modo==='global'){
+      fondo.globo.visible=fondo.halo.visible=true;fondo.situar(0,0);fondo.aire(4e5);fondo.traza.visible=fondo.marca.visible=true;fondo.marca.position.copy(fondo.punto(q.x,q.y));fondo.marca.scale.setScalar(camara.position.distanceTo(mandos.target)*.008)
+      camara.near=50;camara.far=90000;camara.updateProjectionMatrix();fondo.domo.position.copy(camara.position);fondo.astros.position.copy(camara.position);render.clear();render.render(fondo.escena,camara);camara.near=.3;camara.far=60000;camara.updateProjectionMatrix();return
+    }
+    const aire=fondo.aire(q.h),ver=suave(16000,6500,q.h);recinto.opacidad(ver);recinto.grupo.visible=ver>.01;taller.grupo.visible=ver>.01
+    escena.fog.near=700+q.h*2;escena.fog.far=15000+q.h*2.4;cielo.intensity=.25+.6*aire
+    fondo.traza.visible=fondo.marca.visible=false;fondo.situar(q.s/A.R,q.h)
+    // La luz sigue al vehículo para conservar sus sombras.
+    const p=vuelo.nave.position;sol.target.position.copy(p);sol.position.set(p.x+dirSol.x*220,p.y+dirSol.y*220,p.z+dirSol.z*220);pintar(vPos,q.h)
+  }
+  function pintar(pos,altura=0){
+    fondo.globo.visible=fondo.halo.visible=vista==='vuelo'&&reg.modelo==='orbital'&&altura>2500;recinto.grupo.visible=vista!=='vuelo'||recinto.grupo.visible;if(vista!=='vuelo')taller.grupo.visible=true
+    const c=fondo.cam;c.quaternion.copy(camara.quaternion);c.fov=camara.fov;c.aspect=camara.aspect;c.near=.5;c.position.copy(pos).multiplyScalar(.001);c.updateProjectionMatrix()
+    fondo.domo.position.copy(c.position);fondo.astros.position.copy(c.position)
+    render.clear();render.render(fondo.escena,c);render.clearDepth();render.render(escena,camara)
+  }
+  // --- Arranque.
+  simular('nominal');{const k=plan.tareas.find(k=>k.tipo==='izado'&&k.pieza===2);tM=k.inicio+380}
+  $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
+  const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','medidas'].includes(pedido)?pedido:'taller')
+  requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
+  window.GENESIS={version:'07',camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+    montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},plan:()=>plan,registro:()=>reg,
+    lectura:()=>({vista,tM,tV,modo,nivel,listo,inicioCarga,peor,taller:taller.medir(),altura:vuelo.nave.position.y-mundo.position.y-vuelo.origen.y,dibujo:render.info.render.calls,triangulos:render.info.render.triangles})}
+})()

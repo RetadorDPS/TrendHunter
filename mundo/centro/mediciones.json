@@ -1,0 +1,2 @@
+{"condiciones":"Medido el 1 de enero de 2027 en un contenedor de 4 núcleos sin tarjeta gráfica, Chromium a 1280×720. La 07 se dibujó por software (SwiftShader), un caso muy desfavorable que no representa un móvil u ordenador con GPU. Falta medir en Android físico: usa el botón de abajo.",
+"filas":[["Imágenes por segundo sin GPU","60","7 en montaje y 11 en vuelo (ligera). 4 y 7 (alta)"],["Tiempo hasta estar lista, sin GPU","0,06 a 0,07 s","2,6 s"],["Tamaño del archivo","275 kB","768 kB"]]}
