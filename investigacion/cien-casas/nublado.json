@@ -1,0 +1,96 @@
+{
+ "fuente": "PVGIS, año típico, 45° N 8° E, © Unión Europea, JRC",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 18",
+  "commit": "75bf69d"
+ },
+ "imprescindible_kWh_dia": 1.968,
+ "cortes": 90,
+ "irradiancia_kWh_m2_dia": {
+  "diciembre": 1.49,
+  "enero": 1.54,
+  "febrero": 2.39
+ },
+ "medidas": {
+  "U1": 1,
+  "U2": 0.9777777777777777,
+  "U3": 0.6333333333333333
+ },
+ "U1": true,
+ "U2": true,
+ "U3": true,
+ "tabla": [
+  {
+   "kWp": 1,
+   "inversor_W": 0,
+   "llegan": 0.078,
+   "peor_h": 58
+  },
+  {
+   "kWp": 2,
+   "inversor_W": 0,
+   "llegan": 0.822,
+   "peor_h": 72
+  },
+  {
+   "kWp": 3,
+   "inversor_W": 0,
+   "llegan": 0.978,
+   "peor_h": 82
+  },
+  {
+   "kWp": 4,
+   "inversor_W": 0,
+   "llegan": 0.989,
+   "peor_h": 106
+  },
+  {
+   "kWp": 5,
+   "inversor_W": 0,
+   "llegan": 1,
+   "peor_h": 336
+  },
+  {
+   "kWp": 6,
+   "inversor_W": 0,
+   "llegan": 1,
+   "peor_h": 336
+  },
+  {
+   "kWp": 1,
+   "inversor_W": 50,
+   "llegan": 0,
+   "peor_h": 33
+  },
+  {
+   "kWp": 2,
+   "inversor_W": 50,
+   "llegan": 0.211,
+   "peor_h": 36
+  },
+  {
+   "kWp": 3,
+   "inversor_W": 50,
+   "llegan": 0.633,
+   "peor_h": 39
+  },
+  {
+   "kWp": 4,
+   "inversor_W": 50,
+   "llegan": 0.778,
+   "peor_h": 50
+  },
+  {
+   "kWp": 5,
+   "inversor_W": 50,
+   "llegan": 0.867,
+   "peor_h": 54
+  },
+  {
+   "kWp": 6,
+   "inversor_W": 50,
+   "llegan": 0.967,
+   "peor_h": 58
+  }
+ ]
+}

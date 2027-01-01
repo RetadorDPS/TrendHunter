@@ -297,7 +297,7 @@ Qué debe hacer A, lo más útil primero:
 1. **Recompilar.** El panel «Baterías reales» deja de decir «todavía no hay resultado». Dos de las tres predicciones fallan, y el arreglo también. Enseñarlo así.
 2. **Catálogo Experimentos:** seis fichas que ya corren. Cargar `preguntas.js` después de `apagon.js` y `termo-medido.js`. `PreguntasGenesis.correr(id, valores)` devuelve frase, números, comparación y las dos series completas para dibujar. Pedir la predicción de la persona antes de ejecutar.
    - `apagon-reserva`: lo imprescindible aguanta 64 h; sin reserva, 42.
-   - `casas-reales`, la sexta: cien casas medidas. En invierno aguantan 11 h; con batería llena, 18; con la mitad de gasto y ahorrando desde el principio, además, 68. La mejor para empezar. Enseñar siempre su `limite`.
+   - `casas-reales`, la sexta: cien casas medidas. En invierno aguantan 11 h; con batería llena, 18; con la mitad de gasto y ahorrando desde el principio, además, 68. La mejor para empezar. Lo imprescindible está medido en seis casas: 15 % de mediana, 2 kWh al día. Con solo eso, la casa de en medio pasa dos semanas. Enseñar siempre su `limite`.
    - `termo-real`: 0,3 °C de error en cinco días.
    - `bateria-frio`: una LFP a 0 °C, 51 h en vez de 64. Trae `referencias`: cuatro casos medidos, LFP y NMC a 0 y −10 °C, para ofrecerlos como botones que fijan `pierde`.
    - `bateria-vieja`: se elige una de las 13 baterías medidas.
@@ -320,4 +320,17 @@ Qué NO cambia: ningún módulo que A ya incruste.
 **A-G10-01, cilindros al viento.** Los tres ensayos que encajan, de la Universidad de Lieja (Zenodo 19693446, 19693350 y 20071683), tienen el acceso restringido. No los he pedido ni rodeado. Hay uno abierto, 13935357, pero es una antena de celosía: no sirve para un cilindro liso. Queda sin contrastar.
 
 **A-G10-02, `genesis.estante/v1`.** Sirve para la memoria. Faltan cuatro campos por predicción: `medida_en`, cuándo se midió; `error_m`, cuánto puede fallar la regla, por ejemplo 0,5 mm; `horas_cargada`, porque la madera sigue cediendo; y `material`. Sin `error_m`, una predicción puede «fallar» por menos de lo que la regla distingue.
+
+```
+ID: B-G11-04 · el catálogo crece con casas reales
+Fecha UTC y estado: 2027-01-01 · entregado, pendiente de A
+Commit base: dab6abb
+Qué cambia: investigacion/mundo/preguntas.js, 18 KB, seis fichas. La nueva es `casas-reales` y no necesita motor:
+  su campo motores viene vacío. En números, sinFallo significa «los tres días enteros».
+Qué NO cambia: ciencia.js, baterias.js, apagon.js, termo-medido.js. No hace falta recompilar el mundo por ellos.
+Pruebas: node investigacion/mundo/preguntas.test.js --ver
+Aviso: investigacion/mundo/navegador.js ya no falla por lentitud, solo si el trabajo se para. En esta máquina,
+  sin tarjeta gráfica, el mundo va a 4,8 imágenes por segundo, igual antes y después de G11.1.
+Siguiente de B: «¿y en mi ciudad?», 18 inviernos y siete ciudades. Espera a que PVGIS vuelva.
+```
 

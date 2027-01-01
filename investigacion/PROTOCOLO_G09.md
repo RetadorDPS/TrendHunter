@@ -874,6 +874,27 @@ Mi pronóstico: Z1, 16 %. Z2, 22 %. Z3 es la más arriesgada: la casa 4 tiene tr
 Decisión: si Z2 falla, la ficha `casas-reales` empezará en el 40 %. Si se cumple, seguirá en el 20 %. En los dos casos dirá lo medido.
 Límite de entrada: seis casas de un país donde se suele cocinar y calentar con gas. Una casa toda eléctrica gasta más, y la parte imprescindible sale más pequeña.
 
+## Resultado de la parte 16
+
+Calculado después de publicar criterios, `49a7c4c`, y programa, `f750090`. Seis casas de seis, 38 millones de lecturas, de 347 a 585 días medidos. `aparatos/resumen.json`.
+
+| Casa | Consumo, kWh al día | Frío, kWh al día | Imprescindible |
+|---|---|---|---|
+| 1 | 11,5 | 1,5 | 18 % |
+| 2 | 11,1 | 0,9 | 13 % |
+| 3 | 16,2 | 2,1 | 17 % |
+| 4 | 9,1 | 2,6 | 35 % |
+| 5 | 17,9 | 1,4 | 11 % |
+| 11 | 10,9 | 0,7 | 12 % |
+
+Z1, 10,6 %: se cumple por muy poco. Z2, 15 %: se cumple. Z3, 35 % como máximo: se cumple. Z4: se cumple en las seis.
+
+Reservas: la casa 11 marca más consumo en verano que en invierno, de 16 a 5 kWh al día. Parece que tiene placas y el medidor las cuenta como gasto: su porcentaje saldría demasiado bajo. No pude leer la ficha original para confirmarlo. Sin la 3 y la 11, la mediana es 16 % y ningún veredicto cambia.
+Los 0,6 kWh de luz, router y teléfonos son supuestos. El router de la casa 11, medido, gasta 11,5 W: 0,28 kWh al día. Cabe.
+
+Qué permite comprender: el 20 % que usa Génesis es prudente para estas casas y el 40 % es demasiado. Tres aparatos de frío doblan la parte imprescindible.
+Qué no es legítimo concluir: que 2 kWh basten a quien depende de un aparato médico, calefacción eléctrica o bomba de agua.
+
 ---
 # Parte 17 · solo lo imprescindible, dos semanas de invierno
 
@@ -891,4 +912,77 @@ Por casa: parte de los cortes que llegan a los 14 días sin un solo fallo.
 
 Mi pronóstico: T1, 80 %. T4 es la que más dudo: 50 W son 1,2 kWh al día.
 Decisión: si T1 se cumple, la ficha `casas-reales` podrá decir que, gastando solo lo imprescindible, las placas importan más que llenar la batería. Si falla, dirá cuánto falta.
+
+## Resultado de la parte 17
+
+Calculado después de publicar criterios, `39c94ff`, y programa, `d77ea4c`. Consumo imprescindible: 1,97 kWh al día, de la parte 16. `cien-casas/semanas.json`.
+
+| | Obtenido | |
+|---|---|---|
+| T1 · la mayoría llega a 14 días | 100 % de los cortes en la casa mediana | Se cumple |
+| T2 · es el sol, no la batería | Sin sol, falla a las 26 h | Se cumple |
+| T3 · empezar llena importa poco | 0 puntos en la mediana | Se cumple, pero prueba poco |
+| T4 · el inversor cuenta poco | Baja 5 puntos, al 96 % | Se cumple |
+
+T3 no podía fallar: la mediana ya estaba en el máximo. En las casas peores sí importa: el percentil 10 pasa del 78 al 100 %.
+La peor casa solo llega en el 26 % de los cortes.
+
+Qué permite comprender: el límite no es el tamaño de la batería, sino cuánto se sigue gastando. Con 2 kWh al día, las placas de invierno reponen lo que la noche gasta.
+Qué no es legítimo concluir: que valga en otro clima. Canberra tiene inviernos soleados. Con un cielo del norte de Europa puede fallar. Y la instalación tiene que funcionar sin red.
+Qué pregunta abre: lo mismo con un invierno más nublado. Parte 18.
+
+---
+# Parte 18 · las dos semanas, en un invierno más duro
+
+Registrada el 2027-01-01. Intenta tumbar la parte 17 con el sol que Génesis ya trae: año típico de PVGIS en el norte de Italia, 45° N, 8° E. Ya se usó en los apagones de tres días de enero y febrero, así que no es ciega del todo. No he calculado ningún corte de 14 días con él.
+
+Una sola casa supuesta, con la batería mediana de Canberra, 9,8 kWh, y 1,97 kWh al día imprescindibles. Empieza al 45 %, lo mediano allí. Energía de las placas: irradiancia **horizontal** × potencia × 0,75. Unas placas inclinadas dan más en invierno: el cálculo es pesimista. Un corte de 14 días que empieza cada día de diciembre, enero y febrero, a la hora `(7 × día) mod 24`; al acabar diciembre sigue enero del mismo año típico.
+
+| Predicción | Se cumple si |
+|---|---|
+| U1 · con 5 kW también llega | 50 % de los cortes o más |
+| U2 · y con 3 kW | 90 % de los cortes o más |
+| U3 · el inversor sí pesa aquí | Con 50 W siempre encendidos y 3 kW, menos del 90 % |
+
+Mi pronóstico: U1, 95 %. U2, justo en el límite. U3 se cumple.
+Decisión: si U1 falla, la ficha quitará la frase de las dos semanas. Si U2 o U3 fallan, se dice en la ficha con qué placas vale.
+
+## Resultado de la parte 18
+
+Calculado después de publicar criterios y programa, `75bf69d`. `cien-casas/nublado.json`. Cortes de 14 días que llegan al final:
+
+| Placas | Sin contar el inversor | Con un inversor de 50 W |
+|---|---|---|
+| 1 kW | 8 % | 0 % |
+| 2 kW | 82 % | 21 % |
+| 3 kW | 98 % | 63 % |
+| 5 kW | 100 % | 87 % |
+
+U1, U2 y U3 se cumplen. Diciembre y enero dan allí 1,5 kWh por metro cuadrado y día.
+
+Qué permite comprender: la conclusión de la parte 17 aguanta con poco sol si hay 3 kW o más. Pero un aparato que gasta 50 W sin parar consume 1,2 kWh al día, más de la mitad que todo lo imprescindible. En Canberra apenas se notaba.
+Qué no es legítimo concluir: que valga para el peor invierno. Es un año **típico**, con meses de años distintos; los extremos no están. Una casa supuesta, sin sombras ni nieve.
+Qué pregunta abre: lo mismo con muchos años seguidos de sol y varias ciudades. PVGIS los da gratis, pero esta red no permite su web. Y cuánto gasta de verdad un inversor en espera.
+
+---
+# Parte 19 · dos semanas sin red, 18 inviernos y siete ciudades
+
+Registrada el 2027-01-01, antes de bajar ningún dato. La parte 18 usó un año típico, que no trae los inviernos malos.
+
+Fuente: PVGIS 5.3, © Unión Europea, JRC, acceso público. Serie horaria de 2005 a 2023 con la base de satélite que PVGIS elige para cada sitio. Producción de 1 kW de silicio, 35° de inclinación, al sur, 14 % de pérdidas: los valores habituales del servicio. Madrid, Sevilla, Barcelona, Bilbao, París, Londres y Berlín. Para comparar con la parte 18, además, irradiancia horizontal en 45° N, 8° E, con el cálculo de entonces.
+
+Casa, batería, inicio, consumo y horas de corte: los de la parte 18. Un corte de 14 días cada día de diciembre a febrero, de 2005-06 a 2022-23. El 29 de febrero no inicia ninguno. Son 1.620 por ciudad. Una ciudad con alguna hora ausente en invierno queda sin veredicto.
+
+| Predicción | Se cumple si |
+|---|---|
+| A1 · Mediterráneo | Madrid, Sevilla y Barcelona, 3 kW: 95 % de los cortes o más en las tres |
+| A2 · el norte de España | Bilbao, 3 kW: 90 % o más |
+| A3 · más arriba no basta | París, Londres y Berlín, 3 kW: menos del 90 % en las tres |
+| A4 · el año típico es optimista | En 45° N, 8° E, 18 inviernos dan menos que el 97,8 % de la parte 18 |
+| A5 · hay inviernos malos | En Bilbao, el peor invierno queda 15 puntos o más por debajo del invierno mediano |
+
+Todas sin contar el gasto del inversor. Mi pronóstico: A1, 99 %. A2, 93 %, la más dudosa. A3, del 40 al 75 %.
+Decisión: una ficha nueva dejará elegir ciudad, placas e inversor. Si A4 se cumple, la ficha de cien casas dejará de citar el 98 %.
+
+**Estado, 2027-01-01:** sin datos. PVGIS redirige a su aviso de «indisponibilidad temporal de los servicios». Daniel ya autorizó su web en la red. Programa probado con datos inventados. Cuando vuelva: `node investigacion/sol/sol.js traer` y `node investigacion/sol/sol.js juzgar ffa91f4`.
 

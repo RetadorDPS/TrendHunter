@@ -71,7 +71,7 @@ const gd=require('../celda-guardada/resumen.json').condiciones,gl=require('../ce
 const preguntas=`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano. Fuentes de datos en cada ficha.
 const PreguntasGenesis=(()=>{
-const DATOS_PREGUNTAS=${JSON.stringify({frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},guardada,casas:{tabla:require('../cien-casas/ayuda.json').tabla},viejas,medianaViejas:jb.predicciones[1].mediana})}
+const DATOS_PREGUNTAS=${JSON.stringify({frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},guardada,casas:{tabla:require('../cien-casas/ayuda.json').tabla,imprescindible:(x=>[Math.min(...x),Math.max(...x)])(require('../aparatos/resumen.json').detalle.map(x=>x.imprescindible)),kWh_dia:require('../cien-casas/semanas.json').imprescindible_kWh_dia,nublado:(t=>({kWp:3,sin:t.find(x=>x.kWp===3&&!x.inversor_W).llegan,con:t.find(x=>x.kWp===3&&x.inversor_W).llegan}))(require('../cien-casas/nublado.json').tabla)},viejas,medianaViejas:jb.predicciones[1].mediana})}
 ${leer('preguntas-nucleo.js')}
 return Preguntas})()
 `

@@ -1,6 +1,6 @@
 {
  "formato": "genesis.fuentes/v1",
- "generado": "2027-01-01T04:26:33.837Z",
+ "generado": "2027-01-01T04:41:08.965Z",
  "estados": [
   "buscando",
   "localizada",
@@ -52,6 +52,27 @@
    "protocolo": {
     "archivo": "investigacion/PROTOCOLO_G09.md, parte 12",
     "commit": "ffd265c"
+   }
+  },
+  {
+   "id": "aparatos-casa",
+   "pregunta": "¿Cuánto es de verdad lo imprescindible en una casa?",
+   "estado": "evaluado",
+   "detalle": "Seis archivos descargados y verificados. Parte 16 evaluada",
+   "fuente": {
+    "titulo": "REFIT: Electrical Load Measurements (Cleaned)",
+    "doi": "10.5281/zenodo.5063428",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 6,
+   "verificados": 6,
+   "total_B": 2220373115,
+   "verificado_B": 2220373115,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 16",
+    "commit": "49a7c4c"
    }
   },
   {
