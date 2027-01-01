@@ -748,3 +748,9 @@ Qué permite comprender, junto con la parte 10: en dos tipos de celda comercial,
 Qué no es legítimo concluir: que convenga tenerla siempre al 100 %. El fabricante conoce su batería; esto son cuatro celdas LFP guardadas llenas.
 Qué pregunta abre: a 50 °C, usarla la gastó casi el doble que guardarla. ¿Y a 25?
 
+### Control con las medidas originales, regla fijada antes de mirar las demás
+
+Integré la corriente de las dos celdas guardadas llenas a 35 °C. La revisión 0 coincide con la tabla: 196,375 y 196,379 Ah. **La última no**: la tabla da 186,1 y 189,6 Ah; el ensayo original a 50 A da 183,7 y 185,8. Tampoco coincide con su ensayo a 18 A. No sé de dónde salen esos números de la tabla.
+
+Regla para las doce celdas, escrita con solo esas dos vistas: capacidad a corriente constante de la **última** descarga completa, a 45–60 A, del archivo de formación y del archivo `Checkup_1500cycles`. Se repiten los cinco criterios. Si uno cambia respecto a la tabla, queda sin veredicto, y los números que se enseñan pasan a ser los de las medidas originales.
+
