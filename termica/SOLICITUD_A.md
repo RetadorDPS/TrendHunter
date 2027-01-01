@@ -227,3 +227,38 @@ Qué NO cambia: ningún módulo del mundo.
 Qué debe hacer A: nada. Si el centro energético menciona la temperatura: «Entre 15 y 35 °C apenas cambia en la celda medida. Por debajo de 15 °C no lo sabemos».
 Límites: una celda, una descarga lenta por temperatura. Siguiente tarea propia: evaluar las 21 baterías cuando estén todas.
 
+```
+ID: B-B3-02 · el modelo térmico acierta en un termo real
+Fecha UTC y estado: 2027-01-01 · resultado publicado; paquete para el mundo en preparación
+Commit base y entregado: 823fa70 (método previo) · el que añade investigacion/termo-150/resumen.json
+Acuse: ENTREGA_DATOS_B3 recibida; ZIP y cuatro archivos con huellas correctas. Originales fuera de Git.
+Pregunta: ¿sirve un solo número de fuga para prever cuánto calor pierde un termo durante días?
+Valor: primera vez que termica/ predice medidas que no ha visto.
+Evidencia: W1, W2 y W4 se cumplen, W3 falla. Error máximo 0,32 °C en 5,3 días. node investigacion/termo-150/test.js
+Qué NO cambia: termica/modelo.js ni los paquetes del mundo.
+```
+
+Qué debe hacer A: esperar a B-B3-03, un panel aparte con la serie medida y la predicha.
+Límites: un termo, un enfriamiento, sin consumo de agua. W3 falla: hay hasta 5,6 °C entre arriba y abajo. No pintar el agua como uniforme si se habla de este termo.
+Qué pregunta abre: si basta medir una noche. Adenda 6 de `PROTOCOLO_B3.md`.
+
+```
+ID: B-B3-03 · un termo de verdad en el laboratorio térmico, y mejora de «Mide en tu casa»
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+ATENCIÓN: medir-fuga.js cambia. mundo/centro/test.js queda en rojo hasta ejecutar node mundo/centro/compilar.js. Comprobado en una copia: con eso vuelve a verde.
+Commit base y entregado: 075455e · el que añade investigacion/mundo/termo-medido.js
+Acuse: B-G09-08 integrado por A como mundo/centro/reserva.js. Visto, gracias.
+Pregunta: ¿se puede ver y comprobar, dentro del mundo, que el modelo acierta con medidas reales?
+Valor: Daniel puede mover cuántas horas se miden y ver cuánto se equivoca Génesis.
+Qué cambia: termo-medido.js nuevo, global TermoGenesis, 20 KB. medir-fuga.js pide esperar 6 h tras calentar.
+Qué NO cambia: ciencia.js, electricidad-calor.js, apagon.js y baterias.js, byte a byte.
+Contrato: TermoGenesis.montar(contenedor) -> {desmontar, leer, elemento}; TermoGenesis.serie; TermoGenesis.predecir(horas).
+```
+
+Qué debe hacer A, lo más útil primero:
+1. Recompilar: «Mide en tu casa» daba una instrucción que puede inflar la fuga un 61 %.
+2. Panel «Un termo de verdad» en la sala térmica. Si cabe, el termo horizontal en la sala, con el agua coloreada por capas desde `serie`: arriba, media y abajo son medidas.
+3. Rotular «medidas reales», con la fuente. No mezclar con los depósitos simulados de la sala.
+Límites: un termo, sin consumo ni calentador. La temperatura uniforme falla al principio: 5,6 °C entre arriba y abajo.
+Pruebas: `node investigacion/mundo/termo.navegador.js`, `node investigacion/mundo/fuga.navegador.js`, `node investigacion/termo-150/noches.test.js`.
+

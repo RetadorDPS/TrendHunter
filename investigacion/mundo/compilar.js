@@ -57,6 +57,15 @@ const CSS_PANEL=${estilo}
 ${leer('fuga-panel.js')}
 return {estimar:FugaTermica.estimar,montar:PanelFuga.montar}})()
 `
+// Termo real de 150 L: serie horaria medida y el modelo prediciendo encima.
+const medido=require('../termo-150/resumen.json'),termo=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Medidas: Mendeley Data ddmv4w434g, CC BY 4.0.
+const TermoGenesis=(()=>{
+const DATOS_TERMO=${JSON.stringify({doi:medido.doi,C_J_K:medido.C_J_K,W3:medido.W3,horaria:medido.horaria})}
+const CSS_PANEL=${estilo}
+${leer('termo-panel.js')}
+return TermoMedido})()
+`
 // Baterías reales. Sin evidencia.json el panel dice que no hay resultado. El validador es el mismo que usa Node.
 const evidencia=require('../baterias/evidencia.js'),hay=path.join(__dirname,'../baterias/evidencia.json'),panelBaterias=datos=>`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano.
@@ -69,5 +78,5 @@ const CSS_PANEL=${estilo}
 ${leer('baterias-panel.js')}
 return {contrato:${JSON.stringify(evidencia.CONTRATO)},montar:PanelBaterias.montar}})()
 `,baterias=panelBaterias(fs.existsSync(hay)?JSON.parse(fs.readFileSync(hay)):null)
-if(require.main===module){fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople,fuga,apagon,baterias,panelBaterias}
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople,fuga,apagon,termo,baterias,panelBaterias}

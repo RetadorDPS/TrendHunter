@@ -164,3 +164,84 @@ El termo es horizontal y la geometría de `termica/modelo.js` es vertical: no se
 
 La media se hace por volumen de agua a cada altura, no contando sondas. Mi pronóstico: W1 y W4 se cumplen; W2 es dudosa, porque la pérdida crece con la temperatura; W3 falla.
 
+---
+# Adenda 5 · concreción de la adenda 4, con los archivos abiertos solo en su estructura
+
+Registrada el 2027-01-01, antes de ver ninguna temperatura del agua. Recibidos los cuatro archivos; huellas correctas. Solo se han mirado descripciones, plano de sondas, cabeceras, fechas, estados y validez de las lecturas. **W1 a W4 no cambian.** Lo que los archivos obligan a decidir:
+
+1. **Un solo experimento, no dos.** `CoolDownData.csv` es la primera mitad de `Exp3_2-CoolDown_Init50_Amb20.csv`: 1.194.501 lecturas iguales y 10 distintas en las mismas filas. Se juzga con `Exp3_2`, que es el completo: 68.981 filas, 191,6 h. El otro no cuenta como réplica.
+2. **No hay 66 sondas útiles.** Los buses 2 a 6 no dieron lectura. El bus 1 muere en la fila 35.301. Quedan el bus 0 vertical, nueve alturas, y el bus 7, ocho sondas a una misma altura. La media usa **solo el bus 0**, para que no cambie al morir el 1. Buses 1 y 7 sirven para comprobar si un extremo representa a todo el termo.
+3. **Peso por altura.** Cilindro horizontal: cada sonda del bus 0 representa una franja de un noveno del diámetro, con el área de su segmento circular. Las alturas exactas no se publican: se supone el reparto uniforme. Sensibilidad: sondas extremas pegadas a la pared.
+4. **Lecturas.** Válida si es un número bien escrito entre −50 y 85 °C. −127, vacíos y textos como `-127.000127.000` se descartan y se cuentan. Nada se rellena. Mediana cada 10 min; un tramo sin las nueve alturas no se juzga. Falta casi todo entre las filas 35.500 y 35.762, unos 44 min.
+5. **Tiempo.** `Exp3_2` trae minutos y cuatro saltos de un día de ida y vuelta en una sola fila: se corrigen con la fila vecina.
+6. **Ambiente.** Media de las dos sondas de la cámara, variable en el tiempo. En los huecos, recta entre vecinos.
+7. **Fuga.** `k = (T inicial − T final) / ∫(T − ambiente) dt` en el primer tercio. El resto se predice con `dT/dt = −k (T − ambiente)` desde la temperatura media al acabar ese tercio. En W/K se multiplica por la capacidad de 150 L de agua, sin contar el acero.
+8. **W3.** Sonda 0 menos sonda 8 del bus 0, en valor absoluto, en cada tramo de 10 min.
+9. **W4.** «La fuga media de las 66» pasa a ser la del bus 0 ponderado. Entradas que daría una persona: sonda 0 al empezar y al acabar el tercio, ambiente medio, 150 L y diámetro de 45 cm, **supuesto** porque no está publicado. Se enseña también con 40 y 50 cm.
+
+Control añadido, sin veredicto: prever con una recta, alargando el ritmo del primer tercio. Si la ley de enfriamiento no mejora a la recta, acertar W1 no probaría nada.
+
+Limitación conocida: 59 registros de caudal de pocos mL con la válvula cerrada, todos en la segunda mitad. Se suman y se publican; no se corrige nada.
+
+## Resultado de las adendas 4 y 5 · termo real de 150 L
+
+Calculado una vez el 2027-01-01, después de publicar el método en `823fa70`. `node investigacion/termo-150/juzgar.js archivo.csv`. Números en `termo-150/resumen.json`.
+
+Un termo horizontal de 150 L, sin calentador ni consumo, se enfría de 49,4 a 23,4 °C durante 191,6 h en una cámara a 20 °C. **Medidas reales.** La fuga se saca de las primeras 63,9 h: 2,01 W/K. El resto se predice.
+
+| Predicción | Resultado | Veredicto |
+|---|---|---|
+| W1 · error máximo de 1,5 °C en los dos tercios finales | 0,32 °C, a las 98,6 h; 0,19 °C al final | Se cumple |
+| W2 · la fuga del último tercio difiere menos del 10 % | −2,3 %: 1,96 frente a 2,01 W/K | Se cumple |
+| W3 · menos de 3 °C entre arriba y abajo | 5,6 °C al empezar; 0,5 °C al final | **Falla** |
+| W4 · el intervalo de un solo termómetro contiene la fuga | 1,92 a 3,49 W/K contiene 2,01 | Se cumple, **cerca del borde** |
+
+Cambiar el reparto de pesos por altura no cambia ningún veredicto. Con diámetros de 40 y 50 cm tampoco.
+
+Lo que limita este resultado:
+
+- Un termo y un enfriamiento. `CoolDownData.csv` es copia de la primera mitad, no una réplica.
+- La media sale de una sola columna de nueve sondas, cerca de un extremo. La columna vecina marca 0,42 °C más de media. Una hilera de ocho sondas a la misma altura difiere hasta 1,1 °C.
+- La fuga en W/K supone 150 L exactos y no cuenta el acero. W1 y W2 no dependen de eso.
+- El control con una recta era demasiado fácil de ganar: yerra 20 °C porque baja del ambiente. No añade apoyo.
+- El caudalímetro marcó 1,05 L en total con la válvula cerrada. No se corrigió.
+- El valor central de W4 se pasa un 13 %. En el depósito vertical de 2009 se quedaba corto un 13–15 %. El error cambia de signo: el valor central no es fiable, el intervalo sí ha contenido lo medido las tres veces.
+
+Qué permite comprender: para saber cuánta energía pierde un termo en reposo basta **un número medido**, y con él se prevé su temperatura media durante días. Para saber a qué temperatura sale el agua por arriba, no basta: al principio hay capas.
+Qué no es legítimo concluir: que valga con consumo de agua, con el calentador encendido o en cualquier termo.
+Qué pregunta abre: ¿basta una noche con un termómetro de cocina? Adenda 6.
+
+---
+# Adenda 6 · ¿cuánto hay que esperar para medir la fuga en casa? Antes de calcular
+
+Registrada el 2027-01-01. Misma serie, **ya vista**: es exploración con criterios, no una prueba independiente. Solo se conocen los números de arriba; no se ha calculado ninguna ventana.
+
+Se aplica `termica/fuga.js` sin cambios, con la sonda 0 del bus 0, 150 L y 45 cm, a ventanas que empiezan cada 6 h y duran 8, 12 o 24 h, dentro de las primeras 120 h. La verdad es la fuga del primer tercio, 2,01 W/K.
+
+| Criterio | Se cumple si |
+|---|---|
+| N1 | Con 12 h, el intervalo contiene la fuga en al menos el 90 % de las ventanas que el método acepta |
+| N2 | Con 12 h, el error mediano del valor central es del 15 % o menos |
+| N3 | Con 24 h el error mediano es menor que con 8 h |
+| N4 | Empezar en las primeras 12 h da una fuga más alta que empezar después, con ventanas de 12 h |
+
+Mi pronóstico: N1, N3 y N4 se cumplen; N2 es dudosa. Si N4 se cumple, el panel debe decir que se espere unas horas tras calentar.
+
+## Resultado de la adenda 6
+
+Calculado el 2027-01-01, después de publicar los criterios en `075455e`. `node investigacion/termo-150/noches.js archivo.csv`; las 55 ventanas, en `termo-150/noches.json`.
+
+| Duración | Aceptadas | El intervalo contiene 2,01 W/K | Error mediano del valor central |
+|---|---:|---:|---:|
+| 8 h | 5 de 19 | 4 de 5 | 22 % |
+| 12 h | 10 de 19 | 9 de 10 | 14 % |
+| 24 h | 17 de 17 | 16 de 17 | 6 % |
+
+N1 a N4 se cumplen; **N1 y N2 por muy poco**: 90 % justo y 14,4 % frente al límite de 15.
+
+Las tres ventanas que fallan son las que empiezan al apagar el calentador. A 12 h, esa da 3,23 W/K, un 61 % de más. Comprobado después, como exploración: en esas horas la media del agua pierde a ritmo casi normal, de 2,0 a 2,3 W/K, mientras la diferencia entre arriba y abajo baja de 5,6 a 2,8 °C en 6 h. **No pierde más: la sonda alta baja porque se mezclan las capas.** El método supone que el agua empieza uniforme, y recién calentada no lo está.
+
+Qué permite hacer: el panel «Mide en tu casa» pide ahora esperar unas 6 h. Con 24 h el error baja a menos de la mitad que con 12.
+Límites: las ventanas se solapan, no son pruebas independientes; es un solo termo y las 6 h dependen de él. Las ventanas de 8 h casi nunca sirven: el agua baja menos de 2 °C.
+Qué pregunta abre: si corregir el reparto inicial de temperaturas basta para que el modelo por capas acierte desde la primera hora. Adenda 7.
+
