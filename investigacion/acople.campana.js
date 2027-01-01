@@ -30,10 +30,18 @@ function fugas(){
   const r=t.referencia,gana=Object.values(t).filter(x=>x['sin fugas']>x['100 mm']).length
   return {casos:t,gana,de:Object.keys(t).length,veredictos:{F1:r['fugas a la mitad']>=r['100 mm'],F2:gana>=10,F3:r['sin fugas y 100 mm']>Math.min(1,r['sin fugas']+r['100 mm']),F4:r['200 mm']-r['100 mm']<.1}}
 }
+// Parte 4: cuándo sirve calentar con lo que sobra.
+function excedente(){
+  const K=require('./mundo/casos'),f=(c,o)=>{const r=K.correr(c,o);return {bajo_h:r.bajo_s/3600,casa_kWh:r.casaFalta_J/3.6e6,vertido_kWh:r.vertido_J/3.6e6,calor_kWh:r.calor_J/3.6e6,final_C:r.T_final_K-M.KELVIN}}
+  const casos=Object.fromEntries(K.CASOS.map(c=>[c.id,{sin:f(c.id,{}),horario:f(c.id,{horario:true})}])),j=casos.julio,e=casos['enero-50'],meses=[];let a=0
+  DIAS.forEach((d,m)=>{const x={mes:m+1,cortes:0,ayuda:0,quita:0,ambas:0,agua_h:0,casa_kWh:0};for(let i=a;i<=a+d*24-72;i+=7){const horas=SERIE.slice(i,i+72),s=A.simular({...CONFIG.Base,horas}),h=A.simular({...CONFIG.Horario,horas}),g=(s.bajo_s-h.bajo_s)/3600,c=(h.casaFalta_J-s.casaFalta_J)/3.6e6;x.cortes++;x.ayuda+=g>=1;x.quita+=c>=.5;x.ambas+=g>=1&&c>=.5;x.agua_h+=g;x.casa_kWh+=c}x.agua_h/=x.cortes;x.casa_kWh/=x.cortes;meses.push(x);a+=d*24})
+  const t=k=>meses.reduce((n,x)=>n+x[k],0)
+  return {casos,meses,total:{cortes:t('cortes'),ayuda:t('ayuda'),quita:t('quita'),ambas:t('ambas')},veredictos:{S1:j.sin.bajo_h<=1,S2:j.horario.vertido_kWh<=.9*j.sin.vertido_kWh,S3:j.horario.casa_kWh<=1.01*j.sin.casa_kWh,S4:e.horario.bajo_h<e.sin.bajo_h,S5:t('ayuda')>t('quita')}}
+}
 function todo(){
   const diseno=grupo(false),reserva=grupo(true),r=n=>1-reserva[n].minutos/reserva.Base.minutos
   return {diseno,reserva,controles:controles(),reduccion:{Aislante:r('Aislante'),Batería:r('Batería'),Horario:r('Horario')},elegida:mejor(diseno),
     veredictos:{G1:r('Aislante')>=.3,G2:r('Horario')>r('Batería'),G3:reserva.Horario.casa_kWh<=reserva.Base.casa_kWh*1.01,G4:mejor(diseno)===mejor(reserva)}}
 }
-if(require.main===module)console.log(JSON.stringify(({sensibilidad,fugas}[process.argv[2]]||todo)(),(k,v)=>typeof v==='number'&&!Number.isInteger(v)?+v.toPrecision(5):v,1))
-module.exports={CONFIG,SERIE,inicios,medir,controles,sensibilidad,fugas,todo}
+if(require.main===module)console.log(JSON.stringify(({sensibilidad,fugas,excedente}[process.argv[2]]||todo)(),(k,v)=>typeof v==='number'&&!Number.isInteger(v)?+v.toPrecision(5):v,1))
+module.exports={CONFIG,SERIE,inicios,medir,controles,sensibilidad,fugas,excedente,todo}

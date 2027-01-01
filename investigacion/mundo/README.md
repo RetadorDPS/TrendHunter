@@ -38,6 +38,8 @@ Archivo aparte, `electricidad-calor.js`, con un solo global. Así `ciencia.js` n
 
 `AcopleGenesis.ejemplo({aislante, bateria, horario})` da 72 h sin red en enero: totales y `serie` cada 300 s con `t_s`, `T_K`, `bateria_J`, `generacion_J`, `casa_J`, `casaFalta_J`, `pedida_J`, `recibida_J`, `perdida_J` y `vertido_J`. `AcopleGenesis.simular` admite otras condiciones. Calcula en unos milisegundos, no escribe en la memoria y no usa el hilo. Es simulación con supuestos: mostrar siempre `procedencia`, y no presentar ningún cambio como el mejor.
 
+`casos.js`, aparte, añade `CasosGenesis.correr(id, cambios)` con otros tres días: `enero`, `febrero`, `julio` y `enero-50`. Misma forma de respuesta. Cargar después de `electricidad-calor.js`.
+
 ## Medir la fuga
 
 `medir-fuga.js`, global `FugaGenesis`. `montar(contenedor, {servicio, alAbrir})` pone el panel; `estimar({volumen_m3, diametro_m, inicio_K, fin_K, Tamb_K, duracion_s, sonda})` calcula sin pantalla. Devuelve `rango_W_K`, que es la respuesta, y `fuga_W_K`, el valor central.
