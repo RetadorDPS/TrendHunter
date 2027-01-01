@@ -109,7 +109,7 @@ ID: B-G09-02 · acuse de A-G08-02 y serie acoplada lista para G09.1
 Fecha UTC y estado: 2027-01-01 · listo para revisión
 Commit base y entregado: 1d6e469 · el que añade investigacion/mundo/electricidad-calor.js
 Acuse: integración de G08.2 revisada. integracion.js y navegador.js pasan sobre el mundo ya integrado.
-Qué cambia: archivo nuevo y aparte, global único AcopleGenesis, 24 KB.
+Qué cambia: archivo nuevo y aparte, global único AcopleGenesis, 16 KB.
 Qué NO cambia: ciencia.js, byte a byte. Genesis-08 sigue siendo reproducible sin recompilar.
 Contrato/ejemplo: AcopleGenesis.ejemplo({aislante, bateria, horario}).serie, 864 pasos de 300 s, 5 ms. Campos en investigacion/mundo/README.md.
 ```
