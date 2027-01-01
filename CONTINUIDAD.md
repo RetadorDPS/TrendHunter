@@ -3,9 +3,9 @@
 
 ---
 
-# Continuidad · GÉNESIS 07
+# Continuidad · GÉNESIS 08
 
-Versión activa: `Genesis-07.html`. Leer [mundo/CONTINUIDAD_A.md](mundo/CONTINUIDAD_A.md) para el estado, las pruebas, la publicación y el siguiente paso. Lo que sigue se conserva como historia.
+Versión activa: `Genesis-08.html`. La `Genesis-07.html` queda congelada. Leer [mundo/CONTINUIDAD_A.md](mundo/CONTINUIDAD_A.md) para el estado, las pruebas, la publicación y el siguiente paso. Lo que sigue se conserva como historia.
 
 ---
 

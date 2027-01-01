@@ -1,6 +1,7 @@
 'use strict'
 // Recorrido a pie. Colisiones puras en metros, comprobables sin pantalla. Planta: x este, z sur.
 const Paseo=(()=>{
+  const LAB=typeof module!=='undefined'?require('./laboratorio'):Laboratorio
   const RADIO=.32,ESCALON=.45,OJOS=1.66,INF=Infinity,px=330,pz=-70
   // Cajas [x0,x1,z0,z1,altura]. Las bajas se suben, las altas cierran el paso.
   const cajas=[
@@ -9,10 +10,10 @@ const Paseo=(()=>{
     ...Array.from({length:7},(_,i)=>[-33.5+3.3*i,-30.5+3.3*i,-7.15,-4.85,INF]),
     [43,77,84.5,99.5,INF],[-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
-    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF]]
+    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas]
   // Discos [x,z,radio].
   const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
-    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15])]
+    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos]
   const LIMITE=[-225,690,-235,195]
   function altura(x,z,y){let h=0;for(const c of cajas)if(c[4]<=y+ESCALON&&c[4]>h&&x>=c[0]&&x<=c[1]&&z>=c[2]&&z<=c[3])h=c[4];return h}
   function libre(x,z,y,mas=[]){
@@ -29,8 +30,10 @@ const Paseo=(()=>{
     for(let i=0;i<n;i++){const a=dx/n,b=dz/n;if(vale(p.x+a,p.z+b)){p.x+=a;p.z+=b}else if(vale(p.x+a,p.z))p.x+=a;else if(vale(p.x,p.z+b))p.z+=b;else break;p.y=altura(p.x,p.z,p.y)}
     return p
   }
-  const dentro=(x,z)=>{const d=Math.max(-36-x,x-13,-13-z,z-13);return Math.max(0,Math.min(1,.5-d/3))}
-  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Centro de control':[72,111,.4],'Energía y observatorio':[-86,11,.55]}
+  // Interiores con alumbrado propio: límites, dos focos y su intensidad.
+  const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]}]
+  function dentro(x,z){let r={f:0,i:0};interiores.forEach((q,i)=>{const c=q.caja,d=Math.max(c[0]-x,x-c[1],c[2]-z,z-c[3]),f=Math.max(0,Math.min(1,.5-d/q.borde));if(f>r.f)r={f,i}});return r}
+  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Centro de control':[72,111,.4],'Energía y observatorio':[-86,11,.55]}
   // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
   function mandos(lienzo,palanca,activo){
     const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
@@ -45,6 +48,6 @@ const Paseo=(()=>{
     for(const t of ['pointerup','pointercancel'])palanca.addEventListener(t,()=>{dedo=null;v.x=v.y=0;bola.style.transform=''})
     return ()=>{const k=c=>teclas.has(c)?1:0,o={lado:v.x+k('KeyD')-k('KeyA'),frente:-v.y+k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),giro:k('ArrowLeft')-k('ArrowRight'),corre:k('ShiftLeft')||k('ShiftRight')||Math.hypot(v.x,v.y)>.97,yaw:giro.yaw,pitch:giro.pitch};giro.yaw=giro.pitch=0;return o}
   }
-  return {RADIO,OJOS,ESCALON,cajas,discos,altura,libre,mover,dentro,entradas,mandos}
+  return {RADIO,OJOS,ESCALON,cajas,discos,altura,libre,mover,dentro,interiores,entradas,mandos}
 })()
 if(typeof module!=='undefined')module.exports=Paseo

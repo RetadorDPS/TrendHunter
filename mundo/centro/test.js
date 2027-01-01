@@ -3,8 +3,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),construir=require('./compilar')
 const raiz=path.join(__dirname,'../..'),leer=n=>fs.readFileSync(path.join(raiz,n),'utf8')
 const a=construir(),b=construir({web:true})
-assert.equal(leer('Genesis-07.html'),a,'Recompilar Genesis-07.html');assert.equal(leer('publico/index.html'),b,'Recompilar publico/index.html')
-for(const m of construir.presentes())assert.equal(leer('publico/'+m.archivo),leer(m.origen),m.archivo+' distinto del original')
+assert.equal(leer('Genesis-08.html'),a,'Recompilar Genesis-08.html');assert.equal(leer('publico/index.html'),b,'Recompilar publico/index.html')
+for(const m of construir.modulos)assert.equal(leer('publico/'+m.archivo),leer(m.origen),m.archivo+' distinto del original')
 assert.equal(leer('publico/genesis-06.html'),leer('Genesis-06.html'))
 for(const h of [a,b]){
   assert(!h.includes('@@'));assert(!/<(script|img|link|iframe)[^>]+(src|href)=/.test(h.replace(/<script>[\s\S]*?<\/script>/g,'')))
@@ -22,7 +22,17 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   for(const k in P.entradas){const [x,z]=P.entradas[k];assert(P.libre(x,z,0),k);const p={x,z,y:0};for(let i=0;i<20000;i++){const a=az()*6.283,v=az()*.6;P.mover(p,Math.cos(a)*v,Math.sin(a)*v);assert(P.libre(p.x,p.z,p.y),k+' atraviesa en '+p.x+','+p.z)}}
   cruzar({x:3,z:20,y:0},[[3,8],[-12,8],[-30,8],[-34.9,0],[-34.9,-8],[-20,-8.2],[-20,-11.5]])
   const alto=cruzar({x:326,z:-8,y:0},[[326,-30],[312,-50],[314,-70],[321.4,-70],[325.8,-70]]);assert(Math.abs(alto.y-2.1)<1e-9,'Escalera '+alto.y)
-  const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0),1);assert.equal(P.dentro(0,40),0)
+  cruzar({x:97,z:68,y:0},[[97,60],[95,56.5],[89.5,56.5],[95,56.5],[97.3,53.5]]);cruzar({x:97.3,z:53.5,y:0},[[97,57],[97,70]])
+  const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0).f,1);assert.equal(P.dentro(0,40).f,0);assert.deepEqual(P.dentro(92,57),{f:1,i:1})
   assert.equal(M.CARRIL_ROBOT,-9.4);M.piezas.forEach((p,i)=>assert(!P.libre(...p.ranura,0),'Pieza '+i+' sin colisión'))
 }
-console.log('OK · Genesis-07 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, 06 intacta')
+{ // Laboratorio: la sala dibuja lo mismo que calcula B, también con cuadernos ausentes, rotos o alterados.
+  const Lab=require('./laboratorio'),M=require('../../termica/modelo'),C=require('../../termica/campana'),{validarTelemetria}=require('../../investigacion/contrato'),leer2=(x,q)=>Lab.interpretar(x,M,C,q)
+  const v=leer2('');assert(v.ejemplo&&v.corridas&&v.registrado===null);assert(leer2('{roto').aviso);assert(leer2('[{"x":1}]').ejemplo)
+  const c=C.nueva({pregunta:'p',base:{...M.BASE,potencia_W:90,disponible_W:40,corteInicio_s:7200,corteFin_s:10800},hipotesis:C.PLANTILLAS.aislamiento.crear(M.BASE)});for(let i=0;i<5;i++)C.avanzar(c)
+  let l=leer2(JSON.stringify([C.ligera(c)]));assert.equal(l.h,1);assert.equal(l.estado,'activa');assert.equal(l.hechos,5);assert.equal(Lab.interpretar(JSON.stringify([C.ligera(c)]),M,C,undefined,Date.now()+60000).estado,'interrumpida','Una campaña muerta no puede figurar en marcha');assert.equal(l.coincide,true);while(c.estado==='activa')C.avanzar(c)
+  const inf=C.exportar(c);for(let h=0;h<3;h++){l=leer2(JSON.stringify([C.ligera(c)]),h);assert.equal(l.coincide,true);assert.equal(l.veredicto,c.veredictos[h].estado)
+    l.corridas.forEach((r,i)=>{const t=inf.telemetria[2*h+i];assert.deepEqual(r.serie,t.intervalos);assert(validarTelemetria(r.serie));let q=0;for(const s of r.serie){q+=s.losses_J;const a=Lab.instante(r,s.tStart_s+s.dt_s);assert(Math.abs(a.T_C+273.15-s.temperature_K)<1e-9);assert(Math.abs(a.perdida_J-q)<1e-6*Math.abs(q)+1e-6)}})}
+  const malo=structuredClone(C.ligera(c));malo.ensayos.find(e=>e.tipo==='comparacion').valor+=1;assert.equal(leer2(JSON.stringify([malo]),0).coincide,false,'Una alteración debe verse')
+}
+console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, 06 y 07 intactas')
