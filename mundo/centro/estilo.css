@@ -58,3 +58,4 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
 
 @media(min-width:900px) and (pointer:fine){#cerca{top:auto;bottom:76px}}
+.ancha{width:100%}

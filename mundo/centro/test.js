@@ -25,7 +25,7 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   cruzar({x:97,z:68,y:0},[[97,60],[95,56.5],[89.5,56.5],[95,56.5],[97.3,53.5]]);cruzar({x:97.3,z:53.5,y:0},[[97,57],[97,70]])
   cruzar({x:60,z:106,y:0},[[60,97],[69,96.8],[69,90]]);cruzar({x:60,z:97,y:0},[[74.2,97],[73.2,92]]);cruzar({x:60,z:97,y:0},[[48,97],[48,90]])
   cruzar({x:-109,z:36,y:0},[[-109,16],[-113.6,12],[-106.4,12],[-103.5,15]])
-  cruzar({x:96.9,z:65,y:0},[[97,59],[92,58.5],[89.1,55.6],[88.6,59.8],[85.8,59.8]])
+  cruzar({x:96.9,z:65,y:0},[[97,59],[92,58.5],[89.1,55.6],[88.6,59.8],[85.8,59.8],[90,58.8],[94,60.3]])
   const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0).f,1);assert.equal(P.dentro(0,40).f,0);assert.deepEqual(P.dentro(92,57),{f:1,i:1});assert.deepEqual(P.dentro(60,92),{f:1,i:2});assert.deepEqual(P.dentro(-109,14),{f:1,i:3})
   assert.equal(M.CARRIL_ROBOT,-9.4);M.piezas.forEach((p,i)=>assert(!P.libre(...p.ranura,0),'Pieza '+i+' sin colisión'))
 }

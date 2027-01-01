@@ -22,6 +22,12 @@ Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
 Siguiente tarea de A: G09.2, Tierra, Luna y Sol con la misión A2, y traslado visible del vehículo a la plataforma.
 ```
 
+## Entrega G08.4 · medir la fuga con un termómetro
+
+- Puesto «Mide en tu casa» en la sala térmica y acceso desde Campus. Abre `FugaGenesis` de B (B-G08-04) en el panel común, sin editarlo.
+- «Investigar con esta fuga» lleva la medida al laboratorio y cambia los depósitos de la sala. Comprobado en navegador con el depósito publicado: 152,5 L, entre 1,8 y 3,6 W/K.
+- B-G08-04: integrado. Aviso para B: el panel muestra siempre el intervalo.
+
 ## Entrega G09.1 · electricidad y agua caliente
 
 - `mundo/centro/instalacion.js`: en la sala térmica, panel solar, batería, cuadro, depósito y casa unidos por canalizaciones. Todo sale de `AcopleGenesis` (B-G09-02), 72 h de enero sin red.
@@ -39,7 +45,7 @@ Siguiente tarea de A: G09.2, Tierra, Luna y Sol con la misión A2, y traslado vi
 - No usa la serie acoplada de B-G09-01. Queda sitio en la sala térmica para G09.1.
 
 ```
-ID: A-G09-01 · 2027-01-01 UTC · estado: listo para revisión
+ID: A-G09-01 · 2027-01-01 UTC · estado: publicado (G09.1)
 Base y módulo: B-G09-02, investigacion/mundo/electricidad-calor.js sin editar.
 Entrega: mundo/centro/instalacion.js y sala `instalacion` en el panel común.
 Para B: revisar las frases de `avisos()` y los rótulos. El horario no tiene efecto en enero; un caso con excedente (verano o más paneles) permitiría enseñar cuándo sí lo tiene.
@@ -135,6 +141,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G09.1 | bfdb6c1678ce8fa82ce61ca4a3b2c77ec57a08a2 | dpl_HhHsUhGaskzrjbZ2iFMBN7JkkyzZ (version.json comprobado) |
 | G08.3 | 67460b2219270d58ce208c1d3ad2f9b4717b091f | dpl_ySjA4dTgNqxMJPaptFHaRYuhRWe2 (version.json comprobado) |
 | G08.2 | 1d6e4696ad982d6e6de139f84545994d3ccd6aad | dpl_26ov1cKrDRv7EvjfbouiHtvhpPJJ (version.json comprobado) |
 | G08.1 | 7a9fa1413687348f571853392c3a638ab2252403 | dpl_5EGk1s9kURAhZV74Y1j5M78A9GKf (version.json comprobado) |

@@ -1,7 +1,7 @@
 'use strict'
 // Laboratorio térmico del campus. Los depósitos se dibujan con la serie que calcula termica/modelo.js (sesión B).
 const Laboratorio=(()=>{
-  const X0=83,X1=101,Z0=50,Z1=62,ALTO=4.6,DEPOSITOS=[[87.2,53.5],[91.8,53.5]],MESA=[97.6,52.2],REPASO=40
+  const X0=83,X1=101,Z0=50,Z1=62,ALTO=4.6,DEPOSITOS=[[87.2,53.5],[91.8,53.5]],MESA=[97.6,52.2],TERMOMETRO=[94,61.2],REPASO=40
   const COLOR=['#e76624','#338ced'],NOMBRES=['Referencia','Prueba']
   const num=(v,d=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})
   // --- Lectura pura del cuaderno de B. No escribe ni corrige nada: lo que no cuadra se dice.
@@ -28,7 +28,7 @@ const Laboratorio=(()=>{
     let Q=0;for(const y of s){if(y===x)break;Q+=y.losses_J}
     return {T_C:T-K0,perdida_W:r.derivados.UA_W_K*(T-r.parametros.Tamb_K),perdida_J:Q+x.losses_J*f,pedida_W:x.requested_J/x.dt_s,recibida_W:x.delivered_J/x.dt_s,estado:x.state}
   }
-  const obstaculos={cajas:[[X0-.15,X0+.15,Z0-.15,Z1+.15,Infinity],[X1-.15,X1+.15,Z0-.15,Z1+.15,Infinity],[X0,X1,Z0-.15,Z0+.15,Infinity],[X0,95.6,Z1-.15,Z1+.15,Infinity],[98.4,X1,Z1-.15,Z1+.15,Infinity],[MESA[0]-1.5,MESA[0]+1.5,MESA[1]-.5,MESA[1]+.5,Infinity],[X0+.1,X0+.9,55.4,60.6,Infinity],[X1-.9,X1-.1,54.5,59,Infinity]],discos:DEPOSITOS.map(([x,z])=>[x,z,.95])}
+  const obstaculos={cajas:[[X0-.15,X0+.15,Z0-.15,Z1+.15,Infinity],[X1-.15,X1+.15,Z0-.15,Z1+.15,Infinity],[X0,X1,Z0-.15,Z0+.15,Infinity],[X0,95.6,Z1-.15,Z1+.15,Infinity],[98.4,X1,Z1-.15,Z1+.15,Infinity],[MESA[0]-1.5,MESA[0]+1.5,MESA[1]-.5,MESA[1]+.5,Infinity],[X0+.1,X0+.9,55.4,60.6,Infinity],[X1-.9,X1-.1,54.5,59,Infinity],[93.45,94.55,60.9,61.6,Infinity]],discos:DEPOSITOS.map(([x,z])=>[x,z,.95])}
   function crear(){
     const T=THREE,{Obra,cartel,lienzo,grano}=Nucleo,grupo=new T.Group(),o=new Obra(),claro='#e9eef0',azul='#1d4a63',naranja='#f08a24',gris='#59656d',cx=(X0+X1)/2,cz=(Z0+Z1)/2
     const plano=(w,h,mat,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;grupo.add(m)}
@@ -52,8 +52,10 @@ const Laboratorio=(()=>{
     for(let k=0;k<3;k++)o.caja('metal','#8a979f',X0+.5,.25+k*.95,58,.75,.06,5.1);for(const z of [55.5,58,60.5])o.caja('pintura',azul,X0+.5,0,z,.75,2.4,.06)
     ;[[.05,'#e5c46a'],[.1,'#d9b65a'],[.15,'#e9d08a'],[.2,'#cfa94e']].forEach(([e,c],i)=>{for(let k=0;k<2;k++)o.poner('mate',c,new T.CylinderGeometry(.14+e,.14+e,.72,22),X0+.52,.66+k*.95,56.1+i*1.2,0,0,0)})
     o.caja('pintura','#dfe5e8',X1-.5,.0,56.7,.75,.9,4.3).caja('pintura','#f3f6f7',X1-.5,.9,56.7,.85,.05,4.4);for(let i=0;i<5;i++)o.cil(i%2?'metal':'pintura',['#9cc4d2','#8f9aa1','#f08a24'][i%3],X1-.5,.95,55+i*.8,.09,.22+i%3*.07,.07,16)
+    // Puesto para medir en casa: termómetro, termo pequeño y hoja de lecturas.
+    {const [x,z]=TERMOMETRO;o.caja('pintura','#f3f6f7',x,.86,z+.05,1.1,.05,.6);for(const a of [-.5,.5])o.caja('metal',gris,x+a,0,z+.05,.05,.86,.5);o.cil('pintura','#f3f6f7',x+.3,.91,z+.08,.15,.5).cil('pintura',naranja,x+.3,1.41,z+.08,.15,.03).caja('mate','#f7f4e8',x-.3,.91,z-.02,.3,.012,.4).cil('vidrio','#dfe9ec',x-.02,.91,z+.1,.03,.62).cil('pintura','#d8452f',x-.02,.92,z+.1,.016,.36).esfera('pintura','#d8452f',x-.02,.94,z+.1,.035,14)}
     o.caja('pintura','#dfe5e8',94.4,1,Z0+.28,.9,1.15,.25).caja('pintura',naranja,94.4,2.15,Z0+.28,.9,.1,.27);grupo.add(o.grupo())
-    for(const [w,h,t,x,y,z] of [[8.4,.95,'LABORATORIO TÉRMICO',89.4,3.93,Z1+.17],[1.5,.24,'AISLANTES',X0+.96,2.55,58],[.8,.18,'CALEFACCIÓN',94.4,2,Z0+.42]]){const c=cartel(w,h,t,{fondo:'#14394b'});c.position.set(x,y,z);if(t==='AISLANTES')c.rotation.y=Math.PI/2;grupo.add(c)}
+    for(const [w,h,t,x,y,z] of [[8.4,.95,'LABORATORIO TÉRMICO',89.4,3.93,Z1+.17],[1.5,.24,'AISLANTES',X0+.96,2.55,58],[.8,.18,'CALEFACCIÓN',94.4,2,Z0+.42],[1.1,.17,'MIDE EN TU CASA',94,2.2,61.7]]){const c=cartel(w,h,t,{fondo:'#14394b'});c.position.set(x,y,z);if(t==='AISLANTES')c.rotation.y=Math.PI/2;if(t==='MIDE EN TU CASA')c.rotation.y=Math.PI;grupo.add(c)}
     const piloto=new T.Mesh(new T.SphereGeometry(.06,14,10),new T.MeshBasicMaterial({color:'#33434b'}));piloto.position.set(94.4,1.62,Z0+.43);grupo.add(piloto)
     // Pantallas: una por depósito y otra con las dos curvas.
     const pantalla=(w,h,px,x,y,z,rx=0)=>{const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));m.position.set(x,y,z);m.rotation.x=rx;grupo.add(m);return {g:c.getContext('2d'),t,W:c.width,H:c.height}}
@@ -108,6 +110,6 @@ const Laboratorio=(()=>{
     const api={grupo,actualizar,leer,t:0,get dato(){return dato},get escala(){return escala},medidas:()=>cuerpos.filter(g=>g.children.length).map(g=>{const c=g.children[0].geometry.parameters;return {radio:c.radiusTop,altura:c.height,color:g.children[0].material.color.getHex()}}),siguiente(){quiere=(dato?.h??0)+1;leer(true)},gente}
     return api
   }
-  return {X0,X1,Z0,Z1,DEPOSITOS,MESA,obstaculos,interpretar,instante,crear}
+  return {X0,X1,Z0,Z1,DEPOSITOS,MESA,TERMOMETRO,obstaculos,interpretar,instante,crear}
 })()
 if(typeof module!=='undefined')module.exports=Laboratorio
