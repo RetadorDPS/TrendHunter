@@ -32,6 +32,12 @@ const o=ciencia.observacion()                       // en cada fotograma: qué d
 
 `suscribir(f)` devuelve la función que cancela la suscripción. Cada aviso es pequeño: `{tipo:'memoria'|'observacion'|'borrador'|'estado', secuencia, sucesos, runId}`. No lleva resultados dentro.
 
+## Electricidad y calor (G09.1)
+
+Archivo aparte, `electricidad-calor.js`, con un solo global. Así `ciencia.js` no cambia y el mundo ya compilado sigue siendo reproducible.
+
+`AcopleGenesis.ejemplo({aislante, bateria, horario})` da 72 h sin red en enero: totales y `serie` cada 300 s con `t_s`, `T_K`, `bateria_J`, `generacion_J`, `casa_J`, `casaFalta_J`, `pedida_J`, `recibida_J`, `perdida_J` y `vertido_J`. `AcopleGenesis.simular` admite otras condiciones. Calcula en unos milisegundos, no escribe en la memoria y no usa el hilo. Es simulación con supuestos: mostrar siempre `procedencia`, y no presentar ningún cambio como el mejor.
+
 ## Montar
 
 `CienciaGenesis.montar(contenedor, 'termica'|'investigacion', {servicio, alCambiar, alAbrir})` devuelve `{desmontar, leer}`. `leer()` da `cuaderno()` en la térmica y `campus()` en investigación. `alAbrir(sala)` pide cambiar de sala. No pone título: lo pone la sala. `para-A.patch` es el cambio completo en el mundo de A e `integracion.js` lo prueba en una copia temporal.

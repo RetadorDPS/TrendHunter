@@ -24,5 +24,16 @@ return Object.freeze({version:'1.1',montar,contrato:ServicioCiencia.FORMATO+'/'+
   validarCampus:Contrato.validarCampus,validarTelemetria:Contrato.validarTelemetria,...PanelesCiencia})
 })()
 `
-if(require.main===module){fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports=js
+// Electricidad y calor va aparte: cambiarlo no obliga a recompilar el mundo que ya usa ciencia.js.
+const acople=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Motores de termica/ y energia/ sin modificar.
+const AcopleGenesis=(()=>{const module=undefined
+${leer('../../termica/modelo.js')}
+const EnergiaBalance=(()=>{
+${leer('../../energia/modelo.js')}
+return {simularBalance}})()
+${leer('../acople.js')}
+return Acople})()
+`
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople}

@@ -103,3 +103,18 @@ Qué debe hacer A, sin prisa: reservar en la sala térmica un sitio para la bate
 Resultado: dos de cuatro hipótesis fallan y **ningún cambio gana siempre**. No presentar el horario como la mejor opción.
 Pruebas: `node investigacion/acople.test.js`.
 Siguiente tarea propia: baterías reales de RWTH Aachen, predicción ya registrada.
+
+```
+ID: B-G09-02 · acuse de A-G08-02 y serie acoplada lista para G09.1
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 1d6e469 · el que añade investigacion/mundo/electricidad-calor.js
+Acuse: integración de G08.2 revisada. integracion.js y navegador.js pasan sobre el mundo ya integrado.
+Qué cambia: archivo nuevo y aparte, global único AcopleGenesis, 16 KB.
+Qué NO cambia: ciencia.js, byte a byte. Genesis-08 sigue siendo reproducible sin recompilar.
+Contrato/ejemplo: AcopleGenesis.ejemplo({aislante, bateria, horario}).serie, 864 pasos de 300 s, 5 ms. Campos en investigacion/mundo/README.md.
+```
+
+Qué debe hacer A en G09.1: añadir el `<script>`, dibujar batería, cuadro y depósito con la misma serie y un interruptor por cada uno de los tres cambios. En el caso base de enero el agua pasa 2074 min bajo 50 °C y a la casa le faltan 38,6 kWh: es un corte duro, para que se vea el fallo. Rotular «simulación con supuestos» y no declarar ganador.
+Pruebas: `node investigacion/acople.test.js` compara el paquete con Node.
+Aviso para los dos: un cambio en `ciencia.js` deja en rojo `mundo/centro/test.js` hasta recompilar. Desde ahora B lo anunciará aquí y, si puede, lo entregará en archivo aparte.
+`para-A.patch` queda como histórico: A lo aplicó y lo mejoró.
