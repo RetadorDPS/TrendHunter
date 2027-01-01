@@ -2,19 +2,28 @@
 // Une fuentes y librería en un único HTML portátil. Sin red ni dependencias al compilar.
 const fs=require('node:fs'),path=require('node:path')
 const leer=n=>fs.readFileSync(path.join(__dirname,n),'utf8')
-const enlaces=[['genesis-06.html','Experimentos 06',' data-v06'],['termica.html','Térmica','']]
-function construir({web=false,modulos=[]}={}){
-  const e=enlaces.filter(([a])=>web?a==='genesis-06.html'||modulos.includes(a):a==='genesis-06.html')
-    .map(([a,t,x])=>'<a href="'+(web?a:'Genesis-06.html')+'"'+(web?x:'')+'>'+t+'</a>').join('')
-  return leer('plantilla.html').replace('@@CSS@@',()=>leer('estilo.css')).replace('@@ENLACES@@',()=>e)
+// Módulos de la sesión B. Se copian tal cual, sin editarlos. La página solo enlaza los que existen.
+const modulos=[
+  {archivo:'termica.html',origen:'termica/Genesis-termica-01.html',nombre:'Térmica',titulo:'Laboratorio térmico',
+    texto:'¿Cuánto calor ahorra aislar un depósito? Campaña por reglas con hipótesis que se refutan. Sin validación externa.'},
+  {archivo:'investigacion.html',origen:'investigacion/Genesis-investigacion-01.html',nombre:'Investigación',titulo:'Centro de investigación',
+    texto:'Memoria, agenda y revisión por reglas que intentan tumbar cada conclusión. Sin IA conectada ni validación externa.'},
+  {archivo:'genesis-06.html',origen:'Genesis-06.html',nombre:'Experimentos 06',titulo:'Experimentos 06',
+    texto:'Apagón doméstico, órbitas, energía y cuaderno de ensayos.',dato:' data-v06'}
+]
+const raiz=path.join(__dirname,'../..'),presentes=()=>modulos.filter(m=>fs.existsSync(path.join(raiz,m.origen)))
+function construir({web=false}={}){
+  const lista=web?presentes():modulos.slice(-1),href=m=>web?m.archivo:m.origen
+  const enlaces=lista.map(m=>'<a href="'+href(m)+'"'+(web&&m.dato||'')+'>'+m.nombre+'</a>').join('')
+  const fichas=lista.map(m=>'<a class="ficha" href="'+href(m)+'"><b>'+m.titulo+'</b><span>'+m.texto+'</span></a>').join('')
+  return leer('plantilla.html').replace('@@CSS@@',()=>leer('estilo.css')).replace('@@ENLACES@@',()=>enlaces).replace('@@LABORATORIOS@@',()=>fichas)
     .replace('@@MEDICIONES@@',()=>JSON.stringify(JSON.parse(leer('mediciones.json'))))
     .replace(/<script src="([^"]+)"><\/script>/g,(_,p)=>'<script>\n'+leer(p)+'\n</script>')
 }
 if(require.main===module){
-  const raiz=path.join(__dirname,'../..'),web=path.join(raiz,'publico')
-  fs.writeFileSync(path.join(raiz,'Genesis-07.html'),construir());fs.mkdirSync(web,{recursive:true})
-  const termica=path.join(raiz,'termica/index.html'),modulos=fs.existsSync(path.join(web,'termica.html'))?['termica.html']:[]
-  fs.writeFileSync(path.join(web,'index.html'),construir({web:true,modulos}));fs.copyFileSync(path.join(raiz,'Genesis-06.html'),path.join(web,'genesis-06.html'))
-  void termica;console.log('Genesis-07.html y publico/')
+  const web=path.join(raiz,'publico');fs.mkdirSync(web,{recursive:true})
+  fs.writeFileSync(path.join(raiz,'Genesis-07.html'),construir());fs.writeFileSync(path.join(web,'index.html'),construir({web:true}))
+  for(const m of presentes())fs.copyFileSync(path.join(raiz,m.origen),path.join(web,m.archivo))
+  console.log('Genesis-07.html y publico/: '+presentes().map(m=>m.archivo).join(', '))
 }
-module.exports=construir
+module.exports=Object.assign(construir,{presentes})
