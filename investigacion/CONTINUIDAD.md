@@ -30,6 +30,12 @@ Decisiones: una sola memoria, la de siempre, para ensayos pedidos en la sala y p
 
 Errores encontrados: al fallar una prueba, su servidor local quedaba huérfano y bloqueaba la salida. Las teclas escritas en un panel movían al visitante. Con la escena dibujada por software, cada paso esperaba cuatro vueltas del hilo principal; ahora tres.
 
+## G09 · electricidad y calor, aislado
+
+`acople.js` une `energia/` y `termica/` sin tocarlos. Criterios y resultados en `PROTOCOLO_G09.md`. G1 y G3 fallan; G2 y G4 se cumplen de forma frágil. Prueba: `node investigacion/acople.test.js`.
+
+Pendiente de datos: predicción de baterías P1 a P3, registrada sin abrir el conjunto de Zenodo 12091223.
+
 ## Pendiente
 
 - **B3.** Primer contraste hecho; resultado en `PROTOCOLO_B3.md`. Sigue pendiente la serie de 150 L a ciegas: el sitio exige una comprobación anti-robots y no se ha eludido. Al recibir el archivo, comprobar el SHA-256 de `fuentes.json` y aplicar el protocolo sin cambiarlo.

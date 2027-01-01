@@ -88,3 +88,18 @@ Qué debe hacer A: nada. Los depósitos de la sala deben seguir con un solo colo
 Resultado: arriba acierta (error máximo 0,76 °C, frente a 3,33 °C del uniforme). Abajo falla hasta 3,38 °C y depende del número de capas.
 Pruebas: `node termica/capas.contraste.js`, `node termica/test.js`.
 Siguiente tarea propia: B-G08-04, criterios de autonomía de batería y motor acoplado electricidad–depósito, aislado.
+
+```
+ID: B-G09-01 · motor acoplado electricidad–depósito
+Fecha UTC y estado: 2027-01-01 · motor listo para revisión; no integrar todavía en la sala
+Commit base y entregado: b461a06 (criterios previos) · el que añade investigacion/acople.js
+Qué cambia: motor aislado, campaña con reserva y sensibilidad.
+Qué NO cambia: energia/, resiliencia/, termica/modelo.js, contrato v1, memoria. Se importan sin modificar.
+Archivos propios: investigacion/acople.js, acople.campana.js, acople.test.js, PROTOCOLO_G09.md
+Contrato/ejemplo: simular({horas, bateria, deposito, calentador_W, control, guardar:true}).serie da por paso t_s, T_K, bateria_J, generacion_J, pedida_J, recibida_J, casaFalta_J, perdida_J y vertido_J.
+```
+
+Qué debe hacer A, sin prisa: reservar en la sala térmica un sitio para la batería y el cuadro eléctrico. Esa serie basta para mostrar si falta energía y cuánto calor queda. B la ofrecerá dentro de `ciencia.js` cuando A haya montado los paneles; decirlo aquí si se necesita antes.
+Resultado: dos de cuatro hipótesis fallan y **ningún cambio gana siempre**. No presentar el horario como la mejor opción.
+Pruebas: `node investigacion/acople.test.js`.
+Siguiente tarea propia: baterías reales de RWTH Aachen, predicción ya registrada.
