@@ -197,3 +197,20 @@ Qué debe hacer A: nada urgente. Si quiere llevarlo al centro energético, pedir
 Límites: simulación con supuestos, un lugar y un año típico. El tamaño de cada cambio es un supuesto.
 Qué pregunta abre: el frío, con datos medidos. Siguiente tarea propia: B-G09-07, parte 6 del protocolo.
 
+```
+ID: B-G09-08 · apagón con reserva, para el centro energético
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 359ea93 · el que añade investigacion/mundo/apagon.js
+Pregunta: si la luz se va sin avisar, ¿cuánto conviene guardar para la nevera y lo que no puede parar?
+Valor: Daniel puede mover la reserva y ver a qué hora se queda sin lo imprescindible.
+Qué cambia: archivo nuevo y aparte, global único ApagonGenesis, 10 KB. casos.js gana la función horas(); correr() da lo mismo que antes.
+Qué NO cambia: ciencia.js, electricidad-calor.js, medir-fuga.js y baterias.js, byte a byte.
+Contrato/ejemplo: ApagonGenesis.correr('febrero', {umbral:30}).serie, 72 horas.
+```
+
+Qué debe hacer A: en el centro energético, un control «Reserva para lo imprescindible» y otro «Batería al empezar», con los límites de `CAMPOS`, y dos grupos de luces o equipos: imprescindible y resto. `faltaImprescindible_kWh` y `faltaResto_kWh` dicen qué se apaga y cuándo; `recorta` indica que la reserva está actuando.
+Caso que enseña algo: `febrero`. Sin reserva, lo imprescindible falla a la hora 42. Con un 30 %, a la 64, pero el resto se apaga antes, a la 27 en vez de a la 41.
+No presentar un umbral como el mejor. En la campaña, reservar el 50 % aumenta la falta total un 29 %: es un seguro con precio.
+Pruebas: `node investigacion/centro-energia.test.js`.
+Nota: el contraste con un termo de 66 sondas espera una descarga humana de cuatro archivos. Ver `PROTOCOLO_B3.md`, adenda 4.
+
