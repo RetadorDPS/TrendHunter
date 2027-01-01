@@ -1,3 +1,8 @@
+# Nota de continuidad · G07 ya entregó sus primeros incrementos
+Las instrucciones originales se conservan abajo como registro de la primera entrega. **La orden actual es [COORDINACION_GENESIS.md](COORDINACION_GENESIS.md) y [MISION_G08_MUNDO_UNICO.md](MISION_G08_MUNDO_UNICO.md)**. Ya no se considera suficiente incorporar un enlace visible a un HTML separado. Módulos y motores de B se usan dentro del campus como paneles/escenas vinculados, sin perder navegación ni experimentos. Cada Claude sigue trabajando por cortes y A publica progresivamente; no esperar a completar todo G08.
+
+---
+
 # Primera entrega urgente y demostrable — G07
 Prioridad del fundador: publicar cuanto antes avances sustanciales, interactivos y medibles. No esperar al campus completo ni a G08. Complementa el plan maestro; prevalece para la primera entrega. No sacrificar veracidad, pruebas ni estabilidad por velocidad.
 ## Claude A — demostración visual y física
