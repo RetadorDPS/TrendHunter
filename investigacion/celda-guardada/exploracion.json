@@ -1,0 +1,245 @@
+{
+ "evidencia": "exploracion",
+ "aviso": "Resultados vistos antes de escribir ningún criterio. No confirma ninguna hipótesis. NMC al 100 % no aparece: sus celdas no llegaron a 80 días de serie.",
+ "fuente": "Geisbauer, Schweiger y Kotak, Technische Hochschule Ingolstadt, CC BY 4.0",
+ "doi": "10.5281/zenodo.6685365",
+ "archivo": {
+  "nombre": "Experimental Calendar Ageing Data for Lithium-Ion Battery Chemistries.zip",
+  "bytes": 79545,
+  "md5": "2dae24f63fd0abcb08a8809f4156bcad",
+  "url": "https://zenodo.org/api/records/6685365/files/Experimental%20Calendar%20Ageing%20Data%20for%20Lithium-Ion%20Battery%20Chemistries.zip/content"
+ },
+ "medida": "pierde = 1 − capacidad final / inicial; mediana, mínimo y máximo de celdas",
+ "filas": [
+  {
+   "quimica": "LCO",
+   "T_C": 60,
+   "carga": 20,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0331,
+   "min": 0.0152,
+   "max": 0.0376
+  },
+  {
+   "quimica": "LCO",
+   "T_C": 60,
+   "carga": 50,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0389,
+   "min": 0.0333,
+   "max": 0.0535
+  },
+  {
+   "quimica": "LCO",
+   "T_C": 60,
+   "carga": 100,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.2031,
+   "min": 0.1682,
+   "max": 0.2098
+  },
+  {
+   "quimica": "LFP",
+   "T_C": 60,
+   "carga": 20,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": -0.0024,
+   "min": -0.0062,
+   "max": 0.0663
+  },
+  {
+   "quimica": "LFP",
+   "T_C": 60,
+   "carga": 50,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.028,
+   "min": 0.017,
+   "max": 0.0826
+  },
+  {
+   "quimica": "LFP",
+   "T_C": 60,
+   "carga": 100,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.1548,
+   "min": 0.1299,
+   "max": 0.1981
+  },
+  {
+   "quimica": "LMO",
+   "T_C": 50,
+   "carga": 20,
+   "celdas": 5,
+   "dias": 152,
+   "pierde": -0.026,
+   "min": -0.0534,
+   "max": 0.0173
+  },
+  {
+   "quimica": "LMO",
+   "T_C": 60,
+   "carga": 20,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": -0.0151,
+   "min": -0.0714,
+   "max": -0.0095
+  },
+  {
+   "quimica": "LMO",
+   "T_C": 50,
+   "carga": 50,
+   "celdas": 5,
+   "dias": 152,
+   "pierde": 0.0126,
+   "min": 0.0093,
+   "max": 0.0232
+  },
+  {
+   "quimica": "LMO",
+   "T_C": 60,
+   "carga": 50,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": -0.0327,
+   "min": -0.0504,
+   "max": -0.0037
+  },
+  {
+   "quimica": "LMO",
+   "T_C": 50,
+   "carga": 100,
+   "celdas": 5,
+   "dias": 152,
+   "pierde": 0.0304,
+   "min": -0.0002,
+   "max": 0.0397
+  },
+  {
+   "quimica": "LMO",
+   "T_C": 60,
+   "carga": 100,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0818,
+   "min": 0.0682,
+   "max": 0.1111
+  },
+  {
+   "quimica": "LTO",
+   "T_C": 50,
+   "carga": 20,
+   "celdas": 3,
+   "dias": 152,
+   "pierde": 0.0071,
+   "min": 0.0039,
+   "max": 0.0098
+  },
+  {
+   "quimica": "LTO",
+   "T_C": 60,
+   "carga": 20,
+   "celdas": 3,
+   "dias": 120,
+   "pierde": 0.0363,
+   "min": -0.0133,
+   "max": 0.0494
+  },
+  {
+   "quimica": "LTO",
+   "T_C": 50,
+   "carga": 50,
+   "celdas": 3,
+   "dias": 152,
+   "pierde": 0.1237,
+   "min": -0.0194,
+   "max": 0.1259
+  },
+  {
+   "quimica": "LTO",
+   "T_C": 60,
+   "carga": 50,
+   "celdas": 3,
+   "dias": 120,
+   "pierde": 0.242,
+   "min": 0.2271,
+   "max": 0.2458
+  },
+  {
+   "quimica": "LTO",
+   "T_C": 50,
+   "carga": 100,
+   "celdas": 3,
+   "dias": 152,
+   "pierde": 0.0893,
+   "min": 0.0819,
+   "max": 0.1124
+  },
+  {
+   "quimica": "LTO",
+   "T_C": 60,
+   "carga": 100,
+   "celdas": 3,
+   "dias": 120,
+   "pierde": 0.2516,
+   "min": 0.2169,
+   "max": 0.2748
+  },
+  {
+   "quimica": "NCA",
+   "T_C": 60,
+   "carga": 20,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0405,
+   "min": 0.0355,
+   "max": 0.0433
+  },
+  {
+   "quimica": "NCA",
+   "T_C": 60,
+   "carga": 50,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0634,
+   "min": 0.0571,
+   "max": 0.0681
+  },
+  {
+   "quimica": "NCA",
+   "T_C": 60,
+   "carga": 100,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.1326,
+   "min": 0.1161,
+   "max": 0.1371
+  },
+  {
+   "quimica": "NMC",
+   "T_C": 60,
+   "carga": 20,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0101,
+   "min": -0.0009,
+   "max": 0.026
+  },
+  {
+   "quimica": "NMC",
+   "T_C": 60,
+   "carga": 50,
+   "celdas": 5,
+   "dias": 120,
+   "pierde": 0.0269,
+   "min": 0.0159,
+   "max": 0.0366
+  }
+ ]
+}

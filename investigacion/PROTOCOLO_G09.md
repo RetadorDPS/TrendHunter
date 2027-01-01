@@ -510,3 +510,35 @@ Qué permite hacer: elegir en Génesis LFP o NMC, a 0 o a −10 °C, y ver qué 
 Límites: dos celdas por química y un solo modelo de cada una. No se sabe qué celda de 25 °C corresponde a cada una de frío, y las dos LFP difieren 6 puntos en frío. NMC y LFP son de marcas distintas: no basta para hablar de toda la química. No es una recomendación de compra.
 Qué pregunta abre: ¿cuánto se enfría de verdad una batería de casa, grande y aislada, durante un corte?
 
+---
+# Parte 10 · ¿guardar la batería siempre llena la desgasta?
+
+Registrada el 2027-01-01. Génesis enseña que guardar energía ayuda en un apagón. Falta decir cuánto cuesta guardarla.
+
+**Error mío, antes de empezar.** Buscando el archivo «léeme» de [Geisbauer y otros (2022)](https://doi.org/10.5281/zenodo.6685365), mi filtro aceptó todos los `.txt` y abrió los resultados completos. Esa fuente ya no sirve para una prueba a ciegas. Queda como exploración en `celda-guardada/exploracion.json`: a 60 °C y 120 días, las LFP llenas perdieron un 15 %, a media carga un 3 % y casi vacías nada. Son temperaturas extremas.
+
+**Confirmación con otra fuente**: [Kuzhiyil y otros, WMG (2024)](https://doi.org/10.5281/zenodo.14577286), CC BY 4.0. Celdas comerciales LG M50 de 5 Ah, NMC, guardadas a 0, 25 y 45 °C con 13 niveles de carga, unos dos años. Leído: descripción, índice, nombres y el programa de un ensayo, sin capacidades ni duraciones.
+
+Capacidad de un ensayo: amperios hora de la primera descarga completa, de 4,05 V o más a 2,51 V o menos, a una corriente mediana de 1,6 a 1,8 A. `Pérdida = 1 − última / primera`, **misma celda**. Tres celdas por condición. Solo revisiones normales, «RPT»:
+
+| | Carga guardada | Primera | Última |
+|---|---|---|---|
+| 25 °C | 30 % | 26-02-2020 | 18-02-2022 |
+| 25 °C | 50 % | 07-03-2020 | 25-02-2022, y 07-04-2021 |
+| 25 °C | 90 y 95 % | 07-03-2020 | 21-02-2022 |
+| 25 °C | 100 %, celdas 616 a 618 | 26-02-2020 | 26-04-2021 |
+| 45 °C | 50 y 95 % | 26-02-2020 | 18-02-2022 |
+
+| Predicción | Se cumple si |
+|---|---|
+| K1 · llena se gasta más | A 25 °C y dos años, las tres celdas al 95 % pierden más que las tres al 50 % |
+| K2 · también al 100 % | A 25 °C y unos 14 meses, las tres al 100 % pierden más que las tres al 50 % |
+| K3 · el calor pesa más | Al 50 %, a 45 °C se pierde al menos el doble que a 25 °C, medianas |
+| K4 · quieta se gasta menos que en casa | A 25 °C y 95 %, mediana de 2,4 % al año o menos: lo medido en las 21 baterías domésticas |
+| K5 · el coste es asumible | A 25 °C y dos años, 95 % frente a 50 %: 5 puntos de diferencia o menos, medianas |
+
+Si falta la descarga de una celda, la condición se queda con las demás y se dice; con menos de dos, sin veredicto.
+Mi pronóstico a dos años y 25 °C: un 3 % al 50 % y un 5 % al 95 %. K2 es la más dudosa: a 14 meses la diferencia puede ser menor que la variación entre celdas.
+Decisión: la ficha para personas enseñará las dos cosas juntas, lo que se gana en un apagón y lo que se pierde al año, salga lo que salga.
+Límites ya conocidos: una sola marca, NMC y sin uso. Muchas baterías de casa son LFP. Parte de la pérdida al guardar una celda es reversible y este método no la separa.
+
