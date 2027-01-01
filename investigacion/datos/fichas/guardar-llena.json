@@ -25,9 +25,12 @@
    "Widanage, Widanalge Dhammika"
   ]
  },
- "estado": "localizada",
+ "estado": "descargando",
  "detalle": "Criterios registrados; ninguna capacidad leída",
- "protocolo": null,
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 10",
+  "commit": "54ffe05"
+ },
  "archivos": [
   {
    "nombre": "Calendar ageing dataset.zip",
