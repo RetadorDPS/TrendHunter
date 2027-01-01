@@ -197,6 +197,7 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       <button id="andar" class="principal grande">Recorrer a pie</button>
       <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
       <div id="sitios" class="lista"></div>
+      <p><button data-abrir="observatorio" class="ancha">Qué se ve esta noche</button></p>
       <p><button data-abrir="fuga" class="ancha">Medir la fuga de mi depósito</button></p>
       <p><button data-abrir="reserva" class="ancha">Cuánta batería guardar en un apagón</button></p>
       <p><button data-abrir="baterias" class="ancha">Baterías reales: predicciones</button></p>
@@ -5340,6 +5341,43 @@ if(typeof module!=='undefined')module.exports=Astros
 </script>
 <script>
 'use strict'
+// Qué se ve esta noche desde un lugar. Usa Astros y Geo. Sin pantalla. Criterios en PROTOCOLO_NOCHE.md.
+const Noche=(()=>{
+  const nodo=typeof module==='object',A=nodo?require('./astros'):Astros,G=nodo?require('./geo'):Geo,rad=Math.PI/180,DIA=864e5
+  const ASTROS=['luna','mercurio','venus','marte','jupiter','saturno'],NOMBRE={luna:'Luna',mercurio:'Mercurio',venus:'Venus',marte:'Marte',jupiter:'Júpiter',saturno:'Saturno'},REGLA=Object.freeze({sol:-6,altura:10,refraccion:34/60})
+  // Polo norte de Saturno, IAU: ascensión recta 40,589° y declinación 83,537°.
+  const POLO=[Math.cos(83.537*rad)*Math.cos(40.589*rad),Math.cos(83.537*rad)*Math.sin(40.589*rad),Math.sin(83.537*rad)]
+  const punto=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norma=a=>Math.hypot(a[0],a[1],a[2]),mediodia=(ms,s)=>{const d=s.lon*240000;return Math.floor((ms+d-DIA/2)/DIA)*DIA+DIA/2-d}
+  const cielo=(S,c,ms,s)=>A.cielo(S,c,ms,s,G),exceso=(S,c,ms,s)=>{const q=cielo(S,c,ms,s);return q.altura+REGLA.refraccion+q.radio_grados}
+  function aspecto(S,c,ms){
+    const r=S.aparente(c,ms),d=norma(r),t=ms-d/299792.458*1000,p=S.pos(c,t),q=S.pos('sol',t),s=p.map((v,i)=>q[i]-v),sol=S.aparente('sol',ms)
+    const o={distancia_km:d,iluminada:(1-punto(r,s)/d/norma(s))/2,diametro_seg:2*Math.asin(A.RADIO[c]/d)/rad*3600,elongacion:Math.acos(Math.max(-1,Math.min(1,punto(r,sol)/d/norma(sol))))/rad}
+    if(c==='saturno')o.anillos=-Math.asin(punto(r,POLO)/d)/rad;return o
+  }
+  function cruce(f,a,b){let u=f(a);for(let i=0;i<22;i++){const m=(a+b)/2,v=f(m);if((v>=0)===(u>=0)){a=m;u=v}else b=m}return Math.round((a+b)/2)}
+  // Primeros cruces de una función con cero desde el mediodía: [subida, bajada].
+  function cruces(f,ini,paso=6e5){const r=[null,null];let a=f(ini);for(let t=ini;t<ini+DIA;t+=paso){const b=f(t+paso);if(a<0&&b>=0)r[0]??=cruce(f,t,t+paso);if(a>=0&&b<0)r[1]??=cruce(f,t,t+paso);a=b}return r}
+  function astro(S,c,ms,s){
+    const ini=mediodia(ms,s),[orto,ocaso]=cruces(t=>exceso(S,c,t,s),ini),ve=t=>Math.min(cielo(S,c,t,s).altura-REGLA.altura,REGLA.sol-cielo(S,'sol',t,s).altura),paso=6e5,tramos=[];let a=ve(ini),abre=a>=0?ini:null
+    for(let t=ini;t<ini+DIA;t+=paso){const b=ve(t+paso);if(a<0&&b>=0)abre=cruce(ve,t,t+paso);if(a>=0&&b<0){tramos.push([abre,cruce(ve,t,t+paso)]);abre=null}a=b}if(abre!==null)tramos.push([abre,ini+DIA])
+    const v=tramos.sort((x,y)=>y[1]-y[0]-x[1]+x[0])[0]||null;let mejor=null;if(v){for(let i=0;i<=60;i++){const t=v[0]+(v[1]-v[0])*i/60,q=cielo(S,c,t,s);if(!mejor||q.altura>mejor.altura)mejor={ms:Math.round(t),altura:q.altura,azimut:q.azimut}}}
+    return {astro:c,nombre:NOMBRE[c],orto,ocaso,ventana:v,mejor,...aspecto(S,c,mejor?mejor.ms:ini+DIA/2)}
+  }
+  function noche(S,ms,s){const ini=mediodia(ms,s);if(ini<A.DESDE_ms+36e5||ini+DIA>A.HASTA_ms-36e5)throw Error('Solo hay cálculo de 2025 a 2028');const [amanece,anochece]=cruces(t=>cielo(S,'sol',t,s).altura-REGLA.sol,ini);return {inicio:ini,fin:ini+DIA,anochece,amanece,lugar:s,regla:REGLA,astros:ASTROS.map(c=>astro(S,c,ms,s))}}
+  // Vista: lado iluminado y eje de los anillos respecto a la vertical del lugar. Ángulos desde arriba hacia la derecha.
+  function vista(S,c,ms,s){
+    const M=A.giro(ms),p=s.lat*rad,l=s.lon*rad,sen=Math.sin,cos=Math.cos,B=[[-sen(l),cos(l),0],[-sen(p)*cos(l),-sen(p)*sen(l),cos(p)],[cos(p)*cos(l),cos(p)*sen(l),sen(p)]],enu=v=>{const w=A.aplica(M,v);return B.map(b=>punto(b,w))}
+    const u=enu(S.aparente(c,ms)),n=norma(u),d=u.map(v=>v/n),der=[d[1],-d[0],0],k=norma(der)||1;der[0]/=k;der[1]/=k;const arr=[der[1]*d[2],-der[0]*d[2],der[0]*d[1]-der[1]*d[0]],ang=v=>Math.atan2(punto(v,der),punto(v,arr))/rad,a=S.pos(c,ms),b=S.pos('sol',ms)
+    return {...aspecto(S,c,ms),luz:ang(enu(b.map((v,i)=>v-a[i]))),eje:c==='saturno'?ang(enu(POLO)):0}
+  }
+  const RUMBO=['norte','nordeste','este','sudeste','sur','sudoeste','oeste','noroeste'],rumbo=a=>RUMBO[Math.round(a/45)%8]
+  return Object.freeze({version:'noche-1.0',ASTROS,NOMBRE,REGLA,mediodia,aspecto,cruces,astro,noche,vista,rumbo,exceso})
+})()
+if(typeof module==='object')module.exports=Noche
+
+</script>
+<script>
+'use strict'
 // Depósito de agua con temperatura uniforme. Todo en SI: m, s, K, W, J.
 // C dT/dt = P_recibida − UA (T − Tamb). Función pura, sin pantalla ni reloj.
 const Termica=(()=>{
@@ -6330,7 +6368,6 @@ const Recinto=(()=>{
     o.cil('pintura',claro,cx-11,5.4,cz,3.2,9,2.7,28).cil('ventana','#2f6076',cx-11,14.4,cz,4.1,2.9,4.6,28).cil('pintura',azul,cx-11,17.3,cz,4.9,.5,4.9,28)
     for(let i=0;i<3;i++)o.cil('metal','#aab5bb',cx-12+i,17.8,cz,.06,3+i*1.6,.03,6)
     // --- Observatorio y energía.
-    o.cil('pintura',claro,-96,0,72,6.4,6.5,6.4,36).cil('pintura',naranja,-96,6.5,72,6.55,.4,6.55,36).esfera('pintura','#f2f5f6',-96,6.9,72,6.3,36,Math.PI/2).caja('mate','#1b2a33',-96,7,77.2,1.9,5.6,2.4,-.55)
     for(let i=0;i<6;i++)o.caja('pintura',i%2?claro:'#d5dde0',-108+i*3.2,0,-4,2.5,2.9,6.6).caja('pintura',naranja,-108+i*3.2,2.2,-.68,2.3,.16,.04)
     // --- Farolas, aparcamiento, mástiles.
     for(let x=26;x<318;x+=32){o.cil('metal','#8f9aa1',x,0,44.5,.11,8,.07,8).barra('metal','#8f9aa1',[x,8,44.5],[x,8.2,41.6],.06,6).caja('luz','#fff3cf',x,8.08,41.4,.35,.08,.9)}
@@ -7928,6 +7965,84 @@ if(typeof module!=='undefined')module.exports=Reserva
 </script>
 <script>
 'use strict'
+// Observatorio visitable. La cúpula y el telescopio apuntan a donde dice Noche; la pantalla dibuja la fase calculada.
+const Observatorio=(()=>{
+  const CX=-96,CZ=72,R=6.4,MURO=3.1,PIVOTE=2.75,VEL=14,CONSOLA=[-99.4,70.4],VISOR=[CX+3.9,CZ+3.1],COLOR={luna:'#e8e6dc',mercurio:'#b9aea0',venus:'#f4e6bd',marte:'#d9754a',jupiter:'#dcc4a0',saturno:'#e2cf9c'}
+  // Muro circular con puerta al norte, pilar y consola.
+  const obstaculos={cajas:[[CONSOLA[0]-.75,CONSOLA[0]+.75,CONSOLA[1]-.4,CONSOLA[1]+.4,Infinity]],discos:[[CX,CZ,.75],...Array.from({length:84},(_,i)=>i*Math.PI/42).filter(a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>.2).map(a=>[CX+Math.sin(a)*R,CZ-Math.cos(a)*R,.2])]}
+  const num=(v,d=0)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),hora=ms=>new Date(ms).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),zona=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'local'
+  let objeto='luna',version=0
+  function elegir(k){if(!Noche.ASTROS.includes(k))throw Error('Astro desconocido');objeto=k;version++}
+  const siguiente=()=>elegir(Noche.ASTROS[(Noche.ASTROS.indexOf(objeto)+1)%Noche.ASTROS.length])
+  function frase(a){return a.ventana?a.nombre+' se ve de '+hora(a.ventana[0])+' a '+hora(a.ventana[1])+'. Lo mejor, a las '+hora(a.mejor.ms)+': hacia el '+Noche.rumbo(a.mejor.azimut)+', a '+num(a.mejor.altura)+'° de altura.':a.nombre+' no se ve esta noche.'+(a.elongacion<18?' Está demasiado cerca del Sol.':'')}
+  // Disco con su fase y, en Saturno, los anillos. Brillo y color ilustrativos.
+  function dibujar(g,v,c,x,y,r){
+    const rad=Math.PI/180;g.save();g.translate(x,y)
+    const anillo=(a,b)=>{const B=Math.abs(Math.sin(v.anillos*rad)),u=r/60268;g.save();g.rotate(v.eje*rad);g.beginPath();g.ellipse(0,0,136780*u,Math.max(.6,136780*u*B),0,a,b);g.ellipse(0,0,74500*u,Math.max(.3,74500*u*B),0,b,a,true);g.closePath();g.fillStyle='#b9a77d';g.fill();g.restore()}
+    if(c==='saturno')v.anillos>0?anillo(Math.PI,2*Math.PI):anillo(0,Math.PI)
+    g.rotate(v.luz*rad);g.beginPath();g.arc(0,0,r,0,7);g.fillStyle='#1a2126';g.fill();const k=1-2*v.iluminada;g.beginPath();g.arc(0,0,r,Math.PI,0);g.ellipse(0,0,r,r*Math.abs(k),0,0,Math.PI,k>0);g.closePath();g.fillStyle=COLOR[c];g.fill();g.rotate(-v.luz*rad)
+    if(c==='saturno')v.anillos>0?anillo(0,Math.PI):anillo(Math.PI,2*Math.PI);g.restore()
+  }
+  function crear(S){
+    const T=THREE,{Obra,cartel}=Nucleo,grupo=new T.Group(),o=new Obra(),claro='#eef1f2',gris='#59656d',naranja='#f08a24',azul='#1d4a63';grupo.position.set(CX,0,CZ)
+    const doble=c=>new T.MeshStandardMaterial({color:c,roughness:.6,side:T.DoubleSide}),pon=(p,g,m)=>{const q=new T.Mesh(g,m);q.castShadow=q.receiveShadow=true;p.add(q);return q},hueco=.19
+    pon(grupo,new T.CylinderGeometry(R,R,MURO,72,1,true,Math.PI+hueco,2*Math.PI-2*hueco).translate(0,MURO/2,0),doble(claro));pon(grupo,new T.CylinderGeometry(R,R,MURO-2.5,8,1,true,Math.PI-hueco,2*hueco).translate(0,2.5+(MURO-2.5)/2,0),doble(claro))
+    const piso=pon(grupo,new T.CircleGeometry(R,56).rotateX(-Math.PI/2).translate(0,.07,0),new T.MeshStandardMaterial({color:'#5b6a72',roughness:.85}));piso.castShadow=false
+    for(const s of [-1,1])o.caja('pintura',naranja,s*1.24,0,-R+.1,.14,2.55,.4);o.caja('pintura',naranja,0,2.5,-R+.08,2.6,.14,.4).caja('mate','#b9c0c0',0,0,-R-2,3,.05,4)
+    o.poner('pintura',azul,new T.TorusGeometry(R,.13,8,72),0,MURO,0,Math.PI/2).cil('mate','#a3abab',0,0,0,.72,1.5,.55,28).cil('pintura',gris,0,1.5,0,.5,.18,.5,28)
+    const a=CONSOLA[0]-CX,b=CONSOLA[1]-CZ;o.caja('pintura',claro,a,0,b,1.4,.86,.6).caja('pintura','#151b1f',a,.86,b-.1,1.1,.5,.06,-.25).caja('luz','#1f7d86',a,.9,b-.055,1,.42,.01,-.25)
+    const visor=new T.Group(),w=new Obra();w.caja('pintura','#151b1f',0,.5,.09,5.3,2.35,.14);for(const x of [-2,2])w.caja('metal',gris,x,0,.09,.12,.6,.12);visor.add(w.grupo());visor.position.set(VISOR[0]-CX,0,VISOR[1]-CZ);visor.rotation.y=Math.atan2(CX-VISOR[0],CZ-VISOR[1])+Math.PI;grupo.add(visor)
+    for(let i=0;i<8;i++){const t=.5+i*.75;o.caja('luz','#c8452e',Math.sin(t)*(R-.08),.35,-Math.cos(t)*(R-.08),.16,.07,.16,0,-t)}grupo.add(o.grupo())
+    const c=cartel(3.4,.42,'OBSERVATORIO',{fondo:'#14394b'});c.position.set(0,2.84,-R-.16);c.rotation.y=Math.PI;grupo.add(c)
+    // Cúpula: casquetes a los lados de una abertura de ancho constante que pasa del cenit.
+    const cupula=new T.Group(),casco=doble('#f2f5f6'),L=.95,parte=(x0,x1,f0,f1,n,m)=>{const v=[],ix=[];for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const x=x0+(x1-x0)*i/n,f=f0+(f1-f0)*j/m,q=Math.sqrt(Math.max(0,R*R-x*x));v.push(x,q*Math.sin(f),-q*Math.cos(f))}for(let i=0;i<n;i++)for(let j=0;j<m;j++){const p=i*(m+1)+j,q=p+m+1;ix.push(p,q,p+1,p+1,q,q+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(v),3));g.setIndex(ix);g.computeVertexNormals();pon(cupula,g,casco)}
+    parte(-R,-L,0,Math.PI,22,40);parte(L,R,0,Math.PI,22,40);parte(-L,L,.6*Math.PI,Math.PI,6,20)
+    const d=new Obra();for(const s of [-1,1]){const q=Math.sqrt(R*R-L*L);for(let i=0;i<24;i++){const f=i*Math.PI/24,h=(i+1)*Math.PI/24;d.barra('pintura',naranja,[s*L,q*Math.sin(f),-q*Math.cos(f)],[s*L,q*Math.sin(h),-q*Math.cos(h)],.07,6)}}d.poner('pintura','#8fa0a9',new T.TorusGeometry(R,.1,8,72),0,.08,0,Math.PI/2);cupula.add(d.grupo());cupula.position.y=MURO;grupo.add(cupula)
+    // Montura altacimutal y tubo abierto.
+    const horquilla=new T.Group(),h=new Obra();h.caja('pintura',azul,0,1.68,0,1.5,.2,.7);for(const s of [-1,1])h.caja('pintura',azul,s*.66,1.8,0,.16,1.2,.5).poner('metal','#c9d2d6',new T.CylinderGeometry(.2,.2,.2,20),s*.66,PIVOTE,0,0,0,Math.PI/2);horquilla.add(h.grupo())
+    const tubo=new T.Group(),u=new Obra();u.poner('pintura',claro,new T.CylinderGeometry(.5,.5,1,32,1),0,0,.55,Math.PI/2).poner('pintura',naranja,new T.TorusGeometry(.5,.05,8,36),0,0,.05).poner('pintura',claro,new T.TorusGeometry(.48,.06,8,36),0,0,-1.9).poner('pintura','#151b1f',new T.CylinderGeometry(.16,.16,.3,20),0,0,-1.9,Math.PI/2).poner('metal','#9fc3d6',new T.CircleGeometry(.44,32),0,0,.04,0,Math.PI)
+    for(let i=0;i<8;i++){const p=i*Math.PI/4,q=(i+1)*Math.PI/4;u.barra('metal','#8a979f',[Math.cos(p)*.47,Math.sin(p)*.47,.05],[Math.cos(q)*.47,Math.sin(q)*.47,-1.9],.025,6)}for(let i=0;i<2;i++)u.caja('metal','#39434a',0,-.01,-1.9,i?.02:.9,i?.9:.02,.03);u.cil('pintura','#151b1f',0,-.02,1.05,.12,.35,.12,16);tubo.add(u.grupo());tubo.position.y=PIVOTE;horquilla.add(tubo);grupo.add(horquilla)
+    const lona=document.createElement('canvas');lona.width=1250;lona.height=530;const tex=new T.CanvasTexture(lona);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;const pantalla=new T.Mesh(new T.PlaneGeometry(5,2.12),new T.MeshBasicMaterial({map:tex}));pantalla.position.set(0,1.68,0);pantalla.rotation.y=Math.PI;visor.add(pantalla);const g=lona.getContext('2d')
+    let az=0,alt=30,cup=0,t0=0,llave='',tabla=null,ahora=null
+    function calcular(ms,sitio){const k=Noche.mediodia(ms,sitio)+'|'+sitio.lat+'|'+sitio.lon;if(k!==llave){llave=k;try{tabla=Noche.noche(S,ms,sitio)}catch{tabla=null}}return tabla}
+    function pintar(ms,sitio){
+      const tx=(s,x,y,t,c='#e9f2f4',p=500)=>{g.fillStyle=c;g.font=p+' '+t+'px system-ui,sans-serif';g.fillText(s,x,y)};g.fillStyle='#04121a';g.fillRect(0,0,1250,530);if(!ahora||!tabla){tx('Solo hay cálculo de 2025 a 2028',60,270,40);return}
+      const v=ahora.vista;g.fillStyle='#000';g.beginPath();g.arc(215,250,185,0,7);g.fill();g.save();g.clip();dibujar(g,v,objeto,215,250,objeto==='saturno'?70:125);g.restore();g.strokeStyle='#35606d';g.lineWidth=4;g.stroke()
+      const e=tabla.astros.find(a=>a.astro===objeto);tx(Noche.NOMBRE[objeto],440,72,46,'#fff',700);tx((ahora.altura>0?'Ahora a '+num(ahora.altura)+'° de altura, hacia el '+Noche.rumbo(ahora.azimut):'Ahora bajo el horizonte')+(ahora.sol>-6?'. Es de día o hay claridad.':'.'),440,116,26,'#a5bfc7')
+      const filas=[['Iluminada',num(v.iluminada*100)+' %'],['Tamaño',v.diametro_seg>120?num(v.diametro_seg/60,1)+"′":num(v.diametro_seg,1)+'″'],['Distancia',v.distancia_km>2e6?num(v.distancia_km/1e6)+' millones de km':num(v.distancia_km)+' km'],['Esta noche',e.ventana?hora(e.ventana[0])+' a '+hora(e.ventana[1]):'No se ve'],['Mejor hora',e.mejor?hora(e.mejor.ms)+', '+Noche.rumbo(e.mejor.azimut)+', '+num(e.mejor.altura)+'°':'—']];if(v.anillos!==undefined)filas.push(['Anillos',num(Math.abs(v.anillos),1)+'°, cara '+(v.anillos>0?'norte':'sur')])
+      filas.forEach(([n,t],i)=>{const y=176+i*50;tx(n,440,y,26,'#a5bfc7');tx(t,640,y,28,'#fff',600)});tx('Arriba es el cenit. Horas de tu dispositivo. Color ilustrativo.',60,505,22,'#a5bfc7');tex.needsUpdate=true
+    }
+    let ultimo=-1,visto=-1
+    function actualizar(t,ms,sitio,cerca){
+      const dt=Math.min(.1,Math.max(0,t-t0));t0=t;if(!cerca)return;if(visto!==version){visto=version;ultimo=-1}
+      if(t-ultimo>.25||t<ultimo){ultimo=t;calcular(ms,sitio);if(ms>=Astros.DESDE_ms+36e5&&ms<=Astros.HASTA_ms-36e5){const c=Astros.cielo(S,objeto,ms,sitio,Geo);ahora={objeto,altura:c.altura,azimut:c.azimut,sol:Astros.cielo(S,'sol',ms,sitio,Geo).altura,vista:Noche.vista(S,objeto,ms,sitio)}}else ahora=null;pintar(ms,sitio)}
+      // Bajo el horizonte, el tubo espera en la dirección del astro a 3° de altura.
+      if(ahora){const va=(a,b)=>{let d=((b-a+540)%360)-180;return (a+Math.sign(d)*Math.min(Math.abs(d),VEL*dt)+360)%360},q=Math.max(3,Math.min(88,ahora.altura));az=va(az,ahora.azimut);cup=va(cup,ahora.azimut);alt+=Math.sign(q-alt)*Math.min(Math.abs(q-alt),VEL*dt)}
+      horquilla.rotation.y=-az*Math.PI/180;tubo.rotation.x=alt*Math.PI/180;cupula.rotation.y=-cup*Math.PI/180
+    }
+    return {grupo,actualizar,calcular,get ahora(){return ahora},medir:()=>{const q=new T.Vector3(0,0,-1).applyQuaternion(tubo.getWorldQuaternion(new T.Quaternion()));return {apunta:q.toArray(),cupula:cup,azimut:az,altura:alt}}}
+  }
+  // Panel: la noche completa para el lugar del campus. contexto() da {ms, sitio, noche, mover, ahora}.
+  function montar(caja,ctx){
+    const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h);return e},salida=el('div',{'aria-live':'polite'}),aviso=el('p',{role:'status',class:'fino'}),lat=el('input',{type:'number',min:-90,max:90,step:.1,name:'latNoche'}),lon=el('input',{type:'number',min:-180,max:180,step:.1,name:'lonNoche'})
+    const aplicar=(a,b)=>{ctx.mover(a,b);pintar()},cambia=()=>{if(lat.value!==''&&lon.value!==''&&lat.checkValidity()&&lon.checkValidity())aplicar(+lat.value,+lon.value)};lat.onchange=lon.onchange=cambia
+    const aqui=()=>{if(!navigator.geolocation){aviso.textContent='Este navegador no da la ubicación. Escribe latitud y longitud.';return}aviso.textContent='Buscando tu ubicación…';navigator.geolocation.getCurrentPosition(p=>{aviso.textContent='Ubicación redondeada a una décima de grado. No sale de este navegador.';aplicar(+p.coords.latitude.toFixed(1),+p.coords.longitude.toFixed(1))},()=>aviso.textContent='No se pudo usar tu ubicación. Escribe latitud y longitud.',{timeout:15000})}
+    function pintar(){
+      const c=ctx.leer(),n=c.noche;lat.value=c.sitio.lat;lon.value=c.sitio.lon;if(!n){salida.replaceChildren(el('p',{},'Solo hay cálculo de 2025 a 2028. Cambia la fecha.'));return}
+      const fila=a=>el('tr',{},el('td',{},el('button',{'aria-pressed':a.astro===objeto,onclick:()=>{elegir(a.astro);pintar()}},a.nombre)),el('td',{},a.ventana?hora(a.ventana[0])+' a '+hora(a.ventana[1]):'No se ve'),el('td',{},a.mejor?hora(a.mejor.ms):'—'),el('td',{},a.mejor?Noche.rumbo(a.mejor.azimut)+', '+num(a.mejor.altura)+'°':'—'),el('td',{},num(a.iluminada*100)+' %'))
+      salida.replaceChildren(el('h3',{},'Noche del '+new Date(n.inicio).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})),el('p',{},n.anochece?'Está lo bastante oscuro desde las '+hora(n.anochece)+(n.amanece?' hasta las '+hora(n.amanece):'')+'. ':'El Sol no baja lo suficiente o no sale en esta fecha. ',frase(n.astros.find(a=>a.astro===objeto))),el('div',{class:'tabla'},el('table',{},el('tr',{},...['Astro','Se ve','Mejor hora','Hacia dónde','Iluminada'].map(x=>el('th',{},x))),...n.astros.map(fila))))
+    }
+    const bajar=()=>{const n=ctx.leer().noche;if(!n)return;const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({contrato:'genesis.noche/v1',unidades:{tiempo:'ms UTC desde 1970',angulos:'grados'},...n},null,1)],{type:'application/json'})),download:'genesis-noche.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    caja.append(el('p',{},'Qué se ve esta noche a simple vista y hacia dónde mirar. Puedes comprobarlo saliendo a la calle. Elige un astro y el telescopio gira hacia él.'),el('div',{class:'dosColumnas'},el('div',{},el('h3',{},'Desde dónde'),el('div',{class:'pareja'},el('label',{},'Latitud',lat),el('label',{},'Longitud',lon)),el('p',{class:'fila'},el('button',{class:'principal',onclick:aqui},'Usar mi ubicación'),el('button',{onclick:()=>{ctx.hoy();pintar()}},'Esta noche'),el('button',{onclick:bajar},'Exportar')),aviso),salida),
+      el('p',{class:'fino'},'Horas de tu dispositivo ('+zona()+'). Cuenta como visible con el Sol a 6° bajo el horizonte y el astro a 10° o más de altura. No sabe de nubes, montañas ni luces, y Mercurio cuesta aunque aparezca. Comprobado con Astronomy Engine en 252 casos: menos de 0,02° y de 6 segundos de diferencia.'));pintar();return {desmontar(){caja.replaceChildren()}}
+  }
+  return {CX,CZ,R,CONSOLA,VISOR,obstaculos,crear,montar,elegir,siguiente,frase,get objeto(){return objeto}}
+})()
+if(typeof module!=='undefined')module.exports=Observatorio
+
+</script>
+<script>
+'use strict'
 // Recorrido a pie. Colisiones puras en metros, comprobables sin pantalla. Planta: x este, z sur.
 const Paseo=(()=>{
   const LAB=typeof module!=='undefined'?require('./laboratorio'):Laboratorio
@@ -7935,6 +8050,7 @@ const Paseo=(()=>{
   const ENERGIA=typeof module!=='undefined'?require('./energia'):Energia
   const INSTALACION=typeof module!=='undefined'?require('./instalacion'):Instalacion
   const RESERVA=typeof module!=='undefined'?require('./reserva'):Reserva
+  const OBS=typeof module!=='undefined'?require('./observatorio'):Observatorio
   const RADIO=.32,ESCALON=.45,OJOS=1.66,INF=Infinity,px=330,pz=-70
   // Cajas [x0,x1,z0,z1,altura]. Las bajas se suben, las altas cierran el paso.
   const cajas=[
@@ -7944,10 +8060,10 @@ const Paseo=(()=>{
     [-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
     ...[-3,1.5].flatMap(a=>Array.from({length:13},(_,i)=>[px+a,px+a+1.5,-61.5+2*i,-59.5+2*i,2.1*(1-(i+.5)/13)])),
-    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas,...RESERVA.obstaculos.cajas]
+    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas,...RESERVA.obstaculos.cajas,...OBS.obstaculos.cajas]
   // Discos [x,z,radio].
-  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
-    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos]
+  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
+    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos,...OBS.obstaculos.discos]
   const LIMITE=[-225,690,-235,195]
   function altura(x,z,y){let h=0;for(const c of cajas)if(c[4]<=y+ESCALON&&c[4]>h&&x>=c[0]&&x<=c[1]&&z>=c[2]&&z<=c[3])h=c[4];return h}
   function libre(x,z,y,mas=[]){
@@ -7965,9 +8081,9 @@ const Paseo=(()=>{
     return p
   }
   // Interiores con alumbrado propio: límites, dos focos y su intensidad.
-  const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]},{caja:[SEDE.X0,SEDE.X1,SEDE.Z0,SEDE.Z1],borde:1.6,focos:[[53.5,3.9,92.5],[69,3.9,92.5]],fuerza:[22,22]},{caja:[ENERGIA.X0,ENERGIA.X1,ENERGIA.Z0,ENERGIA.Z1],borde:1.6,focos:[[-113.5,3.7,14],[-105,3.7,14]],fuerza:[14,14]}]
+  const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]},{caja:[SEDE.X0,SEDE.X1,SEDE.Z0,SEDE.Z1],borde:1.6,focos:[[53.5,3.9,92.5],[69,3.9,92.5]],fuerza:[22,22]},{caja:[ENERGIA.X0,ENERGIA.X1,ENERGIA.Z0,ENERGIA.Z1],borde:1.6,focos:[[-113.5,3.7,14],[-105,3.7,14]],fuerza:[14,14]},{caja:[OBS.CX-4.9,OBS.CX+4.9,OBS.CZ-4.9,OBS.CZ+4.9],borde:2.4,focos:[[OBS.CX-3.5,2.6,OBS.CZ-3],[OBS.CX+3.5,2.6,OBS.CZ+2]],fuerza:[3.5,3.5]}]
   function dentro(x,z){let r={f:0,i:0};interiores.forEach((q,i)=>{const c=q.caja,d=Math.max(c[0]-x,x-c[1],c[2]-z,z-c[3]),f=Math.max(0,Math.min(1,.5-d/q.borde));if(f>r.f)r={f,i}});return r}
-  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Apagón con reserva':[-112.1,14.2,Math.PI/2],'Energía y observatorio':[-86,11,.55]}
+  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Apagón con reserva':[-112.1,14.2,Math.PI/2],Observatorio:[-95.2,66.6,Math.PI+.5],'Energía y observatorio':[-86,11,.55]}
   // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
   function mandos(lienzo,palanca,activo){
     const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
@@ -9337,6 +9453,7 @@ const Salas=(()=>{
     instalacion:{titulo:'Electricidad y agua caliente',lugar:'Los cambios se ven en la instalación de la sala térmica.',montar:Instalacion.montar},
     reserva:{titulo:'Apagón con reserva',lugar:'Los cambios se ven en la casa del centro de energía.',montar:Reserva.montar},
     baterias:{titulo:'Baterías reales',lugar:'Predicciones registradas antes de abrir los datos.',montar:c=>BateriasGenesis.montar(c)},
+    observatorio:{titulo:'Qué se ve esta noche',lugar:'El telescopio del observatorio apunta a lo que elijas.',montar:c=>Observatorio.montar(c,Salas.noche)},
     fuga:{titulo:'Medir la fuga de mi depósito',lugar:'Con un termómetro y unas horas. Tus lecturas se quedan en este navegador.',panel:(mia,o)=>FugaGenesis.montar(mia,o)}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
@@ -9354,7 +9471,7 @@ const Salas=(()=>{
     if(!ciencia)return null;const i=ciencia.instantanea(),llave=i.secuencia+'|'+i.averia
     if(foto?.llave!==llave){const c=ciencia.campus();foto={llave,c:i.averia?{...c,motivo:i.averia}:c}}return foto.c
   }
-  return {abrir,cerrar,campus,cuaderno:()=>ciencia?.cuaderno()||[],borrador:()=>ciencia?.borrador()||null,get ciencia(){return ciencia},get abierta(){return abierta}}
+  return {noche:null,abrir,cerrar,campus,cuaderno:()=>ciencia?.cuaderno()||[],borrador:()=>ciencia?.borrador()||null,get ciencia(){return ciencia},get abierta(){return abierta}}
 })()
 
 </script>
@@ -9380,6 +9497,8 @@ const Salas=(()=>{
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
   const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear(),reserva=Reserva.crear(),porte=Porte.crear(),tras=Traslado.planificar();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo,reserva.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo,porte.grupo)
   const espacio=Espacio.crear($('rotulos'),fondo.tierra.material.map,fondo.velo.material.map),astro=Espacio.cieloCampus(fondo,espacio.S);espacio.ocultar()
+  const observa=Observatorio.crear(espacio.S);recinto.grupo.add(observa.grupo)
+  Salas.noche={leer:()=>({ms:civil.ms,sitio,noche:observa.calcular(civil.ms,sitio)}),mover:(a,b)=>{mover(a,b);$('lugar').value='propio';$('propio').hidden=false;$('lat').value=a;$('lon').value=b},hoy:()=>$('ahora').onclick()}
   const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
   const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
   // --- Estado de la misión: una misma configuración para montar y volar.
@@ -9417,7 +9536,7 @@ const Salas=(()=>{
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
-  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',fuga:'Laboratorio térmico',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
+  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',observatorio:'Observatorio',fuga:'Laboratorio térmico',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
   function cercania(e){
     const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
     const ver=(x,z,r,titulo,texto,boton,hacer)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto,boton,hacer]}
@@ -9433,7 +9552,8 @@ const Salas=(()=>{
     if(Paseo.dentro(pie.x,pie.z).i===3){ver(...Reserva.PUESTOS.reserva,3.2,'Batería de la casa',()=>{const l=reserva.lectura,d=Reserva.datos;return (d.umbral?'Guarda el '+d.umbral+' % para lo imprescindible.':'Sin reserva.')+(l?' Quedan '+num(l.bateria,1)+' kWh.':'')},'Cambiar la reserva',()=>Reserva.siguiente('umbral',Reserva.UMBRALES));ver(Reserva.LUGAR[0]+1,Reserva.LUGAR[1],3.4,'Casa en un apagón de tres días',()=>Reserva.aviso(),'Comparar los números',()=>abrirSala('reserva'));energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
     if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Cambiar el sol y comparar',()=>abrirSala('instalacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...Laboratorio.TERMOMETRO,3,'Medir la fuga de un depósito',()=>'Dos lecturas de un termómetro separadas unas horas bastan para saber cuánto calor pierde el tuyo.','Meter mis lecturas',()=>abrirSala('fuga'))
-    ver(-96,72,17,'Observatorio',()=>{const l=astro.luna();return l?'Luna '+l.nombre.toLowerCase().replace('luna ','')+', '+(l.altura>0?'a '+num(l.altura)+'° de altura.':'bajo el horizonte.'):'Tierra, Luna y Sol calculados.'},'Mirar al espacio',()=>ir('espacio'))
+    if(Paseo.dentro(pie.x,pie.z).i===4&&Paseo.dentro(pie.x,pie.z).f>.1){const a=observa.ahora;ver(...Observatorio.CONSOLA,2.6,'Consola',()=>'Horas, direcciones y qué se ve esta noche desde tu sitio.','Ver la noche',()=>abrirSala('observatorio'));ver(-96,72,5,'Telescopio · '+Noche.NOMBRE[Observatorio.objeto],()=>a?a.altura>0?'Apunta a '+num(a.altura)+'° de altura, hacia el '+Noche.rumbo(a.azimut)+'.':'Está bajo el horizonte. El tubo espera por donde saldrá o se ha puesto.':'Solo hay cálculo de 2025 a 2028.','Apuntar al siguiente',()=>Observatorio.siguiente());ver(...Observatorio.VISOR,4.5,'Pantalla del telescopio',()=>'Fase, tamaño y mejor hora calculados.','Mirar al espacio',()=>ir('espacio'))}
+    else ver(-96,72,17,'Observatorio',()=>{const l=astro.luna();return l?'Luna '+l.nombre.toLowerCase().replace('luna ','')+', '+(l.altura>0?'a '+num(l.altura)+'° de altura.':'bajo el horizonte.'):'Tierra, Luna y Sol calculados.'},'Mirar al espacio',()=>ir('espacio'))
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
       ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Abrir el cuaderno de ensayos',()=>abrirSala('termica'))
       if(L.corridas)Laboratorio.DEPOSITOS.forEach(([x,z],i)=>ver(x,z,4.6,['Depósito de referencia','Depósito de prueba'][i],()=>{const k=L.corridas[i],q=Laboratorio.instante(k,lab.t);return num(q.T_C,1)+' °C, '+(q.perdida_W<0?'gana ':'pierde ')+num(Math.abs(q.perdida_W))+' W. '+num(k.parametros.volumen_m3*1000)+' L, '+num(k.derivados.diametro_m*100)+' × '+num(k.derivados.altura_m*100)+' cm, aislante de '+num(k.parametros.e_m*1000)+' mm.'},'Ver la hipótesis '+((L.h+1)%L.total+1),()=>lab.siguiente()))
@@ -9689,7 +9809,7 @@ const Salas=(()=>{
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
     if(vista==='espacio'){cuadroEspacio(dt,t);return}
-    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c)}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
+    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c);observa.actualizar(t,civil.ms,sitio,Math.hypot(camara.position.x+96,camara.position.z-72)<(pie?60:150)||Salas.abierta==='observatorio')}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
@@ -9750,7 +9870,7 @@ const Salas=(()=>{
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,observatorio:k=>{if(k)Observatorio.elegir(k);return {objeto:Observatorio.objeto,ahora:observa.ahora,...observa.medir()}},proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     traslado:t=>{if(t!==undefined){tT=limitar(t,0,tras.duracion);correT=false;play()}return {...porteAhora(),parado,duracion:tras.duracion,cargado_s:tras.cargado,dibujo:porte.medir(),motores:vuelo.nave.visible&&vuelo.encendido(),nave:vuelo.nave.visible?vuelo.nave.position.toArray():null}},
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),

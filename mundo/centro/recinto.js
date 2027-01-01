@@ -39,7 +39,6 @@ const Recinto=(()=>{
     o.cil('pintura',claro,cx-11,5.4,cz,3.2,9,2.7,28).cil('ventana','#2f6076',cx-11,14.4,cz,4.1,2.9,4.6,28).cil('pintura',azul,cx-11,17.3,cz,4.9,.5,4.9,28)
     for(let i=0;i<3;i++)o.cil('metal','#aab5bb',cx-12+i,17.8,cz,.06,3+i*1.6,.03,6)
     // --- Observatorio y energía.
-    o.cil('pintura',claro,-96,0,72,6.4,6.5,6.4,36).cil('pintura',naranja,-96,6.5,72,6.55,.4,6.55,36).esfera('pintura','#f2f5f6',-96,6.9,72,6.3,36,Math.PI/2).caja('mate','#1b2a33',-96,7,77.2,1.9,5.6,2.4,-.55)
     for(let i=0;i<6;i++)o.caja('pintura',i%2?claro:'#d5dde0',-108+i*3.2,0,-4,2.5,2.9,6.6).caja('pintura',naranja,-108+i*3.2,2.2,-.68,2.3,.16,.04)
     // --- Farolas, aparcamiento, mástiles.
     for(let x=26;x<318;x+=32){o.cil('metal','#8f9aa1',x,0,44.5,.11,8,.07,8).barra('metal','#8f9aa1',[x,8,44.5],[x,8.2,41.6],.06,6).caja('luz','#fff3cf',x,8.08,41.4,.35,.08,.9)}

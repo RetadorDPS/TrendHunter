@@ -9,6 +9,7 @@ const Salas=(()=>{
     instalacion:{titulo:'Electricidad y agua caliente',lugar:'Los cambios se ven en la instalación de la sala térmica.',montar:Instalacion.montar},
     reserva:{titulo:'Apagón con reserva',lugar:'Los cambios se ven en la casa del centro de energía.',montar:Reserva.montar},
     baterias:{titulo:'Baterías reales',lugar:'Predicciones registradas antes de abrir los datos.',montar:c=>BateriasGenesis.montar(c)},
+    observatorio:{titulo:'Qué se ve esta noche',lugar:'El telescopio del observatorio apunta a lo que elijas.',montar:c=>Observatorio.montar(c,Salas.noche)},
     fuga:{titulo:'Medir la fuga de mi depósito',lugar:'Con un termómetro y unas horas. Tus lecturas se quedan en este navegador.',panel:(mia,o)=>FugaGenesis.montar(mia,o)}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
@@ -26,5 +27,5 @@ const Salas=(()=>{
     if(!ciencia)return null;const i=ciencia.instantanea(),llave=i.secuencia+'|'+i.averia
     if(foto?.llave!==llave){const c=ciencia.campus();foto={llave,c:i.averia?{...c,motivo:i.averia}:c}}return foto.c
   }
-  return {abrir,cerrar,campus,cuaderno:()=>ciencia?.cuaderno()||[],borrador:()=>ciencia?.borrador()||null,get ciencia(){return ciencia},get abierta(){return abierta}}
+  return {noche:null,abrir,cerrar,campus,cuaderno:()=>ciencia?.cuaderno()||[],borrador:()=>ciencia?.borrador()||null,get ciencia(){return ciencia},get abierta(){return abierta}}
 })()

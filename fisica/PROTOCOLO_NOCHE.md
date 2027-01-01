@@ -18,3 +18,16 @@ Referencia: Astronomy Engine 2.1.19 (Don Cross, licencia MIT), que no usa este m
 - N2. Salida y puesta: las mismas, con menos de 90 s de diferencia.
 - N3. Parte iluminada: diferencia menor de 0,005.
 - N4. Inclinación de los anillos de Saturno: diferencia menor de 0,1°.
+
+## Resultado (2027-01-01)
+
+`node fisica/noche.test.js`, 252 casos. Límites sin cambios.
+
+| | Peor caso | Límite | |
+|---|---|---|---|
+| N1 dirección | 0,011° | 0,05° | cumple |
+| N2 salida y puesta | 5,7 s | 90 s | cumple |
+| N3 parte iluminada | 0,0002 | 0,005 | cumple |
+| N4 anillos de Saturno | 0,02° | 0,1° | cumple, con una aclaración |
+
+**Aclaración de N4.** La primera comparación falló por 36,9°: los valores eran iguales con el signo cambiado. Se comprobó con una tercera fórmula (Meeus, capítulo 45), que da el mismo signo que este módulo: positivo si se ve la cara norte. Astronomy Engine usa el contrario. La prueba compara ya con ese cambio de signo; el límite no se ha tocado.
