@@ -698,3 +698,25 @@ Qué permite comprender: esta ecuación, muy usada, no predice bien un aula conc
 Decisión: el motor no se entrega como validado. En un hábitat **sellado**, sin renovación, el CO₂ sí es una suma: litros emitidos entre volumen. Eso es conservación de masa, no un ajuste, y es lo que A puede usar.
 Qué pregunta abre: ¿se puede estimar la renovación mirando solo cómo baja el CO₂ cuando se va la gente?
 
+---
+# Parte 14 · guardar llena una batería LFP de las de casa
+
+Registrada el 2027-01-01. Responde a la pregunta que dejó abierta la parte 10: ¿una LFP llena se comporta como aquellas NMC?
+
+Fuente: [Yagci, Richter, Behmann y Bessler](https://doi.org/10.5281/zenodo.22939281), datos del [artículo de 2025](https://doi.org/10.1016/j.est.2025.116774), CC BY 4.0. Doce celdas LFP de 180 Ah para almacenamiento estacionario, unos 850 días. Dos por condición: guardadas al 100 o al 75 %, y otras con 1.500 ciclos completos, a 35 y a 50 °C.
+Leído: resumen del artículo, índice, etiquetas de celda y cabeceras. **El resumen ya dice** que a 50 °C se perdió más que a 35, y una energía de activación de 37,3 kJ/mol: no lo predigo. No dice qué pasó con la carga. Ninguna capacidad vista.
+
+Capacidad: descarga a corriente constante de la tabla de los autores, `max_CC_DIS`. `Pérdida = 1 − última revisión / revisión 0`, misma celda. Si con `max_CCCV_DIS`, la descarga total, cambia un veredicto, queda sin veredicto.
+
+| Predicción | Se cumple si |
+|---|---|
+| L1 · llena se gasta más, 35 °C | Las dos al 100 % pierden más que las dos al 75 % |
+| L2 · y a 50 °C | Lo mismo |
+| L3 · el coste es asumible | A 35 °C, 100 % frente a 75 %: 5 puntos o menos en 850 días, medias |
+| L4 · aguanta más que la NMC | Llevada de 35 a 25 °C con los 37,3 kJ/mol de los autores, la LFP llena pierde menos al año que el 2,7 % de la NMC al 95 % |
+| L5 · usarla gasta más que guardarla | A 35 °C, las dos de 1.500 ciclos pierden más que las dos guardadas al 100 % |
+
+Mi pronóstico: a 35 °C, un 6 % llena y un 5 % al 75 %. L2 es la más segura por la exploración a 60 °C.
+Decisión: la ficha «¿tener la batería siempre llena la desgasta?» añadirá la LFP con su resultado, salga lo que salga.
+Límites ya conocidos: dos celdas por condición, 35 °C como mínimo, 75 % como nivel más bajo, una marca.
+

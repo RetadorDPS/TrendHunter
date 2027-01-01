@@ -1,0 +1,48 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "lfp-guardada",
+ "pregunta": "¿Guardar llena una batería LFP de casa la desgasta más?",
+ "necesidad": "La parte 10 solo probó NMC y muchas baterías de casa son LFP",
+ "valor": "Completa el consejo sobre reserva para apagones",
+ "criterios": {
+  "incluir": [
+   "Celdas LFP medidas al principio y al final de su almacenamiento"
+  ],
+  "excluir": [
+   "Veredicto que cambie según la forma de medir la capacidad"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "22939281",
+  "titulo": "Research data: Degradation modes of large-format stationary-storage LFP-based lithium-ion cells during calendaric and cyclic aging",
+  "doi": "10.5281/zenodo.22939281",
+  "licencia": "cc-by-4.0",
+  "publicado": "2026-09-24",
+  "autores": [
+   "Yagci, Mehmet C.",
+   "Richter, Oliver",
+   "Behmann, René",
+   "Bessler, Wolfgang G."
+  ]
+ },
+ "estado": "localizada",
+ "detalle": "Criterios registrados; ninguna capacidad leída",
+ "protocolo": null,
+ "archivos": [
+  {
+   "nombre": "Data.zip",
+   "bytes": 2456145428,
+   "md5": "9a03bc824b129317e439a1d3f5ff2adb",
+   "url": "https://zenodo.org/api/records/22939281/files/Data.zip/content",
+   "porTramos": true
+  },
+  {
+   "nombre": "readme.md",
+   "bytes": 3283,
+   "md5": "da7761f09cabbb78245ac4e5cb18fa10",
+   "url": "https://zenodo.org/api/records/22939281/files/readme.md/content",
+   "tipo": "documentacion"
+  }
+ ]
+}
