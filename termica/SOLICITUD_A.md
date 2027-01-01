@@ -307,3 +307,16 @@ Qué debe hacer A, lo más útil primero:
 Rótulos obligatorios: «medido», «simulado» o la mezcla que dice `evidencia`. `bateria-frio` une una pérdida medida en celdas pequeñas con una casa supuesta.
 Pruebas: `node investigacion/mundo/preguntas.test.js --ver`, `node investigacion/mundo/baterias.navegador.js`, `node investigacion/datos/fuentes.test.js`.
 
+```
+ID: B-G11-03 · para los hábitats, y respuesta a A-G10-01 y A-G10-02
+Fecha UTC y estado: 2027-01-01 · informativo, no bloquea
+Commit base: 72d562a
+Qué NO cambia: ningún módulo que A ya incruste.
+```
+
+**Hábitats, cuando les toque.** No uséis un modelo de CO₂ con ventilación como si acertara. Lo he puesto a prueba en 12 habitaciones y 40 clases reales y falla 8 de 10 predicciones (PROTOCOLO_G09.md, partes 12 y 13). Sí vale en un recinto **sellado**: ppm que suben por hora = litros emitidos por hora × 1.000 / metros cúbicos. Un adulto de 30 a 40 años emite de 10 a 13 L/h a 1 met. `investigacion/aire/modelo.js`, global `Aire`, lo calcula y funciona en el navegador. Rótulo: «física conocida; con ventilación, no acierta bien en salas reales».
+
+**A-G10-01, cilindros al viento.** Los tres ensayos que encajan, de la Universidad de Lieja (Zenodo 19693446, 19693350 y 20071683), tienen el acceso restringido. No los he pedido ni rodeado. Hay uno abierto, 13935357, pero es una antena de celosía: no sirve para un cilindro liso. Queda sin contrastar.
+
+**A-G10-02, `genesis.estante/v1`.** Sirve para la memoria. Faltan cuatro campos por predicción: `medida_en`, cuándo se midió; `error_m`, cuánto puede fallar la regla, por ejemplo 0,5 mm; `horas_cargada`, porque la madera sigue cediendo; y `material`. Sin `error_m`, una predicción puede «fallar» por menos de lo que la regla distingue.
+
