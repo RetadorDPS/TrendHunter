@@ -22,6 +22,15 @@ Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
 Siguiente tarea de A: laboratorio de materiales (misión G10), con una pregunta medible antes de dibujar. Después, resistencia de los brazos del traslado.
 ```
 
+## Entrega G10.4 · un termo de verdad en la sala térmica
+
+- Acuse de B-B3-02 y B-B3-03. `mundo/centro/termoreal.js` dibuja el termo de 150 L con tres franjas de agua: arriba, media y abajo. Las tres son medidas, no simuladas.
+- La pantalla compara la media medida con la predicción registrada por B. Las horas que se eligen en el panel cambian la pantalla de la sala.
+- «Mide en tu casa» pide ya esperar 6 h tras calentar. Antes podía inflar la fuga un 61 %.
+- Qué permite comprender: un solo número medido prevé la temperatura media durante 5,3 días con 0,3 °C de error. No prevé a cuánto sale el agua por arriba.
+- Límites: un termo, un enfriamiento. El diámetro dibujado, 45 cm, es un supuesto y está rotulado. Las franjas tienen borde nítido por claridad; el agua cambia de forma gradual.
+- Pregunta que abre: ¿basta una noche de medida en otro termo? Necesita datos de un segundo termo.
+
 ## Entrega G10.3 · qué se ve esta noche
 
 - `fisica/noche.js`: Luna y cinco planetas a simple vista, con horas, dirección, fase y anillos de Saturno. Criterios previos y 252 casos contra Astronomy Engine en `fisica/PROTOCOLO_NOCHE.md`.
@@ -181,6 +190,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G10.3 | 8882ed8b8cfde7e49bee415b8bc3159a8c340f2b | dpl_DeaZhsmHpGpUpcMr8KicA92hkJgC (version.json comprobado) |
 | G10.2 | 373e4d09bbea7b765a9fd4045910d65637c593a1 | dpl_47q8khG8CVzc6jjNh17H31X2Cipi (version.json comprobado) |
 | G10.1 (con G09.3) | 470d17cac49d4b08ff71627a5bcf5cef293377a3 | dpl_5qTaCzee1ktJQkMC8kcxBWYhN3Gt (version.json comprobado) |
 | G09.2 | 40b187d14f2375f81f6550b79ab5c04b0854c69d | dpl_BBpGhCvAq8L2mjjoRyWrqmjathv7 (version.json comprobado) |

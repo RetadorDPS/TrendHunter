@@ -10,6 +10,7 @@ const Salas=(()=>{
     reserva:{titulo:'Apagón con reserva',lugar:'Los cambios se ven en la casa del centro de energía.',montar:Reserva.montar},
     baterias:{titulo:'Baterías reales',lugar:'Predicciones registradas antes de abrir los datos.',montar:c=>BateriasGenesis.montar(c)},
     observatorio:{titulo:'Qué se ve esta noche',lugar:'El telescopio del observatorio apunta a lo que elijas.',montar:c=>Observatorio.montar(c,Salas.noche)},
+    termo:{titulo:'Un termo de verdad',lugar:'Las horas que elijas cambian la pantalla del termo en la sala.',montar:TermoReal.montar},
     fuga:{titulo:'Medir la fuga de mi depósito',lugar:'Con un termómetro y unas horas. Tus lecturas se quedan en este navegador.',panel:(mia,o)=>FugaGenesis.montar(mia,o)}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
