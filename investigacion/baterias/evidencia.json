@@ -1,0 +1,879 @@
+{
+ "contrato": "genesis.baterias/v1",
+ "procedencia": "medidas",
+ "rotulo": "Medidas en viviendas",
+ "parcial": false,
+ "faltan": [],
+ "excluidos": [],
+ "fuente": {
+  "titulo": "Figgener y otros (2024), 21 baterías domésticas, RWTH Aachen",
+  "doi": "10.5281/zenodo.12091223",
+  "licencia": "CC BY 4.0"
+ },
+ "modelo": {
+  "rendimiento": 0.9025,
+  "cambioCapacidad": 0,
+  "nota": "El modelo de Génesis supone un 95 % por sentido y capacidad constante. No se ha ajustado con estos datos."
+ },
+ "predicciones": [
+  {
+   "id": "P1",
+   "texto": "Devuelve el 90 % de la energía que recibe",
+   "criterio": "En continua, sin el inversor. Se cumple si la mediana está entre 85,25 y 95,25 %.",
+   "mediana": 0.924371,
+   "n": 21,
+   "cumple": true
+  },
+  {
+   "id": "P2",
+   "texto": "La capacidad no cambia con los años",
+   "criterio": "Se cumple si el cambio mediano, tras 2 años o más, es de 5 % o menos.",
+   "mediana": -0.106712,
+   "n": 13,
+   "cumple": false
+  },
+  {
+   "id": "P3",
+   "texto": "La autonomía se puede prever con la primera prueba",
+   "criterio": "Se cumple si el error mediano es de 10 % o menos.",
+   "mediana": 0.149464,
+   "n": 17,
+   "cumple": false
+  }
+ ],
+ "correccion": {
+  "pierdePorAnio": 0.0238,
+  "ajustadas": 7,
+  "evaluadas": 6,
+  "errorMediano": 0.0533,
+  "errorSinArreglo": 0.1253,
+  "limite": 0.05,
+  "mejoran": 5,
+  "cumple": {
+   "Q1": false,
+   "Q2": true,
+   "Q3": true,
+   "Q4": true
+  },
+  "entra": false
+ },
+ "sistemas": [
+  {
+   "id": 1,
+   "quimica": "LMO",
+   "util_kWh": 2,
+   "medido": {
+    "meses": 80,
+    "mesesValidos": 53,
+    "rendimiento": 0.9428,
+    "capacidad": [
+     {
+      "anios": 2.26,
+      "kWh": 2.101
+     },
+     {
+      "anios": 2.98,
+      "kWh": 2.007
+     },
+     {
+      "anios": 4.3,
+      "kWh": 2.021
+     },
+     {
+      "anios": 7.63,
+      "kWh": 1.832
+     }
+    ],
+    "autonomia_h": [
+     1.145,
+     3.621,
+     1.044
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0009,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     1.098,
+     3.488,
+     1.19
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 2,
+   "quimica": "LMO",
+   "util_kWh": 2,
+   "medido": {
+    "meses": 76,
+    "mesesValidos": 56,
+    "rendimiento": 0.9251,
+    "capacidad": [
+     {
+      "anios": 2.45,
+      "kWh": 1.936
+     },
+     {
+      "anios": 3.33,
+      "kWh": 1.942
+     },
+     {
+      "anios": 4.47,
+      "kWh": 1.702
+     },
+     {
+      "anios": 7.34,
+      "kWh": 1.435
+     }
+    ],
+    "autonomia_h": [
+     1.119,
+     0.895,
+     0.814
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0008,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     1.08,
+     1.127,
+     1.336
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 3,
+   "quimica": "LMO",
+   "util_kWh": 2,
+   "medido": {
+    "meses": 71,
+    "mesesValidos": 55,
+    "rendimiento": 0.9458,
+    "capacidad": [
+     {
+      "anios": 2.07,
+      "kWh": 2.086
+     },
+     {
+      "anios": 2.82,
+      "kWh": 2.064
+     },
+     {
+      "anios": 4.29,
+      "kWh": 1.96
+     }
+    ],
+    "autonomia_h": [
+     1.225,
+     1.882
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0008,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     1.161,
+     1.589
+    ]
+   },
+   "pruebas": 3,
+   "pruebasValidas": 3
+  },
+  {
+   "id": 4,
+   "quimica": "LMO",
+   "util_kWh": 2,
+   "medido": {
+    "meses": 69,
+    "mesesValidos": 50,
+    "rendimiento": 0.9244,
+    "capacidad": [
+     {
+      "anios": 2.13,
+      "kWh": 1.961
+     },
+     {
+      "anios": 3.29,
+      "kWh": 1.861
+     }
+    ],
+    "autonomia_h": [
+     11.271
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0008,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     30.356
+    ]
+   },
+   "pruebas": 2,
+   "pruebasValidas": 2
+  },
+  {
+   "id": 5,
+   "quimica": "LMO",
+   "util_kWh": 2,
+   "medido": {
+    "meses": 57,
+    "mesesValidos": 40,
+    "rendimiento": 0.9466,
+    "capacidad": [
+     {
+      "anios": 2.56,
+      "kWh": 1.983
+     },
+     {
+      "anios": 3.31,
+      "kWh": 1.996
+     },
+     {
+      "anios": 4.53,
+      "kWh": 1.867
+     },
+     {
+      "anios": 7.39,
+      "kWh": 1.771
+     }
+    ],
+    "autonomia_h": [
+     3.75,
+     0.987,
+     4.607
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0009,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     5.569,
+     1.057,
+     3.918
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 6,
+   "quimica": "LMO",
+   "util_kWh": 2,
+   "medido": {
+    "meses": 66,
+    "mesesValidos": 46,
+    "rendimiento": 0.9593,
+    "capacidad": [
+     {
+      "anios": 2.73,
+      "kWh": 2.008
+     },
+     {
+      "anios": 3.57,
+      "kWh": 2.036
+     },
+     {
+      "anios": 4.71,
+      "kWh": 1.902
+     },
+     {
+      "anios": 5.66,
+      "kWh": 1.884
+     },
+     {
+      "anios": 8.1,
+      "kWh": 1.594
+     }
+    ],
+    "autonomia_h": [
+     4.718,
+     1.019,
+     0.995,
+     0.876
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0009,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     7.561,
+     1.064,
+     1.064,
+     1.249
+    ]
+   },
+   "pruebas": 5,
+   "pruebasValidas": 5
+  },
+  {
+   "id": 7,
+   "quimica": "NMC",
+   "util_kWh": 8.464,
+   "medido": {
+    "meses": 76,
+    "mesesValidos": 56,
+    "rendimiento": 0.9441,
+    "capacidad": [
+     {
+      "anios": 2.92,
+      "kWh": 7.573
+     },
+     {
+      "anios": 3.61,
+      "kWh": 7.245
+     },
+     {
+      "anios": 5.09,
+      "kWh": 7.097
+     },
+     {
+      "anios": 5.79,
+      "kWh": 6.978
+     },
+     {
+      "anios": 7.24,
+      "kWh": 6.608
+     },
+     {
+      "anios": 7.74,
+      "kWh": 6.368
+     }
+    ],
+    "autonomia_h": [
+     8.408,
+     4.454,
+     9.62,
+     6.209,
+     3.133
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0011,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.578,
+     2.559,
+     2.559,
+     2.609,
+     2.626
+    ]
+   },
+   "pruebas": 6,
+   "pruebasValidas": 6
+  },
+  {
+   "id": 8,
+   "quimica": "NMC",
+   "util_kWh": 8.464,
+   "medido": {
+    "meses": 72,
+    "mesesValidos": 52,
+    "rendimiento": 0.9589,
+    "capacidad": [
+     {
+      "anios": 1.74,
+      "kWh": 8.086
+     },
+     {
+      "anios": 2.48,
+      "kWh": 8.451
+     },
+     {
+      "anios": 3.79,
+      "kWh": 8.169
+     },
+     {
+      "anios": 6.62,
+      "kWh": 7.267
+     }
+    ],
+    "autonomia_h": [
+     2.976,
+     2.94,
+     3.056
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0009,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.707,
+     2.723,
+     2.779
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 9,
+   "quimica": "NMC",
+   "util_kWh": 8.464,
+   "medido": {
+    "meses": 70,
+    "mesesValidos": 45,
+    "rendimiento": 0.9688,
+    "capacidad": [
+     {
+      "anios": 2.56,
+      "kWh": 7.479
+     },
+     {
+      "anios": 3.39,
+      "kWh": 7.36
+     }
+    ],
+    "autonomia_h": [
+     4.09
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0011,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.538
+    ]
+   },
+   "pruebas": 2,
+   "pruebasValidas": 2
+  },
+  {
+   "id": 10,
+   "quimica": "NMC",
+   "util_kWh": 8.464,
+   "medido": {
+    "meses": 66,
+    "mesesValidos": 32,
+    "rendimiento": 0.9519,
+    "capacidad": [
+     {
+      "anios": 1,
+      "kWh": 8.984
+     },
+     {
+      "anios": 1.83,
+      "kWh": 8.49
+     },
+     {
+      "anios": 3.21,
+      "kWh": 8.263
+     },
+     {
+      "anios": 5.84,
+      "kWh": 7.913
+     }
+    ],
+    "autonomia_h": [
+     3.002,
+     3.018,
+     3.67
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0017,
+    "sensorDudoso": false
+   },
+   "modelo": {
+    "autonomia_h": [
+     3.016,
+     3.042,
+     3.064
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 11,
+   "quimica": "NMC",
+   "util_kWh": 7.5,
+   "medido": {
+    "meses": 47,
+    "mesesValidos": 46,
+    "rendimiento": 0.9425,
+    "capacidad": [
+     {
+      "anios": 0.14,
+      "kWh": 7.336
+     }
+    ],
+    "autonomia_h": []
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.001,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": []
+   },
+   "pruebas": 1,
+   "pruebasValidas": 1
+  },
+  {
+   "id": 12,
+   "quimica": "NMC",
+   "util_kWh": 10,
+   "medido": {
+    "meses": 43,
+    "mesesValidos": 36,
+    "rendimiento": 0.9116,
+    "capacidad": [
+     {
+      "anios": 0.08,
+      "kWh": 9.632
+     },
+     {
+      "anios": 3.47,
+      "kWh": 9.326
+     }
+    ],
+    "autonomia_h": [
+     4.167
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0018,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     3.98
+    ]
+   },
+   "pruebas": 2,
+   "pruebasValidas": 2
+  },
+  {
+   "id": 13,
+   "quimica": "NMC",
+   "util_kWh": 8.8,
+   "medido": {
+    "meses": 42,
+    "mesesValidos": 41,
+    "rendimiento": 0.9223,
+    "capacidad": [],
+    "autonomia_h": []
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0015,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": []
+   },
+   "pruebas": 0,
+   "pruebasValidas": 0
+  },
+  {
+   "id": 14,
+   "quimica": "LFP",
+   "util_kWh": 8,
+   "medido": {
+    "meses": 60,
+    "mesesValidos": 42,
+    "rendimiento": 0.8827,
+    "capacidad": [
+     {
+      "anios": 2.08,
+      "kWh": 7.319
+     },
+     {
+      "anios": 2.79,
+      "kWh": 7.217
+     },
+     {
+      "anios": 4.01,
+      "kWh": 7.252
+     }
+    ],
+    "autonomia_h": [
+     2.133,
+     6.213
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0013,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.168,
+     4.86
+    ]
+   },
+   "pruebas": 3,
+   "pruebasValidas": 3
+  },
+  {
+   "id": 15,
+   "quimica": "LFP",
+   "util_kWh": 10,
+   "medido": {
+    "meses": 66,
+    "mesesValidos": 27,
+    "rendimiento": 0.8686,
+    "capacidad": [
+     {
+      "anios": 1.87,
+      "kWh": 6.989
+     },
+     {
+      "anios": 2.61,
+      "kWh": 7.258
+     },
+     {
+      "anios": 4.22,
+      "kWh": 7.069
+     },
+     {
+      "anios": 7.31,
+      "kWh": 6.553
+     }
+    ],
+    "autonomia_h": [
+     2.172,
+     1.974,
+     1.82
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0018,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.092,
+     1.921,
+     1.921
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 16,
+   "quimica": "LFP",
+   "util_kWh": 8,
+   "medido": {
+    "meses": 47,
+    "mesesValidos": 43,
+    "rendimiento": 0.904,
+    "capacidad": [],
+    "autonomia_h": []
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0011,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": []
+   },
+   "pruebas": 0,
+   "pruebasValidas": 0
+  },
+  {
+   "id": 17,
+   "quimica": "LFP",
+   "util_kWh": 8,
+   "medido": {
+    "meses": 46,
+    "mesesValidos": 43,
+    "rendimiento": 0.875,
+    "capacidad": [
+     {
+      "anios": 1.28,
+      "kWh": 7.331
+     },
+     {
+      "anios": 2.43,
+      "kWh": 7.295
+     },
+     {
+      "anios": 3.68,
+      "kWh": 7.08
+     },
+     {
+      "anios": 4.14,
+      "kWh": 7.667
+     }
+    ],
+    "autonomia_h": [
+     2.288,
+     2.207,
+     2.326
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0014,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.209,
+     2.193,
+     2.151
+    ]
+   },
+   "pruebas": 4,
+   "pruebasValidas": 4
+  },
+  {
+   "id": 18,
+   "quimica": "LFP",
+   "util_kWh": 8,
+   "medido": {
+    "meses": 34,
+    "mesesValidos": 1,
+    "rendimiento": 0.9181,
+    "capacidad": [],
+    "autonomia_h": []
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0574,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": []
+   },
+   "pruebas": 0,
+   "pruebasValidas": 0
+  },
+  {
+   "id": 19,
+   "quimica": "LFP",
+   "util_kWh": 7,
+   "medido": {
+    "meses": 72,
+    "mesesValidos": 17,
+    "rendimiento": 0.9033,
+    "capacidad": [
+     {
+      "anios": 2.91,
+      "kWh": 6.836
+     },
+     {
+      "anios": 4.13,
+      "kWh": 6.823
+     }
+    ],
+    "autonomia_h": [
+     3.889
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0025,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.247
+    ]
+   },
+   "pruebas": 2,
+   "pruebasValidas": 2
+  },
+  {
+   "id": 20,
+   "quimica": "LFP",
+   "util_kWh": 7,
+   "medido": {
+    "meses": 57,
+    "mesesValidos": 40,
+    "rendimiento": 0.8675,
+    "capacidad": [
+     {
+      "anios": 1.81,
+      "kWh": 6.974
+     },
+     {
+      "anios": 2.56,
+      "kWh": 7.001
+     },
+     {
+      "anios": 4.03,
+      "kWh": 6.254
+     }
+    ],
+    "autonomia_h": [
+     2.344,
+     3.863
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.001,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     2.327,
+     2.286
+    ]
+   },
+   "pruebas": 3,
+   "pruebasValidas": 3
+  },
+  {
+   "id": 21,
+   "quimica": "LFP",
+   "util_kWh": 10.5,
+   "medido": {
+    "meses": 52,
+    "mesesValidos": 29,
+    "rendimiento": 0.9088,
+    "capacidad": [
+     {
+      "anios": 2.55,
+      "kWh": 10.674
+     },
+     {
+      "anios": 3.28,
+      "kWh": 10.65
+     },
+     {
+      "anios": 4.64,
+      "kWh": 8.879
+     }
+    ],
+    "autonomia_h": [
+     3.359,
+     12.058
+    ]
+   },
+   "estimado": {
+    "rendimientoIncertidumbre": 0.0015,
+    "sensorDudoso": true
+   },
+   "modelo": {
+    "autonomia_h": [
+     3.141,
+     3.116
+    ]
+   },
+   "pruebas": 3,
+   "pruebasValidas": 3
+  }
+ ]
+}

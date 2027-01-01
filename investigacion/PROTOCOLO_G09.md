@@ -374,3 +374,61 @@ Mi pronóstico: un 15 % menos de energía. F3 es la más dudosa.
 Decisión: si la pérdida pasa del 10 %, el apagón de Génesis gana un caso «batería a 0 °C».
 Límite conocido: las descargas son a 2C, unas ocho veces más rápidas que una noche en casa, con 30 min de reposo entre pulsos. Despacio, el frío suele quitar menos. Son dos celdas pequeñas y sin equilibrar; no una batería de 280 Ah.
 
+---
+# Resultado de la parte 2 · 21 baterías domésticas reales
+
+Evaluado una sola vez el 2027-01-01, con los 21 sistemas procesados y publicados antes en `58059b3`. 21,12 GB verificados; en Git quedan resúmenes y huellas. `baterias/juzgar.js --corregido`, `baterias/evidencia.json`.
+
+| | Medido | Veredicto |
+|---|---|---|
+| P1 · rendimiento, sin inversor | Mediana 92,4 %, 21 sistemas | **Se cumple, con reservas** |
+| P2 · capacidad constante | Mediana −10,7 % entre la primera y la última prueba, 13 sistemas, de 2 a 5,4 años | **Falla** |
+| P3 · autonomía | Error mediano 14,9 %, 17 sistemas | **Falla** |
+
+**P1, con reservas.** En 14 de los 21 sistemas los amperios hora no cuadran: el sensor es dudoso según el control registrado. Con los siete limpios la mediana es 95,2 %, al borde del límite de 95,25. Y sin inversor no valida el 95 % por sentido de la casa.
+
+**P2.** 12 de 13 perdieron capacidad. La excepción, la 17, sube un 4,6 %.
+
+**P3.** El envejecimiento no explica todo el fallo. Varias pruebas empezaron a plena potencia y siguieron despacio, o al revés, y mi previsión usaba solo la primera hora. En la batería 4 eso da un error del 169 %. La regla no era buena para consumos variables. El veredicto no cambia.
+
+## Modelo corregido: rechazado
+
+Con los impares, `a` = 2,4 % al año. Evaluado una vez en los seis pares:
+
+| | Resultado | Veredicto |
+|---|---|---|
+| Q1 | Error mediano 5,3 %; sin arreglo, 12,5 % | **Falla**: el límite era 5 % |
+| Q2 | Mejora en 5 de 6 | Se cumple |
+| Q3 | Autonomía: 12,6 % frente a 16,2 % | Se cumple |
+| Q4 | 92,1 % frente a 94,3 % | Se cumple |
+
+Según la regla escrita antes, **no entra en Génesis**. Falla por 0,3 puntos y aun así falla; no se prueba otra curva sobre estas baterías. Tampoco vuelve el modelo constante: está refutado. Hasta tener baterías independientes, Génesis debe enseñar el envejecimiento como un intervalo y no como un número.
+
+Exploración, sin conclusión. Pérdida mediana al año: LMO 2,7 % (5), NMC 2,3 % (4), LFP 2,9 % (4, de +1,6 a −8,0).
+
+Qué permite comprender: una batería de casa a los pocos años ya no guarda lo del primer día. En el apagón de Génesis, un 20 % menos de capacidad dejaba un 27 % más de energía sin servir.
+No es legítimo concluir: que una química envejece mejor que otra, ni cuánto perderá una batería nueva.
+Qué pregunta abre: ¿sirve el 2,4 % al año en baterías que no haya visto nadie aquí?
+
+---
+# Resultado de la parte 8 · LFP a 0 °C: sin veredicto
+
+Calculado después de publicar los criterios en `4b94b80`. Un fallo de programa, detectado con datos inventados, se corrigió antes de traer ningún resultado; los criterios no cambiaron. 21 ensayos con huella correcta, leídos sueltos dentro de ZIP de 524 MB.
+
+**F5 falla:** a 0 °C un ciclo se aparta y el reparto es del 4,3 %, por encima del 3 % fijado. Por eso F1 a F4 quedan **sin veredicto**. No se quita el ciclo raro.
+
+Lo medido, como descripción: a 0 °C, un 22 % menos de energía que a 25 °C y un 11 % menos de carga, cada par frente a su referencia. El par de 12 °C dio 12,18 Wh y el de 25 °C unos 12,83, sin control entre pares. El ciclo completo devolvió un 66 % a 0 °C y un 85 % a 25 °C.
+
+# Parte 8 b · la misma pregunta con ciclos que nadie ha abierto
+
+Registrada el 2027-01-01 conociendo lo anterior: por eso usa **otros ciclos** de los mismos pares. Ahora la dispersión entra en el juicio en vez de bloquearlo. Son todas las descargas posteriores a la referencia `after_20` y anteriores a `after_30`: siete a 0 °C y diez a 25 °C. Lista en `celda-cero/seleccion-b.json`. Cada una se divide entre la media de las dos referencias de su par.
+
+| Predicción | Se cumple si |
+|---|---|
+| G1 · separación | La mejor descarga a 0 °C entrega menos que la peor a 25 °C |
+| G2 · tamaño | La mediana a 0 °C queda entre un 15 y un 30 % por debajo de la mediana a 25 °C |
+| G3 · tensión y carga | La carga cae menos de la mitad que la energía, en proporción. Antes salió justo por debajo: puede fallar |
+| G4 · decisión | La pérdida mediana supera el 10 %: el apagón de Génesis gana un caso «batería a 0 °C» |
+
+Límite nuevo: son las mismas celdas. Confirma que se repite, no que valga para otras.
+

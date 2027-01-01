@@ -47,7 +47,7 @@ const PanelBaterias=(()=>{
   function montar(contenedor,{datos=DATOS_BATERIAS}={}){
     if(datos)EvidenciaBaterias.validar(datos)
     const casa=el('div',{class:'ciencia-genesis'}),raiz=casa.attachShadow({mode:'open'});for(const t of ['keydown','keyup'])raiz.addEventListener(t,e=>{if(e.key!=='Escape')e.stopPropagation()});raiz.append(el('style',{},CSS_PANEL+CSS))
-    const pregunta=p=>el('div',{class:'caja'},el('p',{},el('strong',{},p.texto)),el('p',{class:'fino'},p.criterio),datos?el('p',{},el('span',{class:'chip '+VER[p.cumple][1]},VER[p.cumple][0]),p.mediana===null?'':' '+({P1:'Mediana medida: ',P2:'Cambio mediano: ',P3:'Error mediano: '}[p.id])+pct(p.mediana,1)+', '+p.n+' baterías'):el('p',{},el('span',{class:'chip duda'},'Sin evaluar')))
+    const pregunta=p=>el('div',{class:'caja'},el('p',{},el('strong',{},p.texto)),el('p',{class:'fino'},p.criterio),datos?el('p',{},el('span',{class:'chip '+VER[p.cumple][1]},VER[p.cumple][0]),p.mediana===null?'':' '+({P1:'Mediana medida: ',P2:'Cambio mediano: ',P3:'Error mediano: '}[p.id])+pct(p.mediana,1)+', '+p.n+' baterías'+(p.id==='P1'?', '+datos.sistemas.filter(s=>s.estimado.sensorDudoso).length+' con sensor dudoso':'')):el('p',{},el('span',{class:'chip duda'},'Sin evaluar')))
     if(!datos)raiz.append(el('p',{},'Génesis compara su modelo de batería con 21 baterías medidas en viviendas durante años. ',el('strong',{},'Todavía no hay resultado: '),'no se mira ninguno hasta procesar los 21 sistemas. Estas son las predicciones, registradas antes de abrir los datos.'),...EvidenciaBaterias.PREGUNTAS.map(pregunta))
     else{
       const W=(contenedor.clientWidth||560)<520?360:560 // en el móvil, menos ancho de dibujo para que la letra se lea
@@ -55,6 +55,7 @@ const PanelBaterias=(()=>{
       if(datos.parcial)raiz.append(el('p',{},el('strong',{},'Resultado parcial. '),'Faltan las baterías '+datos.faltan.join(', ')+'.'))
       raiz.append(el('div',{class:'dos'},el('div',{},el('h3',{},'Predicciones registradas antes de mirar'),datos.predicciones.map(pregunta),el('p',{class:'fino'},datos.modelo.nota)),el('div',{},capacidad(datos,W))),el('div',{class:'dos'},rendimiento(datos,W),autonomia(datos,W)),el('p',{class:'fino'},'Son 21 baterías concretas, no una muestra de todas las que existen. No sirven para recomendar una compra.'))
     }
+    const c=datos?.correccion;if(c)raiz.append(el('div',{class:'caja',id:'arreglo'},el('h3',{style:'margin-top:0'},c.entra?'Un arreglo que pasó la prueba':'Un arreglo que no pasó la prueba'),el('p',{},'Génesis probó a restar un '+pct(c.pierdePorAnio,1)+' de capacidad al año. Lo ajustó con '+c.ajustadas+' baterías y lo probó en otras '+c.evaluadas+'.'),el('p',{},'Acertó más que «no envejece» en '+c.mejoran+' de '+c.evaluadas+'. Su error mediano fue del '+pct(c.errorMediano,1)+', frente al '+pct(c.errorSinArreglo,1)+' sin arreglo. El límite, fijado antes, era el '+pct(c.limite)+'.'),el('p',{},el('strong',{},c.entra?'Puede entrar en Génesis.':'No entra en Génesis. Hacen falta otras baterías para volver a probarlo.'))))
     contenedor.append(casa);return {elemento:casa,leer:()=>datos,desmontar(){casa.remove()}}
   }
   return {montar}
