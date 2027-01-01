@@ -2,7 +2,7 @@
 
 El equipo por reglas decide qué estudiar, lo calcula con los motores aprobados, recuerda todo y para cuando solo queda medir.
 
-- **Sin instalar nada:** `Genesis-investigacion-01.html`. Trabaja mientras la página esté abierta, guarda en IndexedDB y continúa al volver.
+- **Sin instalar nada:** `Genesis-investigacion-02.html`. Trabaja mientras la página esté abierta, guarda en IndexedDB y continúa al volver.
 - **Con el navegador cerrado:** `node investigacion/servidor.js` (Node 24) y abrir http://127.0.0.1:8788. Sigue mientras el equipo esté encendido. Memoria en `~/.genesis/investigacion.sqlite`, o en `GENESIS_HOME`.
 - **Sin pantalla:** `node investigacion/laboratorio.js investigar 30`, `estado`, `verificar`, `exportar copia.json`.
 

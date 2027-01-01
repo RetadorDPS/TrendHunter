@@ -102,9 +102,14 @@ for(const k of Object.keys(C.PLANTILLAS)){
   for(const m of ['a,b\n1,2\n2,3\n3,4',X.CABECERA+'\n0,1\n0,2\n1,3',X.CABECERA+'\n0,1\n1,200\n2,3',X.CABECERA+'\n0,1\n1,=1+1\n2,3',X.CABECERA+'\n0,1'])assert.throws(()=>X.leerCSV(m))
   assert.throws(()=>X.comparar({parametros:B,medidas:X.leerCSV(csv),tolerancia_K:0,fuente:'x'}));assert.throws(()=>X.comparar({parametros:B,medidas:X.leerCSV(csv),tolerancia_K:1,fuente:' '}))
 }
+// Contraste con medidas publicadas: los fallos forman parte del resultado y no deben desaparecer sin querer.
+{
+  const v=require('./evidencia').evaluar(require('../investigacion/incertidumbre').RANGOS);assert.deepEqual(v.veredictos,{A1:false,A2:false,B:true,C:true,D:false})
+  const ri=.17,ro=.22,h=1.68,directo=1/(Math.log(ro/ri)/(2*Math.PI*.035*h)+1/(7.7*2*Math.PI*ro*h))+2*Math.PI*ri*ri/(.05/.035+1/7.7);cerca(v.ideal,directo,1e-9,'UA del depósito DTU');cerca(v.medida,2.55048,1e-9)
+}
 // 10. El HTML publicado coincide con las fuentes y no carga nada externo.
 {
-  const html=require('./compilar');assert.equal(fs.readFileSync(path.join(__dirname,'Genesis-termica-01.html'),'utf8'),html,'recompilar con node termica/compilar.js')
+  const html=require('./compilar');assert.equal(fs.readFileSync(path.join(__dirname,'Genesis-termica-02.html'),'utf8'),html,'recompilar con node termica/compilar.js')
   assert.ok(!/<(script|link|img|iframe)[^>]+(src|href)=/i.test(html)&&!/\bfetch\(|XMLHttpRequest|eval\(/.test(html))
   for(const [,js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(js)
 }

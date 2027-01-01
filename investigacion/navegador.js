@@ -1,7 +1,7 @@
 'use strict'
 // Comprobación opcional con Chromium y playwright: navegador solo, y servidor local.
 const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),{spawn}=require('node:child_process')
-const url='file://'+path.join(__dirname,'Genesis-investigacion-01.html'),dir=process.argv[2]||require('node:os').tmpdir(),fallos=[]
+const url='file://'+path.join(__dirname,'Genesis-investigacion-02.html'),dir=process.argv[2]||require('node:os').tmpdir(),fallos=[]
 const abrir=async(x,u,n)=>{const p=await x.newPage();p.setDefaultTimeout(30000);p.on('pageerror',e=>fallos.push(n+': '+e.message));p.on('console',q=>q.type()==='error'&&fallos.push(n+': '+q.text()));await p.goto(u);return p}
 async function estatico(b){
   const x=await b.newContext({...devices['Pixel 7'],acceptDownloads:true});let p=await abrir(x,url,'movil')

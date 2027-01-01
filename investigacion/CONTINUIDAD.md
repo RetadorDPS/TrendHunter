@@ -18,9 +18,13 @@ Auditoría de `estacion/`: no se ha modificado. Su coordinador y el de `resilien
 2. Las conclusiones favorables «estables» no se sometían a la prueba completa. Al hacerlo, «aislar evita el 80 %» solo resiste en 1 de 5 casos. Ahora toda conclusión favorable se intenta tumbar.
 3. Con puentes térmicos a 0 en la base y un rango de 0 a 2 W/K, la base es el caso más optimista. Los espesores acotados son mínimos ideales, no recomendaciones.
 
+4. El depósito ideal de partida pierde un 43 % menos que uno real. El equipo investiga ahora también con la fuga medida: 109 investigaciones, 879 ensayos, 109 de 109 reproducidas. Con esa fuga, doblar el aislante ahorra casi lo mismo que bajar 10 °C, al contrario que en el ideal.
+
+Una memoria creada con la versión 01 se abre, se comprueba y continúa con la 02.
+
 ## Pendiente
 
-- **B3, validación externa.** Bloqueada por la red de la sesión: hosts `data.mendeley.com` y `tsapps.nist.gov`. Fijar tolerancia, exclusiones y parámetros antes de abrir la serie de 150 L; no ajustar y evaluar con los mismos datos.
+- **B3.** Primer contraste hecho; resultado en `PROTOCOLO_B3.md`. Sigue pendiente la serie de 150 L a ciegas: el sitio exige una comprobación anti-robots y no se ha eludido. Al recibir el archivo, comprobar el SHA-256 de `fuentes.json` y aplicar el protocolo sin cambiarlo.
 - Android físico y un modelo de IA local real: sin probar.
 - G09, motor acoplado de electricidad y depósito: esperar a la puerta G08 (A2 + B2) y a la revisión cruzada.
 - Siguiente paso sin bloqueo: registrar la predicción de autonomía de batería de B3 antes de buscar mediciones.

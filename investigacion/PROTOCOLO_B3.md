@@ -37,3 +37,19 @@ Datos del artículo: diámetro 0,34 m, altura 1,68 m, 5 cm de lana mineral. Pér
 | D | Temperatura uniforme | La diferencia arriba-abajo no supera 5 °C en ningún instante |
 
 Reservas ya conocidas: los autores retocaron K dentro del error de medida para igualar la pérdida observada, así que B no es del todo independiente. La temperatura media no se publica; «entre abajo y arriba» es una prueba débil. Se ignora el acero.
+
+## Resultado de la adenda 1
+
+Calculado el 2027-01-01 con `termica/evidencia.js`, sin ajustar nada. Estos criterios se guardaron en un commit local anterior al cálculo, pero se subieron al repositorio después: la fecha no tiene un testigo externo.
+
+| Prueba | Resultado | Veredicto |
+|---|---|---|
+| A1 | UA calculada 1,443 W/K, medida 2,550 W/K: −43,4 % | **Falla** |
+| A2 | 79,53 / 77,21 / 69,65 °C. Por encima de la temperatura más alta medida en los tres instantes | **Falla** |
+| B | 79,16 / 75,17 / 63,01 °C con la UA medida | Se cumple |
+| C | Rango explorado 1,14 a 3,74 W/K | Se cumple |
+| D | Diferencia arriba-abajo de hasta 13,7 °C | **Falla** |
+
+Lectura: con la fuga conocida, el balance de energía es compatible con lo medido. El modelo ideal no predice esa fuga. Faltan 1,107 W/K, que aquí se atribuyen a tuberías, soportes y juntas sin haberlos medido por separado. Es el dato que el equipo autónomo ya había puesto el primero en su lista de mediciones, antes de este contraste.
+
+Consecuencias: el equipo repite sus preguntas en un depósito con +1,1 W/K. Esa condición nace de un solo depósito; no es un valor típico demostrado. La temperatura uniforme exige un modelo por capas antes de afirmar nada sobre el agua caliente disponible arriba.

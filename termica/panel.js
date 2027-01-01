@@ -264,6 +264,11 @@ $('formMed').onsubmit=async e=>{
     $('mResultado').textContent=(r.compatible?'Compatible con la tolerancia declarada.':'Discrepa: supera la tolerancia declarada.')+' Error máximo '+num(r.maximo_K,2)+' °C, medio cuadrático '+num(r.rmse_K,2)+' °C, desviación media '+num(r.sesgo_K,2)+' °C en '+r.n+' mediciones. '+r.limite
   }catch(x){$('mResultado').textContent='No se pudo comparar. '+explicar(x.message)}
 }
+$('fugaReal').onclick=()=>editar('puentes_W_K',EvidenciaTermica.FUGA_REAL)
+{const R=EvidenciaTermica,v=R.evaluar(),fila=(t,...c)=>el('tr',{},...c.map(x=>el(t,{},x)))
+  $('realidad').textContent='Contraste parcial con un depósito real: con los valores de partida, el modelo calcula una fuga de '+num(v.ideal,2)+' W/K y la medida fue de '+num(v.medida,2)+'. Se queda corto un '+num(-100*v.desvio,0)+' %. Al añadir los '+num(v.falta,1)+' W/K que faltan, la temperatura calculada cae dentro de lo medido. No es una validación.'
+  $('tablaReal').replaceChildren(fila('th','Tiempo','Medido, abajo y arriba','Modelo ideal','Con la fuga medida'),...v.defecto.map((x,i)=>fila('td',x.h+' h',num(x.abajo)+' a '+num(x.arriba)+' °C',num(x.modelo)+' °C '+(x.dentro?'✓':'✕'),num(v.conMedida[i].modelo)+' °C '+(v.conMedida[i].dentro?'✓':'✕'))))
+  $('fuenteReal').append(R.MEDIDO.descripcion+' El agua llegó a diferir '+num(v.salto)+' °C entre arriba y abajo, así que la temperatura uniforme de este modelo solo describe la media. Los valores medidos ya se conocían al escribir los criterios. ',el('a',{href:R.MEDIDO.url,target:'_blank',rel:'noopener'},R.MEDIDO.fuente),'.')}
 let ancho=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ancho){ancho=innerWidth;observar()}})
 $('version').textContent=M.VERSION
 cargar();elegir('aislamiento');sugerir();pintarCuaderno()

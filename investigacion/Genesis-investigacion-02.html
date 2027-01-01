@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNESIS · Centro de investigación</title>
+<style>
+:root{color-scheme:dark;--t:#edf6f6;--sub:#aac2cd;--m:#8ce5ce;--line:#284050;--panel:#102430;--gold:#ffce85}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#08151e;color:var(--t);font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;padding:14px max(calc((100vw - 1100px)/2),16px);border-bottom:1px solid var(--line)}header b{letter-spacing:3px;color:var(--m);font-size:17px}header span{color:var(--sub);font-size:13px}
+main{max-width:1132px;margin:auto;padding:20px 16px 60px}h1{font-size:clamp(23px,3.6vw,36px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}h2{font-size:18px;margin:0 0 6px}
+p{color:var(--sub);margin:6px 0 10px;overflow-wrap:anywhere}button,select{font:inherit;color:var(--t);background:#142e3d;border:1px solid #385366;border-radius:9px;padding:9px 12px;min-height:44px;cursor:pointer;max-width:100%}button:disabled{opacity:.42;cursor:default}button:hover:enabled{border-color:var(--m)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:var(--m);color:#072833;font-weight:650;border-color:var(--m)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.entre{justify-content:space-between}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;border:1px solid #4a6576;white-space:nowrap}.ok{border-color:#4fbf8b;background:#123c30}.no{border-color:#e08a7c;background:#45221f}.duda{border-color:#c9a04e;background:#3a2f18}
+progress{width:100%;accent-color:var(--m);height:10px}.fino{font-size:13px;color:var(--sub)}#aviso{color:#ffb4a6;font-weight:600}
+#equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}#equipo div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#0c1e29}#equipo .activo{border-color:var(--m);box-shadow:inset 0 0 0 1px var(--m)}#equipo b,#equipo span{display:block}#equipo span{font-size:13px;color:var(--sub)}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:10px 0}li:first-child{border-top:0}li p{margin:3px 0;font-size:14px}
+.cuenta{display:flex;gap:3px;margin:5px 0}.cuenta i{width:16px;height:16px;border-radius:4px;font:700 11px/16px system-ui;text-align:center;color:#06121a}.cuenta .s{background:#4fbf8b}.cuenta .n{background:#e08a7c}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;min-height:40px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}summary::before{content:"▸";color:var(--sub)}details[open] summary::before{content:"▾"}ol{padding-left:22px;margin:6px 0;color:var(--sub);font-size:14px}ol b{color:var(--t)}
+@media(max-width:600px){main{padding:14px 10px 50px}.card{padding:12px}}
+</style>
+<body>
+<header><b>◈ GÉNESIS</b><span>Centro de investigación · <span id="donde"></span></span></header>
+<main>
+<h1>El equipo investiga solo y recuerda todo</h1>
+<p>Elige cuántas investigaciones quieres y déjalo trabajar. Decide qué estudiar a partir de lo que falló antes, nunca repite un encargo y para cuando ya solo queda medir.</p>
+<section class="card"><div class="row entre"><h2 id="estado"></h2><div class="row"><label class="fino" id="etLimite">Investigaciones <select id="limite"><option>6</option><option selected>12</option><option>30</option><option>60</option></select></label>
+<button class="primary" id="empezar">Empezar a investigar</button><button id="pausa" hidden></button></div></div>
+<p id="motivo"></p><p id="aviso" role="alert"></p>
+<div id="ahora" hidden><p><b id="titulo" style="color:var(--t)"></b></p><p id="porque"></p><progress id="avance" max="12" value="0"></progress><p id="ultima" class="fino" aria-live="off"></p><button id="cancelar">Descartar este encargo</button></div>
+<div id="equipo"></div><p class="fino">Cada nombre es un papel que ejecuta reglas escritas. No hay inteligencia artificial conectada.</p></section>
+<section class="card"><h2>Lo que se sostiene y lo que no</h2><p class="fino">Cada afirmación se prueba en depósitos distintos. Un solo fallo basta para saber dónde deja de valer. Son predicciones del modelo, no mediciones.</p><ul id="general"></ul></section>
+<section class="card"><h2>Lo que habría que medir</h2><p class="fino">Aquí el cálculo ya no puede decidir. Una medición real vale más que otra simulación.</p><ul id="medir"></ul></section>
+<section class="card"><h2>Contrastado con la realidad</h2><p id="real"></p><p class="fino" id="realFuente"></p></section>
+<section class="card"><div class="row entre"><h2>Investigaciones</h2><select id="filtro" aria-label="Filtrar investigaciones"><option value="todas">Todas</option><option value="refutadas">Con hipótesis refutadas</option><option value="fallos">Con fallos o canceladas</option><option value="dudas">De incertidumbre</option><option value="pendientes">Pendientes</option></select></div><p id="cuantas" class="fino"></p><div id="lista"></div><button id="mas" hidden>Ver más</button></section>
+<section class="card"><h2>Memoria</h2><p id="memoria"></p><div class="row"><button id="comprobar">Comprobar la memoria</button><button id="exportar">Exportar copia</button><button id="importar">Cargar una copia</button><button id="traer">Traer mi cuaderno térmico</button></div><input type="file" id="archivo" accept=".json,application/json" hidden><p id="resultado" aria-live="polite"></p>
+<p class="fino" id="limites"></p></section>
+</main>
+<script>
+'use strict'
+// Depósito de agua con temperatura uniforme. Todo en SI: m, s, K, W, J.
+// C dT/dt = P_recibida − UA (T − Tamb). Función pura, sin pantalla ni reloj.
+const Termica=(()=>{
+  const VERSION='termica-1.0'
+  const KELVIN=273.15
+  // IAPWS-95 a 0,101325 MPa: °C, densidad kg/m³, cp J/(kg K), conductividad W/(m K).
+  const AGUA=[[0,999.844,4219.41,.5557],[10,999.702,4195.16,.5788],[20,998.207,4184.05,.598],
+    [30,995.649,4179.82,.6144],[40,992.216,4179.41,.6285],[50,988.035,4181.34,.6406],
+    [60,983.196,4184.95,.651],[70,977.765,4190.07,.6598],[80,971.79,4196.75,.667],
+    [90,965.31,4205.21,.6728],[99,959.065,4214.67,.6767]]
+  const DOMINIO=Object.freeze({min_K:KELVIN,max_K:KELVIN+99})
+  // Límites de entrada admitidos. No son límites de validez física.
+  const LIMITES=Object.freeze({
+    volumen_m3:[.001,100],esbeltez:[.2,10],T0_K:[KELVIN,KELVIN+99],Tamb_K:[KELVIN-40,KELVIN+60],
+    e_m:[0,1],k_W_mK:[0,500],h_W_m2K:[.1,1000],puentes_W_K:[0,1000],
+    potencia_W:[0,1e6],disponible_W:[0,1e6],corteInicio_s:[0,2592000],corteFin_s:[0,2592000],
+    duracion_s:[60,2592000],Tmin_K:[KELVIN,KELVIN+99],intervalo_s:[1,86400],dt_s:[.1,86400]})
+  const BASE=Object.freeze({volumen_m3:.2,esbeltez:2.5,T0_K:KELVIN+60,Tamb_K:KELVIN+20,
+    e_m:.05,k_W_mK:.035,h_W_m2K:7.7,puentes_W_K:0,potencia_W:0,disponible_W:1e6,
+    corteInicio_s:0,corteFin_s:0,duracion_s:28800,Tmin_K:KELVIN+50,intervalo_s:300,dt_s:60})
+  function exigir(ok,m){if(!ok)throw Error(m)}
+  function validar(datos){
+    exigir(datos&&typeof datos==='object','Faltan parámetros')
+    const p={}
+    for(const k of Object.keys(datos))exigir(Object.hasOwn(LIMITES,k),'Parámetro desconocido: '+k)
+    for(const [k,[a,b]] of Object.entries(LIMITES)){
+      const v=datos[k]
+      exigir(typeof v==='number'&&Number.isFinite(v)&&v>=a&&v<=b,k+' fuera de intervalo ['+a+', '+b+']')
+      p[k]=v
+    }
+    exigir(p.corteFin_s>=p.corteInicio_s,'El corte termina antes de empezar')
+    exigir(p.k_W_mK>0||p.e_m>0,'El aislamiento ideal necesita un espesor positivo')
+    exigir(p.duracion_s/p.intervalo_s<=20000&&p.duracion_s/p.dt_s<=3e6,'Demasiados intervalos')
+    return p
+  }
+  function agua(T_K){
+    const t=Math.max(0,Math.min(99,T_K-KELVIN))
+    let i=1;while(i<AGUA.length-1&&AGUA[i][0]<t)i++
+    const [a,b]=[AGUA[i-1],AGUA[i]],x=(t-a[0])/(b[0]-a[0]),v=j=>a[j]+x*(b[j]-a[j])
+    return {rho:v(1),cp:v(2),k:v(3)}
+  }
+  // Cilindro con pared lateral y dos tapas. Resistencias en serie: aislante y superficie exterior.
+  // Se desprecian las esquinas, la chapa y la resistencia del agua.
+  function derivar(p){
+    const D=Math.cbrt(4*p.volumen_m3/(Math.PI*p.esbeltez)),H=p.esbeltez*D,ri=D/2,ro=ri+p.e_m
+    const Rlat=(p.e_m?Math.log(ro/ri)/(2*Math.PI*p.k_W_mK*H):0)+1/(p.h_W_m2K*2*Math.PI*ro*H)
+    const Rtapas=((p.e_m?p.e_m/p.k_W_mK:0)+1/p.h_W_m2K)/(2*Math.PI*ri*ri)
+    const UA=1/Rlat+1/Rtapas+p.puentes_W_K
+    // Propiedades constantes durante el ensayo: densidad al llenado, cp a la media agua–ambiente.
+    const rho=agua(p.T0_K).rho,cp=agua((p.T0_K+p.Tamb_K)/2).cp,masa=rho*p.volumen_m3,C=masa*cp
+    const area=2*Math.PI*ri*H+2*Math.PI*ri*ri
+    const biot=UA/area*(p.volumen_m3/area)/agua(p.T0_K).k
+    return {diametro_m:D,altura_m:H,area_m2:area,UA_W_K:UA,masa_kg:masa,rho_kg_m3:rho,cp_J_kgK:cp,
+      C_J_K:C,tau_s:UA>0?C/UA:null,biot,uniforme:biot<=.1}
+  }
+  // Potencia recibida: 0 durante el corte, o la menor entre la pedida y la disponible.
+  function recibida(p,t){
+    if(t>=p.corteInicio_s&&t<p.corteFin_s)return 0
+    return Math.min(p.potencia_W,p.disponible_W)
+  }
+  // Solución exacta con P constante. phi(x) = (1 − e^−x)/x evita restas al tender UA a cero.
+  function exacta(T0,Ta,UA,C,P,t){
+    const x=UA*t/C,phi=x?-Math.expm1(-x)/x:1
+    return T0+(P-UA*(T0-Ta))*t/C*phi
+  }
+  // Pérdida exacta integrada, obtenida sin recurrir al balance.
+  function perdidaExacta(T0,Ta,UA,C,P,t){
+    if(!UA)return 0
+    const inf=Ta+P/UA,tau=C/UA
+    return UA*((inf-Ta)*t-(T0-inf)*tau*Math.expm1(-t/tau))
+  }
+  function paso(T,dt,f,metodo){
+    const a=f(T)
+    if(metodo==='euler')return T+dt*a
+    const b=f(T+dt/2*a),c=f(T+dt/2*b),d=f(T+dt*c)
+    return T+dt/6*(a+2*b+2*c+d)
+  }
+  function simular(datos,{metodo='rk4',runId='corrida'}={}){
+    const p=validar(datos),d=derivar(p),{UA_W_K:UA,C_J_K:C}=d
+    exigir(metodo==='rk4'||metodo==='euler','Método desconocido')
+    const hitos=[p.corteInicio_s,p.corteFin_s],serie=[]
+    let T=p.T0_K,X=p.T0_K,t=0,errorMax=0,bajo=0,Q=0,Qx=0,E=0,pedida=0,i=0,minT=T,maxT=T
+    while(t<p.duracion_s-1e-9){
+      const t0=t,Ti=T,fin=Math.min(p.duracion_s,(i+1)*p.intervalo_s)
+      let q=0,e=0
+      while(t<fin-1e-9){
+        // Cada tramo acaba en el cambio de potencia más próximo para no promediar el corte.
+        const limite=Math.min(fin,...hitos.filter(x=>x>t+1e-9)),P=recibida(p,t)
+        const n=Math.ceil((limite-t)/p.dt_s-1e-9),dt=(limite-t)/n,f=y=>(P-UA*(y-p.Tamb_K))/C
+        const Xi=X
+        for(let j=1;j<=n;j++){
+          const a=T,b=paso(a,dt,f,metodo)
+          // Cuadratura de Hermite de la temperatura, independiente del balance.
+          q+=UA*(dt*((a+b)/2-p.Tamb_K)+dt*dt/12*(f(a)-f(b)))
+          const u=p.Tmin_K
+          if(a<u&&b<u)bajo+=dt
+          else if(a<u||b<u)bajo+=dt*(u-Math.min(a,b))/Math.abs(a-b)
+          T=b;X=exacta(Xi,p.Tamb_K,UA,C,P,j*dt)
+          errorMax=Math.max(errorMax,Math.abs(T-X));minT=Math.min(minT,T);maxT=Math.max(maxT,T)
+          exigir(Number.isFinite(T),'Integración inestable con dt = '+p.dt_s+' s')
+          exigir(T>=DOMINIO.min_K-1e-9&&T<=DOMINIO.max_K+1e-9,'Fuera de dominio a los '+((t+j*dt)/60).toFixed(1)+
+            ' min: '+(T-KELVIN).toFixed(2)+' °C. El modelo solo admite agua líquida entre 0 y 99 °C.')
+        }
+        Qx+=perdidaExacta(Xi,p.Tamb_K,UA,C,P,limite-t)
+        e+=P*(limite-t);t=limite
+      }
+      const r=p.potencia_W*(fin-t0)
+      serie.push({runId,stepIndex:i,tStart_s:t0,dt_s:fin-t0,requested_J:r,delivered_J:Math.min(e,r),
+        state:e<=0?'none':e>=r*(1-1e-12)?'full':'partial',temperatureStart_K:Ti,temperature_K:T,losses_J:q,modelVersion:VERSION})
+      Q+=q;E+=e;pedida+=r;i++
+    }
+    const dU=C*(T-p.T0_K),escala=Math.max(Math.abs(Q),Math.abs(E),Math.abs(dU),1)
+    return {version:VERSION,runId,metodo,parametros:p,derivados:d,
+      metricas:{perdida_J:Q,recibida_J:E,solicitada_J:pedida,T_final_K:T,T_min_K:minT,T_max_K:maxT,
+        cambioInterno_J:dU,bajoMinimo_s:bajo},
+      control:{errorTemperatura_K:errorMax,errorPerdida_J:Math.abs(Q-Qx),residuo_J:E-dU-Q,
+        residuoRelativo:Math.abs(E-dU-Q)/escala},serie}
+  }
+  return {VERSION,KELVIN,AGUA,DOMINIO,LIMITES,BASE,validar,agua,derivar,recibida,exacta,perdidaExacta,simular}
+})()
+if(typeof module==='object')module.exports=Termica
+</script>
+<script>
+'use strict'
+// SHA-256 (FIPS 180-4) y JSON canónico. Funciona igual en Node y en un HTML abierto como archivo.
+const Huella=(()=>{
+  const primos=[];for(let n=2;primos.length<64;n++)if(primos.every(p=>n%p))primos.push(n)
+  const frac=x=>((x-Math.floor(x))*4294967296)|0
+  const K=primos.map(p=>frac(Math.cbrt(p))),H0=primos.slice(0,8).map(p=>frac(Math.sqrt(p)))
+  function sha256(texto){
+    const b=new TextEncoder().encode(texto),n=((b.length+9+63)>>6)<<6,m=new Uint8Array(n),v=new DataView(m.buffer)
+    m.set(b);m[b.length]=128;v.setUint32(n-8,Math.floor(b.length/536870912));v.setUint32(n-4,b.length*8>>>0)
+    const h=H0.slice(),w=new Int32Array(64),r=(x,k)=>x>>>k|x<<32-k
+    for(let o=0;o<n;o+=64){
+      for(let i=0;i<64;i++)w[i]=i<16?v.getInt32(o+4*i):
+        w[i-16]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)|0
+      let [a,c,d,e,f,g,k,l]=h
+      for(let i=0;i<64;i++){
+        const x=l+(r(f,6)^r(f,11)^r(f,25))+(f&g^~f&k)+K[i]+w[i]|0,y=(r(a,2)^r(a,13)^r(a,22))+(a&c^a&d^c&d)|0
+        l=k;k=g;g=f;f=e+x|0;e=d;d=c;c=a;a=x+y|0
+      }
+      ;[a,c,d,e,f,g,k,l].forEach((x,i)=>h[i]=h[i]+x|0)
+    }
+    return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')
+  }
+  function canonico(x){
+    if(Array.isArray(x))return '['+x.map(canonico).join(',')+']'
+    if(x&&typeof x==='object')return '{'+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canonico(x[k])).join(',')+'}'
+    if(typeof x==='number'&&!Number.isFinite(x))throw Error('Número no finito')
+    return JSON.stringify(x)
+  }
+  return {sha256,canonico,de:x=>sha256(canonico(x))}
+})()
+if(typeof module==='object')module.exports=Huella
+</script>
+<script>
+'use strict'
+// Campaña por reglas explícitas. Los nombres son roles, no inteligencia artificial.
+// El estado es JSON puro: se puede guardar, interrumpir, reanudar y repetir.
+const CampanaTermica=(()=>{
+  const M=typeof module==='object'?require('./modelo'):Termica
+  const Hu=typeof module==='object'?require('./huella'):Huella
+  const VERSION='campaña-térmica-1.0',PRESUPUESTO=12,MAX_HIPOTESIS=3,K0=M.KELVIN
+  // Criterios fijados antes de calcular.
+  const CRITERIOS=Object.freeze({errorTemperatura_K:.001,residuoRelativo:1e-6,diferenciaReplica_K:.001})
+  const n=(x,d=1)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})
+  const METRICAS={
+    reduccion_pct:{nombre:'Reducción de energía perdida',unidad:'%',escala:100,d:1,
+      calcular:(r,p)=>r.metricas.perdida_J>0?100*(1-p.metricas.perdida_J/r.metricas.perdida_J):null,
+      motivo:'La referencia no pierde energía, así que no existe un porcentaje de reducción.'},
+    diferencia_final_K:{nombre:'Temperatura final ganada',unidad:'K',escala:10,d:2,
+      calcular:(r,p)=>p.metricas.T_final_K-r.metricas.T_final_K},
+    temperatura_final_C:{nombre:'Temperatura final',unidad:'°C',escala:10,d:2,calcular:(r,p)=>p.metricas.T_final_K-K0},
+    bajo_minimo_min:{nombre:'Tiempo bajo el mínimo',unidad:'min',escala:60,d:1,calcular:(r,p)=>p.metricas.bajoMinimo_s/60}}
+  const VARIABLES={
+    e_m:{nombre:'Aislamiento',unidad:'mm',a:x=>x/1000,de:x=>x*1000},
+    T0_K:{nombre:'Temperatura inicial',unidad:'°C',a:x=>x+K0,de:x=>x-K0},
+    Tamb_K:{nombre:'Temperatura ambiente',unidad:'°C',a:x=>x+K0,de:x=>x-K0},
+    k_W_mK:{nombre:'Conductividad del aislante',unidad:'W/(m·K)',a:x=>x,de:x=>x},
+    h_W_m2K:{nombre:'Coeficiente de superficie',unidad:'W/(m²·K)',a:x=>x,de:x=>x},
+    puentes_W_K:{nombre:'Puentes térmicos',unidad:'W/K',a:x=>x,de:x=>x},
+    volumen_m3:{nombre:'Volumen',unidad:'L',a:x=>x/1000,de:x=>x*1000},
+    esbeltez:{nombre:'Altura / diámetro',unidad:'',a:x=>x,de:x=>x},
+    potencia_W:{nombre:'Potencia pedida',unidad:'W',a:x=>x,de:x=>x},
+    disponible_W:{nombre:'Potencia disponible',unidad:'W',a:x=>x,de:x=>x}}
+  const red=x=>Math.round(x*1e9)/1e9
+  const describir=o=>Object.entries(o).map(([k,v])=>{
+    const u=VARIABLES[k];return u?u.nombre.toLowerCase()+' '+red(u.de(v)).toLocaleString('es-ES',{maximumFractionDigits:3})+(u.unidad?' '+u.unidad:''):k+' '+v
+  }).join(', ')||'condiciones base'
+
+  // Preguntas de partida. Cada una devuelve hipótesis escritas antes de conocer el resultado.
+  const PLANTILLAS={
+    aislamiento:{nombre:'Aislar o bajar la temperatura',pregunta:'¿Cuánto cambia la energía perdida al modificar solo el aislamiento, y compensa más que bajar la temperatura?',
+      crear(b){const e=b.e_m||.05,t=Math.max(K0+1,b.T0_K-10);return [
+        {texto:'Añadir el aislamiento elegido a un depósito desnudo evita al menos el 80 % de la pérdida.',ref:{e_m:0},prueba:{e_m:e},metrica:'reduccion_pct',op:'>=',umbral:80},
+        {texto:'Duplicar el espesor reduce la pérdida a la mitad.',ref:{e_m:e},prueba:{e_m:Math.min(1,2*e)},metrica:'reduccion_pct',op:'>=',umbral:50},
+        {texto:'Bajar 10 °C sin aislar pierde menos energía que aislar sin bajar la temperatura.',ref:{e_m:e},prueba:{e_m:0,T0_K:t},metrica:'reduccion_pct',op:'>=',umbral:0}]}},
+    temperatura:{nombre:'Cuánto ahorra bajar la temperatura',pregunta:'Con el mismo aislamiento, ¿cuánto se ahorra al guardar el agua 10 °C más fría?',
+      crear(b){const e=b.e_m||.05,t=Math.max(K0+1,b.T0_K-10);return [
+        {texto:'Bajar 10 °C ahorra al menos un 20 % de la energía perdida.',ref:{},prueba:{T0_K:t},metrica:'reduccion_pct',op:'>=',umbral:20},
+        {texto:'Bajar 10 °C ahorra tanto como duplicar el aislamiento.',ref:{e_m:Math.min(1,2*e)},prueba:{e_m:e,T0_K:t},metrica:'reduccion_pct',op:'>=',umbral:0},
+        {texto:'Un ambiente 10 °C más cálido ahorra al menos un 30 %.',ref:{},prueba:{Tamb_K:b.Tamb_K+10},metrica:'reduccion_pct',op:'>=',umbral:30}]}},
+    corte:{nombre:'Resistir un corte de electricidad',pregunta:'Si se interrumpe la calefacción, ¿evita el aislamiento que el agua baje del mínimo?',
+      base:{potencia_W:60,corteInicio_s:7200,corteFin_s:21600,Tmin_K:K0+55},
+      crear(b){const e=b.e_m||.05;return [
+        {texto:'Con el aislamiento elegido, el agua nunca baja del mínimo.',ref:{e_m:0},prueba:{e_m:e},metrica:'bajo_minimo_min',op:'<=',umbral:0},
+        {texto:'Sin aislamiento, el agua tampoco baja del mínimo.',ref:{e_m:e},prueba:{e_m:0},metrica:'bajo_minimo_min',op:'<=',umbral:0},
+        {texto:'Recibir solo la mitad de la potencia enfría menos de 1 °C adicional.',ref:{e_m:e},prueba:{e_m:e,disponible_W:b.potencia_W/2},metrica:'diferencia_final_K',op:'>=',umbral:-1}]}}}
+
+  function validarHipotesis(h,base){
+    if(!h||typeof h.texto!=='string'||!h.texto.trim()||h.texto.length>300)throw Error('La hipótesis necesita un enunciado de hasta 300 caracteres')
+    if(!Object.hasOwn(METRICAS,h.metrica))throw Error('Métrica desconocida')
+    if(!['>=','<='].includes(h.op))throw Error('Comparación desconocida')
+    if(!Number.isFinite(h.umbral))throw Error('El umbral debe ser un número')
+    for(const o of [h.ref,h.prueba]){
+      if(!o||typeof o!=='object'||Object.keys(o).some(k=>!Object.hasOwn(VARIABLES,k)))throw Error('Condición no admitida en la hipótesis')
+      M.validar({...base,...o})
+    }
+    if(Hu.canonico(h.ref)===Hu.canonico(h.prueba))throw Error('La referencia y la prueba son iguales: no hay nada que comparar')
+    return {texto:h.texto.trim(),ref:{...h.ref},prueba:{...h.prueba},metrica:h.metrica,op:h.op,umbral:h.umbral}
+  }
+  const ahora=()=>new Date().toISOString()
+  function decir(c,rol,texto){c.decisiones.push({en:ahora(),rol,texto})}
+
+  function nueva({pregunta,base,hipotesis,origen=null,id}){
+    const b=M.validar(base)
+    if(!Array.isArray(hipotesis)||!hipotesis.length||hipotesis.length>MAX_HIPOTESIS)throw Error('Se necesitan de 1 a '+MAX_HIPOTESIS+' hipótesis')
+    const hs=hipotesis.map(h=>validarHipotesis(h,b))
+    const entrada={modelo:M.VERSION,protocolo:VERSION,pregunta:String(pregunta||'').slice(0,300),base:b,hipotesis:hs}
+    const c={id:id||'T-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),esquema:1,...entrada,
+      hashEntrada:Hu.de(entrada),criterios:{...CRITERIOS},presupuesto:PRESUPUESTO,origen,estado:'activa',creada:ahora(),fin:null,motivo:null,
+      cola:[],ensayos:[],decisiones:[],veredictos:[],informe:null,propuesta:null,validacionExterna:false}
+    c.cola=[{tipo:'control',caso:'sin_perdidas'},{tipo:'control',caso:'equilibrio'},{tipo:'control',caso:'ambiente_calido'},
+      ...hs.map((_,i)=>({tipo:'comparacion',h:i})),{tipo:'replica'}]
+    decir(c,'Atlas','Pregunta registrada con '+hs.length+' hipótesis antes de calcular. Límite de '+PRESUPUESTO+' ensayos.')
+    hs.forEach((h,i)=>decir(c,'Newton','H'+(i+1)+': se cumple si «'+METRICAS[h.metrica].nombre+'» '+(h.op==='>='?'≥':'≤')+' '+h.umbral+' '+METRICAS[h.metrica].unidad+'.'))
+    return c
+  }
+  const resumen=r=>({parametros:r.parametros,derivados:r.derivados,metricas:r.metricas,control:r.control})
+  function medir(h,base,cambio={},runId){
+    const correr=(o,x)=>{
+      const q={...base,...o};for(const [k,f] of Object.entries(cambio))q[k]=f(q[k])
+      return M.simular(q,{runId:runId+x})
+    }
+    const r=correr(h.ref,'-ref'),p=correr(h.prueba,'-prueba'),m=METRICAS[h.metrica],valor=m.calcular(r,p)
+    return {r,p,valor,cumple:valor===null?null:h.op==='>='?valor>=h.umbral:valor<=h.umbral,margen:valor===null?null:(h.op==='>='?1:-1)*(valor-h.umbral)}
+  }
+  const numerico=rs=>({errorTemperatura_K:Math.max(...rs.map(r=>r.control.errorTemperatura_K)),residuoRelativo:Math.max(...rs.map(r=>r.control.residuoRelativo))})
+  const pasa=x=>x.errorTemperatura_K<=CRITERIOS.errorTemperatura_K&&x.residuoRelativo<=CRITERIOS.residuoRelativo
+  const SENSIBILIDAD=[
+    {nombre:'Superficie −30 %',cambio:{h_W_m2K:x=>x*.7}},{nombre:'Superficie +30 %',cambio:{h_W_m2K:x=>x*1.3}},
+    {nombre:'Aislante 20 % peor',cambio:{k_W_mK:x=>x*1.2}},{nombre:'Aislante 20 % mejor',cambio:{k_W_mK:x=>x*.8}},
+    {nombre:'Tuberías y soportes +1 W/K',cambio:{puentes_W_K:x=>x+1}},{nombre:'Ambiente 5 °C más frío',cambio:{Tamb_K:x=>x-5}},
+    {nombre:'Ambiente 5 °C más cálido',cambio:{Tamb_K:x=>x+5}}]
+
+  function ejecutar(c,t,id){
+    const b=c.base
+    if(t.tipo==='control'){
+      if(t.caso==='sin_perdidas'){
+        const r=M.simular({...b,e_m:b.e_m||.05,k_W_mK:0,puentes_W_K:0,potencia_W:0},{runId:id})
+        return {titulo:'Control · aislamiento ideal',valor:r.metricas.perdida_J,unidad:'J',ok:Math.abs(r.metricas.perdida_J)<1e-6&&pasa(r.control),
+          nota:'Sin vías de fuga la pérdida debe ser cero.',corridas:[resumen(r)]}
+      }
+      if(t.caso==='equilibrio'){
+        const T=Math.max(K0,Math.min(K0+99,b.Tamb_K)),r=M.simular({...b,T0_K:T,Tamb_K:T,potencia_W:0},{runId:id})
+        return {titulo:'Control · equilibrio',valor:r.metricas.T_final_K-T,unidad:'K',ok:Math.abs(r.metricas.T_final_K-T)<1e-9&&pasa(r.control),
+          nota:'Agua y ambiente a la misma temperatura: nada debe cambiar.',corridas:[resumen(r)]}
+      }
+      const r=M.simular({...b,T0_K:K0+20,Tamb_K:K0+40,potencia_W:0},{runId:id})
+      return {titulo:'Control · ambiente más cálido',valor:r.metricas.perdida_J/3.6e6,unidad:'kWh',ok:r.metricas.perdida_J<0&&r.metricas.T_final_K<=K0+40&&pasa(r.control),
+        nota:'El agua debe ganar calor (pérdida negativa) sin superar el ambiente.',corridas:[resumen(r)]}
+    }
+    if(t.tipo==='comparacion'){
+      const h=c.hipotesis[t.h],x=medir(h,b,{},id),q=numerico([x.r,x.p])
+      return {titulo:'H'+(t.h+1)+' · '+describir(h.prueba)+' frente a '+describir(h.ref),h:t.h,valor:x.valor,unidad:METRICAS[h.metrica].unidad,
+        ok:pasa(q),cumple:x.cumple,margen:x.margen,nota:x.valor===null?METRICAS[h.metrica].motivo:'',corridas:[resumen(x.r),resumen(x.p)]}
+    }
+    if(t.tipo==='replica'){
+      let dif=0;const corridas=[]
+      // Lo que no llegó a calcularse no se puede replicar ni debe invalidar al resto.
+      const con=c.hipotesis.filter((_,i)=>base(c,i)?.estado==='correcto')
+      for(const h of con)for(const o of [h.ref,h.prueba]){
+        const a=M.simular({...b,...o}),z=M.simular({...b,...o,dt_s:b.dt_s/2})
+        dif=Math.max(dif,Math.abs(a.metricas.T_final_K-z.metricas.T_final_K));corridas.push(resumen(z))
+      }
+      return {titulo:'Réplica · mitad de paso temporal',valor:dif,unidad:'K',ok:dif<=CRITERIOS.diferenciaReplica_K,nota:corridas.length?'Mide error numérico, no incertidumbre física.':'Ninguna comparación dio resultado, así que no había nada que repetir.',corridas}
+    }
+    const s=SENSIBILIDAD[t.s],por=c.hipotesis.map((h,i)=>{
+      try{const x=medir(h,b,s.cambio,id+'-'+i);return {h:i,valor:x.valor,cumple:x.cumple,corridas:[resumen(x.r),resumen(x.p)]}}
+      catch(e){return {h:i,valor:null,cumple:null,error:e.message,corridas:[]}}
+    })
+    return {titulo:'Sensibilidad · '+s.nombre,valor:null,unidad:'',ok:por.every(x=>!x.error),por:por.map(({corridas,...x})=>x),
+      nota:por.filter(x=>x.error).map(x=>'H'+(x.h+1)+': '+x.error).join(' '),corridas:por.flatMap(x=>x.corridas)}
+  }
+
+  function avanzar(c){
+    if(c.estado!=='activa')return c
+    if(c.cola.length&&c.ensayos.length<c.presupuesto){
+      const t=c.cola.shift(),num=c.ensayos.length+1,id=c.id+'-'+String(num).padStart(2,'0')
+      let e
+      try{e={id,num,...t,...ejecutar(c,t,id)};e.estado=e.ok?'correcto':'fallido'}
+      catch(x){e={id,num,...t,titulo:t.tipo==='comparacion'?'H'+(t.h+1)+' · sin resultado':t.tipo+(t.caso?' · '+t.caso:''),valor:null,unidad:'',ok:false,estado:'fallido',nota:x.message,corridas:[]}}
+      e.en=ahora();c.ensayos.push(e)
+      if(e.estado==='fallido')decir(c,'Sócrates','Ensayo '+num+' fallido y conservado. '+(e.nota||'No cumple el criterio previo.'))
+      else if(t.tipo==='comparacion'){
+        const h=c.hipotesis[t.h],m=METRICAS[h.metrica]
+        decir(c,'Euler','H'+(t.h+1)+': '+(e.valor===null?'no evaluable. '+e.nota:n(e.valor,m.d)+' '+m.unidad+' frente a un umbral de '+h.umbral+'. '+(e.cumple?'Se cumple.':'No se cumple.')))
+      }else if(t.tipo==='replica'){
+        decir(c,'Sócrates','Réplica con medio paso: diferencia máxima de '+e.valor.toExponential(1)+' K. Aceptada.')
+        programarSensibilidad(c)
+      }else if(t.tipo==='sensibilidad'){
+        const cambian=e.por.filter(x=>x.cumple!==null&&x.cumple!==base(c,x.h)?.cumple).map(x=>'H'+(x.h+1))
+        decir(c,'Curie',SENSIBILIDAD[t.s].nombre+': '+(cambian.length?cambian.join(', ')+(cambian.length>1?' cambian':' cambia')+' de veredicto.':'ningún veredicto cambia.'))
+      }
+      if(t.tipo==='control'&&!e.ok)return cerrar(c,'Un control físico no cumplió su criterio')
+      if(t.tipo==='replica'&&!e.ok)return cerrar(c,'La réplica numérica no cumplió su criterio')
+      if(t.tipo==='replica'||c.cola.length)return c
+    }
+    return cerrar(c,c.cola.length?'Presupuesto agotado':'Matriz completa')
+  }
+  const base=(c,i)=>c.ensayos.find(e=>e.tipo==='comparacion'&&e.h===i)
+  function programarSensibilidad(c){
+    const libres=c.presupuesto-c.ensayos.length-c.cola.length
+    const utiles=c.hipotesis.map((_,i)=>base(c,i)).filter(e=>e&&e.estado==='correcto'&&e.valor!==null)
+    if(!utiles.length){decir(c,'Sócrates','Ninguna hipótesis tiene resultado. No se gasta presupuesto en sensibilidad.');return}
+    const rel=e=>Math.abs(e.margen)/METRICAS[c.hipotesis[e.h].metrica].escala
+    const cerca=utiles.reduce((a,b)=>rel(b)<rel(a)?b:a)
+    for(let s=0;s<Math.min(libres,SENSIBILIDAD.length);s++)c.cola.push({tipo:'sensibilidad',s})
+    decir(c,'Sócrates','H'+(cerca.h+1)+' es la conclusión con menos margen. Se busca una condición razonable que la contradiga en '+Math.min(libres,SENSIBILIDAD.length)+' ensayos.')
+  }
+  function cerrar(c,motivo){
+    const invalida=c.ensayos.some(e=>(e.tipo==='control'||e.tipo==='replica')&&!e.ok)
+    c.veredictos=c.hipotesis.map((h,i)=>{
+      const e=base(c,i),s=c.ensayos.filter(x=>x.tipo==='sensibilidad').map(x=>({num:x.num,nombre:SENSIBILIDAD[x.s].nombre,...x.por[i]}))
+      const vs=s.filter(x=>x.valor!==null),cambian=vs.filter(x=>x.cumple!==e?.cumple)
+      const usable=!invalida&&e&&e.estado==='correcto'&&e.valor!==null
+      return {h:i,valor:e?.valor??null,margen:e?.margen??null,estado:!usable?'no evaluable':e.cumple?'respaldada':'refutada',
+        solidez:!usable||!vs.length?'sin examinar':cambian.length?'frágil':'estable',
+        minimo:vs.length?Math.min(e?.valor??Infinity,...vs.map(x=>x.valor)):null,maximo:vs.length?Math.max(e?.valor??-Infinity,...vs.map(x=>x.valor)):null,
+        cambianCon:cambian.map(x=>x.nombre),pruebas:vs.length,motivo:usable?'':e?.nota||(invalida?'Fallo de control.':'No llegó a ensayarse.')}
+    })
+    const k=x=>c.veredictos.filter(v=>v.estado===x).length
+    const malos=c.ensayos.filter(e=>e.estado==='fallido').length
+    c.informe=(invalida?'Inconclusa. ':'')+'Hipótesis respaldadas: '+k('respaldada')+'. Refutadas: '+k('refutada')+'. Sin evaluar: '+k('no evaluable')+'. '+
+      (malos?'Ensayos fallidos conservados: '+malos+'. ':'')+'Vale solo para este modelo, sin validación externa.'
+    c.estado=invalida?'inconclusa':'completa';c.motivo=motivo;c.fin=ahora();c.cola=[]
+    decir(c,'Minerva',c.informe+' Motivo de parada: '+motivo.toLowerCase()+'.')
+    c.propuesta=invalida?{continuar:false,motivo:'Antes de seguir hay que resolver el fallo de control.'}:proponer(c)
+    decir(c,'Atlas',c.propuesta.continuar?'Siguiente pregunta propuesta: '+c.propuesta.pregunta:'Parada. '+c.propuesta.motivo)
+    return c
+  }
+
+  // Siguiente pregunta a partir de lo que falló. Busca el espesor que sí cumpliría, acotando el intervalo.
+  const MAX_E=.5,PRECISION_E=.005
+  function proponer(c){
+    const esp=h=>h.prueba.e_m??c.base.e_m
+    const evaluadas=c.veredictos.map(v=>({v,h:c.hipotesis[v.h]})).filter(x=>x.v.estado!=='no evaluable')
+    const serie=c.origen?.busqueda
+    if(serie){
+      const fallan=evaluadas.filter(x=>x.v.estado==='refutada').map(x=>esp(x.h)),pasan=evaluadas.filter(x=>x.v.estado==='respaldada').map(x=>esp(x.h))
+      const a=Math.max(serie.falla,...fallan),b=Math.min(serie.cumple??Infinity,...pasan)
+      if(b<=a)return {continuar:false,motivo:'El resultado no mejora de forma ordenada con el espesor. La búsqueda por intervalos no es válida aquí.'}
+      if(b===Infinity&&a>=MAX_E)return {continuar:false,motivo:'Ni con '+MAX_E*1000+' mm se alcanza el umbral. Queda registrado como resultado negativo.'}
+      if(b-a<=PRECISION_E+1e-12)return {continuar:false,respuesta:{falla_m:a,cumple_m:b},
+        motivo:'El espesor necesario queda entre '+n(a*1000,1)+' y '+n(b*1000,1)+' mm en este modelo. Para afinar más hace falta medir, no calcular.'}
+      const puntos=b===Infinity?[1.5,2,3].map(f=>Math.min(MAX_E,a*f)):[1,2,3].map(i=>a+(b-a)*i/4)
+      return buscar(c,c.hipotesis[0],puntos,{falla:a,cumple:b===Infinity?null:b})
+    }
+    const fallo=evaluadas.filter(x=>x.v.estado==='refutada'&&esp(x.h)>0&&esp(x.h)<MAX_E&&
+      (x.h.metrica!=='reduccion_pct'||x.h.umbral<100)).sort((x,y)=>Math.abs(x.v.margen)-Math.abs(y.v.margen))[0]
+    if(fallo){const e=esp(fallo.h);return buscar(c,fallo.h,[1.5,2,3].map(f=>Math.min(MAX_E,e*f)),{falla:e,cumple:null})}
+    const fragil=c.veredictos.find(v=>v.solidez==='frágil')
+    if(fragil)return {continuar:false,motivo:'H'+(fragil.h+1)+' depende de «'+fragil.cambianCon[0]+'». Hace falta una medición real de ese dato; otra simulación no la sustituye.'}
+    return {continuar:false,motivo:'Con estas reglas no queda ninguna laguna que otra simulación pueda cerrar. El siguiente paso es contrastar con mediciones.'}
+  }
+  function buscar(c,h,puntos,busqueda){
+    const m=METRICAS[h.metrica],lista=[...new Set(puntos.map(x=>Math.round(x*1e6)/1e6))].filter(x=>x>busqueda.falla)
+    return {continuar:true,pregunta:'¿Con qué espesor se cumpliría «'+m.nombre.toLowerCase()+' '+(h.op==='>='?'≥':'≤')+' '+h.umbral+' '+m.unidad+'»?',
+      base:{...c.base},origen:{campana:c.id,busqueda},
+      hipotesis:lista.map(e=>({...h,prueba:{...h.prueba,e_m:e},texto:'Con '+n(e*1000,1)+' mm se alcanza el objetivo.'}))}
+  }
+  function ordenar(c,accion){
+    if(accion==='pausar'&&c.estado==='activa')c.estado='pausada'
+    else if(accion==='reanudar'&&c.estado==='pausada')c.estado='activa'
+    else if(accion==='detener'&&['activa','pausada'].includes(c.estado)){
+      c.estado='detenida';c.fin=ahora();c.motivo='Detenida por dirección';c.informe='Detenida con '+c.ensayos.length+' ensayos conservados. Sin conclusión.'
+    }else throw Error('Transición inválida')
+    decir(c,'Atlas',({pausar:'Campaña en pausa.',reanudar:'Campaña reanudada.',detener:c.informe})[accion]);return c
+  }
+  // Repite desde las entradas y compara. Tolerancia relativa para diferencias entre motores de JavaScript.
+  function verificar(c,tol=1e-9){
+    const entrada={modelo:c.modelo,protocolo:c.protocolo,pregunta:c.pregunta,base:c.base,hipotesis:c.hipotesis}
+    if(c.modelo!==M.VERSION||c.protocolo!==VERSION)return {ok:false,motivo:'El informe usa otra versión del modelo o del protocolo'}
+    if(Hu.de(entrada)!==c.hashEntrada)return {ok:false,motivo:'Las entradas no coinciden con su huella'}
+    const r=nueva({...entrada,origen:c.origen,id:c.id})
+    while(r.estado==='activa'&&r.ensayos.length<c.ensayos.length)avanzar(r)
+    if(['completa','inconclusa'].includes(c.estado))while(r.estado==='activa')avanzar(r)
+    const igual=(a,b,ruta)=>{
+      if(typeof a==='number'&&typeof b==='number'){if(Math.abs(a-b)>tol*Math.max(1,Math.abs(a),Math.abs(b)))throw Error(ruta);return}
+      if(a&&b&&typeof a==='object'&&typeof b==='object'){
+        const k=Object.keys(a);if(k.length!==Object.keys(b).length)throw Error(ruta)
+        k.forEach(x=>igual(a[x],b[x],ruta+'.'+x));return}
+      if(a!==b)throw Error(ruta)
+    }
+    try{
+      const ligera=c.ensayos.some(e=>!e.corridas)
+      const limpiar=x=>JSON.parse(JSON.stringify(x.ensayos.map(({en,corridas,...e})=>ligera?e:({...e,corridas:corridas.map(({control,...q})=>q)}))))
+      igual(limpiar(r),limpiar(c),'ensayos')
+      igual(JSON.parse(JSON.stringify(r.veredictos)),c.veredictos,'veredictos')
+    }catch(e){return {ok:false,motivo:'No se reproduce en '+e.message}}
+    return {ok:true,ensayos:r.ensayos.length,rehecha:r}
+  }
+  // Copia sin magnitudes intermedias para guardar. Se recuperan repitiendo el cálculo.
+  const ligera=c=>({...c,ensayos:c.ensayos.map(({corridas,...e})=>e)})
+  // Informe completo con telemetría por intervalo de las comparaciones principales.
+  function exportar(c){
+    const telemetria=[]
+    for(const e of c.ensayos)if(e.tipo==='comparacion'&&e.estado==='correcto'){
+      const h=c.hipotesis[e.h];for(const [x,o] of [['ref',h.ref],['prueba',h.prueba]])
+        telemetria.push({runId:e.id+'-'+x,papel:x,hipotesis:e.h,intervalos:M.simular({...c.base,...o},{runId:e.id+'-'+x}).serie})
+    }
+    return {formato:'genesis.termica.informe',contrato:'v1',unidades:{tiempo:'s',temperatura:'K',potencia:'W',energia:'J',longitud:'m'},
+      convenciones:'losses_J positivo cuando el agua cede calor. temperature_K al final del intervalo. state none cuando no se recibe energía, también si no se pidió.',
+      procedencia:'Simulación. No contiene mediciones.',campana:c,telemetria}
+  }
+  return {ligera,exportar,VERSION,PRESUPUESTO,MAX_HIPOTESIS,CRITERIOS,METRICAS,VARIABLES,PLANTILLAS,SENSIBILIDAD,describir,nueva,avanzar,ordenar,verificar,medir}
+})()
+if(typeof module==='object')module.exports=CampanaTermica
+</script>
+<script>
+'use strict'
+// Contraste con medidas publicadas. Criterios previos en investigacion/PROTOCOLO_B3.md, adenda 1. No ajusta el modelo.
+const EvidenciaTermica=(()=>{
+  const M=typeof module==='object'?require('./modelo'):Termica,K0=M.KELVIN
+  const MEDIDO={fuente:'Fan, J. y Furbo, S. (2009), ISES Solar World Congress 2009, págs. 341-350',url:'https://backend.orbit.dtu.dk/ws/files/4036196/260%20Fan%20J.pdf',
+    descripcion:'Depósito real de 152 L, 0,34 × 1,68 m, con 5 cm de lana mineral. De 80 °C con ambiente a 23,2 °C.',K:t=>2.4+.00198*t,enfriamiento:[[1,74.5,79.3],[6,65.6,76.5],[24,52.7,66.4]]}
+  const D=.34,Z=1.68,base=Object.freeze({...M.BASE,volumen_m3:Math.PI/4*D*D*Z,esbeltez:Z/D,T0_K:K0+80,Tamb_K:K0+23.2,e_m:.05,duracion_s:86400})
+  const FUGA_REAL=1.1 // W/K que faltan al modelo ideal en ese depósito, redondeado
+  function evaluar(rangos){
+    const ua=p=>M.derivar(p).UA_W_K,ideal=ua(base),medida=MEDIDO.K(76)
+    const curva=puentes=>{const r=M.simular({...base,puentes_W_K:puentes});return MEDIDO.enfriamiento.map(([h,abajo,arriba])=>{const T=r.serie.find(x=>Math.abs(x.tStart_s+x.dt_s-h*3600)<1e-6).temperature_K-K0;return {h,abajo,arriba,modelo:T,dentro:T>=abajo&&T<=arriba}})}
+    const defecto=curva(0),conMedida=curva(medida-ideal),salto=Math.max(...MEDIDO.enfriamiento.map(x=>x[2]-x[1]))
+    const ext=s=>ua({...base,h_W_m2K:base.h_W_m2K*rangos.h_W_m2K[s],k_W_mK:base.k_W_mK*rangos.k_W_mK[s],puentes_W_K:rangos.puentes_W_K[s]}),rango=rangos?[ext('a'),ext('b')]:null
+    return {ideal,medida,desvio:ideal/medida-1,falta:medida-ideal,defecto,conMedida,salto,rango,
+      veredictos:{A1:Math.abs(ideal/medida-1)<=.2,A2:defecto.every(x=>x.dentro),B:conMedida.every(x=>x.dentro),C:rango?medida>=rango[0]&&medida<=rango[1]:null,D:salto<=5}}
+  }
+  return {MEDIDO,FUGA_REAL,base,evaluar}
+})()
+if(typeof module==='object')module.exports=EvidenciaTermica
+</script>
+<script>
+'use strict'
+// Propaga los supuestos dudosos a una conclusión. Muestreo con semilla, reproducible por lotes.
+// El resultado es una fracción de combinaciones de supuestos, no una probabilidad del mundo real.
+const Incertidumbre=(()=>{
+  const nodo=typeof module==='object',C=nodo?require('../termica/campana'):CampanaTermica,M=nodo?require('../termica/modelo'):Termica,H=nodo?require('../termica/huella'):Huella
+  const VERSION='incertidumbre-1.0',LOTE=150,PRESUPUESTO=12,MITAD=.04
+  // Rangos uniformes declarados antes de calcular. Son supuestos de trabajo, no mediciones.
+  const RANGOS=Object.freeze({
+    h_W_m2K:{nombre:'Intercambio de la superficie',modo:'factor',a:.7,b:1.3,medir:'la temperatura de la superficie exterior, la del agua y la del ambiente a la vez'},
+    k_W_mK:{nombre:'Conductividad del aislante',modo:'factor',a:.8,b:1.2,medir:'el flujo de calor a través del aislante, o consultar el ensayo certificado del fabricante'},
+    puentes_W_K:{nombre:'Puentes térmicos',modo:'suma',a:0,b:2,medir:'el enfriamiento del depósito cerrado durante una noche, con el termómetro registrando cada pocos minutos'},
+    Tamb_K:{nombre:'Temperatura ambiente',modo:'suma',a:-3,b:3,medir:'la temperatura junto al depósito durante todo el ensayo'}})
+  const CLAVES=Object.keys(RANGOS),ahora=()=>new Date().toISOString(),pct=x=>(100*x).toLocaleString('es-ES',{maximumFractionDigits:1})+' %'
+  function azar(semilla){let a=semilla>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+  function wilson(k,n){const z=1.959964,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,c-m),Math.min(1,c+m)]}
+  function normalizar(e){
+    if(!Number.isInteger(e.semilla)||e.semilla<0||e.semilla>4294967295)throw Error('Semilla inválida')
+    const t=C.nueva({pregunta:'',base:e.base,hipotesis:[e.hipotesis]})
+    return {base:t.base,hipotesis:t.hipotesis[0],semilla:e.semilla}
+  }
+  function decir(c,rol,texto){c.decisiones.push({en:ahora(),rol,texto})}
+  function nueva(entrada,id){
+    const e=normalizar(entrada),h=e.hipotesis,datos={modelo:M.VERSION,protocolo:VERSION,...e,rangos:RANGOS}
+    const c={id,esquema:1,...datos,pregunta:'¿Aguanta esta conclusión si los supuestos no son exactos? '+h.texto,hashEntrada:H.de(datos),
+      presupuesto:PRESUPUESTO,estado:'activa',creada:ahora(),fin:null,motivo:null,ensayos:[],decisiones:[],veredictos:[],resumen:null,informe:null,propuesta:null,validacionExterna:false}
+    decir(c,'Curie','Rangos fijados antes de calcular: '+CLAVES.map(k=>RANGOS[k].nombre.toLowerCase()).join(', ')+'. Semilla '+e.semilla+'.')
+    return c
+  }
+  function lote(c,n){
+    const r=azar(H.sha256(c.semilla+':'+n).slice(0,8).split('').reduce((a,x)=>a*16+parseInt(x,16),0)),valores=[]
+    const s={n:0,v:0,vv:0,x:CLAVES.map(()=>0),xx:CLAVES.map(()=>0),xv:CLAVES.map(()=>0)};let cumple=0,sinValor=0
+    for(let i=0;i<LOTE;i++){
+      const u=CLAVES.map(()=>r()),cambio={}
+      CLAVES.forEach((k,j)=>{const q=RANGOS[k],v=q.a+u[j]*(q.b-q.a);cambio[k]=q.modo==='factor'?x=>x*v:x=>x+v})
+      let m;try{m=C.medir(c.hipotesis,c.base,cambio,'')}catch{sinValor++;continue}
+      if(m.valor===null){sinValor++;continue}
+      const v=m.valor;if(m.cumple)cumple++;valores.push(+v.toPrecision(5))
+      s.n++;s.v+=v;s.vv+=v*v;u.forEach((x,j)=>{s.x[j]+=x;s.xx[j]+=x*x;s.xv[j]+=x*v})
+    }
+    return {num:n,tipo:'lote',titulo:'Lote '+n+' · '+LOTE+' combinaciones',valor:s.n?cumple/s.n:null,unidad:'',cumplen:cumple,sinValor,sumas:s,valores:valores.sort((a,b)=>a-b),estado:s.n?'correcto':'fallido',nota:sinValor?sinValor+' combinaciones sin resultado, conservadas en el recuento.':'',en:ahora()}
+  }
+  function juntar(c){
+    const e=c.ensayos,n=e.reduce((a,x)=>a+x.sumas.n,0),k=e.reduce((a,x)=>a+x.cumplen,0);if(!n)return null
+    const t=(f)=>e.reduce((a,x)=>a+f(x.sumas),0),v=t(s=>s.v),vv=t(s=>s.vv),dv=n*vv-v*v,todos=e.flatMap(x=>x.valores).sort((a,b)=>a-b),q=p=>todos[Math.round(p*(todos.length-1))]
+    const influencia=CLAVES.map((clave,j)=>{const x=t(s=>s.x[j]),xx=t(s=>s.xx[j]),xv=t(s=>s.xv[j]),d=(n*xx-x*x)*dv;return {clave,nombre:RANGOS[clave].nombre,r:d>1e-18?(n*xv-x*v)/Math.sqrt(d):0}}).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r))
+    return {n,cumplen:k,fraccion:k/n,intervalo:wilson(k,n),sinValor:e.reduce((a,x)=>a+x.sinValor,0),p05:q(.05),p50:q(.5),p95:q(.95),influencia}
+  }
+  function avanzar(c){
+    if(c.estado!=='activa')return c
+    const e=lote(c,c.ensayos.length+1);c.ensayos.push(e)
+    const r=juntar(c);c.resumen=r
+    if(!r)return cerrar(c,'Ninguna combinación da resultado')
+    const mitad=(r.intervalo[1]-r.intervalo[0])/2
+    decir(c,'Euler','Con '+r.n+' combinaciones, se cumple en el '+pct(r.fraccion)+'. Error de muestreo ±'+pct(mitad)+'.')
+    if(mitad<=MITAD)return cerrar(c,'Precisión de muestreo suficiente')
+    if(c.ensayos.length>=c.presupuesto)return cerrar(c,'Presupuesto agotado')
+    return c
+  }
+  function cerrar(c,motivo){
+    const r=c.resumen;c.fin=ahora();c.motivo=motivo;c.estado=r?'completa':'inconclusa'
+    const clase=!r?'no evaluable':r.fraccion>=.95?'resistente':r.fraccion<=.05?'descartada':'indecisa',m=C.METRICAS[c.hipotesis.metrica]
+    c.veredictos=[{h:0,valor:r?.fraccion??null,estado:clase}]
+    c.informe=!r?'Ninguna combinación de supuestos permite calcularla.':'Se cumple en el '+pct(r.fraccion)+' de '+r.n+' combinaciones de supuestos. El 90 % central da entre '+
+      r.p05.toLocaleString('es-ES')+' y '+r.p95.toLocaleString('es-ES')+' '+m.unidad+'. Lo que más pesa: '+r.influencia[0].nombre.toLowerCase()+'.'
+    c.propuesta={continuar:false,motivo:clase==='indecisa'?'Hay que medir: '+r.influencia[0].nombre.toLowerCase()+'.':'La conclusión no depende de estos supuestos dentro de los rangos probados.'}
+    decir(c,'Sócrates',c.informe+' No es una probabilidad del mundo real: depende de los rangos elegidos.');return c
+  }
+  function verificar(c){
+    if(c.modelo!==M.VERSION||c.protocolo!==VERSION)return {ok:false,motivo:'Otra versión del modelo o del protocolo'}
+    try{
+      const r=nueva({base:c.base,hipotesis:c.hipotesis,semilla:c.semilla},c.id);if(r.hashEntrada!==c.hashEntrada||H.canonico(c.rangos)!==H.canonico(RANGOS))return {ok:false,motivo:'Las entradas no coinciden con su huella'}
+      while(r.estado==='activa'&&(r.ensayos.length<c.ensayos.length||c.estado==='completa'))avanzar(r)
+      const red=x=>JSON.stringify(x,(k,v)=>k==='en'?undefined:typeof v==='number'?+v.toPrecision(9):v)
+      if(red(r.ensayos)!==red(c.ensayos)||red(r.veredictos)!==red(c.veredictos)||(c.estado==='completa'&&r.informe!==c.informe))return {ok:false,motivo:'Los resultados no se reproducen'}
+      return {ok:true,ensayos:r.ensayos.length}
+    }catch(e){return {ok:false,motivo:e.message}}
+  }
+  return {VERSION,RANGOS,LOTE,nueva,avanzar,verificar,normalizar,azar,wilson,juntar}
+})()
+if(typeof module==='object')module.exports=Incertidumbre
+</script>
+<script>
+'use strict'
+// Registro de motores aprobados. Nadie más calcula: ni las reglas de agenda ni una IA opcional.
+const Laboratorios=(()=>{
+  const nodo=typeof module==='object',C=nodo?require('../termica/campana'):CampanaTermica,M=nodo?require('../termica/modelo'):Termica,
+    I=nodo?require('./incertidumbre'):Incertidumbre,H=nodo?require('../termica/huella'):Huella
+  const sinTexto=({texto,...h})=>h
+  const termico={nombre:'Térmico',sala:'Laboratorio térmico',version:M.VERSION+'/'+C.VERSION,
+    normalizar(e){const c=C.nueva(e);return {pregunta:c.pregunta,base:c.base,hipotesis:c.hipotesis,origen:e.origen||null}},
+    // Dos encargos con las mismas condiciones son el mismo, aunque cambie la redacción.
+    identidad:e=>({base:e.base,hipotesis:e.hipotesis.map(sinTexto)}),
+    crear:(e,id)=>C.nueva({...e,id}),avanzar:C.avanzar,verificar:C.verificar}
+  const incertidumbre={nombre:'Incertidumbre',sala:'Sala de cálculo',version:M.VERSION+'/'+I.VERSION,normalizar:I.normalizar,
+    identidad:e=>({base:e.base,hipotesis:sinTexto(e.hipotesis),semilla:e.semilla}),crear:(e,id)=>I.nueva(e,id),avanzar:I.avanzar,verificar:I.verificar}
+  const todos={termico,incertidumbre}
+  function pedir(lab){if(!Object.hasOwn(todos,lab))throw Error('Laboratorio no aprobado: '+lab);return todos[lab]}
+  const clave=(lab,e)=>H.de({lab,version:pedir(lab).version,entrada:pedir(lab).identidad(e)})
+  return {todos,pedir,clave}
+})()
+if(typeof module==='object')module.exports=Laboratorios
+</script>
+<script>
+'use strict'
+// Memoria de solo añadir. El estado se reconstruye aplicando los eventos en orden.
+// Cada evento incluye la huella del anterior: borrar o retocar uno rompe la cadena.
+const Memoria=(()=>{
+  const H=typeof module==='object'?require('../termica/huella'):Huella
+  const VERSION=1,INICIO='0'.repeat(64),FINALES=['completa','inconclusa','cancelada','error']
+  const TIPOS=['inicio','propuesto','rechazado','avance','error','orden','conocimiento','necesidad','ronda','importado']
+  const vacia=()=>({seq:0,cabeza:INICIO,estado:'parada',motivo:'Todavía no ha empezado.',ronda:null,trabajos:{},claves:{},conocimiento:{},necesidades:{},rechazos:[],errores:0})
+  function sellar(m,borradores,en=new Date().toISOString()){
+    let seq=m.seq,previo=m.cabeza
+    return borradores.map(({tipo,rol=null,datos})=>{
+      if(!TIPOS.includes(tipo))throw Error('Tipo de evento desconocido: '+tipo)
+      const e={v:VERSION,seq:++seq,en,tipo,rol,datos:JSON.parse(JSON.stringify(datos)),previo};e.hash=H.de(e);previo=e.hash;return e
+    })
+  }
+  function revisar(e,m){
+    if(e.v!==VERSION)throw Error('Evento '+e.seq+': versión de memoria no compatible')
+    if(e.seq!==m.seq+1||e.previo!==m.cabeza)throw Error('Evento '+e.seq+': la cadena no continúa')
+    if(!TIPOS.includes(e.tipo))throw Error('Evento '+e.seq+': tipo desconocido')
+    const {hash,...r}=e,texto=H.canonico(r)
+    if(/"(__proto__|constructor|prototype)":/.test(texto)||(e.datos.id!==undefined&&!/^I-[0-9a-f]{12}$/.test(e.datos.id)))throw Error('Evento '+e.seq+': identificador no admitido')
+    if(H.sha256(texto)!==hash)throw Error('Evento '+e.seq+': el contenido no coincide con su huella')
+  }
+  function aplicar(m,eventos,comprobar=true){
+    for(const e of eventos){
+      if(comprobar)revisar(e,m)
+      const d=e.datos,t=d.id&&m.trabajos[d.id]
+      if(!t&&['avance','importado','error','orden'].includes(e.tipo))throw Error('Evento '+e.seq+': encargo desconocido')
+      if(e.tipo==='ronda'){m.estado=d.estado;m.motivo=d.motivo||'';if(d.ronda)m.ronda=d.ronda}
+      else if(e.tipo==='propuesto'){
+        m.trabajos[d.id]={id:d.id,clave:d.clave,lab:d.lab,entrada:d.entrada,regla:d.regla,motivo:d.motivo,padre:d.padre||null,prioridad:d.prioridad,nivel:d.nivel||0,estado:'pendiente',propuesto:e.en,rol:e.rol,ronda:d.ronda??null,campana:null,errores:[]}
+        m.claves[d.clave]=d.id
+      }else if(e.tipo==='avance'){
+        t.campana??={ensayos:[],decisiones:[]};const {ensayos,decisiones,...resto}=d.cambio
+        t.campana.ensayos.push(...ensayos);t.campana.decisiones.push(...decisiones);Object.assign(t.campana,resto);t.estado=t.campana.estado;t.ultimo=e.en
+      }else if(e.tipo==='importado'){t.campana=d.campana;t.estado=d.campana.estado;t.importado=true;t.ultimo=e.en}
+      else if(e.tipo==='error'){t.errores.push({en:e.en,mensaje:d.mensaje});m.errores++;if(d.definitivo)t.estado='error'}
+      else if(e.tipo==='orden'){if(d.accion==='cancelar')t.estado='cancelada'}
+      else if(e.tipo==='conocimiento')m.conocimiento[d.clave]={...d,en:e.en}
+      else if(e.tipo==='necesidad'){
+        const n=m.necesidades[d.dato]??={dato:d.dato,nombre:d.nombre,medir:d.medir,trabajos:[]}
+        if(!n.trabajos.includes(d.trabajo))n.trabajos.push(d.trabajo)
+      }else if(e.tipo==='rechazado')m.rechazos.push({en:e.en,...d})
+      m.seq=e.seq;m.cabeza=e.hash
+    }
+    return m
+  }
+  const reconstruir=eventos=>aplicar(vacia(),eventos)
+  const terminado=t=>FINALES.includes(t.estado)
+  return {VERSION,INICIO,TIPOS,vacia,sellar,aplicar,reconstruir,terminado}
+})()
+if(typeof module==='object')module.exports=Memoria
+</script>
+<script>
+'use strict'
+// Reglas que deciden qué investigar después. Solo proponen: el cálculo es de Laboratorios.
+const Investigadores=(()=>{
+  const nodo=typeof module==='object',C=nodo?require('../termica/campana'):CampanaTermica,T=nodo?require('../termica/modelo'):Termica,
+    L=nodo?require('./laboratorios'):Laboratorios,I=nodo?require('./incertidumbre'):Incertidumbre,H=nodo?require('../termica/huella'):Huella,E=nodo?require('../termica/evidencia'):EvidenciaTermica
+  const LIMITES=Object.freeze({porRonda:[1,60],nivel:6,reintentos:3})
+  const CONDICIONES=[['un depósito pequeño, de 50 L',{volumen_m3:.05}],['un depósito grande, de 1000 L',{volumen_m3:1}],['un garaje en invierno, a 5 °C',{Tamb_K:T.KELVIN+5}],
+    ['un día completo',{duracion_s:86400}],['un aislamiento delgado, de 20 mm',{e_m:.02}],['un depósito con la fuga medida en uno real, +1,1 W/K',{puentes_W_K:E.FUGA_REAL}]]
+  // La familia agrupa la misma afirmación probada en depósitos distintos.
+  const familia=h=>H.de({texto:h.texto,metrica:h.metrica,op:h.op,umbral:h.umbral}).slice(0,16)
+  const semilla=x=>parseInt(H.de(x).slice(0,8),16)
+
+  function candidatos(m){
+    const r=[],trabajos=Object.values(m.trabajos)
+    for(const t of trabajos){
+      const c=t.campana;if(!c||t.estado!=='completa'||t.lab!=='termico')continue
+      if(c.propuesta?.continuar&&t.nivel<LIMITES.nivel)r.push({lab:'termico',entrada:c.propuesta,rol:'Vega',regla:'acotar',prioridad:90,padre:t.id,nivel:t.nivel+1,motivo:'Una hipótesis falló por el espesor. Busco el valor que sí la cumpliría.'})
+      const dudar=(h,motivo,prioridad=80-t.nivel)=>{const e={base:c.base,hipotesis:h};r.push({lab:'incertidumbre',entrada:{...e,semilla:semilla({base:e.base,ref:h.ref,prueba:h.prueba,metrica:h.metrica,op:h.op,umbral:h.umbral})},rol:'Sócrates',regla:'dudar',prioridad,padre:t.id,nivel:t.nivel+1,motivo})}
+      // En una búsqueda solo se examina la respuesta final, no cada tanteo intermedio.
+      const fin=c.propuesta?.respuesta
+      if(fin){const h=c.hipotesis[0],mm=(fin.cumple_m*1000).toLocaleString('es-ES',{maximumFractionDigits:1});dudar({...h,prueba:{...h.prueba,e_m:fin.cumple_m},texto:'Con '+mm+' mm se alcanza el objetivo.'},'La búsqueda terminó en '+mm+' mm. Mido cuánto depende esa respuesta de los supuestos.')}
+      else if(t.regla!=='acotar')c.veredictos.forEach((v,i)=>{
+        if(v.solidez==='frágil')dudar(c.hipotesis[i],'La conclusión H'+(i+1)+' cambia con «'+v.cambianCon[0]+'». Mido cuánto depende de los supuestos.')
+        // Lo que sale bien es lo que más conviene intentar tumbar: la sensibilidad solo prueba un cambio cada vez.
+        else if(v.estado==='respaldada')dudar(c.hipotesis[i],'H'+(i+1)+' salió bien. Intento tumbarla variando todos los supuestos a la vez.',45)
+      })
+    }
+    for(const [k,p] of Object.entries(C.PLANTILLAS)){
+      const base={...T.BASE,...p.base},propio=(b,prioridad,regla,motivo,rol)=>r.push({lab:'termico',entrada:{pregunta:p.pregunta,base:b,hipotesis:p.crear(b)},rol,regla,prioridad,padre:null,nivel:0,motivo})
+      propio(base,60,'iniciar','Pregunta de partida sin estudiar: '+p.nombre.toLowerCase()+'.','Atlas')
+      CONDICIONES.forEach(([n,o],i)=>propio({...base,...o},50-i,'generalizar','Compruebo si «'+p.nombre.toLowerCase()+'» da lo mismo en '+n+'.','Curie'))
+    }
+    return r.sort((a,b)=>b.prioridad-a.prioridad)
+  }
+  // Devuelve la mejor propuesta que la memoria no haya visto ya.
+  function decidir(m){
+    for(const x of candidatos(m)){
+      const e=L.pedir(x.lab).normalizar(x.entrada),clave=L.clave(x.lab,e)
+      if(!m.claves[clave]&&!m.rechazos.some(r=>r.clave===clave))return {...x,entrada:e,clave}
+    }
+    return null
+  }
+  // Conclusiones de una campaña terminada, siempre como predicción del modelo.
+  function aprender(m,t,c){
+    const r=[]
+    if(t.lab==='termico')for(const v of c.veredictos){
+      const h=c.hipotesis[v.h],id={base:c.base,hipotesis:{ref:h.ref,prueba:h.prueba,metrica:h.metrica,op:h.op,umbral:h.umbral}}
+      r.push({tipo:'conocimiento',rol:'Minerva',datos:{clave:H.de(id).slice(0,24),familia:familia(h),regla:t.regla||'encargo',enunciado:h.texto,estado:v.estado,solidez:v.solidez,valor:v.valor,unidad:C.METRICAS[h.metrica].unidad,
+        condiciones:describirBase(c.base),trabajo:t.id,nivelEvidencia:'predicción del modelo',motivo:v.motivo||''}})
+    }
+    const p=c.propuesta?.respuesta
+    if(p)r.push({tipo:'conocimiento',rol:'Minerva',datos:{clave:H.de({t:t.id,p}).slice(0,24),familia:'umbral-'+t.id,enunciado:c.pregunta+' Entre '+(p.falla_m*1000).toLocaleString('es-ES',{maximumFractionDigits:1})+' y '+(p.cumple_m*1000).toLocaleString('es-ES',{maximumFractionDigits:1})+' mm.',
+      estado:'acotada',solidez:c.veredictos.some(v=>v.solidez==='frágil')?'frágil':'estable',valor:null,unidad:'',condiciones:describirBase(c.base),trabajo:t.id,nivelEvidencia:'predicción del modelo',motivo:''}})
+    if(t.lab==='incertidumbre'&&c.resumen){
+      const h=c.hipotesis,id={base:c.base,hipotesis:{ref:h.ref,prueba:h.prueba,metrica:h.metrica,op:h.op,umbral:h.umbral}},clave=H.de(id).slice(0,24),previo=m.conocimiento[clave]
+      if(previo){const {en,...k}=previo;r.push({tipo:'conocimiento',rol:'Sócrates',datos:{...k,solidez:c.veredictos[0].estado,fraccion:c.resumen.fraccion,revision:t.id}})}
+      if(c.veredictos[0].estado==='indecisa'){const q=c.resumen.influencia[0];r.push({tipo:'necesidad',rol:'Sócrates',datos:{dato:q.clave,nombre:q.nombre,medir:I.RANGOS[q.clave].medir,trabajo:t.id}})}
+    }
+    return r
+  }
+  const describirBase=b=>Math.round(b.volumen_m3*1000)+' L, de '+Math.round(b.T0_K-T.KELVIN)+' °C con ambiente a '+Math.round(b.Tamb_K-T.KELVIN)+' °C, '+(b.duracion_s/3600)+' h'+(b.potencia_W?', '+b.potencia_W+' W':'')+', '+Math.round(b.e_m*1000)+' mm'+(b.puentes_W_K?', +'+b.puentes_W_K.toLocaleString('es-ES')+' W/K de fuga':'')
+  // ¿La misma afirmación se sostiene en todos los depósitos probados?
+  function generalizaciones(m){
+    const g={}
+    for(const k of Object.values(m.conocimiento)){if(k.regla==='acotar'||!['respaldada','refutada'].includes(k.estado))continue;const f=g[k.familia]??={enunciado:k.enunciado,si:[],no:[]};f[k.estado==='respaldada'?'si':'no'].push(k)}
+    for(const f of Object.values(g)){const x=f.si.filter(k=>k.fraccion!==undefined);f.examinadas=x.length;f.resisten=x.filter(k=>k.solidez==='resistente').length;f.peor=x.length?x.reduce((a,b)=>b.fraccion<a.fraccion?b:a):null}
+    return Object.values(g).filter(f=>f.si.length+f.no.length>1).sort((a,b)=>b.si.length+b.no.length-a.si.length-a.no.length)
+  }
+  return {LIMITES,CONDICIONES,candidatos,decidir,aprender,generalizaciones,describirBase}
+})()
+if(typeof module==='object')module.exports=Investigadores
+</script>
+<script>
+'use strict'
+// Un paso = un lote indivisible de eventos. Si el equipo se apaga, se pierde como mucho el paso en curso.
+const Coordinador=(()=>{
+  const nodo=typeof module==='object',Me=nodo?require('./memoria'):Memoria,L=nodo?require('./laboratorios'):Laboratorios,In=nodo?require('./investigadores'):Investigadores,
+    H=nodo?require('../termica/huella'):Huella
+  const copia=x=>JSON.parse(JSON.stringify(x))
+  const activo=m=>Object.values(m.trabajos).find(t=>['activa','pausada'].includes(t.estado))
+  const pendientes=m=>Object.values(m.trabajos).filter(t=>t.estado==='pendiente').sort((a,b)=>b.prioridad-a.prioridad||a.propuesto.localeCompare(b.propuesto))
+  const hechos=m=>m.ronda?Object.values(m.trabajos).filter(t=>t.ronda===m.ronda.num&&t.campana).length:0
+  const proponer=(m,x)=>({tipo:'propuesto',rol:x.rol,datos:{id:'I-'+x.clave.slice(0,12),clave:x.clave,lab:x.lab,entrada:x.entrada,regla:x.regla,motivo:x.motivo,padre:x.padre,prioridad:x.prioridad,nivel:x.nivel,ronda:m.ronda?.num??null}})
+  // Solo se guardan los campos que cambian; los ensayos se añaden y nunca se reescriben.
+  function cambio(a,c){
+    const r={ensayos:c.ensayos.slice(a?a.ensayos.length:0).map(({corridas,...e})=>e),decisiones:c.decisiones.slice(a?a.decisiones.length:0)}
+    for(const k of Object.keys(c))if(!['ensayos','decisiones'].includes(k)&&(!a||H.canonico(a[k]===undefined?null:a[k])!==H.canonico(c[k]===undefined?null:c[k])))r[k]=c[k]
+    return r
+  }
+  function paso(m){
+    if(m.estado!=='investigando')return []
+    let t=activo(m)
+    if(!t){
+      if(hechos(m)>=m.ronda.limite)return [{tipo:'ronda',rol:'Atlas',datos:{estado:'parada',motivo:'Ronda terminada: '+m.ronda.limite+' investigaciones. La memoria queda guardada para la siguiente.'}}]
+      t=pendientes(m)[0]
+      if(!t){
+        const x=In.decidir(m)
+        if(x)return [proponer(m,x)]
+        const n=Object.values(m.necesidades).sort((a,b)=>b.trabajos.length-a.trabajos.length)[0]
+        return [{tipo:'ronda',rol:'Atlas',datos:{estado:'agotada',motivo:'No quedan preguntas que estas reglas puedan resolver calculando.'+(n?' Lo siguiente es medir: '+n.nombre.toLowerCase()+'.':'')}}]
+      }
+    }
+    try{
+      const lab=L.pedir(t.lab),antes=t.campana,c=antes?copia(antes):lab.crear(t.entrada,t.id)
+      if(antes&&(antes.modelo+'/'+antes.protocolo)!==lab.version)throw Object.assign(Error('La campaña empezó con otra versión del motor'),{definitivo:true})
+      lab.avanzar(c)
+      const r=[{tipo:'avance',rol:c.decisiones.at(-1)?.rol||null,datos:{id:t.id,cambio:cambio(antes,c)}}]
+      if(c.estado!=='activa')r.push(...In.aprender(m,t,copia(c)))
+      return r
+    }catch(e){
+      const n=t.errores.length+1,definitivo=!!e.definitivo||n>=In.LIMITES.reintentos
+      return [{tipo:'error',rol:'Sócrates',datos:{id:t.id,mensaje:String(e.message).slice(0,500),intento:n,definitivo}}]
+    }
+  }
+  function orden(m,o){
+    const {accion}=o
+    if(accion==='investigar'){
+      if(m.estado==='investigando')throw Error('Ya se está investigando')
+      const [a,b]=In.LIMITES.porRonda;if(!Number.isInteger(o.limite)||o.limite<a||o.limite>b)throw Error('El límite por ronda va de '+a+' a '+b)
+      return [{tipo:'ronda',rol:'Dirección',datos:{estado:'investigando',ronda:{num:(m.ronda?.num||0)+1,limite:o.limite}}}]
+    }
+    if(accion==='pausar'&&m.estado==='investigando')return [{tipo:'ronda',rol:'Dirección',datos:{estado:'pausada',motivo:'Pausada por dirección.'}}]
+    if(accion==='reanudar'&&m.estado==='pausada')return [{tipo:'ronda',rol:'Dirección',datos:{estado:'investigando'}}]
+    if(accion==='cancelar'){const t=m.trabajos[o.id];if(!t||Me.terminado(t))throw Error('Ese encargo no se puede cancelar');return [{tipo:'orden',rol:'Dirección',datos:{id:o.id,accion}}]}
+    if(accion==='encargar'){
+      const e=L.pedir(o.lab).normalizar(o.entrada),clave=L.clave(o.lab,e)
+      if(m.claves[clave])return [{tipo:'rechazado',rol:'Minerva',datos:{clave,motivo:'Ya está en la memoria.',trabajo:m.claves[clave],origen:o.origen||'dirección'}}]
+      return [proponer({ronda:null},{lab:o.lab,entrada:e,clave,rol:o.origen||'Dirección',regla:'encargo',motivo:String(o.motivo||'Encargo directo.').slice(0,300),padre:null,prioridad:100,nivel:0})]
+    }
+    if(accion==='importar'){ // campaña ya ejecutada en el laboratorio térmico
+      const c=o.campana,lab=L.pedir('termico')
+      if(!c||!['completa','inconclusa'].includes(c.estado))throw Error('Solo se importan campañas terminadas')
+      const e=lab.normalizar({pregunta:c.pregunta,base:c.base,hipotesis:c.hipotesis,origen:c.origen}),clave=L.clave('termico',e)
+      if(m.claves[clave])return [{tipo:'rechazado',rol:'Minerva',datos:{clave,motivo:'Ya está en la memoria.',trabajo:m.claves[clave],origen:'cuaderno'}}]
+      const v=lab.verificar(c)
+      if(!v.ok)return [{tipo:'rechazado',rol:'Sócrates',datos:{clave,motivo:'No se reproduce. '+v.motivo,origen:'cuaderno'}}]
+      const p=proponer({ronda:null},{lab:'termico',entrada:e,clave,rol:'Dirección',regla:'encargo',motivo:'Campaña traída del laboratorio térmico y reproducida antes de aceptarla.',padre:null,prioridad:100,nivel:0})
+      const limpia={...copia(c),ensayos:c.ensayos.map(({corridas,...x})=>x)}
+      return [p,{tipo:'importado',rol:'Minerva',datos:{id:p.datos.id,campana:limpia}},...In.aprender(m,{id:p.datos.id,lab:'termico'},limpia)]
+    }
+    throw Error('Orden no válida ahora')
+  }
+  function verificarTodo(m){return Object.values(m.trabajos).filter(t=>t.campana&&['completa','inconclusa'].includes(t.estado)).map(t=>({id:t.id,...L.pedir(t.lab).verificar(t.campana)}))}
+  return {paso,orden,activo,pendientes,hechos,verificarTodo}
+})()
+if(typeof module==='object')module.exports=Coordinador
+</script>
+<script>
+'use strict'
+// Contrato v1 entre ciencia (B) y campus (A). Solo lectura: la vista no cambia el estado científico.
+const Contrato=(()=>{
+  const nodo=typeof module==='object',L=nodo?require('./laboratorios'):Laboratorios,Co=nodo?require('./coordinador'):Coordinador,Me=nodo?require('./memoria'):Memoria
+  const exigir=(ok,m)=>{if(!ok)throw Error(m)},fin=x=>typeof x==='number'&&Number.isFinite(x)
+  const ROLES={Atlas:['Dirección','Centro de control'],Vega:['Ingeniería','Taller'],Newton:['Física','Laboratorio térmico'],Euler:['Cálculo','Sala de cálculo'],
+    Curie:['Materiales','Zona de ensayos'],Sócrates:['Revisión','Sala de revisión'],Minerva:['Archivo','Biblioteca']}
+  const ESTADOS=['espera','trabajando','revisando','fallo'],TAREAS=['pendiente','activa','completa','inconclusa','cancelada','error']
+  function validarTelemetria(filas){
+    exigir(Array.isArray(filas)&&filas.length,'Telemetría vacía');let t=null,T=null
+    filas.forEach((x,i)=>{
+      const d='Intervalo '+i+': ';for(const k of ['tStart_s','dt_s','requested_J','delivered_J','temperature_K','losses_J'])exigir(fin(x[k]),d+k+' no es un número finito')
+      exigir(typeof x.runId==='string'&&x.runId===filas[0].runId,d+'runId');exigir(x.stepIndex===i,d+'stepIndex no consecutivo')
+      exigir(x.dt_s>0,d+'dt_s debe ser positivo');exigir(t===null||Math.abs(x.tStart_s-t)<1e-6,d+'hueco o solape temporal')
+      exigir(x.delivered_J>=0&&x.delivered_J<=x.requested_J,d+'energía recibida fuera de [0, pedida]');exigir(['full','partial','none'].includes(x.state),d+'state')
+      const e=x.delivered_J===0?'none':x.delivered_J>=x.requested_J*(1-1e-9)?'full':'partial';exigir(x.state===e,d+'state debería ser '+e)
+      exigir(x.temperature_K>0,d+'temperatura absoluta');exigir(typeof x.modelVersion==='string'&&x.modelVersion,d+'modelVersion')
+      if(x.temperatureStart_K!==undefined){exigir(fin(x.temperatureStart_K)&&(T===null||Math.abs(x.temperatureStart_K-T)<1e-9),d+'salto de temperatura');T=x.temperature_K}
+      t=x.tStart_s+x.dt_s
+    });return true
+  }
+  // Instantánea de quién hace qué. «regla» significa que no hay una IA detrás del personaje.
+  function campus(m,en=new Date().toISOString()){
+    const a=Co.activo(m),ultima=a?.campana?.decisiones.at(-1),activo=m.estado==='investigando',tipo=a?.campana?.ensayos.at(-1)
+    const rolActivo=a?(ultima?.rol||a.rol):null
+    const trabajadores=Object.entries(ROLES).map(([nombre,[funcion,sala]])=>{
+      const su=nombre===rolActivo&&activo
+      return {nombre,funcion,sala,agente:'regla',estado:su?(tipo?.estado==='fallido'?'fallo':nombre==='Sócrates'?'revisando':'trabajando'):'espera',tarea:su?ultima?.texto||a.motivo:null,encargo:su?a.id:null}
+    })
+    const tareas=Object.values(m.trabajos).map(t=>({id:t.id,laboratorio:L.todos[t.lab].nombre,sala:L.todos[t.lab].sala,titulo:t.campana?.pregunta||t.entrada.pregunta||t.entrada.hipotesis?.texto||'',
+      estado:t.estado==='pausada'?'activa':t.estado,responsable:Object.hasOwn(ROLES,t.rol)?t.rol:'Atlas',depende:t.padre,motivo:t.motivo,progreso:{hechos:t.campana?.ensayos.length||0,limite:t.campana?.presupuesto||12},
+      fallos:(t.campana?.ensayos.filter(e=>e.estado==='fallido').length||0)+t.errores.length,resultado:Me.terminado(t)?t.campana?.informe||null:null}))
+    const b=a&&(a.entrada.base),inventario=b?[{id:'deposito-'+a.id,tipo:'depósito virtual',volumen_m3:b.volumen_m3,esbeltez:b.esbeltez,aislamiento_m:b.e_m,temperaturaInicial_K:b.T0_K,ambiente_K:b.Tamb_K,encargo:a.id}]:[]
+    return {formato:'genesis.campus',contrato:'v1',secuencia:m.seq,huella:m.cabeza,en,reloj:'tiempo real de cálculo, no tiempo físico simulado',estado:m.estado,motivo:m.motivo,trabajadores,tareas,inventario}
+  }
+  function validarCampus(c){
+    exigir(c?.formato==='genesis.campus'&&c.contrato==='v1','Formato o versión');exigir(Number.isInteger(c.secuencia)&&/^[0-9a-f]{64}$/.test(c.huella),'Secuencia o huella')
+    const ids=new Set(c.tareas.map(t=>t.id));exigir(ids.size===c.tareas.length,'Tareas repetidas')
+    for(const t of c.tareas){exigir(TAREAS.includes(t.estado),t.id+': estado '+t.estado);exigir(t.depende===null||ids.has(t.depende),t.id+': dependencia desconocida');exigir(t.progreso.hechos>=0&&t.progreso.hechos<=t.progreso.limite,t.id+': progreso');exigir(Object.hasOwn(ROLES,t.responsable),t.id+': responsable')}
+    for(const w of c.trabajadores){exigir(ESTADOS.includes(w.estado)&&w.agente==='regla',w.nombre+': estado');exigir(w.encargo===null||ids.has(w.encargo),w.nombre+': encargo')}
+    exigir(c.trabajadores.filter(w=>w.estado!=='espera').length<=1,'Solo un papel actúa a la vez');return true
+  }
+  return {ROLES,ESTADOS,TAREAS,validarTelemetria,campus,validarCampus}
+})()
+if(typeof module==='object')module.exports=Contrato
+</script>
+<script>
+'use strict'
+;(async()=>{
+const Me=Memoria,Co=Coordinador,In=Investigadores,L=Laboratorios,$=id=>document.getElementById(id),servidor=document.documentElement.dataset.servidor==='1'
+const el=(tag,cls,...h)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...h.filter(x=>x!==null&&x!==undefined));return e}
+const num=(x,d=1)=>x.toLocaleString('es-ES',{maximumFractionDigits:d}),aviso=t=>$('aviso').textContent=t||''
+let m=Me.vacia(),eventos=[],visibles=12,soyDueno=servidor
+
+/* ---------- dónde se guarda ---------- */
+function navegador(){
+  let db=null
+  const abrir=()=>new Promise((ok,no)=>{const r=indexedDB.open('genesis-investigacion',1);r.onupgradeneeded=()=>r.result.createObjectStore('eventos',{keyPath:'seq'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+  return {
+    async leer(){try{db=await abrir()}catch{db=null;return []}return new Promise((ok,no)=>{const r=db.transaction('eventos').objectStore('eventos').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+    // «add» falla si el número ya existe: otra pestaña no puede duplicar ni pisar un paso.
+    agregar(ev){if(!db)return Promise.resolve();return new Promise((ok,no)=>{const t=db.transaction('eventos','readwrite',{durability:'strict'});for(const e of ev)t.objectStore('eventos').add(e);t.oncomplete=ok;t.onabort=t.onerror=()=>no(t.error||Error('No se pudo guardar'))})},
+    guarda:()=>!!db}
+}
+const almacen=servidor?null:navegador()
+async function agregar(borradores){const ev=Me.sellar(m,borradores);await almacen.agregar(ev);Me.aplicar(m,ev,false);eventos.push(...ev)}
+async function mandar(o){
+  aviso('')
+  try{
+    if(servidor){const r=await fetch('/orden',{method:'POST',headers:{'X-Genesis':'1','Content-Type':'application/json'},body:JSON.stringify(o)}),x=await r.json();if(!r.ok)throw Error(x.error);await sincronizar()}
+    else{if(!soyDueno)throw Error('El equipo ya trabaja en otra pestaña. Usa esa o ciérrala.');await cola(async()=>agregar(Co.orden(m,o)))}
+    pintar();return true
+  }catch(e){aviso(e.message);return false}
+}
+let turno=Promise.resolve();const cola=f=>turno=turno.catch(()=>{}).then(f)
+async function sincronizar(){for(;;){const r=await fetch('/eventos?desde='+m.seq);if(!r.ok)throw Error('El servidor local no responde');const ev=await r.json();if(!ev.length)return;Me.aplicar(m,ev);eventos.push(...ev)}}
+
+/* ---------- trabajo ---------- */
+async function bucle(){
+  try{
+    if(servidor)await sincronizar()
+    else if(soyDueno&&m.estado==='investigando')await cola(async()=>{const b=Co.paso(m);if(b.length)await agregar(b)})
+    pintar()
+  }catch(e){aviso(servidor?'Sin conexión con el servidor local. Se volverá a intentar.':'No se guardó el último paso y se ha parado. '+e.message);if(!servidor)return}
+  setTimeout(bucle,servidor?900:m.estado==='investigando'?30:400)
+}
+
+/* ---------- pantalla ---------- */
+const NOMBRES={parada:'En espera',investigando:'Investigando',pausada:'En pausa',agotada:'Sin más preguntas que calcular'}
+const CHIP={completa:['Terminada','ok'],inconclusa:['Inconclusa','duda'],cancelada:['Descartada','no'],error:['Error','no'],pendiente:['Pendiente',''],activa:['En marcha','duda'],pausada:['En pausa','duda']}
+let pintado=-1,filtroPintado=''
+function pintar(){
+  const a=Co.activo(m),c=a?.campana,llave=m.seq+'|'+m.estado+'|'+soyDueno
+  if(llave===pintado&&filtroPintado===$('filtro').value+visibles)return
+  const nuevoFin=pintado===-1||filtroPintado!==$('filtro').value+visibles||eventos.slice(-8).some(e=>e.tipo!=='avance')
+  pintado=llave
+  $('estado').textContent=NOMBRES[m.estado]+(m.estado==='investigando'?' · '+Math.min(Co.hechos(m),m.ronda.limite)+' de '+m.ronda.limite:'');$('motivo').textContent=m.motivo
+  const puede=['parada','agotada'].includes(m.estado);$('empezar').hidden=$('etLimite').hidden=!puede;$('empezar').textContent=m.ronda?'Seguir investigando':'Empezar a investigar'
+  $('pausa').hidden=puede;$('pausa').textContent=m.estado==='pausada'?'Reanudar':'Pausar'
+  $('ahora').hidden=!a
+  if(a){$('titulo').textContent=c?.pregunta||'';$('porque').textContent=a.rol+' lo propuso. '+a.motivo;$('avance').max=c?.presupuesto||12;$('avance').value=c?.ensayos.length||0;const d=c?.decisiones.at(-1);$('ultima').textContent=d?d.rol+': '+d.texto:''}
+  $('equipo').replaceChildren(...Contrato.campus(m).trabajadores.map(w=>el('div',w.estado==='espera'?'':'activo',el('b','',w.nombre),el('span','',w.funcion),el('span','',{espera:'En espera',trabajando:'Trabajando',revisando:'Revisando',fallo:'Anota un fallo'}[w.estado]))))
+  if(nuevoFin)pintarResultados()
+  $('memoria').textContent=eventos.length.toLocaleString('es-ES')+' anotaciones encadenadas, '+Object.keys(m.trabajos).length+' investigaciones y '+Object.keys(m.conocimiento).length+' conclusiones. '+(m.rechazos.length?m.rechazos.length+' encargos rechazados, también anotados. ':'')+
+    (servidor?'Se guardan en este equipo.':almacen.guarda()?'Se guardan en este navegador.':'Este navegador no permite guardar: exporta una copia antes de cerrar.')
+}
+function pintarResultados(){
+  filtroPintado=$('filtro').value+visibles
+  const g=In.generalizaciones(m)
+  $('general').replaceChildren(...(g.length?g.map(f=>{
+    const n=f.si.length,t=n+f.no.length,menos=f.no.length&&n?(f.no.length<=n?f.no:f.si):[]
+    const li=el('li','',el('strong','',f.enunciado),el('div','cuenta',...f.si.map(()=>el('i','s','✓')),...f.no.map(()=>el('i','n','✕'))),
+      el('p','',n===t?'Se cumple en los '+t+' depósitos probados.':!n?'Falla en los '+t+' depósitos probados.':'Se cumple en '+n+' de '+t+'.'))
+    if(f.examinadas)li.append(el('p','',f.resisten===f.examinadas?'Resiste al variar todos los supuestos a la vez en '+f.examinadas+' de '+f.examinadas+' casos examinados.':'Cuidado: al variar todos los supuestos a la vez solo resiste en '+f.resisten+' de '+f.examinadas+'. En el peor caso se cumple en el '+num(100*f.peor.fraccion)+' % de las combinaciones.'))
+    li.querySelector('.cuenta').setAttribute('aria-hidden','true')
+    for(const k of menos)li.append(el('p','',(f.no.length<=n?'Falla con ':'Solo se cumple con ')+k.condiciones+': '+num(k.valor)+' '+k.unidad+'.'))
+    return li}):[el('li','',el('p','','Todavía no hay conclusiones repetidas en varios depósitos.'))]))
+  const ne=Object.values(m.necesidades).sort((a,b)=>b.trabajos.length-a.trabajos.length)
+  $('medir').replaceChildren(...(ne.length?ne.map(n=>el('li','',el('strong','',n.nombre),el('p','',n.trabajos.length+(n.trabajos.length===1?' conclusión depende':' conclusiones dependen')+' sobre todo de este dato. Conviene medir '+n.medir+'.'))):[el('li','',el('p','','Nada por ahora.'))]))
+  const f=$('filtro').value,todas=Object.values(m.trabajos).reverse().filter(t=>f==='todas'||(f==='refutadas'&&t.campana?.veredictos.some(v=>['refutada','descartada'].includes(v.estado)))||
+    (f==='fallos'&&(['error','cancelada','inconclusa'].includes(t.estado)||t.errores.length||t.campana?.ensayos.some(e=>e.estado==='fallido')))||(f==='dudas'&&t.lab==='incertidumbre')||(f==='pendientes'&&t.estado==='pendiente'))
+  const abiertas=new Set([...document.querySelectorAll('#lista details[open]')].map(d=>d.dataset.id))
+  $('cuantas').textContent=todas.length+(todas.length===1?' investigación.':' investigaciones.');$('mas').hidden=todas.length<=visibles
+  $('lista').replaceChildren(...todas.slice(0,visibles).map(t=>{
+    const c=t.campana,d=el('details','',el('summary','',el('span','chip '+CHIP[t.estado][1],CHIP[t.estado][0]),el('span','',c?.pregunta||t.entrada.pregunta||t.entrada.hipotesis?.texto||t.id),el('span','fino',In.describirBase(t.entrada.base))));d.dataset.id=t.id
+    const llenar=()=>{if(d.childElementCount>1)return
+      d.append(el('p','',t.rol+' la propuso. '+t.motivo),el('p','fino','Condiciones: '+In.describirBase(t.entrada.base)+'.'))
+      if(c){d.append(el('p','',c.informe||'Sin terminar.'));if(t.lab==='termico'&&c.veredictos.length)d.append(el('ul','',...c.veredictos.map(v=>el('li','',el('span','chip '+({respaldada:'ok',refutada:'no'}[v.estado]||'duda'),v.estado+(v.solidez==='frágil'?', frágil':'')),' '+c.hipotesis[v.h].texto+(v.valor!==null?' Resultado: '+num(v.valor)+'.':' '+v.motivo)))))
+        d.append(el('ol','',...c.decisiones.map(x=>el('li','',el('b','',x.rol+' · '),x.texto))))}
+      for(const e of t.errores)d.append(el('p','','Error conservado: '+e.mensaje))}
+    d.ontoggle=()=>d.open&&llenar();if(abiertas.has(t.id)){d.open=true;llenar()}return d}))
+}
+$('filtro').onchange=()=>{visibles=12;pintar();pintarResultados()};$('mas').onclick=()=>{visibles+=24;pintarResultados()}
+$('empezar').onclick=()=>mandar({accion:'investigar',limite:+$('limite').value})
+$('pausa').onclick=()=>mandar({accion:m.estado==='pausada'?'reanudar':'pausar'})
+$('cancelar').onclick=()=>{const a=Co.activo(m);if(a)mandar({accion:'cancelar',id:a.id})}
+$('comprobar').onclick=async()=>{
+  const b=$('comprobar');b.disabled=true
+  try{
+    const r=Me.reconstruir(structuredClone(eventos)),ts=Object.values(r.trabajos).filter(t=>t.campana&&['completa','inconclusa'].includes(t.estado)),malos=[]
+    for(const [i,t] of ts.entries()){$('resultado').textContent='La cadena está íntegra. Repitiendo cálculos: '+(i+1)+' de '+ts.length+'…';await new Promise(ok=>setTimeout(ok));const v=L.pedir(t.lab).verificar(t.campana);if(!v.ok)malos.push(t.id+': '+v.motivo)}
+    $('resultado').textContent=malos.length?'La cadena está íntegra, pero '+malos.length+' investigaciones no se reproducen. '+malos[0]:'Todo correcto: '+eventos.length.toLocaleString('es-ES')+' anotaciones íntegras y '+ts.length+' investigaciones repetidas con el mismo resultado.'
+  }catch(e){$('resultado').textContent='La memoria está alterada. '+e.message}
+  b.disabled=false
+}
+$('exportar').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({formato:'genesis.memoria',version:1,eventos})],{type:'application/json'}));a.download='genesis-memoria-'+m.seq+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('importar').onclick=()=>$('archivo').click()
+$('archivo').onchange=async()=>{
+  const f=$('archivo').files[0];$('archivo').value='';if(!f)return
+  try{
+    if(f.size>6e7)throw Error('El archivo supera 60 MB.')
+    const x=JSON.parse(await f.text());if(x.formato!=='genesis.memoria'||!Array.isArray(x.eventos))throw Error('No es una copia de esta memoria.')
+    Me.reconstruir(x.eventos)
+    await cola(async()=>{
+      if(!soyDueno)throw Error('La memoria está abierta en otra pestaña.')
+      if(m.seq&&x.eventos[m.seq-1]?.hash!==m.cabeza)throw Error('La copia no continúa lo que ya hay aquí. No se ha cambiado nada.')
+      const nuevos=x.eventos.slice(m.seq);await almacen.agregar(nuevos);Me.aplicar(m,nuevos);eventos.push(...nuevos);$('resultado').textContent=nuevos.length+' anotaciones recuperadas.'
+    });pintado=-1;pintar()
+  }catch(e){$('resultado').textContent='No se cargó la copia. '+e.message}
+}
+$('traer').onclick=async()=>{
+  let c=[];try{c=JSON.parse(localStorage.getItem('genesis.termica.v1')||'[]')}catch{}
+  c=c.filter(x=>['completa','inconclusa'].includes(x.estado));if(!c.length)return void($('resultado').textContent='No hay campañas terminadas del laboratorio térmico en este navegador.')
+  const antes=Object.keys(m.trabajos).length,r=m.rechazos.length;for(const x of c.reverse())await mandar({accion:'importar',campana:x})
+  $('resultado').textContent=Object.keys(m.trabajos).length-antes+' campañas añadidas y '+(m.rechazos.length-r)+' no aceptadas, por repetidas o por no reproducirse.'
+}
+{const v=EvidenciaTermica.evaluar(Incertidumbre.RANGOS),d=EvidenciaTermica.MEDIDO
+  $('real').textContent='El depósito ideal del modelo perdía '+num(v.ideal,2)+' W/K; uno real parecido, '+num(v.medida,2)+'. Faltaban '+num(v.falta)+' W/K, que el equipo atribuye a tuberías y soportes: el primer dato que había pedido medir. Ahora también investiga con esa fuga.'
+  $('realFuente').textContent=d.descripcion+' '+d.fuente+'. Contraste parcial, no una validación.'}
+$('donde').textContent=servidor?'servidor local':'en este navegador'
+$('limites').textContent=servidor?'Sigue trabajando aunque cierres el navegador, mientras este equipo y el servidor estén encendidos.':'Trabaja mientras esta página esté abierta. Si la cierras, al volver continúa donde estaba, sin repetir nada. Borrar los datos del navegador borra la memoria: exporta una copia de vez en cuando.'
+if(servidor)$('importar').hidden=$('traer').hidden=true
+try{
+  if(!servidor){
+    if(navigator.locks)await new Promise(ok=>navigator.locks.request('genesis-investigacion',{ifAvailable:true},l=>{soyDueno=!!l;ok();return l?new Promise(()=>{}):undefined}))
+    else soyDueno=true
+    eventos=await almacen.leer();m=Me.reconstruir(eventos)
+    if(!soyDueno)aviso('El equipo ya trabaja en otra pestaña. Aquí solo ves la memoria guardada al abrir.')
+  }
+}catch(e){soyDueno=false;m=Me.vacia();aviso('La memoria guardada no supera la comprobación y no se va a tocar. '+e.message+' Puedes exportarla para revisarla.')}
+pintar();bucle()
+})()
+</script>
+</html>

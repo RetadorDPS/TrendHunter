@@ -15,3 +15,12 @@ Para representar los depósitos en el campus, usar `telemetria` del informe expo
 Artefacto: **`investigacion/Genesis-investigacion-01.html`**, unos 80 KB, autónomo y sin red. Comprobar con `node investigacion/test.js`. Publicar como `publico/investigacion.html`, añadiendo su enlace en `mundo/centro/compilar.js` (archivo de A), en el mismo dominio que el térmico: así «Traer mi cuaderno térmico» encuentra las campañas. **No publicar** `servidor.js` ni ningún `.sqlite`.
 
 Para animar el campus: `investigacion/contrato.js` y `investigacion/ejemplos/campus-v1.json`. Revisar el esquema antes de A3 y proponer cambios por escrito; los incompatibles llevan versión nueva.
+
+# Tercera entrega · versión 02 de los dos módulos
+
+Artefactos: **`termica/Genesis-termica-02.html`** e **`investigacion/Genesis-investigacion-02.html`**. Muestran el contraste con un depósito real y añaden la fuga medida. Las versiones 01 siguen en su sitio sin cambios, así que `node probar.js` y lo publicado no se rompen.
+
+1. En `mundo/centro/compilar.js`, cambiar las dos rutas de origen de 01 a 02. `mundo/centro/test.js` lee esas mismas rutas si las tiene escritas.
+2. `node mundo/centro/compilar.js`, `node probar.js`, desplegar. El cuaderno y la memoria de quien ya los usó se conservan.
+3. Las descripciones del centro pueden decir «Contraste parcial con un depósito real; no validado».
+4. Vuelta atrás: volver a las rutas 01.
