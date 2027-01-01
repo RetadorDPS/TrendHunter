@@ -262,6 +262,18 @@
    "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=922955",
    "condicionesDeUso": "publicación de NIST",
    "estado": "usado"
+  },
+  {
+   "id": "aparatos-casa",
+   "dato": "Consumo total y de nueve aparatos en seis casas",
+   "valor": "ver PROTOCOLO_G09.md, parte 16",
+   "unidades": "W",
+   "dominio": "Reino Unido, 347 a 585 días",
+   "procedencia": "Zenodo 5063428, REFIT; nombres de aparatos de NILMTK 0.4.3",
+   "incertidumbre": "la casa 11 parece tener placas que alteran su total",
+   "url": "https://doi.org/10.5281/zenodo.5063428",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
   }
  ]
 }

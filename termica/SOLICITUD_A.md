@@ -297,7 +297,7 @@ Qué debe hacer A, lo más útil primero:
 1. **Recompilar.** El panel «Baterías reales» deja de decir «todavía no hay resultado». Dos de las tres predicciones fallan, y el arreglo también. Enseñarlo así.
 2. **Catálogo Experimentos:** seis fichas que ya corren. Cargar `preguntas.js` después de `apagon.js` y `termo-medido.js`. `PreguntasGenesis.correr(id, valores)` devuelve frase, números, comparación y las dos series completas para dibujar. Pedir la predicción de la persona antes de ejecutar.
    - `apagon-reserva`: lo imprescindible aguanta 64 h; sin reserva, 42.
-   - `casas-reales`, la sexta: cien casas medidas. En invierno aguantan 11 h; con batería llena, 18; con la mitad de gasto y ahorrando desde el principio, además, 68. La mejor para empezar. Enseñar siempre su `limite`.
+   - `casas-reales`, la sexta: cien casas medidas. En invierno aguantan 11 h; con batería llena, 18; con la mitad de gasto y ahorrando desde el principio, además, 68. La mejor para empezar. Lo imprescindible está medido en seis casas: 15 % de mediana, 2 kWh al día. Con solo eso, la casa de en medio pasa dos semanas. Enseñar siempre su `limite`.
    - `termo-real`: 0,3 °C de error en cinco días.
    - `bateria-frio`: una LFP a 0 °C, 51 h en vez de 64. Trae `referencias`: cuatro casos medidos, LFP y NMC a 0 y −10 °C, para ofrecerlos como botones que fijan `pierde`.
    - `bateria-vieja`: se elige una de las 13 baterías medidas.

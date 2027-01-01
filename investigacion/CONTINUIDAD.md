@@ -58,5 +58,8 @@ Errores encontrados: al fallar una prueba, su servidor local quedaba huérfano y
 - Sexta ficha: `casas-reales`.
 
 Regla aprendida: antes de juzgar datos nuevos, comprobar signo, unidades y un total que se sepa creíble, como los kWh de sol al día. Las pruebas con datos inventados heredan mis suposiciones.
-Siguiente: medir cuánto es lo imprescindible con consumo por aparato.
+- Parte 16: lo imprescindible, medido, es un 15 % de mediana (11 a 35 %).
+- Parte 17: con solo eso, la casa mediana pasa 14 días de invierno; sin sol, 26 h.
+
+Siguiente: lo mismo con el sol de invierno de España.
 

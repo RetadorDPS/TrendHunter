@@ -874,6 +874,27 @@ Mi pronóstico: Z1, 16 %. Z2, 22 %. Z3 es la más arriesgada: la casa 4 tiene tr
 Decisión: si Z2 falla, la ficha `casas-reales` empezará en el 40 %. Si se cumple, seguirá en el 20 %. En los dos casos dirá lo medido.
 Límite de entrada: seis casas de un país donde se suele cocinar y calentar con gas. Una casa toda eléctrica gasta más, y la parte imprescindible sale más pequeña.
 
+## Resultado de la parte 16
+
+Calculado después de publicar criterios, `49a7c4c`, y programa, `f750090`. Seis casas de seis, 38 millones de lecturas, de 347 a 585 días medidos. `aparatos/resumen.json`.
+
+| Casa | Consumo, kWh al día | Frío, kWh al día | Imprescindible |
+|---|---|---|---|
+| 1 | 11,5 | 1,5 | 18 % |
+| 2 | 11,1 | 0,9 | 13 % |
+| 3 | 16,2 | 2,1 | 17 % |
+| 4 | 9,1 | 2,6 | 35 % |
+| 5 | 17,9 | 1,4 | 11 % |
+| 11 | 10,9 | 0,7 | 12 % |
+
+Z1, 10,6 %: se cumple por muy poco. Z2, 15 %: se cumple. Z3, 35 % como máximo: se cumple. Z4: se cumple en las seis.
+
+Reservas: la casa 11 marca más consumo en verano que en invierno, de 16 a 5 kWh al día. Parece que tiene placas y el medidor las cuenta como gasto: su porcentaje saldría demasiado bajo. No pude leer la ficha original para confirmarlo. Sin la 3 y la 11, la mediana es 16 % y ningún veredicto cambia.
+Los 0,6 kWh de luz, router y teléfonos son supuestos. El router de la casa 11, medido, gasta 11,5 W: 0,28 kWh al día. Cabe.
+
+Qué permite comprender: el 20 % que usa Génesis es prudente para estas casas y el 40 % es demasiado. Tres aparatos de frío doblan la parte imprescindible.
+Qué no es legítimo concluir: que 2 kWh basten a quien depende de un aparato médico, calefacción eléctrica o bomba de agua.
+
 ---
 # Parte 17 · solo lo imprescindible, dos semanas de invierno
 
@@ -892,3 +913,20 @@ Por casa: parte de los cortes que llegan a los 14 días sin un solo fallo.
 Mi pronóstico: T1, 80 %. T4 es la que más dudo: 50 W son 1,2 kWh al día.
 Decisión: si T1 se cumple, la ficha `casas-reales` podrá decir que, gastando solo lo imprescindible, las placas importan más que llenar la batería. Si falla, dirá cuánto falta.
 
+## Resultado de la parte 17
+
+Calculado después de publicar criterios, `39c94ff`, y programa, `d77ea4c`. Consumo imprescindible: 1,97 kWh al día, de la parte 16. `cien-casas/semanas.json`.
+
+| | Obtenido | |
+|---|---|---|
+| T1 · la mayoría llega a 14 días | 100 % de los cortes en la casa mediana | Se cumple |
+| T2 · es el sol, no la batería | Sin sol, falla a las 26 h | Se cumple |
+| T3 · empezar llena importa poco | 0 puntos en la mediana | Se cumple, pero prueba poco |
+| T4 · el inversor cuenta poco | Baja 5 puntos, al 96 % | Se cumple |
+
+T3 no podía fallar: la mediana ya estaba en el máximo. En las casas peores sí importa: el percentil 10 pasa del 78 al 100 %.
+La peor casa solo llega en el 26 % de los cortes.
+
+Qué permite comprender: el límite no es el tamaño de la batería, sino cuánto se sigue gastando. Con 2 kWh al día, las placas de invierno reponen lo que la noche gasta.
+Qué no es legítimo concluir: que valga en otro clima. Canberra tiene inviernos soleados. Con un cielo del norte de Europa puede fallar. Y la instalación tiene que funcionar sin red.
+Qué pregunta abre: lo mismo con el sol de invierno de España, que Génesis ya tiene en sus datos de PVGIS.

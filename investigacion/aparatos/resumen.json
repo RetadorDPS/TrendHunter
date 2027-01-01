@@ -1,0 +1,880 @@
+{
+ "fuente": "REFIT, Murray y otros, Zenodo 5063428, CC BY 4.0",
+ "doi": "10.5281/zenodo.5063428",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 16",
+  "commit": "49a7c4c"
+ },
+ "supuesto_kWh_dia": 0.6,
+ "casas": 6,
+ "juzgadas": 6,
+ "medidas": {
+  "Z1": 0.10604,
+  "Z2": 0.15025,
+  "Z3": 0.35119,
+  "Z4": [
+   6,
+   6
+  ]
+ },
+ "Z1": true,
+ "Z2": true,
+ "Z3": true,
+ "Z4": true,
+ "detalle": [
+  {
+   "casa": 1,
+   "dias": 555.78,
+   "totalDia": 11.47,
+   "frioDia": 1.5206,
+   "parteFrio": 0.13257,
+   "imprescindible": 0.18488,
+   "parteMedida": 0.34172,
+   "frioInvierno": 1.4084,
+   "frioVerano": 1.7816,
+   "imprescindibleInvierno": 0.12521,
+   "motivos": [],
+   "calidad": {
+    "lecturas": 6960008,
+    "malas": 0,
+    "huecos": 3440,
+    "repetidas": 0,
+    "negativas": 0,
+    "sobra": 0.0064508
+   }
+  },
+  {
+   "casa": 2,
+   "dias": 463.84,
+   "totalDia": 11.077,
+   "frioDia": 0.8589,
+   "parteFrio": 0.077543,
+   "imprescindible": 0.13171,
+   "parteMedida": 0.3214,
+   "frioInvierno": 0.78984,
+   "frioVerano": 0.97531,
+   "imprescindibleInvierno": 0.087028,
+   "motivos": [],
+   "calidad": {
+    "lecturas": 5733526,
+    "malas": 0,
+    "huecos": 2305,
+    "repetidas": 0,
+    "negativas": 0,
+    "sobra": 0.0036859
+   }
+  },
+  {
+   "casa": 3,
+   "dias": 542.36,
+   "totalDia": 16.242,
+   "frioDia": 2.1414,
+   "parteFrio": 0.13184,
+   "imprescindible": 0.16878,
+   "parteMedida": 0.43481,
+   "frioInvierno": 1.8151,
+   "frioVerano": 2.6646,
+   "imprescindibleInvierno": 0.12321,
+   "motivos": [],
+   "calidad": {
+    "lecturas": 6994594,
+    "malas": 0,
+    "huecos": 3407,
+    "repetidas": 0,
+    "negativas": 0,
+    "sobra": 0.043828
+   }
+  },
+  {
+   "casa": 4,
+   "dias": 544.61,
+   "totalDia": 9.0958,
+   "frioDia": 2.5943,
+   "parteFrio": 0.28522,
+   "imprescindible": 0.35119,
+   "parteMedida": 0.47363,
+   "frioInvierno": 2.3757,
+   "frioVerano": 2.9863,
+   "imprescindibleInvierno": 0.31193,
+   "motivos": [],
+   "calidad": {
+    "lecturas": 6760511,
+    "malas": 0,
+    "huecos": 3918,
+    "repetidas": 0,
+    "negativas": 0,
+    "sobra": 0.006919
+   }
+  },
+  {
+   "casa": 5,
+   "dias": 585.15,
+   "totalDia": 17.883,
+   "frioDia": 1.4349,
+   "parteFrio": 0.08024,
+   "imprescindible": 0.11379,
+   "parteMedida": 0.47227,
+   "frioInvierno": 1.3276,
+   "frioVerano": 1.5278,
+   "imprescindibleInvierno": 0.092442,
+   "motivos": [],
+   "calidad": {
+    "lecturas": 7430755,
+    "malas": 0,
+    "huecos": 3973,
+    "repetidas": 0,
+    "negativas": 0,
+    "sobra": 0.031604
+   }
+  },
+  {
+   "casa": 11,
+   "dias": 347.42,
+   "totalDia": 10.948,
+   "frioDia": 0.73356,
+   "parteFrio": 0.067004,
+   "imprescindible": 0.12181,
+   "parteMedida": 0.18877,
+   "frioInvierno": 0.62102,
+   "frioVerano": 0.82338,
+   "imprescindibleInvierno": 0.18914,
+   "motivos": [],
+   "calidad": {
+    "lecturas": 4431541,
+    "malas": 0,
+    "huecos": 2572,
+    "repetidas": 0,
+    "negativas": 0,
+    "sobra": 0.0068687
+   }
+  }
+ ],
+ "meses": {
+  "1": {
+   "2013-10": {
+    "dias": 21.967,
+    "total": 211.24,
+    "frio": 29.75,
+    "aparatos": 40.788
+   },
+   "2013-11": {
+    "dias": 28.251,
+    "total": 484.58,
+    "frio": 39.662,
+    "aparatos": 188.31
+   },
+   "2013-12": {
+    "dias": 29.961,
+    "total": 598.55,
+    "frio": 44.278,
+    "aparatos": 256.61
+   },
+   "2014-01": {
+    "dias": 22.324,
+    "total": 409.37,
+    "frio": 30.02,
+    "aparatos": 172.65
+   },
+   "2014-03": {
+    "dias": 25.176,
+    "total": 322.57,
+    "frio": 32.704,
+    "aparatos": 167.92
+   },
+   "2014-04": {
+    "dias": 29.847,
+    "total": 284.38,
+    "frio": 43.334,
+    "aparatos": 91.501
+   },
+   "2014-05": {
+    "dias": 30.865,
+    "total": 238.2,
+    "frio": 47.349,
+    "aparatos": 64.062
+   },
+   "2014-06": {
+    "dias": 29.892,
+    "total": 249.2,
+    "frio": 51.964,
+    "aparatos": 71.394
+   },
+   "2014-07": {
+    "dias": 30.367,
+    "total": 259.06,
+    "frio": 59.392,
+    "aparatos": 83.242
+   },
+   "2014-08": {
+    "dias": 28.396,
+    "total": 239.65,
+    "frio": 48.849,
+    "aparatos": 69.492
+   },
+   "2014-09": {
+    "dias": 28.193,
+    "total": 234.86,
+    "frio": 45.786,
+    "aparatos": 68.483
+   },
+   "2014-10": {
+    "dias": 29.281,
+    "total": 254.62,
+    "frio": 44.388,
+    "aparatos": 65.626
+   },
+   "2014-11": {
+    "dias": 29.332,
+    "total": 283.83,
+    "frio": 43.445,
+    "aparatos": 74.444
+   },
+   "2014-12": {
+    "dias": 29.852,
+    "total": 425.46,
+    "frio": 42.97,
+    "aparatos": 129.08
+   },
+   "2015-01": {
+    "dias": 30.851,
+    "total": 382.69,
+    "frio": 42.542,
+    "aparatos": 69.576
+   },
+   "2015-02": {
+    "dias": 27.855,
+    "total": 443.06,
+    "frio": 38.554,
+    "aparatos": 134.28
+   },
+   "2015-03": {
+    "dias": 26.459,
+    "total": 359.16,
+    "frio": 35.595,
+    "aparatos": 209.45
+   },
+   "2015-04": {
+    "dias": 24.91,
+    "total": 281.17,
+    "frio": 38.274,
+    "aparatos": 102.77
+   },
+   "2015-05": {
+    "dias": 20.219,
+    "total": 180.65,
+    "frio": 31.888,
+    "aparatos": 49.274
+   },
+   "2015-06": {
+    "dias": 22.412,
+    "total": 150.4,
+    "frio": 36.332,
+    "aparatos": 44.788
+   },
+   "2015-07": {
+    "dias": 9.3638,
+    "total": 81.983,
+    "frio": 18.022,
+    "aparatos": 24.63
+   }
+  },
+  "2": {
+   "2013-09": {
+    "dias": 12.751,
+    "total": 112.08,
+    "frio": 11.122,
+    "aparatos": 45.737
+   },
+   "2013-10": {
+    "dias": 24.059,
+    "total": 198.84,
+    "frio": 20.214,
+    "aparatos": 77.055
+   },
+   "2013-12": {
+    "dias": 0.1413,
+    "total": 1.3776,
+    "frio": 0.1336,
+    "aparatos": 0.89573
+   },
+   "2014-02": {
+    "dias": 3.5092,
+    "total": 32.534,
+    "frio": 2.8321,
+    "aparatos": 12.387
+   },
+   "2014-03": {
+    "dias": 29.83,
+    "total": 300.54,
+    "frio": 24.545,
+    "aparatos": 115.49
+   },
+   "2014-04": {
+    "dias": 29.693,
+    "total": 265.28,
+    "frio": 23.26,
+    "aparatos": 95.683
+   },
+   "2014-05": {
+    "dias": 30.815,
+    "total": 301.58,
+    "frio": 26.956,
+    "aparatos": 105.32
+   },
+   "2014-06": {
+    "dias": 29.976,
+    "total": 274.88,
+    "frio": 29.248,
+    "aparatos": 98.121
+   },
+   "2014-07": {
+    "dias": 30.618,
+    "total": 252.42,
+    "frio": 33.153,
+    "aparatos": 88.542
+   },
+   "2014-08": {
+    "dias": 29.998,
+    "total": 209.02,
+    "frio": 25.954,
+    "aparatos": 77.337
+   },
+   "2014-09": {
+    "dias": 29.872,
+    "total": 297.66,
+    "frio": 27.141,
+    "aparatos": 111.71
+   },
+   "2014-10": {
+    "dias": 30.067,
+    "total": 333.5,
+    "frio": 24.803,
+    "aparatos": 113.5
+   },
+   "2014-11": {
+    "dias": 25.305,
+    "total": 275.48,
+    "frio": 21.391,
+    "aparatos": 93.785
+   },
+   "2014-12": {
+    "dias": 27.458,
+    "total": 473.36,
+    "frio": 22.305,
+    "aparatos": 116.59
+   },
+   "2015-01": {
+    "dias": 30.914,
+    "total": 540.32,
+    "frio": 24.193,
+    "aparatos": 146.9
+   },
+   "2015-02": {
+    "dias": 27.907,
+    "total": 388.57,
+    "frio": 21.566,
+    "aparatos": 96.832
+   },
+   "2015-03": {
+    "dias": 27.684,
+    "total": 321.9,
+    "frio": 22.145,
+    "aparatos": 97.057
+   },
+   "2015-04": {
+    "dias": 24.776,
+    "total": 306.52,
+    "frio": 21.762,
+    "aparatos": 105.17
+   },
+   "2015-05": {
+    "dias": 18.465,
+    "total": 251.85,
+    "frio": 15.669,
+    "aparatos": 53.138
+   }
+  },
+  "3": {
+   "2013-09": {
+    "dias": 4.5321,
+    "total": 77.148,
+    "frio": 9.7333,
+    "aparatos": 36.072
+   },
+   "2013-10": {
+    "dias": 29.559,
+    "total": 292.99,
+    "frio": 55.412,
+    "aparatos": 166.3
+   },
+   "2013-11": {
+    "dias": 28.822,
+    "total": 493.79,
+    "frio": 48.052,
+    "aparatos": 202.75
+   },
+   "2013-12": {
+    "dias": 30.837,
+    "total": 563.65,
+    "frio": 56.882,
+    "aparatos": 221.34
+   },
+   "2014-01": {
+    "dias": 22.957,
+    "total": 474.38,
+    "frio": 46.802,
+    "aparatos": 168.24
+   },
+   "2014-03": {
+    "dias": 25.218,
+    "total": 463.36,
+    "frio": 50.263,
+    "aparatos": 166.68
+   },
+   "2014-04": {
+    "dias": 29.931,
+    "total": 598.02,
+    "frio": 57.792,
+    "aparatos": 232.41
+   },
+   "2014-05": {
+    "dias": 30.895,
+    "total": 485.37,
+    "frio": 72.133,
+    "aparatos": 199.38
+   },
+   "2014-06": {
+    "dias": 29.886,
+    "total": 442.02,
+    "frio": 73.353,
+    "aparatos": 211.01
+   },
+   "2014-07": {
+    "dias": 30.465,
+    "total": 351.63,
+    "frio": 83.409,
+    "aparatos": 164.05
+   },
+   "2014-08": {
+    "dias": 28.448,
+    "total": 434.1,
+    "frio": 80.815,
+    "aparatos": 223.99
+   },
+   "2014-09": {
+    "dias": 28.16,
+    "total": 381.32,
+    "frio": 80.031,
+    "aparatos": 197.01
+   },
+   "2014-10": {
+    "dias": 29.802,
+    "total": 436.69,
+    "frio": 69.856,
+    "aparatos": 210.4
+   },
+   "2014-11": {
+    "dias": 27.973,
+    "total": 431.88,
+    "frio": 55.117,
+    "aparatos": 190.51
+   },
+   "2014-12": {
+    "dias": 29.456,
+    "total": 637.56,
+    "frio": 55.103,
+    "aparatos": 272.79
+   },
+   "2015-01": {
+    "dias": 30.933,
+    "total": 595.62,
+    "frio": 55.202,
+    "aparatos": 216.74
+   },
+   "2015-02": {
+    "dias": 27.992,
+    "total": 515.56,
+    "frio": 44.078,
+    "aparatos": 205.28
+   },
+   "2015-03": {
+    "dias": 27.788,
+    "total": 468.59,
+    "frio": 54.78,
+    "aparatos": 205.48
+   },
+   "2015-04": {
+    "dias": 24.908,
+    "total": 365.15,
+    "frio": 60.149,
+    "aparatos": 186.39
+   },
+   "2015-05": {
+    "dias": 22.341,
+    "total": 280.94,
+    "frio": 49.537,
+    "aparatos": 143.54
+   },
+   "2015-06": {
+    "dias": 1.4544,
+    "total": 19.388,
+    "frio": 2.9138,
+    "aparatos": 10.005
+   }
+  },
+  "4": {
+   "2013-10": {
+    "dias": 20.443,
+    "total": 216.19,
+    "frio": 54.695,
+    "aparatos": 94.059
+   },
+   "2013-11": {
+    "dias": 28.862,
+    "total": 273.25,
+    "frio": 67.723,
+    "aparatos": 127.32
+   },
+   "2013-12": {
+    "dias": 30.779,
+    "total": 319.99,
+    "frio": 71.481,
+    "aparatos": 130.68
+   },
+   "2014-01": {
+    "dias": 23.272,
+    "total": 218.83,
+    "frio": 53.248,
+    "aparatos": 100.24
+   },
+   "2014-02": {
+    "dias": 4.4071,
+    "total": 41.606,
+    "frio": 9.8383,
+    "aparatos": 17.857
+   },
+   "2014-03": {
+    "dias": 18.402,
+    "total": 219.06,
+    "frio": 54.322,
+    "aparatos": 93.629
+   },
+   "2014-04": {
+    "dias": 28.378,
+    "total": 253.58,
+    "frio": 69.361,
+    "aparatos": 126.71
+   },
+   "2014-05": {
+    "dias": 30.957,
+    "total": 254.04,
+    "frio": 77.876,
+    "aparatos": 135.23
+   },
+   "2014-06": {
+    "dias": 29.971,
+    "total": 251.26,
+    "frio": 83.392,
+    "aparatos": 142.52
+   },
+   "2014-07": {
+    "dias": 30.544,
+    "total": 264.61,
+    "frio": 96.116,
+    "aparatos": 154.94
+   },
+   "2014-08": {
+    "dias": 28.427,
+    "total": 243.36,
+    "frio": 87.866,
+    "aparatos": 133.56
+   },
+   "2014-09": {
+    "dias": 28.732,
+    "total": 262.05,
+    "frio": 80.26,
+    "aparatos": 130.15
+   },
+   "2014-10": {
+    "dias": 29.41,
+    "total": 264.36,
+    "frio": 76.851,
+    "aparatos": 121.64
+   },
+   "2014-11": {
+    "dias": 29.228,
+    "total": 262.49,
+    "frio": 72.358,
+    "aparatos": 124.64
+   },
+   "2014-12": {
+    "dias": 29.857,
+    "total": 278.58,
+    "frio": 73.264,
+    "aparatos": 124.32
+   },
+   "2015-01": {
+    "dias": 30.888,
+    "total": 293.11,
+    "frio": 74.426,
+    "aparatos": 125.16
+   },
+   "2015-02": {
+    "dias": 27.786,
+    "total": 250.14,
+    "frio": 66.953,
+    "aparatos": 103.48
+   },
+   "2015-03": {
+    "dias": 27.037,
+    "total": 232.61,
+    "frio": 66.926,
+    "aparatos": 99.287
+   },
+   "2015-04": {
+    "dias": 24.795,
+    "total": 194.56,
+    "frio": 61.087,
+    "aparatos": 91.082
+   },
+   "2015-05": {
+    "dias": 22.06,
+    "total": 186.09,
+    "frio": 55.784,
+    "aparatos": 84.087
+   },
+   "2015-06": {
+    "dias": 14.027,
+    "total": 118.57,
+    "frio": 38.803,
+    "aparatos": 56.516
+   },
+   "2015-07": {
+    "dias": 6.3478,
+    "total": 55.339,
+    "frio": 20.278,
+    "aparatos": 29.119
+   }
+  },
+  "5": {
+   "2013-09": {
+    "dias": 4.5123,
+    "total": 75.971,
+    "frio": 6.5947,
+    "aparatos": 35.42
+   },
+   "2013-10": {
+    "dias": 30.792,
+    "total": 501.86,
+    "frio": 45.539,
+    "aparatos": 210
+   },
+   "2013-11": {
+    "dias": 28.837,
+    "total": 538.43,
+    "frio": 38.062,
+    "aparatos": 216.7
+   },
+   "2013-12": {
+    "dias": 30.85,
+    "total": 584.1,
+    "frio": 42.653,
+    "aparatos": 248.67
+   },
+   "2014-01": {
+    "dias": 23.903,
+    "total": 419.66,
+    "frio": 31.513,
+    "aparatos": 171.91
+   },
+   "2014-02": {
+    "dias": 4.4294,
+    "total": 69.565,
+    "frio": 5.9269,
+    "aparatos": 33.058
+   },
+   "2014-03": {
+    "dias": 30.794,
+    "total": 516.47,
+    "frio": 39.633,
+    "aparatos": 274.98
+   },
+   "2014-04": {
+    "dias": 29.731,
+    "total": 484.02,
+    "frio": 42.982,
+    "aparatos": 243.34
+   },
+   "2014-05": {
+    "dias": 30.884,
+    "total": 495.74,
+    "frio": 46.082,
+    "aparatos": 252.33
+   },
+   "2014-06": {
+    "dias": 29.908,
+    "total": 451.75,
+    "frio": 47.007,
+    "aparatos": 262.06
+   },
+   "2014-07": {
+    "dias": 30.491,
+    "total": 401.41,
+    "frio": 47.15,
+    "aparatos": 236.46
+   },
+   "2014-08": {
+    "dias": 29.957,
+    "total": 459.81,
+    "frio": 42.117,
+    "aparatos": 339.42
+   },
+   "2014-09": {
+    "dias": 29.827,
+    "total": 541.66,
+    "frio": 47.176,
+    "aparatos": 297.23
+   },
+   "2014-10": {
+    "dias": 29.813,
+    "total": 618.96,
+    "frio": 49.901,
+    "aparatos": 303.58
+   },
+   "2014-11": {
+    "dias": 29.329,
+    "total": 570.3,
+    "frio": 43.809,
+    "aparatos": 270.57
+   },
+   "2014-12": {
+    "dias": 29.878,
+    "total": 702.41,
+    "frio": 39.842,
+    "aparatos": 357.93
+   },
+   "2015-01": {
+    "dias": 30.86,
+    "total": 735.4,
+    "frio": 39.706,
+    "aparatos": 296.84
+   },
+   "2015-02": {
+    "dias": 27.831,
+    "total": 569.73,
+    "frio": 36.509,
+    "aparatos": 213.69
+   },
+   "2015-03": {
+    "dias": 27.747,
+    "total": 496.79,
+    "frio": 36.21,
+    "aparatos": 198.32
+   },
+   "2015-04": {
+    "dias": 24.778,
+    "total": 414.82,
+    "frio": 33.922,
+    "aparatos": 170.4
+   },
+   "2015-05": {
+    "dias": 22.235,
+    "total": 402.18,
+    "frio": 33.113,
+    "aparatos": 154.85
+   },
+   "2015-06": {
+    "dias": 22.049,
+    "total": 329.84,
+    "frio": 33.651,
+    "aparatos": 123.73
+   },
+   "2015-07": {
+    "dias": 5.7109,
+    "total": 83.193,
+    "frio": 10.538,
+    "aparatos": 30.388
+   }
+  },
+  "11": {
+   "2014-06": {
+    "dias": 27.446,
+    "total": 412.01,
+    "frio": 19.269,
+    "aparatos": 54.72
+   },
+   "2014-07": {
+    "dias": 30.464,
+    "total": 496.83,
+    "frio": 25.794,
+    "aparatos": 61.401
+   },
+   "2014-08": {
+    "dias": 29.937,
+    "total": 414.12,
+    "frio": 25.206,
+    "aparatos": 47.217
+   },
+   "2014-09": {
+    "dias": 18.677,
+    "total": 218.76,
+    "frio": 13.732,
+    "aparatos": 42.52
+   },
+   "2014-10": {
+    "dias": 29.567,
+    "total": 234.11,
+    "frio": 24.067,
+    "aparatos": 66.403
+   },
+   "2014-11": {
+    "dias": 25.298,
+    "total": 145.61,
+    "frio": 19.112,
+    "aparatos": 58.984
+   },
+   "2014-12": {
+    "dias": 29.94,
+    "total": 159.9,
+    "frio": 16.237,
+    "aparatos": 48.647
+   },
+   "2015-01": {
+    "dias": 30.971,
+    "total": 188.08,
+    "frio": 18.581,
+    "aparatos": 58.99
+   },
+   "2015-02": {
+    "dias": 27.958,
+    "total": 225.75,
+    "frio": 20.372,
+    "aparatos": 72.336
+   },
+   "2015-03": {
+    "dias": 27.807,
+    "total": 259.4,
+    "frio": 16.63,
+    "aparatos": 55.051
+   },
+   "2015-04": {
+    "dias": 24.928,
+    "total": 387.92,
+    "frio": 19.278,
+    "aparatos": 60.237
+   },
+   "2015-05": {
+    "dias": 22.346,
+    "total": 301.2,
+    "frio": 16.331,
+    "aparatos": 44.559
+   },
+   "2015-06": {
+    "dias": 22.078,
+    "total": 359.83,
+    "frio": 20.241,
+    "aparatos": 46.911
+   }
+  }
+ }
+}
