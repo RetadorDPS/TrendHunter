@@ -651,3 +651,29 @@ Qué permite comprender: saber si hay alguien no basta para predecir el aire de 
 Decisión: el motor **no se entrega como validado**. A puede usar la ecuación en un hábitat cerrado rotulándola «física conocida, sin contrastar».
 Qué pregunta abre: ¿acierta si se sabe cuántas personas hay y si las ventanas están cerradas?
 
+---
+# Parte 13 · el aire de un aula, contando a la gente
+
+Registrada el 2027-01-01. La parte 12 falló y dejó una pregunta: ¿acierta el modelo si se sabe cuántas personas hay y qué está abierto?
+
+Fuente: [Marín y otros (2025)](https://doi.org/10.5281/zenodo.14621677), CC BY 4.0. Aulas de escuelas y universidades catalanas, 2021 y 2022, cada minuto: CO₂, personas contadas y ventilación: ninguna, por un lado, cruzada o mecánica. 55 sesiones. He leído las columnas de **diseño**: fechas, aula, ventilación, personas mínimas y máximas, y huecos. Ningún valor de CO₂.
+
+**Modelo.** `dC/dt = e·personas − n·(C − 420)`, con un `n` por tipo de ventilación. Se ajusta con el primer 60 % de la sesión y se predice el 40 % final a partir de su primer valor, sin volver a mirar el CO₂. `n` de 0,1 a 30 por hora, 50 valores logarítmicos; `e`, de 0 o más, por mínimos cuadrados.
+
+Limpieza fijada ya: CO₂ como media de los sensores C1 y C2 que tengan valor. Ventilación o personas en blanco: se copia el último valor conocido, o el siguiente si es el principio. De cada sesión, el tramo más largo sin saltos de más de 5 minutos. Hay sesiones repetidas con otro nombre: mismo comienzo y mismo número de filas cuenta una vez. También cuentan una vez los dos sensores de la misma clase y día cuando comparten aula y hora.
+Sesión válida: 60 filas o más, menos de un 10 % de huecos de CO₂, 5 personas o más en algún momento, y como mucho un 20 % del final con una ventilación no vista al principio; esas filas usan la media de los `n` ajustados.
+
+Adivinos: la media del primer 60 %, y el último valor visto, repetido.
+
+| Predicción | Se cumple si |
+|---|---|
+| Y1 · mejor que la media | Gana en tres de cada cuatro sesiones o más |
+| Y2 · mejor que repetir el último valor | Gana en el 60 % o más |
+| Y3 · contar importa | El mismo modelo con personas contadas gana al que solo sabe si hay alguien, en el 60 % o más |
+| Y4 · cruzada renueva más que por un lado | En tres de cada cuatro sesiones o más con 15 minutos o más de cada una, ajustando la sesión entera |
+| Y5 · acierta | Error mediano menor de 150 ppm **y** menor que el de los dos adivinos |
+
+Con menos de 15 sesiones válidas, sin veredicto; Y4 necesita 8.
+Mi pronóstico: Y1 y Y4 se cumplen; Y2 es la dudosa, porque en media hora el aire cambia poco.
+Decisión: si se cumplen Y1, Y2 y Y5, el motor se entrega a A para el hábitat con su error medido. Si no, se entrega solo lo que haya quedado en pie.
+
