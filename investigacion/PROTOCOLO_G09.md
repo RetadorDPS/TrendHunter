@@ -1016,7 +1016,7 @@ Límite conocido: son inversores conectados a la red. Uno que funciona sin red y
 | N4 · elegir bien lo arregla | 93 % con uno de 18 W | Se cumple |
 
 Los 50 W de la parte 18 eran un caso malo, no el normal.
-Qué permite hacer: mirar ese número en la ficha técnica. Entre un inversor de 18 W y uno de 50 hay 0,8 kWh al día, casi lo que gasta una nevera de las medidas.
+Qué permite hacer: mirar ese número en la ficha técnica. Entre un inversor de 18 W y uno de 50 hay 0,8 kWh al día, lo mismo que gastan al día todos los aparatos de frío de la casa medida que menos gasta (0,73).
 Qué no es legítimo concluir: que valga para el tuyo. Son aparatos conectados a la red, ensayados hasta 2019. Muchos no funcionan sin ella.
 
 ---
@@ -1056,7 +1056,7 @@ Programa y comprobación de signos en `89d37ef`, antes de mirar ningún corte. 1
 | R5 · el gasto del aparato lo explica | Mejora un 26 % con 170 W | No mejora | **Falla** |
 
 Me equivoqué en R2, que daba por perdida, y en R5.
-El peor: 12,5 puntos en un corte de cuatro días. El error de la instalación 2 crece en julio y agosto. No sé por qué.
+El peor: 12,5 puntos en un corte de cuatro días. En la instalación 2 el error mediano sube desde julio: 1,5 puntos en julio, 3,1 en agosto y 5,4 en los cuatro cortes de septiembre. No sé por qué.
 
 Exploración posterior, para ver si el acierto era un espejismo: cuando el sol llena la batería, el error se borra solo. En 131 bajadas seguidas, sin llenarse ni vaciarse y de 15 puntos o más, el error relativo mediano es del 4 %, y del 9 % en una de cada diez. El acierto se sostiene.
 Aparte, con red, lo que entra supera a lo que sale en 0,25 y 0,41 kW: del 0,5 al 0,8 % de la potencia. En los inversores de la parte 20, la mediana es el 0,7 %.
@@ -1086,4 +1086,22 @@ Rivales: «la carga no cambia» y «la misma carga que ayer a esa hora».
 Con menos de 50 predicciones, o de 10 avisos para F5, sin veredicto. Las predicciones de un mismo corte se parecen entre sí: no son independientes.
 Mi pronóstico: F1, 8 puntos. F3 es la más dudosa: «como ayer» es un rival duro. F4, 75 %.
 Decisión: si F1, F3 y F4 se cumplen, Génesis podrá ofrecer «¿llegarás a mañana?» con tus propios datos. Si no, dirá que no sabe.
+
+## Resultado de la parte 22
+
+243 predicciones a 12 horas y 189 a 24, en la instalación 2. Programa fijado en un commit anterior al cálculo. `cortes-reales/prever.json`.
+
+| | Obtenido | |
+|---|---|---|
+| F1 · a 12 horas | 5,8 puntos de error mediano | Se cumple |
+| F2 · a 24 horas | 8,1 puntos | Se cumple |
+| F3 · sirve para algo | 18 % mejor que «la carga no cambia», que falla por 7 puntos | **Falla**, pedía 20 |
+| F4 · el rango es honesto | La carga real cae dentro el 69 % de las veces | **Falla**, pedía 70 |
+| F5 · avisa | 4 de 31 avisos eran ciertos, 13 % | **Falla**, pedía la mitad |
+
+F1 y F2 solos engañan: en esta instalación la batería cambia poco, y no predecir nada ya acierta bastante.
+Los avisos son lo peor. De 7 bajadas reales por debajo del 40 %, se le escaparon 3, y dio 27 falsas alarmas.
+Decisión, según lo registrado: Génesis **no** ofrece «¿llegarás a mañana?». No ajusto el método con estos datos: ya los he visto.
+Qué permite comprender: el motor no es lo que limita. Con el sol y el consumo conocidos erraba en 1 punto; sin conocerlos, en 6 a las 12 horas.
+Qué pregunta abre: si una previsión del tiempo mejora a «los siete días anteriores». Hace falta otra instalación, sin mirar.
 

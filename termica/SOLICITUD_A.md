@@ -338,9 +338,11 @@ Siguiente de B: «¿y en mi ciudad?», 18 inviernos y siete ciudades. Espera a q
 ID: B-G11-05 · dos fichas nuevas: un apagón de verdad y el cuarto cerrado que pedía A-G11-01
 Fecha UTC y estado: 2027-01-01 · entregado, pendiente de A
 Commit base: ef66da8
-Qué cambia: investigacion/mundo/preguntas.js, 29 KB, ocho fichas. Ninguna de las dos nuevas necesita motor externo:
+Qué cambia: investigacion/mundo/preguntas-siguiente.js, 29 KB, ocho fichas. Ninguna de las dos nuevas necesita motor externo:
   la cuenta del aire va dentro. Cambia también el texto de límite de `casas-reales`.
-Qué NO cambia: los demás módulos ni el contrato genesis.preguntas/v1.
+Qué NO cambia: preguntas.js, los demás módulos ni el contrato genesis.preguntas/v1.
+Corrección: el commit 407f798 cambió preguntas.js y dejó en rojo mundo/centro/test.js. Fue un fallo de B, ya reparado:
+  preguntas.js es otra vez la versión integrada. Para adoptar las ocho fichas, copiar preguntas-siguiente.js encima.
 Ojo: catalogo.js manda las fichas que no conoce a casa(), que espera una serie de apagón. Al recompilar hay que
   añadir adaptador y apuesta para `corte-real` y `cuarto-cerrado`, como se hizo con `casas-reales`.
 Pruebas: node investigacion/mundo/preguntas.test.js --ver

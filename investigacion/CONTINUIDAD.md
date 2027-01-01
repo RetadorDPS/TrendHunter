@@ -74,5 +74,9 @@ Bloqueo: PVGIS está caído por su parte; la red ya lo permite. Siguiente: `node
 - Ocho fichas: se añaden `corte-real` y `cuarto-cerrado`.
 
 Norma nueva: agrupar los envíos a `main`. Cada uno gasta un despliegue de Vercel en otro proyecto y el límite es de 100 al día.
-Siguiente: predecir un corte sin conocer el sol ni el consumo que vendrán. Y la parte 19 cuando PVGIS vuelva.
+Siguiente: la parte 19 cuando PVGIS vuelva.
+
+- Parte 22: predecir sin conocer el sol ni el consumo. Fallan F3, F4 y F5. No se ofrece a nadie.
+- **Error mío:** el commit 407f798 cambió `mundo/preguntas.js`, que A compila dentro de la 08, y dejó en rojo `mundo/centro/test.js`. Reparado: ese archivo vuelve a la versión integrada y lo nuevo sale en `preguntas-siguiente.js`.
+- Norma: si cambia `investigacion/mundo/`, pasar también `node mundo/centro/test.js` antes de enviar.
 
