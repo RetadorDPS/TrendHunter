@@ -24,7 +24,8 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   const alto=cruzar({x:326,z:-8,y:0},[[326,-30],[312,-50],[314,-70],[321.4,-70],[325.8,-70]]);assert(Math.abs(alto.y-2.1)<1e-9,'Escalera '+alto.y)
   cruzar({x:97,z:68,y:0},[[97,60],[95,56.5],[89.5,56.5],[95,56.5],[97.3,53.5]]);cruzar({x:97.3,z:53.5,y:0},[[97,57],[97,70]])
   cruzar({x:60,z:106,y:0},[[60,97],[69,96.8],[69,90]]);cruzar({x:60,z:97,y:0},[[74.2,97],[73.2,92]]);cruzar({x:60,z:97,y:0},[[48,97],[48,90]])
-  const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0).f,1);assert.equal(P.dentro(0,40).f,0);assert.deepEqual(P.dentro(92,57),{f:1,i:1});assert.deepEqual(P.dentro(60,92),{f:1,i:2})
+  cruzar({x:-109,z:36,y:0},[[-109,16],[-113.6,12],[-106.4,12],[-103.5,15]])
+  const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0).f,1);assert.equal(P.dentro(0,40).f,0);assert.deepEqual(P.dentro(92,57),{f:1,i:1});assert.deepEqual(P.dentro(60,92),{f:1,i:2});assert.deepEqual(P.dentro(-109,14),{f:1,i:3})
   assert.equal(M.CARRIL_ROBOT,-9.4);M.piezas.forEach((p,i)=>assert(!P.libre(...p.ranura,0),'Pieza '+i+' sin colisión'))
 }
 { // Laboratorio: la sala dibuja lo mismo que calcula B, también con cuadernos ausentes, rotos o alterados.
@@ -43,4 +44,9 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
     assert.equal(r.activo,a[0]||null);if(a[0])vistos.add(a[0].nombre);const fin=c.tareas.filter(t=>!['pendiente','activa'].includes(t.estado));assert.equal(r.total,fin.length);assert.deepEqual(r.volumenes.map(v=>v.id),fin.slice(-S.CABEN).map(t=>t.id))}
   assert(vistos.size>=4,'Solo actúan '+[...vistos]);assert(S.resumir(K.campus(m)).total>=8)
 }
-console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, 06 y 07 intactas')
+{ // Centro de energía: mismo motor y cuaderno que la 06. Lo ajeno o dañado se conserva.
+  const E=require('./energia'),A=require('../apagon'),r=A.investigar(A.ejemplo),c=E.casos(r);assert.deepEqual(c.map(x=>x.caso),[r.plan,r.estres,r.margen]);assert.match(E.desenlace(r.control),/7 h 30/);assert.equal(E.casos(A.investigar({...A.ejemplo,bateria:5000})).length,1);assert(E.casos(A.investigar({...A.ejemplo,limite:5})).length>=1);assert.match(E.desenlace(A.investigar({...A.ejemplo,limite:5}).control),/superan/)
+  let t='';for(let i=0;i<30;i++)t=E.anadir(t,A.investigar({...A.ejemplo,bateria:400+i})).texto;let l=E.leerCuaderno(t);assert.equal(l.lista.length,24);assert.equal(l.lista[0].informe.entrada.bateria,429);for(const d of JSON.parse(t))A.replicar(d.informe)
+  const raro=JSON.stringify([{fecha:'2026-12-31T00:00:00Z',informe:{...r,plan:r.control}},{fecha:'2026-12-31T00:00:00Z',informe:r}]);l=E.leerCuaderno(raro);assert.equal(l.lista.length,1);assert.equal(JSON.parse(E.anadir(raro,r).texto).length,3);assert.equal(E.anadir('{roto',r).apartar,'{roto')
+}
+console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, 06 y 07 intactas')
