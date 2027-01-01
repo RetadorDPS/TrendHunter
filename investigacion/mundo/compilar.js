@@ -35,5 +35,15 @@ return {simularBalance}})()
 ${leer('../acople.js')}
 return Acople})()
 `
-if(require.main===module){fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople}
+// Medir la fuga real con un termómetro. También aparte, con el mismo estilo que los demás paneles.
+const estilo=leer('paneles.js').match(/const CSS=(`[^`]*`)/)[1]
+const fuga=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano.
+const FugaGenesis=(()=>{const module=undefined
+${['../../termica/modelo.js','../../termica/capas.js','../../termica/fuga.js'].map(leer).join('\n')}
+const CSS_PANEL=${estilo}
+${leer('fuga-panel.js')}
+return {estimar:FugaTermica.estimar,montar:PanelFuga.montar}})()
+`
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople,fuga}

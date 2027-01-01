@@ -1,0 +1,21 @@
+'use strict'
+// Panel de medir la fuga, montado como lo haría el mundo: servicio real, móvil emulado y escritorio.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os'),{createServer}=require('node:http'),{ciencia,fuga}=require('./compilar'),dir=process.argv[2]||os.tmpdir()
+;(async()=>{
+  const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;padding:12px;background:#0c1f29}</style><body><div id="c"></div><script>'+cincoJS()+'</script>';function cincoJS(){return ciencia+'\n'+fuga+"\nwindow.teclas=0;addEventListener('keydown',()=>teclas++);window.listo=(async()=>{window.s=await CienciaGenesis.crear({ritmo_ms:0});window.ir=[];window.abrir=()=>window.p=FugaGenesis.montar(document.getElementById('c'),{servicio:s,alAbrir:x=>ir.push(x)});abrir()})()"}
+  const srv=createServer((q,r)=>{r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});r.end(q.url==='/'?html:'')});await new Promise(r=>srv.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+srv.address().port+'/',b=await chromium.launch()
+  const uno=async(n,op)=>{
+    const x=await b.newContext(op),p=await x.newPage(),mal=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>mal.push(e.message));p.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('blob:'))mal.push(r.url())});await p.goto(url);await p.waitForFunction(()=>window.p)
+    await p.locator('#calcular').click();assert.match(await p.locator('#error').innerText(),/Falta: volumen/);assert.equal(await p.evaluate(()=>p.leer()),null)
+    await p.locator('#ejemplo').click();assert.equal(await p.locator('#rango').innerText(),'Entre 1,8 y 3,6 W/K');assert.equal(await p.evaluate(()=>localStorage.getItem('genesis.fuga.v1')),null,'el ejemplo no se guarda como medida propia')
+    const v={'Volumen del depósito (L)':'200','Diámetro interior aproximado (cm)':'50','Primera lectura del agua (°C)':'60','Segunda lectura del agua (°C)':'59','Temperatura media de la sala (°C)':'20','Horas entre las dos lecturas':'10'};for(const [k,t] of Object.entries(v))await p.getByLabel(k).fill(t)
+    await p.locator('#calcular').click();assert.match(await p.locator('#error').innerText(),/menos de 2 °C/);assert.ok(await p.locator('#salida').isHidden(),'no queda a la vista el resultado anterior')
+    const f=p.getByLabel('Segunda lectura del agua (°C)');await f.fill('');await f.pressSequentially('55,5'.replace(',','.'));await p.locator('#calcular').click();assert.match(await p.locator('#rango').innerText(),/^Entre \d,\d y \d,\d W\/K$/);assert.equal(await p.evaluate(()=>teclas),0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'desborda');await p.screenshot({path:path.join(dir,'fuga-'+n+'.png'),fullPage:true})
+    // La fuga llega al laboratorio y un ensayo sale con ella.
+    const r=await p.evaluate(()=>p.leer());await p.locator('#usar').click();assert.deepEqual(await p.evaluate(()=>ir),['termica']);const e=await p.evaluate(()=>s.observacion().equipos.map(x=>x.parametros));assert.ok(e.every(x=>Math.abs(x.volumen_m3-.2)<1e-12));assert.equal(await p.evaluate(()=>s.instantanea().secuencia),0,'nada se guarda sin ensayar')
+    const u=await p.evaluate(async()=>{const r=await s.enviar({tipo:'ensayar'});while(s.detalle(r.runId).estado!=='completa')await new Promise(r=>setTimeout(r,20));return s.detalle(r.runId).entrada.base});const M=require('../../termica/modelo');assert.ok(Math.abs(M.derivar(u).UA_W_K-r.fuga_W_K)<1e-9,'el laboratorio usa la fuga medida')
+    await p.reload();await p.waitForFunction(()=>window.p);assert.equal(await p.getByLabel('Segunda lectura del agua (°C)').inputValue(),'55.5');await p.evaluate(()=>{for(let i=0;i<20;i++){window.p.desmontar();abrir()}window.p.desmontar()});assert.equal(await p.locator('.ciencia-genesis').count(),0);assert.deepEqual(mal,[]);await x.close()
+  }
+  try{await Promise.all([uno('movil',{viewport:{width:390,height:780},isMobile:true,hasTouch:true,deviceScaleFactor:1}),uno('escritorio',{viewport:{width:1100,height:700}})])}finally{await b.close();srv.close()}
+  console.log('OK · medir la fuga: ejemplo publicado, lecturas inservibles, resultado, uso en el laboratorio, recarga y 20 montajes, móvil emulado y escritorio')
+})().catch(e=>{console.error(e);process.exit(1)})

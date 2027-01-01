@@ -128,3 +128,20 @@ Contraste con Fan y Furbo (2009): se dan al método solo el volumen, las medidas
 Referencia: `K = 2,4 + 0,00198·t` a la temperatura media de arriba en el periodo. Incertidumbres de entrada: termómetro ±0,5 °C por lectura, ambiente ±1 °C, volumen ±5 %, combinadas en cuadratura.
 **No es a ciegas:** ya se sabe que L2 acierta arriba a 0,8 °C en este mismo depósito. Es una prueba de que el método invierte bien, no de que funcione en otros depósitos.
 Reglas de uso: se rechaza si el agua baja menos de 2 °C, si acaba por debajo del ambiente o si pasan más de 7 días. Nunca se llama «validado».
+
+## Resultado de la adenda 3
+
+Calculado después de publicar los criterios en `5ca2a09`. Código en `termica/fuga.js`; nada se ajustó al ver el resultado.
+
+| Lecturas de arriba | Medida | Estimada, por superficie | Intervalo | Temperatura uniforme |
+|---|---:|---:|---|---:|
+| 80 → 76,5 °C en 6 h | 2,555 W/K | 2,232 (−12,7 %) | 1,49 a 3,96 | 1,83 (−28,6 %) |
+| 80 → 66,4 °C en 24 h | 2,545 W/K | 2,177 (−14,5 %) | 1,83 a 3,60 | 1,96 (−22,8 %) |
+
+| Criterio | Veredicto |
+|---|---|
+| M1 · desviación ≤ 10 % | **Falla** en los dos casos |
+| M2 · el intervalo contiene la medida | Se cumple |
+| M3 · mejora al método uniforme | Se cumple |
+
+Lectura: se queda corto porque ese depósito pierde más por el fondo de lo que le toca por superficie. Una sonda arriba no lo ve. Por eso el panel da el **intervalo** como respuesta y el valor central en segundo lugar. Aun así basta para descartar el depósito ideal del laboratorio, 1,44 W/K, que queda fuera de ambos intervalos. Falta probarlo en otro depósito.

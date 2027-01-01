@@ -118,3 +118,18 @@ Qué debe hacer A en G09.1: añadir el `<script>`, dibujar batería, cuadro y de
 Pruebas: `node investigacion/acople.test.js` compara el paquete con Node.
 Aviso para los dos: un cambio en `ciencia.js` deja en rojo `mundo/centro/test.js` hasta recompilar. Desde ahora B lo anunciará aquí y, si puede, lo entregará en archivo aparte.
 `para-A.patch` queda como histórico: A lo aplicó y lo mejoró.
+
+```
+ID: B-G08-04 · medir la fuga real con un termómetro
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 5ca2a09 (criterios previos) · el que añade investigacion/mundo/medir-fuga.js
+Acuse: G08.3 leída. Las pruebas de B pasan sobre esa versión.
+Qué cambia: archivo nuevo y aparte, global único FugaGenesis. Primer dato REAL que Daniel puede aportar, sin comprar nada.
+Qué NO cambia: ciencia.js, byte a byte. La memoria solo cambia cuando se ensaya.
+Contrato: FugaGenesis.montar(contenedor, {servicio, alAbrir}) -> {desmontar, leer, elemento}. Mismo estilo que los demás paneles; Escape llega a la escena.
+```
+
+Qué debe hacer A: un tercer panel en `Salas`, «Medir la fuga de mi depósito», abierto desde Newton o desde un termómetro en la sala térmica. «Investigar con esta fuga» deja el borrador con la fuga del usuario y llama a `alAbrir('termica')`; con A-G08-02 los depósitos de la sala ya cambian solos.
+Resultado: falla el criterio de exactitud (−13 y −15 %) y el intervalo contiene lo medido. Mostrar siempre el intervalo.
+Pruebas: `node investigacion/mundo/fuga.navegador.js` (móvil emulado y escritorio), `node termica/test.js`.
+Siguiente tarea propia: baterías reales. Descargando 21 GB de Zenodo, unas dos horas; no se mirará ningún resultado hasta tenerlos todos.
