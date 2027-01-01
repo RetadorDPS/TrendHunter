@@ -27,7 +27,10 @@
  },
  "estado": "localizada",
  "detalle": "Leído el diseño de las sesiones; ningún valor de CO₂",
- "protocolo": null,
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 13",
+  "commit": "d423ffe"
+ },
  "archivos": [
   {
    "nombre": "co2ex_1.pdf",
