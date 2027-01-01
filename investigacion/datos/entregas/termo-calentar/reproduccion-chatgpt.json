@@ -1,0 +1,170 @@
+{
+  "formato": "genesis.termo-calentar-dictamen-provisional/v1",
+  "metodoCommit": "b75fc89b5a8c987089d58beb0fa93efc94b271c1",
+  "juezCommit": "4b777c3a",
+  "fuente": "10.17632/ddmv4w434g.1",
+  "fuga_W_K": 2.00946,
+  "C_J_K": 619596,
+  "ensayos": [
+    {
+      "nombre": "Exp2_1-HeatingReg_Amb20_Init20_Set40.csv",
+      "calidad": {
+        "version": "termo-1.0",
+        "filas": 19851,
+        "lecturasInvalidas": 178681,
+        "saltosDeFecha": 0,
+        "duracion_h": 55.166666666666664,
+        "agua_mL": 0,
+        "eventosAgua": 0,
+        "filasConCalentador": 749
+      },
+      "ambiente_C": 20,
+      "consigna_C": 40,
+      "calentar": {
+        "motivo": "Faltan lecturas o el inicio del calentamiento"
+      },
+      "mantener": {
+        "horas": 51.666666666666664,
+        "medida_Wh": 2816.9139999999998,
+        "prevista_Wh": 2579.9057525963312,
+        "T_C": [
+          37.726593199313214,
+          41.163945237391935
+        ],
+        "fugaDeducida_W_K": 2.2489901774800902,
+        "sobreAmbiente_K": 19.151058332692195,
+        "encendidos": 8,
+        "error": -0.08413755173344606,
+        "medida_kWh_dia": 1.3085019870967742,
+        "soloConsigna_kWh_dia": 0.9645408
+      }
+    },
+    {
+      "nombre": "Exp2_2-HeatingRegulating_Amb20_Init15_Set50.csv",
+      "calidad": {
+        "version": "termo-1.0",
+        "filas": 21641,
+        "lecturasInvalidas": 16,
+        "saltosDeFecha": 0,
+        "duracion_h": 60.111111111111114,
+        "agua_mL": 0,
+        "eventosAgua": 0,
+        "filasConCalentador": 1266
+      },
+      "ambiente_C": 20,
+      "consigna_C": 50,
+      "calentar": {
+        "motivo": "Faltan lecturas o el inicio del calentamiento"
+      },
+      "mantener": {
+        "horas": 55.666666666666664,
+        "medida_Wh": 4471.683,
+        "prevista_Wh": 4052.630601756639,
+        "T_C": [
+          45.61777617717472,
+          50.41119910867934
+        ],
+        "fugaDeducida_W_K": 2.2703535463534408,
+        "sobreAmbiente_K": 28.85424917102029,
+        "encendidos": 12,
+        "error": -0.09371245641593129,
+        "medida_kWh_dia": 1.9279112335329343,
+        "soloConsigna_kWh_dia": 1.4468112
+      }
+    },
+    {
+      "nombre": "Exp2_3-HeatingRegulating_Amb20_Init15_Set60.csv",
+      "calidad": {
+        "version": "termo-1.0",
+        "filas": 8691,
+        "lecturasInvalidas": 3,
+        "saltosDeFecha": 0,
+        "duracion_h": 24.13888888888889,
+        "agua_mL": 26.3,
+        "eventosAgua": 2,
+        "filasConCalentador": 1148
+      },
+      "ambiente_C": 20,
+      "consigna_C": 60,
+      "calentar": {
+        "motivo": "Faltan lecturas o el inicio del calentamiento"
+      },
+      "mantener": {
+        "horas": 13.333333333333334,
+        "medida_Wh": 2119.129,
+        "prevista_Wh": 1934.4475644598535,
+        "T_C": [
+          54.66294582809922,
+          59.927954575887625
+        ],
+        "fugaDeducida_W_K": 2.370361178704527,
+        "sobreAmbiente_K": 38.37922534703319,
+        "encendidos": 8,
+        "error": -0.08714969005669138,
+        "medida_kWh_dia": 3.8144322,
+        "soloConsigna_kWh_dia": 1.9290816
+      }
+    },
+    {
+      "nombre": "Exp2_6-HeatingReg_Amb30_Init15_Set60.csv",
+      "calidad": {
+        "version": "termo-1.0",
+        "filas": 16299,
+        "lecturasInvalidas": 130596,
+        "saltosDeFecha": 0,
+        "duracion_h": 22.7,
+        "agua_mL": 0,
+        "eventosAgua": 0,
+        "filasConCalentador": 2337
+      },
+      "ambiente_C": 30,
+      "consigna_C": 60,
+      "motivo": "El calentador no se encendió"
+    },
+    {
+      "nombre": "Exp2_9-HeatingRegulating_Amb40_Init10_Set60.csv",
+      "calidad": {
+        "version": "termo-1.0",
+        "filas": 20249,
+        "lecturasInvalidas": 8524,
+        "saltosDeFecha": 0,
+        "duracion_h": 56.25083333333333,
+        "agua_mL": 9.7,
+        "eventosAgua": 1,
+        "filasConCalentador": 1365
+      },
+      "ambiente_C": 40,
+      "consigna_C": 60,
+      "motivo": "El calentador no se encendió"
+    }
+  ],
+  "H1": {
+    "n": 0,
+    "errores": [],
+    "cumple": null
+  },
+  "H2": {
+    "n": 3,
+    "errores": [
+      -0.08413755173344606,
+      -0.09371245641593129,
+      -0.08714969005669138
+    ],
+    "cumple": true
+  },
+  "H3": {
+    "fugas_W_K": [
+      2.2489901774800902,
+      2.2703535463534408,
+      2.370361178704527
+    ],
+    "cumple": null
+  },
+  "H4": {
+    "n": 1,
+    "errores": [
+      -0.49426769205650056
+    ],
+    "cumple": false
+  }
+}

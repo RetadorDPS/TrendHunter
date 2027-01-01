@@ -1,0 +1,385 @@
+{
+  "formato": "genesis.inventario-fuente/v1",
+  "doi": "10.17632/ddmv4w434g.1",
+  "autores": [
+    "Daniel van Schalkwyk",
+    "J.A.A. Engelbrecht",
+    "M.J. Booysen"
+  ],
+  "licencia": "CC BY 4.0",
+  "zipBytes": 43433812,
+  "zipSha256": "af5cb0fe7ea09447d41eb2da9d68eddc74b17033cea4dfa93a0876f21938dde0",
+  "nota": "Inventario de nombres y tamaños del ZIP aportado por Daniel. No contiene archivos originales ni resultados; bytes comprimidos corresponden al ZIP concreto. No se presupone que los formatos duplicados sean experimentos independientes.",
+  "archivos": [
+    {
+      "nombre": "Experimental Data/Dataset descriptions.xlsx",
+      "bytes": 12444,
+      "bytesComprimidosEnZip": 9725
+    },
+    {
+      "nombre": "Schematics/InletControlDiagram.png",
+      "bytes": 1249877,
+      "bytesComprimidosEnZip": 909476
+    },
+    {
+      "nombre": "Schematics/Test bench system diagram.png",
+      "bytes": 2476648,
+      "bytesComprimidosEnZip": 1777858
+    },
+    {
+      "nombre": "Schematics/Sensor referencesV2.png",
+      "bytes": 3085499,
+      "bytesComprimidosEnZip": 3073489
+    },
+    {
+      "nombre": "Schematics/Sensor references.png",
+      "bytes": 4274889,
+      "bytesComprimidosEnZip": 4270389
+    },
+    {
+      "nombre": "Visual Previews/Preview_HeatingRegulating_Amb40_Init10_Set60_timeProfile.pdf",
+      "bytes": 285469,
+      "bytesComprimidosEnZip": 277678
+    },
+    {
+      "nombre": "Visual Previews/Preview_HeatingRegulating_Amb40_Init10_Set60_Bus0.pdf",
+      "bytes": 305667,
+      "bytesComprimidosEnZip": 302008
+    },
+    {
+      "nombre": "Visual Previews/Tset60_Bus2.pdf",
+      "bytes": 472919,
+      "bytesComprimidosEnZip": 341369
+    },
+    {
+      "nombre": "Visual Previews/Tset60_RadialTempDiff.pdf",
+      "bytes": 2295738,
+      "bytesComprimidosEnZip": 1405822
+    },
+    {
+      "nombre": "Visual Previews/Exp2_2-HeatingRegulating_Amb20_Init15_Set50_ProfileAnimation.mp4",
+      "bytes": 462856,
+      "bytesComprimidosEnZip": 435068
+    },
+    {
+      "nombre": "Experimental Data/Case Specific/HalfTankDischargeFrom50Deg_LeftToSettle.csv",
+      "bytes": 4235044,
+      "bytesComprimidosEnZip": 168098
+    },
+    {
+      "nombre": "Experimental Data/Case Specific/HeatingFrom30To60_FollowedByHalfTankDischarge_LeftToSettle.csv",
+      "bytes": 23909713,
+      "bytesComprimidosEnZip": 896230
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/dischargeFrom60.mat",
+      "bytes": 21809,
+      "bytesComprimidosEnZip": 20850
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/8LperMinDynamicTestData.mat",
+      "bytes": 22242,
+      "bytesComprimidosEnZip": 21869
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/45degreesHeatingAlwaysOnDynamic8_2L_min.mat",
+      "bytes": 71986,
+      "bytesComprimidosEnZip": 70211
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/Exp1_4-FullTankDIscharge_60_4LPerMin_WithHeating.csv",
+      "bytes": 260317,
+      "bytesComprimidosEnZip": 23056
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/2022_1_19T9_22_7_DynamicTestData.xlsx",
+      "bytes": 277245,
+      "bytesComprimidosEnZip": 251698
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/Exp1_8-TankFullDischarge_Init60_Inlet30_Amb30_Flow5.8.csv",
+      "bytes": 339462,
+      "bytesComprimidosEnZip": 27283
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/Exp1_4-FullTankDIscharge_60_4LPerMin_NoHeating.csv",
+      "bytes": 447801,
+      "bytesComprimidosEnZip": 26783
+    },
+    {
+      "nombre": "Experimental Data/Static Data/60degreesHeatingAndCooling.mat",
+      "bytes": 263236,
+      "bytesComprimidosEnZip": 247283
+    },
+    {
+      "nombre": "Experimental Data/Static Data/HeatingAndCooling_Set60.mat",
+      "bytes": 263236,
+      "bytesComprimidosEnZip": 247283
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/Dischargefrom60deg.CSV",
+      "bytes": 265987,
+      "bytesComprimidosEnZip": 28277
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/heating with 30deg amb.csv",
+      "bytes": 747044,
+      "bytesComprimidosEnZip": 50971
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/2022_1_22T18_3_24_heating45AlwaysOnDynamicTest.csv",
+      "bytes": 986239,
+      "bytesComprimidosEnZip": 76760
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/TestData_HeatingFollowedByDischargeEvent.xlsx",
+      "bytes": 598695,
+      "bytesComprimidosEnZip": 535116
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/TestData_Heating.csv",
+      "bytes": 1226795,
+      "bytesComprimidosEnZip": 86759
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/TestData_HeatingFollowedByDischargeEvent_2.xlsx",
+      "bytes": 509228,
+      "bytesComprimidosEnZip": 473695
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/TestData_HeatingFollowedByDischargeEvent_3.csv",
+      "bytes": 2331043,
+      "bytesComprimidosEnZip": 181815
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/2022_1_18T16_38_36_HeatingAndCoolingData.csv",
+      "bytes": 5847861,
+      "bytesComprimidosEnZip": 259510
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/HeatingAndReg_60_30.xlsx",
+      "bytes": 6564810,
+      "bytesComprimidosEnZip": 3830742
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/TestData_HeatingLeftToReachEquilibrium.csv",
+      "bytes": 4935079,
+      "bytesComprimidosEnZip": 317539
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/60_HeatingAndRegulation_data.csv",
+      "bytes": 7826790,
+      "bytesComprimidosEnZip": 330562
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/TankTempRegulation_60_30.csv",
+      "bytes": 7370343,
+      "bytesComprimidosEnZip": 246908
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/heating with 30deg amb cont.csv",
+      "bytes": 7525373,
+      "bytesComprimidosEnZip": 292589
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/HeatingAndReg_60_30.csv",
+      "bytes": 11688314,
+      "bytesComprimidosEnZip": 366556
+    },
+    {
+      "nombre": "Experimental Data/Test Data (Used for system checks)/ExperimentError-Chamber overheated.csv",
+      "bytes": 20439368,
+      "bytesComprimidosEnZip": 545470
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/DAQsetup_AssemblyV7_4.png",
+      "bytes": 270547,
+      "bytesComprimidosEnZip": 270632
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/GeyserAssembly_V2_full.png",
+      "bytes": 470981,
+      "bytesComprimidosEnZip": 471126
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/GeyserAssembly_V2_side.png",
+      "bytes": 740180,
+      "bytesComprimidosEnZip": 740389
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/DAQsetup_AssemblyV7_Top.png",
+      "bytes": 742603,
+      "bytesComprimidosEnZip": 742833
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/DAQsetup_AssemblyV7_side_front.png",
+      "bytes": 836709,
+      "bytesComprimidosEnZip": 836160
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/DAQ_In_Geyser_side.png",
+      "bytes": 955459,
+      "bytesComprimidosEnZip": 953163
+    },
+    {
+      "nombre": "Visual Previews/CAD renders/DAQ_In_Geyser_side_2.png",
+      "bytes": 1007866,
+      "bytesComprimidosEnZip": 1008048
+    },
+    {
+      "nombre": "Experimental Data/Case Specific/JSON formatted/HalfTankDischargeFrom50Deg_LeftToSettle.json",
+      "bytes": 11565804,
+      "bytesComprimidosEnZip": 158393
+    },
+    {
+      "nombre": "Experimental Data/Case Specific/JSON formatted/HeatingFrom30To60_FollowedByHalfTankDischarge_LeftToSettle.json",
+      "bytes": 67693593,
+      "bytesComprimidosEnZip": 644383
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/JSON formatted/Exp1_4-FullTankDIscharge_60_4LPerMin_NoHeating.json",
+      "bytes": 678509,
+      "bytesComprimidosEnZip": 22923
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/JSON formatted/Exp1_4-FullTankDIscharge_60_4LPerMin_WithHeating.json",
+      "bytes": 729336,
+      "bytesComprimidosEnZip": 21214
+    },
+    {
+      "nombre": "Experimental Data/Dynamic Data/JSON formatted/Exp1_8-TankFullDischarge_Init60_Inlet30_Amb30_Flow5.8.json",
+      "bytes": 965382,
+      "bytesComprimidosEnZip": 23916
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Cooling/CoolDownDatasets.mat",
+      "bytes": 896486,
+      "bytesComprimidosEnZip": 761287
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Cooling/StaticDatasets.mat",
+      "bytes": 2218357,
+      "bytesComprimidosEnZip": 1644194
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Cooling/CoolDownData.csv",
+      "bytes": 17823956,
+      "bytesComprimidosEnZip": 468532
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Cooling/Exp3_2-CoolDown_Init50_Amb20.csv",
+      "bytes": 34075518,
+      "bytesComprimidosEnZip": 697391
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/60degRegulation.mat",
+      "bytes": 69145,
+      "bytesComprimidosEnZip": 65385
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/60degRegulation2.mat",
+      "bytes": 266898,
+      "bytesComprimidosEnZip": 229099
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_8-HeatingRegulating_Amb40_Init15_Set50.mat",
+      "bytes": 709000,
+      "bytesComprimidosEnZip": 565402
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp-HeatingRegulating_Amb30_Init30_Set60.mat",
+      "bytes": 374345,
+      "bytesComprimidosEnZip": 301663
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_3-HeatingRegulating_Amb20_Init15_Set60.csv",
+      "bytes": 4390921,
+      "bytesComprimidosEnZip": 187786
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_6-HeatingRegulating_Amb30_Init30_Set60_Full.xlsx",
+      "bytes": 4715058,
+      "bytesComprimidosEnZip": 4457498
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Tset60_HeatingAndStoring.mat",
+      "bytes": 266898,
+      "bytesComprimidosEnZip": 229099
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp-HeatingRegulating_AmbNA_Init30_Set60.csv",
+      "bytes": 6525831,
+      "bytesComprimidosEnZip": 318067
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_6-HeatingReg_Amb30_Init15_Set60.csv",
+      "bytes": 8233089,
+      "bytesComprimidosEnZip": 304733
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_1-HeatingReg_Amb20_Init20_Set40.csv",
+      "bytes": 9855623,
+      "bytesComprimidosEnZip": 238743
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_2-HeatingRegulating_Amb20_Init15_Set50.csv",
+      "bytes": 10686012,
+      "bytesComprimidosEnZip": 316467
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_9-HeatingRegulating_Amb40_Init10_Set60.csv",
+      "bytes": 10604798,
+      "bytesComprimidosEnZip": 532835
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/Exp2_9-HeatingRegulating_Amb40_Init20_Set60.csv",
+      "bytes": 25521311,
+      "bytesComprimidosEnZip": 764358
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Cooling/JSON formatted/CoolDownData.json",
+      "bytes": 51463768,
+      "bytesComprimidosEnZip": 397119
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Cooling/JSON formatted/Exp3_2-CoolDown_Init50_Amb20.json",
+      "bytes": 99969911,
+      "bytesComprimidosEnZip": 563346
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp2_3-HeatingRegulating_Amb20_Init15_Set60.json",
+      "bytes": 12462853,
+      "bytesComprimidosEnZip": 162650
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp-HeatingRegulating_AmbNA_Init30_Set60.json",
+      "bytes": 17151122,
+      "bytesComprimidosEnZip": 266471
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp2_6-HeatingReg_Amb30_Init15_Set60.json",
+      "bytes": 23514356,
+      "bytesComprimidosEnZip": 224531
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp2_1-HeatingReg_Amb20_Init20_Set40.json",
+      "bytes": 28810466,
+      "bytesComprimidosEnZip": 202280
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp2_9-HeatingRegulating_Amb40_Init10_Set60.json",
+      "bytes": 29028530,
+      "bytesComprimidosEnZip": 406840
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp2_2-HeatingRegulating_Amb20_Init15_Set50.json",
+      "bytes": 31149380,
+      "bytesComprimidosEnZip": 282136
+    },
+    {
+      "nombre": "Experimental Data/Static Data/Heating/JSON formatted /Exp2_9-HeatingRegulating_Amb40_Init20_Set60.json",
+      "bytes": 45565780,
+      "bytesComprimidosEnZip": 491231
+    }
+  ]
+}

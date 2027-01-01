@@ -1,0 +1,40 @@
+{
+  "formato": "genesis.termo-calentar-transporte/v1",
+  "fuente": "10.17632/ddmv4w434g.1",
+  "licencia": "CC BY 4.0",
+  "protocolo_previo": "b75fc89b5a8c987089d58beb0fa93efc94b271c1",
+  "juez": "4b777c3a",
+  "archivos": [
+    {
+      "archivo": "ensayo-1.json",
+      "bytes": 32408,
+      "sha256": "7a1718bc8e0465d37a1a4b07d315c077faf15f046ff3d52c5d793bc8edf15884"
+    },
+    {
+      "archivo": "ensayo-2.json",
+      "bytes": 36056,
+      "sha256": "e6c78f5ac7e6bffcfb56f3f8d066a01bb100b9b055594f81e18972160fce92cc"
+    },
+    {
+      "archivo": "ensayo-3.json",
+      "bytes": 14233,
+      "sha256": "e2462ee4cd6eb86a8aedcda79462d35d099f8f533d08493ceb5ff31eaccfc80c"
+    },
+    {
+      "archivo": "ensayo-4.json",
+      "bytes": 13704,
+      "sha256": "096721ecaa5c92417ce6a2c390acc011bae1e553796c1960f5cde426dd15527c"
+    },
+    {
+      "archivo": "ensayo-5.json",
+      "bytes": 33418,
+      "sha256": "9b07d816122be5a0070f8f604ddb605430c069b033fd6537be9f2a4046ff85c3"
+    }
+  ],
+  "reproduccion": {
+    "archivo": "reproduccion-chatgpt.json",
+    "bytes": 4473,
+    "sha256": "f5085f6bd315a20a5a0d2c90ec869145356695feaa4a19062f3b8231c3419c59"
+  },
+  "bytesMedianas": 129819
+}
