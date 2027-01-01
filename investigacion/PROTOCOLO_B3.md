@@ -183,3 +183,47 @@ Control añadido, sin veredicto: prever con una recta, alargando el ritmo del pr
 
 Limitación conocida: 59 registros de caudal de pocos mL con la válvula cerrada, todos en la segunda mitad. Se suman y se publican; no se corrige nada.
 
+## Resultado de las adendas 4 y 5 · termo real de 150 L
+
+Calculado una vez el 2027-01-01, después de publicar el método en `823fa70`. `node investigacion/termo-150/juzgar.js archivo.csv`. Números en `termo-150/resumen.json`.
+
+Un termo horizontal de 150 L, sin calentador ni consumo, se enfría de 49,4 a 23,4 °C durante 191,6 h en una cámara a 20 °C. **Medidas reales.** La fuga se saca de las primeras 63,9 h: 2,01 W/K. El resto se predice.
+
+| Predicción | Resultado | Veredicto |
+|---|---|---|
+| W1 · error máximo de 1,5 °C en los dos tercios finales | 0,32 °C, a las 98,6 h; 0,19 °C al final | Se cumple |
+| W2 · la fuga del último tercio difiere menos del 10 % | −2,3 %: 1,96 frente a 2,01 W/K | Se cumple |
+| W3 · menos de 3 °C entre arriba y abajo | 5,6 °C al empezar; 0,5 °C al final | **Falla** |
+| W4 · el intervalo de un solo termómetro contiene la fuga | 1,92 a 3,49 W/K contiene 2,01 | Se cumple, **cerca del borde** |
+
+Cambiar el reparto de pesos por altura no cambia ningún veredicto. Con diámetros de 40 y 50 cm tampoco.
+
+Lo que limita este resultado:
+
+- Un termo y un enfriamiento. `CoolDownData.csv` es copia de la primera mitad, no una réplica.
+- La media sale de una sola columna de nueve sondas, cerca de un extremo. La columna vecina marca 0,42 °C más de media. Una hilera de ocho sondas a la misma altura difiere hasta 1,1 °C.
+- La fuga en W/K supone 150 L exactos y no cuenta el acero. W1 y W2 no dependen de eso.
+- El control con una recta era demasiado fácil de ganar: yerra 20 °C porque baja del ambiente. No añade apoyo.
+- El caudalímetro marcó 1,05 L en total con la válvula cerrada. No se corrigió.
+- El valor central de W4 se pasa un 13 %. En el depósito vertical de 2009 se quedaba corto un 13–15 %. El error cambia de signo: el valor central no es fiable, el intervalo sí ha contenido lo medido las tres veces.
+
+Qué permite comprender: para saber cuánta energía pierde un termo en reposo basta **un número medido**, y con él se prevé su temperatura media durante días. Para saber a qué temperatura sale el agua por arriba, no basta: al principio hay capas.
+Qué no es legítimo concluir: que valga con consumo de agua, con el calentador encendido o en cualquier termo.
+Qué pregunta abre: ¿basta una noche con un termómetro de cocina? Adenda 6.
+
+---
+# Adenda 6 · ¿cuánto hay que esperar para medir la fuga en casa? Antes de calcular
+
+Registrada el 2027-01-01. Misma serie, **ya vista**: es exploración con criterios, no una prueba independiente. Solo se conocen los números de arriba; no se ha calculado ninguna ventana.
+
+Se aplica `termica/fuga.js` sin cambios, con la sonda 0 del bus 0, 150 L y 45 cm, a ventanas que empiezan cada 6 h y duran 8, 12 o 24 h, dentro de las primeras 120 h. La verdad es la fuga del primer tercio, 2,01 W/K.
+
+| Criterio | Se cumple si |
+|---|---|
+| N1 | Con 12 h, el intervalo contiene la fuga en al menos el 90 % de las ventanas que el método acepta |
+| N2 | Con 12 h, el error mediano del valor central es del 15 % o menos |
+| N3 | Con 24 h el error mediano es menor que con 8 h |
+| N4 | Empezar en las primeras 12 h da una fuga más alta que empezar después, con ventanas de 12 h |
+
+Mi pronóstico: N1, N3 y N4 se cumplen; N2 es dudosa. Si N4 se cumple, el panel debe decir que se espere unas horas tras calentar.
+

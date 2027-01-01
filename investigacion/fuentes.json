@@ -106,7 +106,7 @@
    "incertidumbre": "por leer en la hoja de descripciones",
    "url": "https://data.mendeley.com/datasets/ddmv4w434g/1",
    "condicionesDeUso": "CC BY 4.0",
-   "estado": "pendiente",
+   "estado": "usado",
    "archivos": [
     {
      "nombre": "Dataset descriptions.xlsx",
@@ -129,7 +129,7 @@
      "sha256Esperado": "af5b428bfc3ddede3785d6f3bc5980ee9e91e1783025032d747d04013aa597e0"
     }
    ],
-   "bloqueo": "La descarga exige una comprobación anti-robots; debe bajarla una persona"
+   "nota": "Descargado por Daniel; huellas comprobadas por dos partes. CoolDownData.csv es la primera mitad de Exp3_2."
   },
   {
    "id": "celda-lfp-tempest",
