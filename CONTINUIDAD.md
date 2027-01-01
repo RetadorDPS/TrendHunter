@@ -1,3 +1,9 @@
+# Continuidad · GÉNESIS 07
+
+Versión activa: `Genesis-07.html`. Leer [mundo/CONTINUIDAD_A.md](mundo/CONTINUIDAD_A.md) para el estado, las pruebas, la publicación y el siguiente paso. Lo que sigue se conserva como historia.
+
+---
+
 # Continuidad · GÉNESIS 06
 
 Trabaja exclusivamente en main de RetadorDPS/TrendHunter. La versión activa es [Genesis-06.html](Genesis-06.html). Se genera en Node 24 a partir de mundo/ y Genesis-04.html. La versión 05 se conserva intacta y su fuente histórica está en b02609c. Las secciones anteriores de continuidad describen su momento de entrega.

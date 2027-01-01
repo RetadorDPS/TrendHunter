@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1f29">
+<meta name="description" content="Centro aeroespacial virtual: montaje por etapas y vuelos reproducidos desde telemetría calculada.">
+<title>GÉNESIS 07 · Centro aeroespacial</title>
+<style>@@CSS@@</style>
+</head>
+<body data-vista="taller">
+<header>
+  <strong class="marca">GÉNESIS <span>07</span></strong>
+  <nav aria-label="Áreas del centro">
+    <button data-ir="taller" aria-pressed="true">Montaje</button>
+    <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
+    <button data-ir="campus" aria-pressed="false">Campus</button>
+    <button data-ir="medidas" aria-pressed="false">Medidas</button>
+    @@ENLACES@@
+  </nav>
+</header>
+<main>
+  <section id="escena" aria-label="Vista tridimensional">
+    <canvas id="lienzo" tabindex="0" aria-label="Escena 3D. Arrastra para girar, pellizca o usa la rueda para acercarte."></canvas>
+    <div id="espera"><p>Preparando el centro…</p></div>
+    <div id="hud">
+      <div class="lectura" id="hudTaller">
+        <div><small>Montaje</small><b id="relojM">0 h 00 min</b></div>
+        <div class="ancho"><small id="piezaAhora">Pieza</small><b id="tareaAhora">—</b></div>
+        <div><small>Ritmo</small><b id="ritmoM">×1</b></div>
+      </div>
+      <div class="lectura" id="hudVuelo">
+        <div><small>Vuelo</small><b id="relojV">T+00:00</b></div>
+        <div><small>Altitud</small><b id="vAltura">0 m</b></div>
+        <div><small>Velocidad</small><b id="vVel">0 m/s</b></div>
+        <div><small>Aceleración</small><b id="vAcel">1,00 g</b></div>
+        <div class="extra"><small>Distancia</small><b id="vDist">0 km</b></div>
+        <div class="extra"><small>Ritmo</small><b id="ritmoV">×1</b></div>
+      </div>
+      <p id="fase" role="status"></p>
+    </div>
+    <div id="camaras" role="group" aria-label="Cámara"></div>
+    <p id="nota"></p>
+    <div id="tiempo">
+      <button id="play" class="principal">Pausar</button>
+      <input id="linea" type="range" min="0" max="10000" value="0" step="1" aria-label="Instante de la reproducción">
+      <label class="oculto" for="velocidad">Ritmo de reproducción</label>
+      <select id="velocidad"></select>
+    </div>
+  </section>
+  <aside>
+    <section data-panel="taller">
+      <h1>Montaje del vehículo</h1>
+      <p class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
+      <ol id="piezas"></ol>
+      <div id="revision" class="aviso" hidden></div>
+      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma y lanzar</button>
+      <h2>Registro</h2>
+      <ol id="registroM" class="registro"></ol>
+      <details><summary>Cambiar el ensayo</summary>
+        <label>Semilla de inspecciones <output id="oSemilla"></output><input id="semilla" type="range" min="1" max="200" step="1"></label>
+        <p class="fino">La semilla fija las desviaciones simuladas. La inicial se eligió porque incluye dos rechazos.</p>
+        <button id="reiniciarM">Empezar de cero</button> <button id="exportarM">Exportar plan JSON</button>
+      </details>
+      <p class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
+    </section>
+    <section data-panel="vuelo" hidden>
+      <h1>Ensayo de vuelo</h1>
+      <div id="casos" role="group" aria-label="Ensayos"></div>
+      <div id="resultado" class="aviso"></div>
+      <div class="depositos"><label>Primera etapa<meter id="m1" min="0" max="1"></meter><output id="o1"></output></label><label>Segunda etapa<meter id="m2" min="0" max="1"></meter><output id="o2"></output></label></div>
+      <figure><figcaption>Altitud <output id="lecturaH"></output></figcaption><canvas id="grafH" aria-label="Altitud en función del tiempo"></canvas></figure>
+      <figure><figcaption>Velocidad <output id="lecturaVg"></output></figcaption><canvas id="grafV" aria-label="Velocidad en función del tiempo"></canvas></figure>
+      <h2>Sucesos</h2>
+      <ol id="sucesos" class="registro"></ol>
+      <details id="ajustes" open><summary>Cambiar parámetros</summary>
+        <label>Carga útil <output id="oCarga"></output><input id="carga" type="range" min="50" max="4000" step="50"></label>
+        <label>Empuje de la primera etapa <output id="oEmpuje"></output><input id="empuje" type="range" min="50" max="110" step="1"></label>
+        <label>Órbita objetivo <output id="oAltura"></output><input id="alturaObj" type="range" min="200" max="600" step="10"></label>
+        <label>Fallo de la segunda etapa <output id="oFallo"></output><input id="fallo" type="range" min="0" max="400" step="10"></label>
+        <button id="buscar">Buscar la carga máxima</button><p id="busqueda" class="fino" role="status"></p>
+      </details>
+      <button id="exportarV">Exportar telemetría JSON</button>
+      <p class="fino" id="limitesV"></p>
+    </section>
+    <section data-panel="campus" hidden>
+      <h1>Campus</h1>
+      <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
+      <div id="sitios" class="lista"></div>
+      <p class="fino">Luz fija ilustrativa. El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
+    </section>
+    <section data-panel="medidas" hidden>
+      <h1>Versión 06 y versión 07</h1>
+      <div class="tabla"><table><thead><tr><th></th><th>06</th><th>07</th></tr></thead><tbody id="comparacion"></tbody></table></div>
+      <p class="fino" id="condiciones"></p>
+      <h2>En tu dispositivo</h2>
+      <p id="equipo" class="fino"></p>
+      <button id="medir" class="principal">Medir ahora (unos 10 s)</button>
+      <p id="medicion" role="status"></p>
+      <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="ligera">Ligera</option></select></label>
+      <p class="fino">La calidad gráfica no cambia ningún cálculo.</p>
+    </section>
+  </aside>
+</main>
+<script src="vendor/three.js"></script>
+<script src="../../motor.js"></script>
+<script src="../../fisica/ascenso.js"></script>
+<script src="../../fisica/montaje.js"></script>
+<script src="../tierra.js"></script>
+<script src="nucleo.js"></script>
+<script src="vehiculo.js"></script>
+<script src="personal.js"></script>
+<script src="taller.js"></script>
+<script src="recinto.js"></script>
+<script src="cielo.js"></script>
+<script src="vuelo.js"></script>
+<script>const MEDICIONES=@@MEDICIONES@@</script>
+<script src="centro.js"></script>
+</body>
+</html>
