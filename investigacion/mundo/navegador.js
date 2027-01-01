@@ -2,12 +2,12 @@
 // Monta los paneles dentro de la página real de A (publico/index.html), sin modificarla, y la usa como una persona.
 const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createServer}=require('node:http'),M=require('../../termica/modelo')
 const dir=process.argv[2]||require('node:os').tmpdir(),publico=path.join(__dirname,'../../publico'),js=fs.readFileSync(path.join(__dirname,'ciencia.js'),'utf8'),fallos=[],medidas={}
-// Anfitrión mínimo: lo que A tendría que escribir. El contenedor vive dentro de su escena.
-const anfitrion=`(async()=>{const s=await CienciaGenesis.crear({ritmo_ms:60});let p=null;const c=document.createElement('section');c.id='panelCiencia';c.hidden=true;c.style.cssText='position:absolute;z-index:4;top:0;right:0;bottom:0;width:min(100%,440px);overflow:auto;background:var(--panel);padding:16px';document.getElementById('escena').append(c)
+// Anfitrión mínimo. Si el mundo ya trae el servicio, usa ese mismo: nunca dos a la vez. El contenedor vive dentro de su escena.
+const anfitrion=`(async()=>{if(typeof Salas!=='undefined')while(!Salas.ciencia)await new Promise(r=>setTimeout(r,20));const s=typeof Salas!=='undefined'?Salas.ciencia:await CienciaGenesis.crear();s.ritmo(60);let p=null;const c=document.createElement('section');c.id='panelCiencia';c.hidden=true;c.style.cssText='position:absolute;z-index:4;top:0;right:0;bottom:0;width:min(100%,440px);overflow:auto;background:var(--panel);padding:16px';document.getElementById('escena').append(c)
 const abrir=que=>{p?.desmontar();c.hidden=false;c.scrollTop=0;p=que==='termico'?CienciaGenesis.montarTermico(c,{servicio:s,alAbrirInvestigacion:()=>abrir('investigacion')}):CienciaGenesis.montarInvestigacion(c,{servicio:s,alAbrirEnsayo:()=>abrir('termico')})},cerrar=()=>{p?.desmontar();p=null;c.hidden=true};window.PRUEBA={s,c,abrir,cerrar}})()`
 async function mundo(b,url,op,n){
   const x=await b.newContext({...op,acceptDownloads:true}),p=await x.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>fallos.push(n+': '+e.message));p.on('console',q=>q.type()==='error'&&fallos.push(n+': '+q.text()));p.on('request',r=>{if(!r.url().startsWith(url)&&!/^(blob|data):/.test(r.url()))fallos.push(n+' red: '+r.url())})
-  const entrar=async()=>{await p.goto(url+'?calidad=ligera');await p.waitForFunction(()=>document.getElementById('espera').hidden);await p.addScriptTag({content:js});await p.addScriptTag({content:anfitrion});await p.waitForFunction(()=>window.PRUEBA)};await entrar();return {x,p,entrar}
+  const entrar=async()=>{await p.goto(url+'?calidad=ligera');await p.waitForFunction(()=>document.getElementById('espera').hidden);if(await p.evaluate(()=>typeof CienciaGenesis==='undefined'))await p.addScriptTag({content:js});await p.addScriptTag({content:anfitrion});await p.waitForFunction(()=>window.PRUEBA)};await entrar();return {x,p,entrar}
 }
 const quieto=p=>p.waitForFunction(()=>['parada','agotada'].includes(PRUEBA.s.instantanea().estado))
 async function movil(b,url){

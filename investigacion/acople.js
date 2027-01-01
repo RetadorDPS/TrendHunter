@@ -1,9 +1,18 @@
 'use strict'
 // Electricidad limitada y depósito de agua, paso a paso. Aislado: no lo usa el equipo autónomo ni el mundo.
 // Protocolo y criterios en PROTOCOLO_G09.md. Energía en J por dentro; kWh solo al llamar a energia/modelo.js.
-const M=require('../termica/modelo'),{simularBalance}=require('../energia/modelo')
+const Acople=(()=>{
+const nodo=typeof module==='object',M=nodo?require('../termica/modelo'):Termica,{simularBalance}=nodo?require('../energia/modelo'):EnergiaBalance
 const VERSION='acople-1.0',J=3600000,CONTROLES=['termostato','excedente','apagado']
 const CONTROL=Object.freeze({tipo:'termostato',enciende_K:M.KELVIN+51,apaga_K:M.KELVIN+55,tope_K:M.KELVIN+65,minimo_K:M.KELVIN+50})
+// Casa de referencia de PROTOCOLO_G09.md. Supuestos, no medidas.
+const CASA=Object.freeze({bateria:Object.freeze({capacidad:24.1,potencia:3,inicial:90,eficiencia:95}),deposito:Object.freeze({...M.BASE,puentes_W_K:1.1}),calentador_W:1500,dt_s:300})
+// Tres días de enero del año típico PVGIS (45° N, 8° E), desde el día 5: cambios = {aislante, bateria, horario}.
+const ENERO_W_M2=Object.freeze([0,0,0,0,0,0,0,0,38,85,39,89,32,47,38,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,45,65,60,144,63,32,31,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,21,93,42,44,57,55,22,0,0,0,0,0,0,0,0])
+function ejemplo({aislante=false,bateria=false,horario=false}={}){
+  const horas=ENERO_W_M2.map((g,i)=>[g*25*.16/1000,i%24>=8&&i%24<20?1.1:.65])
+  return {procedencia:'simulación con supuestos, sin validar',...simular({...CASA,horas,guardar:true,deposito:{...CASA.deposito,e_m:aislante?.1:.05},bateria:{...CASA.bateria,capacidad:CASA.bateria.capacidad*(bateria?1.2:1)},control:{tipo:horario?'excedente':'termostato'}})}
+}
 // horas: [generación, consumo de fondo] en kWh por hora, repartidos por igual dentro de la hora.
 function simular({horas,bateria,deposito,calentador_W,control={},dt_s=300,guardar=false}){
   const k={...CONTROL,...control};if(!CONTROLES.includes(k.tipo))throw Error('Control desconocido')
@@ -35,4 +44,6 @@ function simular({horas,bateria,deposito,calentador_W,control={},dt_s=300,guarda
   if(r.residuo.electrico>1e-9||r.residuo.termico>1e-9)throw Error('Balance incoherente')
   return r
 }
-module.exports={VERSION,CONTROL,simular}
+return {VERSION,CONTROL,CASA,ejemplo,simular}
+})()
+if(typeof module==='object')module.exports=Acople

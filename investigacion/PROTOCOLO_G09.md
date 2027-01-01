@@ -102,3 +102,5 @@ Hechos que corrigen el plan: los datos no incluyen el inversor. P1 lleva la etiq
 | P3 | Tiempo previsto = kWh de la primera prueba / potencia media de la primera hora de descarga. Tiempo real = del inicio al final de la descarga. Solo pruebas posteriores |
 
 Orden de trabajo: el sistema 18 sirve para escribir el lector. Después se procesan todos sin cambiar las definiciones. Si no se pueden descargar los 21, el resultado se publica como parcial, con la lista de los que faltan. Los datos originales, unos 21 GB, no se suben al repositorio: solo los resúmenes y sus huellas.
+
+Añadido el 2027-01-01 tras ver las cuatro primeras líneas de un archivo, antes de calcular: las series traen una columna «Interpolated». Una muestra interpolada **no cuenta como medida** para la cobertura del mes. Se integra solo si el tramo sin medidas reales no supera 5 min; si lo supera, es un hueco. En P3 la descarga va del 1 % al 99 % de la energía neta, para no contar el reposo, y la primera hora empieza en ese 1 %.

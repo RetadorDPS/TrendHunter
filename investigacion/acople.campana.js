@@ -2,7 +2,7 @@
 // Parte 1 de PROTOCOLO_G09.md. Elige con los meses de diseño y juzga en la reserva.
 const A=require('./acople'),M=require('../termica/modelo'),{simularBalance}=require('../energia/modelo'),R=require('../resiliencia/investigar'),tmy=require('../resiliencia/tmy.json')
 const DIAS=[31,28,31,30,31,30,31,31,30,31,30,31],SERIE=tmy.ghi.map((g,i)=>[g*25*.16/1000,i%24>=8&&i%24<20?1.1:.65])
-const bateria={capacidad:24.1,potencia:3,inicial:90,eficiencia:95},deposito={...M.BASE,puentes_W_K:1.1},base={bateria,deposito,calentador_W:1500,dt_s:300}
+const {bateria,deposito}=A.CASA,base=A.CASA
 const CONFIG={Base:base,Aislante:{...base,deposito:{...deposito,e_m:.1}},Batería:{...base,bateria:{...bateria,capacidad:24.1*1.2}},Horario:{...base,control:{tipo:'excedente'}}}
 const inicios=(reserva,salto=7)=>{const l=[];let a=0;DIAS.forEach((d,m)=>{if((m%3===0)===reserva)for(let i=a;i<=a+d*24-72;i+=salto)l.push(i);a+=d*24});return l}
 function medir(c,lista,serie=SERIE){const s={minutos:0,casa_kWh:0,cortesBajo:0,calor_kWh:0};for(const i of lista){const r=A.simular({...c,horas:serie.slice(i,i+72)});s.minutos+=r.bajo_s/60;s.casa_kWh+=r.casaFalta_J/3.6e6;s.calor_kWh+=r.calor_J/3.6e6;s.cortesBajo+=r.bajo_s>0}for(const k of ['minutos','casa_kWh','calor_kWh'])s[k]/=lista.length;return {...s,cortes:lista.length}}

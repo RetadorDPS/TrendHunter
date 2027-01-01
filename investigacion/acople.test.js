@@ -9,6 +9,8 @@ for(let i=0;i<60;i++){
   if(c.control.tipo==='apagado')assert.equal(x.calor_J,0)
 }
 for(const o of [{dt_s:7},{dt_s:0},{horas:[]},{calentador_W:-1},{calentador_W:NaN},{control:{tipo:'x'}},{control:{enciende_K:K0+60}},{horas:[[-1,0]]},{bateria:{...b.bateria,eficiencia:0}}])assert.throws(()=>A.simular({...b,horas:[[1,1]],...o}))
+// El ejemplo que se entrega al mundo es la misma ventana de la campaña, y el paquete da lo mismo que Node.
+{const vm=require('node:vm'),e=A.ejemplo({horario:true}),d=A.simular({...b,horas:C.SERIE.slice(96,168),guardar:true});assert.deepEqual(e.serie,d.serie);const c=vm.createContext({console,TextEncoder});vm.runInContext(require('./mundo/compilar').acople+';globalThis.G=AcopleGenesis',c);assert.equal(JSON.stringify(c.G.ejemplo({horario:true})),JSON.stringify(e));assert.equal(vm.runInContext('typeof simularBalance+typeof Acople+typeof Termica',c),'undefinedundefinedundefined')}
 // Ningún cambio gana siempre: la conclusión publicada depende de los supuestos.
 const s=Object.values(C.sensibilidad()),gana=x=>['Aislante','Batería','Horario'].sort((p,q)=>x[q]-x[p])[0],n={};for(const x of s)n[gana(x)]=(n[gana(x)]||0)+1;assert.deepEqual(n,{Aislante:4,Batería:4,Horario:4});assert.ok(s.every(x=>x.horarioCasa>.02))
 console.log('OK · electricidad y calor: controles contra los dos motores, causalidad, prioridad, 60 cortes al azar, entradas imposibles, veredictos y sensibilidad')
