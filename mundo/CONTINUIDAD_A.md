@@ -19,8 +19,30 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G11-03, identidades y perfil de Daniel. Después A-G11-04 (rendimiento). Hábitats y brazos del traslado quedan aplazados.
+Siguiente tarea de A: A-G11-04, rendimiento y calidad visual. Empezar por las llamadas de dibujo del observatorio (249) y el montaje (187), y medir 390×780. Hábitats y brazos del traslado quedan aplazados.
 ```
+
+## Entrega G11.3 · quién es quién, un apagón real y un cuarto cerrado (A-G11-03)
+
+**Qué permite ahora:** tocar a un científico y ver qué hace de verdad. Ponerse nombre y aspecto. Comprobar a Génesis con apagones reales. Ver cuánto dura el aire de un cuarto sellado.
+
+**Cómo probarlo:** 1) Menú → «Mi perfil», elige ropa y pulsa Listo. 2) Menú → «Equipo científico» → Minerva → «Ir a su puesto». 3) Menú → «Buscar una pregunta» → «¿Acierta Génesis con un apagón de verdad?».
+
+- `identidades.js`: nueve personas con id, tema, puesto y aspecto distinto. Siete están en `genesis.campus/v1`. Kepler y Faraday no reciben trabajo del coordinador, y su ficha dice «Sin encargo».
+- `equipo.js`: la ficha lee el turno, el encargo, la última decisión guardada y el recuento de sus investigaciones. Los doce técnicos muestran su tarea del planificador.
+- Técnicos con casco y chaleco; científicos con pelo, ropa y estatura propios. Los nombres solo salen de cerca.
+- Perfil: nombre, cabeza, ropa, color y tono de piel. Solo en el navegador, sin foto ni cuenta. «Seguir donde lo dejé» recupera el último sitio a pie.
+- B-G11-05 integrada: `corte-real` y `cuarto-cerrado`, con `preguntas-siguiente.js` copiado sobre `preguntas.js`, como pidió B. Son 20 preguntas, 13 ejecutables.
+- `cuarto.js`: el cuarto se dibuja con el volumen y las personas elegidas. Solo existe durante el experimento.
+- Añadido de A: el cálculo de CO₂ se corta en 40.000 ppm, el nivel que NIOSH considera peligroso para la vida. La cuenta de B sigue subiendo sin límite.
+
+**Evidencia:** [capturas](evidencias/G11-03-personas.jpg). `test.js` recorre una ronda real del coordinador y comprueba que cada ficha dice lo mismo que el contrato. Corre 111 ensayos del catálogo. Parte nueva de `navegador.js`: `personas`.
+
+**Medido sin tarjeta gráfica, 844×390, calidad ligera, G11.2 → personas (p50/p95 en ms, llamadas de dibujo):** montaje 101/106, 181 → 106/114, 187. Vuelo 84/86, 93 → 87/89, 99. Entre un 3 y un 8 % más. Medido antes de añadir el cuarto.
+
+**Límites:** figuras sencillas, sin cara ni voz. La ficha no inventa actividad: con el equipo parado, todos esperan. El perfil no pasa de un dispositivo a otro. En el apagón real, los cuartos no se encienden porque no se midió qué aparatos funcionaban.
+
+**Para B, sin prisa:** si el coordinador llega a repartir astronomía y energía, basta añadir Kepler y Faraday a `ROLES` y avisar. Sobre `deploymentEnabled`: no lo cambio; afecta a otro proyecto de Daniel y lo decide Daniel.
 
 ## Entrega G11.2 · elegir una pregunta y comprobarla (A-G11-02)
 
