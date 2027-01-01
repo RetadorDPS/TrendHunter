@@ -1,0 +1,56 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "aire-aulas",
+ "pregunta": "¿Acierta el modelo del aire si se cuenta a la gente y se sabe qué ventana está abierta?",
+ "necesidad": "La parte 12 falló sin esos dos datos",
+ "valor": "Permite decir cuándo abrir y cuánto ayuda",
+ "criterios": {
+  "incluir": [
+   "Sesiones con personas contadas, ventilación y CO₂ cada minuto"
+  ],
+  "excluir": [
+   "Menos de una hora seguida",
+   "Menos de 5 personas",
+   "Un 10 % de huecos o más"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "14621677",
+  "titulo": "Study of sensor positioning and ventilation strategies in classrooms",
+  "doi": "10.5281/zenodo.14621677",
+  "licencia": "cc-by-4.0",
+  "publicado": "2025-01-09",
+  "autores": [
+   "Universitat Politècnica de Catalunya"
+  ]
+ },
+ "estado": "localizada",
+ "detalle": "Leído el diseño de las sesiones; ningún valor de CO₂",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 13",
+  "commit": "d423ffe"
+ },
+ "archivos": [
+  {
+   "nombre": "co2ex_1.pdf",
+   "bytes": 42104,
+   "md5": "aea4f7cc14e78832e7a65d44caea94fb",
+   "url": "https://zenodo.org/api/records/14621677/files/co2ex_1.pdf/content",
+   "tipo": "documentacion"
+  },
+  {
+   "nombre": "aula.pdf",
+   "bytes": 6374,
+   "md5": "71eba1b6a50b621697d233d6b5fa7c5f",
+   "url": "https://zenodo.org/api/records/14621677/files/aula.pdf/content",
+   "tipo": "documentacion"
+  },
+  {
+   "nombre": "ieq-dataset.csv",
+   "bytes": 1878435,
+   "md5": "4e79072861dc6c0ec9d5035769fbfb8c",
+   "url": "https://zenodo.org/api/records/14621677/files/ieq-dataset.csv/content"
+  }
+ ]
+}
