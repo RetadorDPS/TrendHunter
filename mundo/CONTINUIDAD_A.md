@@ -26,8 +26,17 @@ Fecha 2027-01-01. Commit base 9914c19. Archivos reservados: `mundo/`, `fisica/`,
 
 1. A1: módulo WGS84/ECEF/ENU, UTC y posición solar con contraste independiente. Conectar sol y sombras del campus.
 2. Recorrido a pie por la nave y traslado visible del vehículo a la plataforma.
-3. Integrar `termica/` de B: copiar su HTML autónomo a `publico/termica.html`, recompilar y desplegar. El compilador añade el enlace «Térmica» cuando el archivo existe.
+3. Módulos de B: el compilador copia los HTML autónomos de `termica/` e `investigacion/` sin editarlos y los enlaza. Para otro módulo, añadir una entrada en `mundo/centro/compilar.js`.
+
+## Entrega G07-2 · módulos de B
+
+Laboratorio térmico (`/termica.html`) y centro de investigación (`/investigacion.html`), idénticos byte a byte a los entregados por B. Revisado: sin peticiones a otros dominios, sin SQLite ni servidor en `publico/`. `node mundo/centro/sitio.js` abre las cuatro páginas por HTTP en móvil emulado.
 
 ## Publicación
+
+| Entrega | Commit | Despliegue de producción |
+| --- | --- | --- |
+| 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
+| G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
 
 `node despliegue/preparar.js <commit>` genera los dos ficheros para el proyecto `genesis-laboratorio`. Vercel descarga `publico/` de ese commit y rechaza cualquier archivo cuyo SHA-256 no coincida. Retorno a la 06: promover `dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH`.
