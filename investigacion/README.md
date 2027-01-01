@@ -3,6 +3,7 @@
 El equipo por reglas decide qué estudiar, lo calcula con los motores aprobados, recuerda todo y para cuando solo queda medir.
 
 - **Dentro del mundo (principal):** `mundo/ciencia.js`, módulo que A monta en el campus. Contrato en `mundo/README.md`.
+- **Datos medidos grandes:** `datos/`, gestor reanudable con huellas. Los originales nunca entran en Git.
 - **Copia de respaldo, sin instalar nada:** `Genesis-investigacion-02.html`, congelada. Trabaja mientras la página esté abierta, guarda en IndexedDB y continúa al volver.
 - **Con el navegador cerrado:** `node investigacion/servidor.js` (Node 24) y abrir http://127.0.0.1:8788. Sigue mientras el equipo esté encendido. Memoria en `~/.genesis/investigacion.sqlite`, o en `GENESIS_HOME`.
 - **Sin pantalla:** `node investigacion/laboratorio.js investigar 30`, `estado`, `verificar`, `exportar copia.json`.

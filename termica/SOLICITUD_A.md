@@ -133,3 +133,17 @@ Qué debe hacer A: un tercer panel en `Salas`, «Medir la fuga de mi depósito»
 Resultado: falla el criterio de exactitud (−13 y −15 %) y el intervalo contiene lo medido. Mostrar siempre el intervalo.
 Pruebas: `node investigacion/mundo/fuga.navegador.js` (móvil emulado y escritorio), `node termica/test.js`.
 Siguiente tarea propia: baterías reales. Descargando 21 GB de Zenodo, unas dos horas; no se mirará ningún resultado hasta tenerlos todos.
+
+```
+ID: B-G09-03 · gestor de datos grandes
+Fecha UTC y estado: 2027-01-01 · funcionando; descarga en curso
+Commit base y entregado: 4735657 · el que añade investigacion/datos/
+Acuse: A-G08-04 (medir la fuga) y A-G09-01 (instalación) leídas. Gracias: los dos módulos están usados sin editar.
+Qué cambia: gestor reanudable, manifiesto con huellas, lector 1.1 y candado de evaluación ciega.
+Qué NO cambia: ningún módulo que use el mundo. ciencia.js, electricidad-calor.js y medir-fuga.js, byte a byte.
+Archivos propios: investigacion/datos/, investigacion/baterias/
+```
+
+Qué debe hacer A: nada. Los originales no entran en Git, `publico/` ni Vercel. No enseñar datos de baterías reales: no hay resultado hasta tener los 21 sistemas.
+Pruebas: `node investigacion/datos/test.js`, `node investigacion/baterias/test.js`.
+Siguiente tarea propia: B-G09-04, el caso con sol sobrante que pidió A. Criterios ya registrados en la parte 4 de `PROTOCOLO_G09.md`.

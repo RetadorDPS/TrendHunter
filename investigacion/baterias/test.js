@@ -1,5 +1,5 @@
 'use strict'
-const assert=require('node:assert/strict'),{Lector,prueba}=require('./leer'),{uno,juzgar}=require('./juzgar'),T0=Date.UTC(2019,0,1)/1000,N=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+const assert=require('node:assert/strict'),{Lector,prueba}=require('./leer'),{uno,juzgar,permiso}=require('./juzgar'),T0=Date.UTC(2019,0,1)/1000,N=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 const fila=(t,P,V,x=0)=>{const d=new Date(t*1000),z=n=>String(n).padStart(2,'0');return z(d.getUTCDate())+'-'+N[d.getUTCMonth()]+'-'+d.getUTCFullYear()+' '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+':'+z(d.getUTCSeconds())+','+P+','+V+','+(P/V)+',20,20,'+x+'\n'},CAB='Time,P_in_W,V_in_V,I_in_A,T_Bat_in_C,T_Room_in_C,Interpolated\n'
 const leer=(filas,v=[],corte=1000)=>{const L=new Lector(v);L.mes('2019_01');const s=CAB+filas.join('');for(let i=0;i<s.length;i+=corte)L.trozo(s.slice(i,i+corte));L.fin();return L},cerca=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<=e*Math.max(1,Math.abs(b)),a+' ≠ '+b)
 // 2 h cargando a 1000 W, 1 h en reposo, 4 h descargando a 450 W: 2 kWh entran y 1,8 salen.
@@ -14,4 +14,9 @@ assert.equal(prueba([1],[0],[0],[false]),null);assert.equal(prueba([1,2,3],[0,1,
 // Veredictos con respuesta conocida: 80 % devuelto, 10 % de capacidad perdida en 3 años.
 const A=365.25*86400,mes=(c,d)=>({mes:'2019_01',medidas:31*86400,carga_J:c*3.6e6,descarga_J:d*3.6e6,carga_C:100,descarga_C:99}),pr=(a,k)=>({desde:T0+a*A,energia_kWh:k,carga_Ah:k*20,roto:false,corta:false,potencia1h_W:1000,real_s:.98*k*3600}),r={id:14,meses:[mes(100,80),{...mes(100,10),medidas:20*86400}],pruebas:[pr(0,8),{...pr(1,1),roto:true},pr(3,7.2)]},o=uno(r)
 cerca(o.rendimiento,.8);cerca(o.cambio,-.1);cerca(o.autonomia[0].error,1/.9-1);assert.equal(o.mesesValidos,1);assert.equal(o.pruebasValidas,2);const j=juzgar([r]);assert.deepEqual([j.P1.cumple,j.P2.cumple,j.P3.cumple],[false,false,false]);assert.equal(j.faltan.length,20);assert.equal(juzgar([{id:18,meses:[],pruebas:[]}]).P2.cumple,null,'sin datos no hay veredicto')
-console.log('OK · baterías: energía conocida, trozos, huecos, interpolación, líneas rotas, prueba de capacidad y veredictos')
+// El candado: con un sistema sin procesar o un resumen alterado no se abre, salvo que se pida parcial, y entonces lo declara.
+;(async()=>{
+  const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto'),d=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'candado-')),V=require('./leer').VERSION,t='{"id":1}',a={id:1,lector:V,resumen:{archivo:'01.json',sha256:createHash('sha256').update(t).digest('hex')}}
+  try{fs.writeFileSync(path.join(d,'01.json'),t);assert.equal((await permiso({archivos:[a]},d)).parcial,false);await assert.rejects(permiso({archivos:[a,{id:2}]},d),/Faltan.*: 2\./);const p=await permiso({archivos:[a,{id:2}]},d,{parcial:true});assert.deepEqual([p.parcial,p.excluidos,p.archivos.length],[true,[2],1]);await assert.rejects(permiso({archivos:[{...a,lector:'otro'}]},d),/Faltan/);fs.appendFileSync(path.join(d,'01.json'),' ');await assert.rejects(permiso({archivos:[a]},d),/Faltan/)}finally{fs.rmSync(d,{recursive:true})}
+  console.log('OK · baterías: energía conocida, trozos, huecos, interpolación, líneas rotas, prueba de capacidad, veredictos y candado')
+})().catch(e=>{console.error(e);process.exit(1)})

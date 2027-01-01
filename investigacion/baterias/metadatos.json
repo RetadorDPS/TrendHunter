@@ -1,0 +1,336 @@
+{
+ "fuente": "Metadata_Systems.xlsx y Capacity_Tests.xlsx, doi 10.5281/zenodo.12091223, CC BY 4.0. Fechas de Excel convertidas a segundos Unix como UTC.",
+ "md5_origen": "23720da306f63fd2fd20fdc1a7b8f106",
+ "sistemas": [
+  {
+   "id": 1,
+   "nominal_Ah": 15.0,
+   "nominal_kWh": 2.2,
+   "util_kWh": 2.0,
+   "inversor_kW": 2.0,
+   "fabricante": "A",
+   "quimica": "LMO",
+   "instalado_s": 1426201200,
+   "medido_s": 1436486400,
+   "pruebas_s": [
+    1497450219,
+    1520353475,
+    1561989306,
+    1667142147
+   ]
+  },
+  {
+   "id": 2,
+   "nominal_Ah": 15.0,
+   "nominal_kWh": 2.2,
+   "util_kWh": 2.0,
+   "inversor_kW": 2.0,
+   "fabricante": "A",
+   "quimica": "LMO",
+   "instalado_s": 1418943600,
+   "medido_s": 1450706306,
+   "pruebas_s": [
+    1496345505,
+    1524153271,
+    1559911780,
+    1650551429
+   ]
+  },
+  {
+   "id": 3,
+   "nominal_Ah": 15.0,
+   "nominal_kWh": 2.2,
+   "util_kWh": 2.0,
+   "inversor_kW": 2.0,
+   "fabricante": "A",
+   "quimica": "LMO",
+   "instalado_s": 1431640800,
+   "medido_s": 1464048000,
+   "pruebas_s": [
+    1496922903,
+    1520602089,
+    1567074252
+   ]
+  },
+  {
+   "id": 4,
+   "nominal_Ah": 15.0,
+   "nominal_kWh": 2.2,
+   "util_kWh": 2.0,
+   "inversor_kW": 2.0,
+   "fabricante": "A",
+   "quimica": "LMO",
+   "instalado_s": 1453244400,
+   "medido_s": 1466546400,
+   "pruebas_s": [
+    1520351658,
+    1557222986
+   ]
+  },
+  {
+   "id": 5,
+   "nominal_Ah": 15.0,
+   "nominal_kWh": 2.2,
+   "util_kWh": 2.0,
+   "inversor_kW": 2.0,
+   "fabricante": "A",
+   "quimica": "LMO",
+   "instalado_s": 1416610800,
+   "medido_s": 1471384800,
+   "pruebas_s": [
+    1497372004,
+    1521036438,
+    1559659049,
+    1649681810
+   ]
+  },
+  {
+   "id": 6,
+   "nominal_Ah": 15.0,
+   "nominal_kWh": 2.2,
+   "util_kWh": 2.0,
+   "inversor_kW": 2.0,
+   "fabricante": "A",
+   "quimica": "LMO",
+   "instalado_s": 1411336800,
+   "medido_s": 1473685200,
+   "pruebas_s": [
+    1497362035,
+    1524144893,
+    1559829938,
+    1589983163,
+    1666877968
+   ]
+  },
+  {
+   "id": 7,
+   "nominal_Ah": 180.0,
+   "nominal_kWh": 8.658,
+   "util_kWh": 8.464,
+   "inversor_kW": 3.0,
+   "fabricante": "B",
+   "quimica": "NMC",
+   "instalado_s": 1405375200,
+   "medido_s": 1447286400,
+   "pruebas_s": [
+    1497464744,
+    1519409302,
+    1565896987,
+    1588172106,
+    1633806175,
+    1649705259
+   ]
+  },
+  {
+   "id": 8,
+   "nominal_Ah": 188.0,
+   "nominal_kWh": 8.7984,
+   "util_kWh": 8.464,
+   "inversor_kW": 3.0,
+   "fabricante": "B",
+   "quimica": "NMC",
+   "instalado_s": 1441058400,
+   "medido_s": 1446076800,
+   "pruebas_s": [
+    1496076069,
+    1519227458,
+    1560785468,
+    1649938350
+   ]
+  },
+  {
+   "id": 9,
+   "nominal_Ah": 180.0,
+   "nominal_kWh": 8.658,
+   "util_kWh": 8.464,
+   "inversor_kW": 3.0,
+   "fabricante": "B",
+   "quimica": "NMC",
+   "instalado_s": 1416956400,
+   "medido_s": 1436572800,
+   "pruebas_s": [
+    1497877045,
+    1523969170
+   ]
+  },
+  {
+   "id": 10,
+   "nominal_Ah": 188.0,
+   "nominal_kWh": 8.7984,
+   "util_kWh": 8.464,
+   "inversor_kW": 3.0,
+   "fabricante": "B",
+   "quimica": "NMC",
+   "instalado_s": 1466028000,
+   "medido_s": 1475877600,
+   "pruebas_s": [
+    1497449086,
+    1523896198,
+    1567172978,
+    1650374753
+   ]
+  },
+  {
+   "id": 11,
+   "nominal_Ah": 171.6,
+   "nominal_kWh": 8.6486,
+   "util_kWh": 7.5,
+   "inversor_kW": 2.5,
+   "fabricante": "C",
+   "quimica": "NMC",
+   "instalado_s": 1554249600,
+   "medido_s": 1554249600,
+   "pruebas_s": [
+    1558696199
+   ]
+  },
+  {
+   "id": 12,
+   "nominal_Ah": 228.8,
+   "nominal_kWh": 11.5315,
+   "util_kWh": 10.0,
+   "inversor_kW": 2.5,
+   "fabricante": "C",
+   "quimica": "NMC",
+   "instalado_s": 1555977600,
+   "medido_s": 1555977600,
+   "pruebas_s": [
+    1558618132,
+    1665512696
+   ]
+  },
+  {
+   "id": 13,
+   "nominal_Ah": 189.0,
+   "nominal_kWh": 9.7902,
+   "util_kWh": 8.8,
+   "inversor_kW": 5.0,
+   "fabricante": "D",
+   "quimica": "NMC",
+   "instalado_s": 1521759600,
+   "medido_s": 1570752000,
+   "pruebas_s": []
+  },
+  {
+   "id": 14,
+   "nominal_Ah": 158.0,
+   "nominal_kWh": 8.0896,
+   "util_kWh": 8.0,
+   "inversor_kW": 3.3,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1430863200,
+   "medido_s": 1437177600,
+   "pruebas_s": [
+    1496396557,
+    1519033275,
+    1557388384
+   ]
+  },
+  {
+   "id": 15,
+   "nominal_Ah": 195.0,
+   "nominal_kWh": 9.984,
+   "util_kWh": 10.0,
+   "inversor_kW": 3.3,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1437775200,
+   "medido_s": 1467820800,
+   "pruebas_s": [
+    1496685514,
+    1520259570,
+    1570882211,
+    1668331331
+   ]
+  },
+  {
+   "id": 16,
+   "nominal_Ah": 158.0,
+   "nominal_kWh": 8.0896,
+   "util_kWh": 8.0,
+   "inversor_kW": 3.3,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1508277600,
+   "medido_s": 1551193200,
+   "pruebas_s": []
+  },
+  {
+   "id": 17,
+   "nominal_Ah": 158.0,
+   "nominal_kWh": 8.0896,
+   "util_kWh": 8.0,
+   "inversor_kW": 3.3,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1516575600,
+   "medido_s": 1553014641,
+   "pruebas_s": [
+    1556895426,
+    1593267516,
+    1632583685,
+    1647175907
+   ]
+  },
+  {
+   "id": 18,
+   "nominal_Ah": 158.0,
+   "nominal_kWh": 8.0896,
+   "util_kWh": 8.0,
+   "inversor_kW": 3.3,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1445637600,
+   "medido_s": 1470952800,
+   "pruebas_s": []
+  },
+  {
+   "id": 19,
+   "nominal_Ah": 200.0,
+   "nominal_kWh": 9.2,
+   "util_kWh": 7.0,
+   "inversor_kW": 3.0,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1427151600,
+   "medido_s": 1436572800,
+   "pruebas_s": [
+    1519120495,
+    1557392631
+   ]
+  },
+  {
+   "id": 20,
+   "nominal_Ah": 200.0,
+   "nominal_kWh": 9.2,
+   "util_kWh": 7.0,
+   "inversor_kW": 3.0,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1440712800,
+   "medido_s": 1468533600,
+   "pruebas_s": [
+    1497730950,
+    1521398782,
+    1567970485
+   ]
+  },
+  {
+   "id": 21,
+   "nominal_Ah": 300.0,
+   "nominal_kWh": 13.8,
+   "util_kWh": 10.5,
+   "inversor_kW": 3.5,
+   "fabricante": "E",
+   "quimica": "LFP",
+   "instalado_s": 1415660400,
+   "medido_s": 1444348800,
+   "pruebas_s": [
+    1496230787,
+    1519028702,
+    1562239603
+   ]
+  }
+ ]
+}

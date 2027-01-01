@@ -1,7 +1,7 @@
 'use strict'
 // Aplica P1, P2 y P3 de PROTOCOLO_G09.md a los resúmenes de leer.js. Función pura: no ajusta nada.
 const fs=require('node:fs'),path=require('node:path')
-const UTIL={1:2,2:2,3:2,4:2,5:2,6:2,7:8.464,8:8.464,9:8.464,10:8.464,11:7.5,12:10,13:8.8,14:8,15:10,16:8,17:8,18:8,19:7,20:7,21:10.5} // kWh de catálogo
+const UTIL=Object.fromEntries(require('./metadatos.json').sistemas.map(x=>[x.id,x.util_kWh])) // kWh de catálogo
 const ANIO=365.25*86400,mediana=l=>{if(!l.length)return null;const a=[...l].sort((x,y)=>x-y),n=a.length>>1;return a.length%2?a[n]:(a[n-1]+a[n])/2}
 const segundos=m=>{const [y,n]=m.split('_').map(Number);return new Date(Date.UTC(y,n,0)).getUTCDate()*86400}
 function uno(r){
@@ -16,5 +16,17 @@ function juzgar(rs){
   const s=rs.map(uno).sort((a,b)=>a.id-b.id),con=s.filter(x=>x.rendimiento!==null),limpios=con.filter(x=>!x.dudoso),p1=mediana(con.map(x=>x.rendimiento)),p1l=mediana(limpios.map(x=>x.rendimiento)),c=s.filter(x=>x.cambio!==undefined),p2=mediana(c.map(x=>x.cambio)),e=s.filter(x=>x.autonomia.length).map(x=>mediana(x.autonomia.map(y=>Math.abs(y.error)))),p3=mediana(e)
   const si=(x,f)=>x===null?null:f(x);return {sistemas:s,faltan:Object.keys(UTIL).map(Number).filter(i=>!s.some(x=>x.id===i)),P1:{mediana:p1,sinDudosos:p1l,n:con.length,nLimpios:limpios.length,cumple:si(p1,x=>Math.abs(x-.9025)<=.05)},P2:{mediana:p2,n:c.length,cumple:si(p2,x=>Math.abs(x)<=.05)},P3:{mediana:p3,n:e.length,cumple:si(p3,x=>x<=.1)}}
 }
-if(require.main===module){const d=process.argv[2]||path.join(__dirname,'resumen'),r=juzgar(fs.readdirSync(d).filter(x=>/^\d+\.json$/.test(x)).map(x=>JSON.parse(fs.readFileSync(path.join(d,x)))));console.table(r.sistemas.map(x=>({id:x.id,meses:x.mesesValidos+'/'+x.meses,carga_kWh:Math.round(x.carga_kWh),rend:x.rendimiento?.toFixed(3),cota:x.cota?.toFixed(3),Ah:x.amperios?.toFixed(3),pruebas:x.pruebasValidas+'/'+x.pruebas,anios:x.anios?.toFixed(1),cambio:x.cambio?.toFixed(3),kWh:x.capacidades.map(c=>c.kWh.toFixed(2)).join(' '),err:x.autonomia.map(a=>a.error.toFixed(2)).join(' ')})));console.log(JSON.stringify({faltan:r.faltan,P1:r.P1,P2:r.P2,P3:r.P3},null,1))}
-module.exports={uno,juzgar,mediana}
+// Evaluación ciega: sin los 21 sistemas procesados e íntegros no se enseña ningún resultado. El criterio de parcialidad es el del protocolo.
+async function permiso(manifiesto,carpeta,{parcial=false}={}){
+  const {huella}=require('../datos/gestor.js'),{VERSION}=require('./leer.js'),no=[]
+  for(const a of manifiesto.archivos){const f=a.resumen&&path.join(carpeta,a.resumen.archivo);if(!f||!fs.existsSync(f)||a.lector!==VERSION||(await huella(f,'sha256'))[0]!==a.resumen.sha256)no.push(a.id)}
+  if(no.length&&!parcial)throw Error('Faltan sistemas por procesar o comprobar: '+no.sort((a,b)=>a-b).join(', ')+'. No se muestra nada hasta tenerlos todos. --parcial lo permite, y hay que declararlo en el protocolo.')
+  return {parcial:no.length>0,excluidos:no,archivos:manifiesto.archivos.filter(a=>!no.includes(a.id)).map(a=>path.join(carpeta,a.resumen.archivo))}
+}
+async function principal(){
+  const d=path.join(__dirname,'resumen'),p=await permiso(JSON.parse(fs.readFileSync(path.join(__dirname,'../datos/manifiestos/zenodo-12091223.json'))),d,{parcial:process.argv.includes('--parcial')}),r=juzgar(p.archivos.map(f=>JSON.parse(fs.readFileSync(f))))
+  console.table(r.sistemas.map(x=>({id:x.id,meses:x.mesesValidos+'/'+x.meses,carga_kWh:Math.round(x.carga_kWh),rend:x.rendimiento?.toFixed(3),cota:x.cota?.toFixed(3),Ah:x.amperios?.toFixed(3),pruebas:x.pruebasValidas+'/'+x.pruebas,anios:x.anios?.toFixed(1),cambio:x.cambio?.toFixed(3),kWh:x.capacidades.map(c=>c.kWh.toFixed(2)).join(' '),err:x.autonomia.map(a=>a.error.toFixed(2)).join(' ')})))
+  console.log(JSON.stringify({parcial:p.parcial,faltan:r.faltan,P1:r.P1,P2:r.P2,P3:r.P3},null,1));const s=process.argv.find(x=>x.startsWith('--guardar='));if(s)fs.writeFileSync(s.slice(10),JSON.stringify({parcial:p.parcial,...r},null,1)+'\n')
+}
+if(require.main===module)principal().catch(e=>{console.error(e.message);process.exit(1)})
+module.exports={uno,juzgar,mediana,permiso,UTIL}
