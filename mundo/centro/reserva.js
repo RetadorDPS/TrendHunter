@@ -1,0 +1,69 @@
+'use strict'
+// Casa seccionada en el centro de energía: qué se apaga y cuándo en un apagón de tres días. Cada número sale de ApagonGenesis (sesión B).
+const Reserva=(()=>{
+  const LUGAR=[-117.82,14.2],PUESTOS={reserva:[-116.6,16.9],carga:[-116.6,11.6]},PASO=2,UMBRALES=[0,15,30,50],CARGAS=[90,70,50],COLOR=['#e76624','#338ced']
+  const obstaculos={cajas:[[-117.9,-116.85,10.9,17.6,Infinity]],discos:[]}
+  const num=(v,d=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),guardadas={}
+  let caso='febrero',datos={inicial:90,umbral:30,imprescindible:.4},version=0
+  const correr=(cambios={})=>{const c={...datos,...cambios};return guardadas[caso+JSON.stringify(c)]??=ApagonGenesis.correr(caso,c)}
+  function poner(c){const n={...datos};for(const k in c)if(k==='caso'){if(!ApagonGenesis.CASOS.some(x=>x.id===c.caso))throw Error('Caso desconocido')}else if(k in datos)n[k]=c[k];else throw Error('Dato desconocido: '+k);ApagonGenesis.correr(c.caso||caso,n);caso=c.caso||caso;datos=n;version++}
+  const siguiente=(k,l)=>{const i=l.findIndex(x=>x===datos[k]);poner({[k]:l[(i+1)%l.length]})}
+  const primeraResto=r=>{const i=r.serie.findIndex(s=>s.faltaResto_kWh>1e-8);return i<0?null:i}
+  // Estado al empezar la hora h. Fracción atendida de cada grupo durante esa hora.
+  function lectura(r,h){const s=r.serie[Math.min(r.serie.length-1,Math.max(0,Math.floor(h)))],f=Math.min(1,Math.max(0,h-s.hora));return {hora:s.hora,bateria:s.bateria0_kWh+(s.bateria_kWh-s.bateria0_kWh)*f,imprescindible:s.imprescindible_kWh?1-s.faltaImprescindible_kWh/s.imprescindible_kWh:1,resto:s.resto_kWh?1-s.faltaResto_kWh/s.resto_kWh:1,recorta:s.recorta}}
+  const cuando=h=>h===null?'No falta':'A las '+h+' h',METRICAS=[['Empieza a faltar lo imprescindible',r=>cuando(r.primeraImprescindible)],['Empieza a faltar el resto',r=>cuando(primeraResto(r))],['Falta de lo imprescindible',r=>num(r.imprescindible)+' kWh'],['Falta del resto',r=>num(r.resto)+' kWh'],['Falta total',r=>num(r.falta)+' kWh']]
+  function aviso(a=correr({umbral:0}),b=correr()){
+    if(a.falta<1e-8&&b.falta<1e-8)return 'Con este sol no falta nada. La reserva no cambia el resultado.'
+    if(!datos.umbral)return 'Sin reserva, todo comparte la misma batería y '+(a.primeraImprescindible===null?'lo imprescindible no llega a faltar.':'lo imprescindible empieza a faltar a las '+a.primeraImprescindible+' h.')
+    const gana=a.imprescindible-b.imprescindible,mas=b.resto-a.resto,ra=primeraResto(a),rb=primeraResto(b),l=[]
+    if(a.primeraImprescindible===null)l.push('Lo imprescindible no falta en ningún caso.');else if(b.primeraImprescindible===null)l.push('Con la reserva, lo imprescindible no falta en los tres días.');else l.push('La reserva da '+(b.primeraImprescindible-a.primeraImprescindible)+' h más a lo imprescindible.')
+    if(ra!==null&&rb!==null&&ra>rb)l.push('A cambio, el resto empieza a faltar '+(ra-rb)+' h antes.');else if(ra===null&&rb!==null)l.push('A cambio, el resto sí llega a faltar.')
+    l.push('Salva '+num(gana)+' kWh de lo imprescindible y quita '+num(mas)+' kWh al resto.');return l.join(' ')
+  }
+
+  function crear(){
+    const T=THREE,{Obra,cartel}=Nucleo,grupo=new T.Group(),o=new Obra(),azul='#1d4a63',gris='#59656d',claro='#eef1f2'
+    grupo.position.set(LUGAR[0],0,LUGAR[1]);grupo.rotation.y=Math.PI/2
+    const X=[-1.35,-.05,1.25],Y=[.56,1.58],HUECO=1.24,ALTO=.94 // Arriba lo imprescindible, abajo el resto.
+    o.caja('pintura',azul,0,0,.45,6.5,.08,1).caja('mate','#c9d0d3',-.05,.08,.4,4.1,.44,.7)
+    for(const y of [.5,1.52,2.54])o.caja('pintura',claro,-.05,y,.4,4.12,.06,.72);for(const x of [-2.06,-.7,.6,1.96])o.caja('pintura',claro,x,.5,.4,.06,2.06,.72)
+    const aparatos=[[['nevera',(x,y)=>o.caja('pintura','#dfe6e9',x+.15,y,.3,.4,.8,.36).caja('metal','#8a979f',x+.3,y+.35,.49,.02,.3,.02)],['luz',(x,y)=>o.cil('metal',gris,x,y+.62,.4,.012,.32,.012,8).poner('pintura','#f2b632',new T.ConeGeometry(.17,.14,20,1,true),x,y+.6,.4).caja('mate','#a8763f',x,y,.4,.7,.3,.3)],['router',(x,y)=>o.caja('mate','#a8763f',x,y,.35,.8,.34,.34).caja('pintura','#151b1f',x,y+.34,.38,.32,.06,.2).cil('pintura','#151b1f',x-.12,y+.4,.34,.01,.2,.01,8).cil('pintura','#151b1f',x+.12,y+.4,.34,.01,.2,.01,8)]],
+      [['lavadora',(x,y)=>o.caja('pintura','#f3f6f7',x,y,.35,.56,.66,.44).poner('metal','#8a979f',new T.TorusGeometry(.17,.025,8,26),x,y+.31,.58)],['horno',(x,y)=>o.caja('pintura','#39434a',x,y,.35,.62,.66,.44).caja('metal','#c9d2d6',x,y+.52,.58,.46,.025,.03)],['tele',(x,y)=>o.caja('mate','#a8763f',x,y,.3,.9,.24,.3).caja('pintura','#151b1f',x,y+.3,.28,.86,.5,.04)]]]
+    aparatos.forEach((fila,i)=>fila.forEach(([,f],j)=>f(X[j],Y[1-i])))
+    // Batería con su marca de reserva, palancas y conducciones.
+    o.caja('pintura','#22303a',-2.75,.08,.4,.72,2.2,.6).caja('metal',gris,-2.75,2.28,.4,.5,.1,.4).barra('metal','#8a979f',[-2.4,2.1,.4],[-2.06,2.1,.4],.03,8).barra('metal','#8a979f',[-2.4,1.1,.4],[-2.06,1.1,.4],.03,8);grupo.add(o.grupo())
+    for(const [w,t,x,y] of [[1.9,'IMPRESCINDIBLE',-1.08,2.74],[1.1,'EL RESTO',-1.48,.34]]){const c=cartel(w,.2,t,{fondo:null,color:'#14394b',alto:.8});c.position.set(x,y,.78);grupo.add(c)}
+    const caja=(w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial());m.position.set(x,y,z);grupo.add(m);return m}
+    const N=14,celdas=Array.from({length:N},(_,i)=>caja(.5,.1,.02,-2.75,.24+i*.142,.71)),marca=caja(.72,.03,.04,-2.75,.2,.73);marca.material.color.set('#ffb454')
+    const cuartos=[1,0].map(f=>X.map(x=>caja(HUECO,ALTO,.02,x,Y[f]+ALTO/2+.01,.07))),pilotos=[caja(.07,.07,.02,X[2]+.02,Y[1]+.44,.49),caja(.78,.42,.012,X[2],Y[0]+.55,.306)]
+    const lona=document.createElement('canvas');lona.width=1400;lona.height=290;const tex=new T.CanvasTexture(lona);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;const mural=new T.Mesh(new T.PlaneGeometry(6.3,1.305),new T.MeshBasicMaterial({map:tex}));mural.position.set(0,3.72,.06);grupo.add(mural);const g=lona.getContext('2d')
+    const calido=new T.Color('#ffd58a'),noche=new T.Color('#1b2830');let visto=-1,t0=0,ultimo=-1,ahora=null,hora=0
+    function pintar(a,b,l){
+      const W=1400,tx=(s,x,y,t,c='#e9f2f4',p=500)=>{g.fillStyle=c;g.font=p+' '+t+'px system-ui,sans-serif';g.fillText(s,x,y)};g.fillStyle='#071c26';g.fillRect(0,0,W,290)
+      tx('Apagón de tres días · '+ApagonGenesis.CASOS.find(c=>c.id===caso).nombre+' · batería de '+num(b.parametros.capacidad)+' kWh al '+datos.inicial+' %',20,34,24,'#a5bfc7')
+      const x0=90,x1=850,y0=246,y1=60,C=b.parametros.capacidad,X=h=>x0+(x1-x0)*h/72,Y=e=>y0-(y0-y1)*e/C;g.lineWidth=1.5
+      for(const p of [0,50,100]){g.strokeStyle='#24434f';g.beginPath();g.moveTo(x0,Y(C*p/100));g.lineTo(x1,Y(C*p/100));g.stroke();tx(p+' %',16,Y(C*p/100)+7,20,'#a5bfc7')}for(const h of [0,24,48,72])tx(h+' h',X(h)-12,276,20,'#a5bfc7')
+      if(datos.umbral){g.strokeStyle='#ffb454';g.setLineDash([10,8]);g.beginPath();g.moveTo(x0,Y(C*datos.umbral/100));g.lineTo(x1,Y(C*datos.umbral/100));g.stroke();g.setLineDash([])}
+      ;(datos.umbral?[a,b]:[a]).forEach((r,i)=>{g.strokeStyle=COLOR[i];g.lineWidth=4;g.beginPath();g.moveTo(X(0),Y(r.serie[0].bateria0_kWh));for(const s of r.serie)g.lineTo(X(s.hora+1),Y(s.bateria_kWh));g.stroke()});g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(X(hora),y1);g.lineTo(X(hora),y0);g.stroke()
+      tx('Han pasado '+Math.floor(hora)+' h'+(l.recorta?' · reserva activa':''),890,76,26,'#fff',650);(datos.umbral?[['Sin reserva',a],['Reserva del '+datos.umbral+' %',b]]:[['Sin reserva',a]]).forEach(([t,r],i)=>{const y=114+i*80;g.fillStyle=COLOR[i];g.fillRect(890,y-14,24,6);tx(t,924,y-4,22,'#a5bfc7',600);const fin=h=>h===null?'aguanta los tres días':'hasta las '+h+' h';tx('Imprescindible '+fin(r.primeraImprescindible),924,y+21,21,'#fff',600);tx('Resto '+fin(primeraResto(r)),924,y+45,21,'#fff',600)});tx('Simulación con supuestos, sin validar',890,280,18,'#a5bfc7');tex.needsUpdate=true
+    }
+    function actualizar(t,cerca){
+      if(visto!==version){visto=version;t0=t;ultimo=-1}hora=Math.min(71.999,((t-t0)*PASO)%(72+10));const a=correr({umbral:0}),b=correr(),l=ahora=lectura(b,hora);if(!cerca||t-ultimo<.2&&t>=ultimo)return;ultimo=t
+      const f=l.bateria/b.parametros.capacidad,n=Math.ceil(f*N-1e-9);celdas.forEach((c,i)=>c.material.color.set(i<n?(i+1)/N<=datos.umbral/100?'#ffb454':'#5fe3ba':'#33444d'));marca.visible=datos.umbral>0;marca.position.y=.175+N*.142*datos.umbral/100
+      cuartos.forEach((fila,i)=>fila.forEach(q=>q.material.color.copy(noche).lerp(calido,i?l.resto:l.imprescindible)));pilotos[0].material.color.set(l.imprescindible>0?'#5fe3ba':'#24343c');pilotos[1].material.color.set(l.resto>.02?'#3f93d8':'#0b1216');pintar(a,b,l)
+    }
+    return {grupo,actualizar,get lectura(){return ahora},get hora(){return hora}}
+  }
+
+  function montar(caja){
+    const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h);return e},salida=el('div',{'aria-live':'polite'}),lista=el('select',{name:'casoReserva'},...ApagonGenesis.CASOS.map(c=>{const o=el('option',{value:c.id},c.nombre);o.selected=c.id===caso;return o}))
+    const campo=(k,texto,escala)=>{const [,,a,b,p]=ApagonGenesis.CAMPOS[k],s=el('output',{}),i=el('input',{type:'range',name:k,min:a*escala,max:b*escala,step:p*escala});i.value=datos[k]*escala;s.textContent=i.value+' %';i.oninput=()=>{s.textContent=i.value+' %';poner({[k]:i.valueAsNumber/escala});pintar()};return el('label',{},texto+' ',s,i)}
+    lista.onchange=()=>{poner({caso:lista.value});pintar()}
+    function pintar(){const a=correr({umbral:0}),b=correr();salida.replaceChildren(el('div',{class:'tabla'},el('table',{},el('tr',{},el('th',{},'En tres días'),el('th',{},'Sin reserva'),el('th',{},'Con '+datos.umbral+' %')),...METRICAS.map(([n,f])=>el('tr',{},el('td',{},n),el('td',{},f(a)),el('td',{},f(b)))))),el('p',{},aviso(a,b)))}
+    const bajar=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(correr(),null,1)],{type:'application/json'})),download:'genesis-apagon-reserva-'+caso+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    caja.append(el('p',{},'Se va la luz y no sabes cuánto durará. ¿Cuánta batería guardas para la nevera, una luz y el router? La casa de la sala enseña qué se apaga y cuándo.'),el('div',{class:'dosColumnas'},el('div',{},el('label',{},'Sol de esos días ',lista),campo('umbral','Reserva para lo imprescindible',1),campo('inicial','Batería al empezar',1),campo('imprescindible','Parte del consumo que es imprescindible',100),el('p',{class:'fila'},el('button',{onclick:bajar},'Exportar la serie'))),salida),
+      el('p',{class:'fino'},'Simulación por horas con supuestos, sin validar. Batería de '+num(ApagonGenesis.BASE.capacidad)+' kWh y 25 m² de paneles, con el sol de un año típico a 45° N. Los aparatos dibujados son ejemplos: el cálculo solo reparte el consumo en dos grupos. Ninguna reserva es la mejor para todos: guardar más para unos aparatos es quitárselo a otros.'));pintar();return {desmontar(){caja.replaceChildren()}}
+  }
+  return {crear,montar,correr,poner,siguiente,lectura,aviso,primeraResto,METRICAS,LUGAR,PUESTOS,UMBRALES,CARGAS,obstaculos,get datos(){return {...datos,caso}}}
+})()
+if(typeof module!=='undefined')module.exports=Reserva

@@ -7,6 +7,8 @@ const Salas=(()=>{
     investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'},
     energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar},
     instalacion:{titulo:'Electricidad y agua caliente',lugar:'Los cambios se ven en la instalación de la sala térmica.',montar:Instalacion.montar},
+    reserva:{titulo:'Apagón con reserva',lugar:'Los cambios se ven en la casa del centro de energía.',montar:Reserva.montar},
+    baterias:{titulo:'Baterías reales',lugar:'Predicciones registradas antes de abrir los datos.',montar:c=>BateriasGenesis.montar(c)},
     fuga:{titulo:'Medir la fuga de mi depósito',lugar:'Con un termómetro y unas horas. Tus lecturas se quedan en este navegador.',panel:(mia,o)=>FugaGenesis.montar(mia,o)}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})

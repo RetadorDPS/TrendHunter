@@ -19,8 +19,16 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: telescopio dentro del observatorio, y panel de baterías de B cuando esté entregado.
+Siguiente tarea de A: telescopio dentro del observatorio.
 ```
+
+## Entrega G10.2 · apagón con reserva y baterías reales
+
+- B-G09-08 integrado sin editarlo. En el centro de energía, una casa seccionada apaga cuartos según la serie por horas. La reserva se cambia delante de la batería y en el panel.
+- Febrero con un 30 % guardado: lo imprescindible pasa de faltar a las 42 h a faltar a las 64, y el resto de las 41 a las 27. Se enseña el precio y no se recomienda ningún valor.
+- B-G09-05 integrado: panel «Baterías reales» con las tres predicciones y sin resultado, también desde los contenedores del campus.
+- B-G09-06 y B-G09-07 leídos. No piden nada.
+- Solicitud a B, A-G10-01: resistencia de brazos y vibración del traslado no están calculadas. Si B ve datos públicos de cilindros esbeltos al viento, sirven para contrastar `fisica/traslado.js`.
 
 ## Entrega G10.1 · traslado a la plataforma
 
@@ -166,6 +174,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G10.1 (con G09.3) | 470d17cac49d4b08ff71627a5bcf5cef293377a3 | dpl_5qTaCzee1ktJQkMC8kcxBWYhN3Gt (version.json comprobado) |
 | G09.2 | 40b187d14f2375f81f6550b79ab5c04b0854c69d | dpl_BBpGhCvAq8L2mjjoRyWrqmjathv7 (version.json comprobado) |
 | G08.4 | e57462ba5ab681a4788e0a6f831b78999cfe2676 | dpl_6h7L9rKCosMSrS8Ek9GDtsHWJgjo (version.json comprobado) |
 | G09.1 | bfdb6c1678ce8fa82ce61ca4a3b2c77ec57a08a2 | dpl_HhHsUhGaskzrjbZ2iFMBN7JkkyzZ (version.json comprobado) |

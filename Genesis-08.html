@@ -198,6 +198,8 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
       <div id="sitios" class="lista"></div>
       <p><button data-abrir="fuga" class="ancha">Medir la fuga de mi depósito</button></p>
+      <p><button data-abrir="reserva" class="ancha">Cuánta batería guardar en un apagón</button></p>
+      <p><button data-abrir="baterias" class="ancha">Baterías reales: predicciones</button></p>
       <h2>Sol y sombras</h2>
       <p class="fino" id="resumenDia"></p>
       <label>Emplazamiento <select id="lugar"></select></label>
@@ -7535,6 +7537,220 @@ return {estimar:FugaTermica.estimar,montar:PanelFuga.montar}})()
 </script>
 <script>
 'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Motor de energia/ sin modificar.
+const ApagonGenesis=(()=>{const module=undefined
+const EnergiaBalance=(()=>{
+// kWh en intervalos consecutivos de una hora. Potencias medias en el bus.
+const VERSION='balance-1.0'
+const MAX=1000000,EPS=1e-8
+function exigir(ok,msg){if(!ok)throw new Error(msg)}
+function numero(v,min,max,nombre){
+  exigir(Number.isFinite(v)&&v>=min&&v<=max,nombre+' fuera de intervalo ['+min+', '+max+']')
+}
+function validar(p){
+  numero(p.capacidad,0,MAX,'Capacidad')
+  numero(p.potencia,0,MAX,'Potencia')
+  numero(p.inicial,0,100,'Carga inicial')
+  numero(p.eficiencia,1,100,'Eficiencia por sentido')
+  exigir(typeof p.fuente==='string'&&p.fuente.trim().length>0&&p.fuente.length<=250,'Indica la procedencia de la serie')
+  exigir(Array.isArray(p.horas)&&p.horas.length>=1&&p.horas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  p.horas.forEach(([g,d],i)=>{
+    numero(g,0,MAX,'Generación h '+i)
+    numero(d,0,MAX,'Demanda h '+i)
+  })
+}
+function leerCSV(s){
+  const [header,...lineas]=s.trim().split(/\r?\n/)
+  exigir(header.trim()==='hora,generacion_kWh,demanda_kWh','Cabecera incorrecta')
+  exigir(lineas.length>0&&lineas.length<=8760,'Se necesitan de 1 a 8760 horas')
+  return lineas.map((l,i)=>{
+    const a=l.split(',').map(x=>x.trim())
+    exigir(a.length===3&&a[0]===String(i)&&a.slice(1).every(x=>/^\d+(\.\d+)?$/.test(x)),'Fila inválida o no consecutiva en línea '+(i+2))
+    const par=a.slice(1).map(Number)
+    par.forEach(v=>numero(v,0,MAX,'Energía h '+i))
+    return par
+  })
+}
+function ejemplo(){
+  const sol=[0,0,0,0,0,0,.2,.6,1.4,2.1,2.6,3,3.2,3,2.5,2,1.2,.5,.1,0,0,0,0,0]
+  return {capacidad:12,potencia:3,inicial:90,eficiencia:95,
+    fuente:'Sintética · 72 h, segundo día con generación reducida',
+    horas:Array.from({length:72},(_,i)=>[sol[i%24]*(i>=24&&i<48?.35:1),i%24>=8&&i%24<20?1.1:.65])}
+}
+function simularBalance(p,factor=1,guardar=true){
+  validar(p);numero(factor,0,2,'Factor')
+  const eta=p.eficiencia/100,C=p.capacidad,P=p.potencia
+  let bateria=C*(p.inicial/100)
+  const r={factor,inicio:bateria,produccion:0,demanda:0,deficit:0,vertido:0,perdidas:0,primera:null,horasFallo:0,serie:[]}
+  for(let i=0;i<p.horas.length;i++){
+    const [base,d]=p.horas[i],g=base*factor
+    const entrada=Math.min(Math.max(0,g-d),P,Math.max(0,C-bateria)/eta)
+    const salida=Math.min(Math.max(0,d-g),P,bateria*eta)
+    const perdida=entrada*(1-eta)+salida*(1/eta-1)
+    const falta=Math.max(0,d-g-salida),sobrante=Math.max(0,g-d-entrada)
+    bateria=Math.max(0,Math.min(C,bateria+entrada*eta-salida/eta))
+    if(falta>EPS){r.primera??=i;r.horasFallo++}
+    r.produccion+=g;r.demanda+=d;r.deficit+=falta;r.vertido+=sobrante;r.perdidas+=perdida
+    if(guardar)r.serie.push({hora:i,g,d,bateria,entrada,salida,falta,sobrante,perdida})
+  }
+  r.final=bateria
+  r.residuo=r.inicio+r.produccion-r.final-(r.demanda-r.deficit)-r.vertido-r.perdidas
+  exigir(Math.abs(r.residuo)<=1e-8*Math.max(1,r.inicio+r.produccion+r.demanda),'Balance incoherente')
+  return r
+}
+// Con condiciones fijas, aumentar C nunca disminuye el saldo absoluto disponible.
+// Búsqueda discreta en décimas de kWh, limitada al intervalo admitido.
+function dimensionar(p,factor){
+  const intentos=[]
+  function prueba(n){
+    const capacidad=n/10
+    const r=simularBalance({...p,capacidad},factor,false)
+    intentos.push({capacidad,deficit:r.deficit,primera:r.primera})
+    return r.primera===null
+  }
+  if(prueba(0))return {minimo:0,intentos}
+  if(p.horas.some(([g,d])=>d-g*factor>p.potencia+EPS))
+    return {minimo:null,causa:'La potencia de descarga es insuficiente.',intentos}
+  let a=0,b=MAX*10
+  if(!prueba(b))return {minimo:null,causa:'Sin solución hasta un millón de kWh con esta carga inicial y esta serie.',intentos}
+  while(b-a>1){
+    const m=Math.floor((a+b)/2)
+    if(prueba(m))b=m
+    else a=m
+  }
+  return {minimo:b/10,intentos}
+}
+function investigar(p){
+  validar(p)
+  const hipotesis='Ninguna hora tendrá déficit superior a 0,00000001 kWh en la serie base.'
+  const casos=[1,.8,1.2].map(factor=>{
+    const balance=simularBalance(p,factor)
+    return {balance,...dimensionar(p,factor)}
+  })
+  return {version:VERSION,hipotesis,parametros:p,casos,
+    conclusion:casos[0].balance.primera===null?'Compatible con la serie base':'Hipótesis refutada en la serie base'}
+}
+if(typeof module==='object')module.exports={leerCSV,ejemplo,simularBalance,investigar,dimensionar}
+return {simularBalance}})()
+// Apagón con reserva para lo imprescindible. Motor de energia/modelo.js, una hora por paso. Simulación con supuestos.
+// Criterios y resultados en PROTOCOLO_G09.md, parte 5.
+const ReservaGenesis=(()=>{
+const nodo=typeof module==='object',{simularBalance}=nodo?require('../energia/modelo'):EnergiaBalance,VERSION='reserva-1.0'
+const BASE=Object.freeze({capacidad:24.1,potencia:3,inicial:90,eficiencia:95,equipo_kW:0,sol:1,umbral:0,imprescindible:.4})
+// clave: [nombre, unidad, mínimo, máximo, paso]. Lo que se puede cambiar desde la sala.
+const CAMPOS=Object.freeze({inicial:['Batería al empezar el corte','%',0,100,5],umbral:['Reserva para lo imprescindible','%',0,100,5],imprescindible:['Parte del consumo que es imprescindible','fracción',0,1,.05],capacidad:['Tamaño de la batería','kWh',0,100,.1],eficiencia:['Eficiencia por sentido','%',50,100,1],equipo_kW:['Consumo del propio equipo','kW',0,.5,.01],sol:['Sol respecto al año típico','fracción',0,2,.05]})
+function validar(o){const c={...BASE,...o};for(const k in c)if(!Object.hasOwn(BASE,k))throw Error('Parámetro desconocido: '+k);for(const [k,[n,u,a,b]] of Object.entries(CAMPOS))if(typeof c[k]!=='number'||!(c[k]>=a&&c[k]<=b))throw Error(n+': debe estar entre '+a+' y '+b+(u==='fracción'?'':' '+u));return c}
+// horas: [sol, consumo] en kWh. Lo imprescindible va primero; con la batería bajo el umbral, no atiende el resto. Decide con la carga de ese instante.
+function corte(c,horas,guardar=false){
+  const r={falta:0,imprescindible:0,resto:0,vertido:0,residuo:0,primera:null,primeraImprescindible:null,serie:[]};let B=c.capacidad*c.inicial/100
+  horas.forEach(([g0,casa],h)=>{
+    const g=g0*c.sol,imp=casa*c.imprescindible,resto=casa-imp,eq=c.equipo_kW,recorta=c.umbral>0&&B<c.capacidad*c.umbral/100,B0=B
+    // Recortado, el resto solo usa el sol que sobre tras el equipo y lo imprescindible.
+    const pedidoResto=recorta?Math.min(resto,Math.max(0,g-eq-imp)):resto,d=eq+imp+pedidoResto
+    const e=simularBalance({capacidad:c.capacidad,potencia:c.potencia,inicial:c.capacidad?Math.min(100,100*B/c.capacidad):0,eficiencia:c.eficiencia,fuente:'reserva',horas:[[g,d]]},1,false)
+    const f1=Math.min(pedidoResto,e.deficit),f2=Math.min(imp,e.deficit-f1),fResto=resto-pedidoResto+f1;r.residuo=Math.max(r.residuo,Math.abs(e.residuo));B=e.final
+    r.resto+=fResto;r.imprescindible+=f2;r.falta+=fResto+f2;r.vertido+=e.vertido;if(f2>1e-8)r.primeraImprescindible??=h;if(fResto+f2>1e-8)r.primera??=h
+    if(guardar)r.serie.push({hora:h,bateria0_kWh:B0,bateria_kWh:B,sol_kWh:g,imprescindible_kWh:imp,resto_kWh:resto,faltaImprescindible_kWh:f2,faltaResto_kWh:fResto,vertido_kWh:e.vertido,recorta})
+  });r.final=B;return r
+}
+return Object.freeze({VERSION,BASE,CAMPOS,validar,corte})
+})()
+if(typeof module==='object')module.exports=ReservaGenesis
+const HORAS={"enero":[[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.152,1.1],[0.34,1.1],[0.156,1.1],[0.356,1.1],[0.128,1.1],[0.188,1.1],[0.152,1.1],[0.088,1.1],[0,1.1],[0,1.1],[0,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.18,1.1],[0.26,1.1],[0.24,1.1],[0.576,1.1],[0.252,1.1],[0.128,1.1],[0.124,1.1],[0.032,1.1],[0,1.1],[0,1.1],[0,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.044,1.1],[0.084,1.1],[0.372,1.1],[0.168,1.1],[0.176,1.1],[0.228,1.1],[0.22,1.1],[0.088,1.1],[0,1.1],[0,1.1],[0,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65]],"febrero":[[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.1,0.65],[0.532,1.1],[0.832,1.1],[0.98,1.1],[1.136,1.1],[1.644,1.1],[1.724,1.1],[1.292,1.1],[0.744,1.1],[0.084,1.1],[0,1.1],[0,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.064,0.65],[0.364,1.1],[0.968,1.1],[1.376,1.1],[1.808,1.1],[0.996,1.1],[0.712,1.1],[0.86,1.1],[0.5,1.1],[0.096,1.1],[0,1.1],[0,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.016,0.65],[0.188,1.1],[0.252,1.1],[0.752,1.1],[0.256,1.1],[0.296,1.1],[0.428,1.1],[0.24,1.1],[0.192,1.1],[0.076,1.1],[0,1.1],[0,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65]],"julio":[[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.008,0.65],[0.552,0.65],[1.248,0.65],[2,0.65],[2.62,1.1],[3.184,1.1],[3.56,1.1],[3.696,1.1],[3.708,1.1],[3.472,1.1],[3.1,1.1],[2.476,1.1],[1.796,1.1],[1.112,1.1],[0.408,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.036,0.65],[0.588,0.65],[1.204,0.65],[1.9,0.65],[2.452,1.1],[3.084,1.1],[3.244,1.1],[3.524,1.1],[3.284,1.1],[3.384,1.1],[2.604,1.1],[2.232,1.1],[1.728,1.1],[1.036,1.1],[0.324,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0,0.65],[0.028,0.65],[0.452,0.65],[0.688,0.65],[0.896,0.65],[1.304,1.1],[1.52,1.1],[2.18,1.1],[1.472,1.1],[3.476,1.1],[3.4,1.1],[2.552,1.1],[2.304,1.1],[1.424,1.1],[1.048,1.1],[0.248,1.1],[0,1.1],[0,0.65],[0,0.65],[0,0.65],[0,0.65]]},CASOS=[{"id":"enero","nombre":"Enero, poco sol"},{"id":"febrero","nombre":"Febrero, sobra sol a ratos"},{"id":"julio","nombre":"Julio, sobra sol"}]
+function correr(caso,cambios={}){if(!Object.hasOwn(HORAS,caso))throw Error('Caso desconocido: '+caso);const c=ReservaGenesis.validar(cambios);return {procedencia:'simulación con supuestos, sin validar',caso,parametros:c,...ReservaGenesis.corte(c,HORAS[caso],true)}}
+return Object.freeze({VERSION:ReservaGenesis.VERSION,BASE:ReservaGenesis.BASE,CAMPOS:ReservaGenesis.CAMPOS,CASOS,correr})})()
+
+</script>
+<script>
+'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano.
+const BateriasGenesis=(()=>{
+const EvidenciaBaterias=(()=>{const CONTRATO="genesis.baterias/v1",PROCEDENCIAS={"medidas":"Medidas en viviendas","muestra":"DATOS DE MUESTRA. Inventados para probar la pantalla"}
+function validar(d){
+  const no=m=>{throw Error('Evidencia no válida: '+m)};if(d?.contrato!==CONTRATO)no('contrato');if(!Object.hasOwn(PROCEDENCIAS,d.procedencia)||d.rotulo!==PROCEDENCIAS[d.procedencia])no('procedencia')
+  if(d.procedencia==='medidas'&&!d.fuente?.doi)no('sin fuente');if(d.parcial!==(d.faltan?.length>0))no('parcialidad');if(!Array.isArray(d.sistemas)||d.predicciones?.length!==3)no('contenido')
+  const ids=new Set;for(const s of d.sistemas){if(ids.has(s.id))no('sistema repetido');ids.add(s.id);if(s.medido.autonomia_h.length!==s.modelo.autonomia_h.length)no('autonomía');const r=s.medido.rendimiento;if(r!==null&&!(r>0&&r<2))no('rendimiento');for(const c of s.medido.capacidad)if(!(c.kWh>0&&Number.isFinite(c.anios)))no('capacidad')}
+  return d
+}
+return {validar,PREGUNTAS:[{"id":"P1","texto":"Devuelve el 90 % de la energía que recibe","criterio":"En continua, sin el inversor. Se cumple si la mediana está entre 85,25 y 95,25 %."},{"id":"P2","texto":"La capacidad no cambia con los años","criterio":"Se cumple si el cambio mediano, tras 2 años o más, es de 5 % o menos."},{"id":"P3","texto":"La autonomía se puede prever con la primera prueba","criterio":"Se cumple si el error mediano es de 10 % o menos."}]}})()
+const DATOS_BATERIAS=null
+const CSS_PANEL=`:host{all:initial;display:block;color:var(--texto,#e9f2f4);font:15px/1.45 "Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;--ref:#e76624;--pru:#338ced;container-type:inline-size}
+*{box-sizing:border-box}[hidden]{display:none!important}h2{font-size:20px;line-height:1.2;margin:0 0 6px}h3{font-size:15px;margin:22px 0 8px}p{margin:6px 0;color:var(--suave,#a5bfc7);overflow-wrap:anywhere}p strong,li strong{color:var(--texto,#e9f2f4)}.fino{font-size:13px}
+button,select,input[type=number],input[type=text]{font:inherit;color:var(--texto,#e9f2f4);background:var(--alto,#173642);border:1px solid var(--linea,#2a4b58);border-radius:7px;padding:8px 12px;min-height:44px;max-width:100%}button{cursor:pointer;text-align:left}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--suave,#a5bfc7)}:focus-visible{outline:2px solid var(--acento,#ffb454);outline-offset:2px}
+button[aria-pressed=true],button[aria-selected=true]{background:#e9f2f4;color:#0c1f29;border-color:#e9f2f4}.pri{background:var(--acento,#ffb454);border-color:var(--acento,#ffb454);color:#1d1606;font-weight:650;text-align:center}.ancho{width:100%}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.col{display:grid;gap:7px}.campo{display:grid;grid-template-columns:1fr 84px;gap:2px 10px;align-items:center;margin:8px 0}.campo span{grid-column:1/-1;font-size:14px}.campo input{min-width:0}.campo input[type=number]{padding:6px 8px;text-align:right}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acento,#ffb454)}.corto{grid-template-columns:1fr 110px}.corto span{grid-column:auto}
+.caja{border:1px solid var(--linea,#2a4b58);border-radius:9px;padding:10px 12px;background:var(--alto,#173642);margin:8px 0}.caja p:first-child{margin-top:0}.caja p:last-child{margin-bottom:0}.chip{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;border:1px solid var(--suave,#a5bfc7);color:var(--texto,#e9f2f4);white-space:nowrap}.ok{border-color:var(--bien,#5fe3ba)}.no{border-color:var(--mal,#ff9377)}.duda{border-color:var(--acento,#ffb454)}
+.avance{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:8px 0}.avance i{height:10px;border-radius:3px;background:var(--linea,#2a4b58)}.avance .ok{background:var(--bien,#5fe3ba)}.avance .no{background:var(--mal,#ff9377)}.avance .duda{background:var(--acento,#ffb454)}
+.error{color:var(--mal,#ff9377);font-weight:600}.error:empty{display:none}details{border-top:1px solid var(--linea,#2a4b58);padding:4px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}summary::before{content:"▸";color:var(--suave,#a5bfc7)}details[open]>summary::before{content:"▾"}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--linea,#2a4b58);font-weight:400}th:first-child,td:first-child{text-align:left;padding-left:0;color:var(--suave,#a5bfc7)}.tabla{overflow-x:auto}th i{display:inline-block;width:12px;height:3px;border-radius:1px;margin-right:6px;vertical-align:middle}
+ul,ol{margin:0;padding:0;list-style:none}li{padding:8px 0;border-top:1px solid var(--linea,#2a4b58)}li:first-child{border-top:0}li p{margin:3px 0;font-size:14px}ol.diario li{font-size:14px;color:var(--suave,#a5bfc7);padding:5px 0}ol.diario b{color:var(--texto,#e9f2f4)}
+svg{display:block;width:100%;height:150px;touch-action:pan-y;cursor:crosshair}svg text{fill:var(--suave,#a5bfc7);font:12px "Segoe UI",Roboto,system-ui,sans-serif}.equipo{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}.equipo div{border:1px solid var(--linea,#2a4b58);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--suave,#a5bfc7)}.equipo b{display:block;color:var(--texto,#e9f2f4);font-size:14px}.equipo .activo{border-color:var(--acento,#ffb454);box-shadow:inset 0 0 0 1px var(--acento,#ffb454)}
+@container (min-width:720px){.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}}`
+// Panel «Baterías reales». Solo dibuja genesis.baterias/v1. Sin datos medidos dice que no hay resultado; no inventa nada.
+const PanelBaterias=(()=>{
+  const num=(x,d=1)=>x===null||x===undefined?'—':x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),pct=(x,d=0)=>x===null||x===undefined?'—':num(100*x,d)+' %'
+  const el=(tag,at={},...h)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(at))if(v!==undefined&&v!==false)k.startsWith('on')?e[k]=v:k==='class'?e.className=v:e.setAttribute(k,v===true?'':v);e.append(...h.flat().filter(x=>x!==null&&x!==undefined));return e}
+  const svg=(tag,at={},t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);if(t!==undefined)e.textContent=t;return e}
+  const CSS=`.muestra{border:2px solid var(--acento,#ffb454);border-radius:9px;padding:10px 12px;color:var(--acento,#ffb454);font-weight:650;margin:8px 0}.graf{position:relative}.graf svg{height:auto;cursor:default}.graf figcaption{margin-bottom:4px}figure{margin:22px 0 0}.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--suave,#a5bfc7);margin:6px 0}.leyenda svg{width:22px;height:12px;display:inline-block;vertical-align:middle;margin-right:6px}.nota{position:absolute;pointer-events:none;background:#071a23;border:1px solid var(--suave,#a5bfc7);border-radius:7px;padding:6px 9px;font-size:13px;color:#e9f2f4;white-space:pre-line;max-width:230px;z-index:2}.dato{fill:#3987e5;stroke:var(--panel,#102833);stroke-width:2}.dato.duda{fill:var(--panel,#102833);stroke:#3987e5}.serie{fill:none;stroke:#3987e5;stroke-width:2;opacity:.55}.mod{stroke:#d95926;stroke-width:2;stroke-dasharray:6 4;fill:none}.banda{fill:#d95926;opacity:.13}.rej{stroke:var(--linea,#2a4b58)}.zona{fill:transparent}.g:hover .serie,.g:focus .serie{opacity:1;stroke-width:3}.g:focus{outline:none}.g:focus .dato{stroke:#e9f2f4}svg .fuerte{fill:var(--texto,#e9f2f4)}`
+  const VER={true:['✓ Se cumple','ok'],false:['✕ No se cumple','no'],null:['Sin datos suficientes','duda']}
+  // Ejes comunes. X e Y devuelven la posición; las marcas ya vienen elegidas.
+  function lienzo(W,H,{x,y,xs,ys,fx,fy,tx,ty,L=46}){
+    const R=24,A=22,B=38,s=svg('svg',{viewBox:'0 0 '+W+' '+H}),X=v=>L+(v-x[0])/(x[1]-x[0])*(W-L-R),Y=v=>H-B-(v-y[0])/(y[1]-y[0])*(H-A-B)
+    for(const v of ys)s.append(svg('line',{class:'rej',x1:L,x2:W-R,y1:Y(v),y2:Y(v)}),svg('text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},fy(v)))
+    for(const v of xs)s.append(svg('text',{x:X(v),y:H-B+17,'text-anchor':'middle'},fx(v)))
+    s.append(svg('text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle'},tx),svg('text',{x:2,y:12},ty));return {s,X,Y}
+  }
+  const marcas=(a,b,n=5)=>{const p0=(b-a)/n,e=10**Math.floor(Math.log10(p0)),p=[1,2,5,10].map(k=>k*e).find(k=>k>=p0),l=[];for(let v=Math.ceil(a/p-1e-9)*p;v<=b+p*1e-6;v+=p)l.push(+v.toFixed(8));return l}
+  function figura(titulo,frase,s,leyenda,tabla){
+    const nota=el('div',{class:'nota',hidden:true}),caja=el('div',{class:'graf'},s,nota);s.setAttribute('role','img');s.setAttribute('aria-label',titulo+'. '+frase)
+    const ver=g=>{const a=caja.getBoundingClientRect(),b=g.querySelector('.dato').getBoundingClientRect();nota.textContent=g.dataset.nota;nota.hidden=false;nota.style.left=Math.max(0,Math.min(a.width-nota.offsetWidth,b.left-a.left+12))+'px';nota.style.top=Math.max(0,b.top-a.top-nota.offsetHeight-8)+'px'}
+    for(const g of s.querySelectorAll('.g')){g.addEventListener('pointerenter',()=>ver(g));g.addEventListener('pointerleave',()=>nota.hidden=true);g.addEventListener('focus',()=>ver(g));g.addEventListener('blur',()=>nota.hidden=true)}
+    return el('figure',{},el('figcaption',{},el('h3',{style:'margin:0'},titulo),el('p',{class:'fino'},frase)),el('div',{class:'leyenda'},leyenda),caja,el('details',{},el('summary',{},'Ver los números'),el('div',{class:'tabla'},el('table',{},el('tr',{},tabla[0].map(t=>el('th',{},t))),tabla.slice(1).map(f=>el('tr',{},f.map(t=>el('td',{},t))))))))
+  }
+  const clave=(t,...h)=>{const s=svg('svg',{viewBox:'0 0 22 12','aria-hidden':'true'});s.append(...h);return el('span',{},s,t)},punto=(c='dato')=>svg('circle',{class:c,cx:11,cy:6,r:5}),raya=()=>svg('line',{class:'mod',x1:0,x2:22,y1:6,y2:6})
+  const grupo=(nota,...h)=>{const g=svg('g',{class:'g',tabindex:0});g.dataset.nota=nota;g.setAttribute('aria-label',nota.replaceAll('\n','. '));g.append(...h);return g},nombre=s=>'Batería '+s.id+' ('+s.quimica+')'
+  function capacidad(d,W){
+    const l=d.sistemas.filter(s=>s.medido.capacidad.length),t=l.flatMap(s=>s.medido.capacidad.map(c=>[c.anios,c.kWh/s.util_kWh]));if(!t.length)return null
+    const x=[0,Math.ceil(Math.max(...t.map(p=>p[0])))],y=[Math.min(.6,Math.floor(Math.min(...t.map(p=>p[1]))*10)/10),Math.max(1.1,Math.ceil(Math.max(...t.map(p=>p[1]))*10)/10)],{s,X,Y}=lienzo(W,300,{x,y,xs:marcas(...x,6),ys:marcas(...y,5),fx:v=>num(v,0),fy:v=>pct(v),tx:'Años desde la instalación',ty:'Capacidad medida / capacidad de catálogo'})
+    s.append(svg('line',{class:'mod',x1:X(0),x2:X(x[1]),y1:Y(1),y2:Y(1)}))
+    for(const q of l){const p=q.medido.capacidad.map(c=>[X(c.anios),Y(c.kWh/q.util_kWh)]);s.append(grupo(nombre(q)+'\n'+q.medido.capacidad.map(c=>num(c.anios)+' años: '+num(c.kWh,2)+' kWh').join('\n'),svg('path',{class:'serie',d:'M'+p.map(a=>a.map(v=>v.toFixed(1)).join(' ')).join('L')}),...p.map(([a,b])=>svg('circle',{class:'dato',cx:a,cy:b,r:5})),...p.map(([a,b])=>svg('circle',{class:'zona',cx:a,cy:b,r:13}))))}
+    return figura('¿Cuánta energía guardan con los años?','Cada línea es una batería. Cada punto, una descarga completa medida.',s,[clave('Medida',punto()),clave('Modelo de Génesis: no envejece',raya())],[['Batería','Catálogo, kWh','Primera prueba, kWh','Última prueba, kWh'],...l.map(q=>{const c=q.medido.capacidad;return [nombre(q),num(q.util_kWh,2),num(c[0].kWh,2)+' a los '+num(c[0].anios)+' años',c.length>1?num(c.at(-1).kWh,2)+' a los '+num(c.at(-1).anios)+' años':'—']})])
+  }
+  function rendimiento(d,W){
+    const L=W<480?84:104;
+    const l=d.sistemas.filter(s=>s.medido.rendimiento!==null).sort((a,b)=>b.medido.rendimiento-a.medido.rendimiento);if(!l.length)return null
+    const v=l.map(s=>s.medido.rendimiento),x=[Math.min(.8,Math.floor(Math.min(...v)*20)/20),Math.max(1,Math.ceil(Math.max(...v)*20)/20)],H=60+l.length*19,{s,X}=lienzo(W,H,{x,y:[0,1],xs:marcas(...x,5),ys:[],fx:v=>pct(v),fy:String,tx:'Energía que devuelve de la que recibe, en continua',ty:'',L}),m=d.modelo.rendimiento
+    s.append(svg('rect',{class:'banda',x:X(m-.05),width:X(m+.05)-X(m-.05),y:12,height:H-50}),svg('line',{class:'mod',x1:X(m),x2:X(m),y1:12,y2:H-38}))
+    l.forEach((q,i)=>{const y=22+i*19,r=q.medido.rendimiento;s.append(svg('text',{class:'fuerte',x:0,y:y+4},'Batería '+q.id),svg('line',{class:'rej',x1:L,x2:W-24,y1:y,y2:y}),grupo(nombre(q)+'\n'+pct(r,1)+' en '+q.medido.mesesValidos+' meses'+(q.estimado.sensorDudoso?'\nSensor de corriente dudoso':''),svg('circle',{class:'dato'+(q.estimado.sensorDudoso?' duda':''),cx:X(r),cy:y,r:5}),svg('rect',{class:'zona',x:L,width:W-24-L,y:y-9,height:19})))})
+    return figura('¿Cuánta energía devuelven?','Suma de todos los meses con medidas casi completas. No incluye lo que pierde el inversor.',s,[clave('Medida',punto()),clave('Medida con sensor dudoso',punto('dato duda')),clave('Modelo y margen registrado, ±5 puntos',raya())],[['Batería','Devuelve','Meses usados','Sensor'],...l.map(q=>[nombre(q),pct(q.medido.rendimiento,1),q.medido.mesesValidos+' de '+q.medido.meses,q.estimado.sensorDudoso?'dudoso':'coherente'])])
+  }
+  function autonomia(d,W){
+    const l=d.sistemas.flatMap(s=>s.medido.autonomia_h.map((r,i)=>({s,r,m:s.modelo.autonomia_h[i]})));if(!l.length)return null
+    const a=[0,Math.ceil(Math.max(...l.flatMap(p=>[p.r,p.m])))],k=marcas(...a,5),{s,X,Y}=lienzo(W,360,{x:a,y:a,xs:k,ys:k,fx:v=>num(v,0),fy:v=>num(v,0)+' h',tx:'Horas que preveía el modelo',ty:'Horas que duró'})
+    s.append(svg('path',{class:'banda',d:'M'+[[0,0],[a[1],a[1]/1.1],[a[1],a[1]],[a[1]*.9,a[1]]].map(([x,y])=>X(x)+' '+Y(y)).join('L')+'Z'}),svg('line',{class:'mod',x1:X(0),y1:Y(0),x2:X(a[1]),y2:Y(a[1])}))
+    for(const p of l)s.append(grupo(nombre(p.s)+'\nPrevisto: '+num(p.m)+' h\nReal: '+num(p.r)+' h\nError: '+pct(p.m/p.r-1),svg('circle',{class:'dato',cx:X(p.m),cy:Y(p.r),r:5}),svg('circle',{class:'zona',cx:X(p.m),cy:Y(p.r),r:12})))
+    return figura('¿Duran lo que dice el modelo?','Previsión hecha con la primera prueba de cada batería. Por debajo de la línea, duró menos de lo previsto.',s,[clave('Medida',punto()),clave('Modelo y margen de ±10 %',raya())],[['Batería','Previsto, h','Real, h','Error'],...l.map(p=>[nombre(p.s),num(p.m),num(p.r),pct(p.m/p.r-1)])])
+  }
+  function montar(contenedor,{datos=DATOS_BATERIAS}={}){
+    if(datos)EvidenciaBaterias.validar(datos)
+    const casa=el('div',{class:'ciencia-genesis'}),raiz=casa.attachShadow({mode:'open'});for(const t of ['keydown','keyup'])raiz.addEventListener(t,e=>{if(e.key!=='Escape')e.stopPropagation()});raiz.append(el('style',{},CSS_PANEL+CSS))
+    const pregunta=p=>el('div',{class:'caja'},el('p',{},el('strong',{},p.texto)),el('p',{class:'fino'},p.criterio),datos?el('p',{},el('span',{class:'chip '+VER[p.cumple][1]},VER[p.cumple][0]),p.mediana===null?'':' '+({P1:'Mediana medida: ',P2:'Cambio mediano: ',P3:'Error mediano: '}[p.id])+pct(p.mediana,1)+', '+p.n+' baterías'):el('p',{},el('span',{class:'chip duda'},'Sin evaluar')))
+    if(!datos)raiz.append(el('p',{},'Génesis compara su modelo de batería con 21 baterías medidas en viviendas durante años. ',el('strong',{},'Todavía no hay resultado: '),'no se mira ninguno hasta procesar los 21 sistemas. Estas son las predicciones, registradas antes de abrir los datos.'),...EvidenciaBaterias.PREGUNTAS.map(pregunta))
+    else{
+      const W=(contenedor.clientWidth||560)<520?360:560 // en el móvil, menos ancho de dibujo para que la letra se lea
+      raiz.append(datos.procedencia==='muestra'?el('div',{class:'muestra',role:'note'},datos.rotulo):el('p',{},datos.rotulo+'. '+datos.fuente.titulo+', doi '+datos.fuente.doi+', '+datos.fuente.licencia+'.'))
+      if(datos.parcial)raiz.append(el('p',{},el('strong',{},'Resultado parcial. '),'Faltan las baterías '+datos.faltan.join(', ')+'.'))
+      raiz.append(el('div',{class:'dos'},el('div',{},el('h3',{},'Predicciones registradas antes de mirar'),datos.predicciones.map(pregunta),el('p',{class:'fino'},datos.modelo.nota)),el('div',{},capacidad(datos,W))),el('div',{class:'dos'},rendimiento(datos,W),autonomia(datos,W)),el('p',{class:'fino'},'Son 21 baterías concretas, no una muestra de todas las que existen. No sirven para recomendar una compra.'))
+    }
+    contenedor.append(casa);return {elemento:casa,leer:()=>datos,desmontar(){casa.remove()}}
+  }
+  return {montar}
+})()
+return {contrato:"genesis.baterias/v1",montar:PanelBaterias.montar}})()
+
+</script>
+<script>
+'use strict'
 // Electricidad y agua caliente en la sala térmica. Cada número sale de CasosGenesis y AcopleGenesis (sesión B). Aquí solo se dibuja y se compara.
 const Instalacion=(()=>{
   const X=88.6,Z=61.72,ANCHO=7.3,REPASO=54,DIA=86400,COLOR=['#a5bfc7','#338ced'] // sin cambios, con cambios
@@ -7640,12 +7856,85 @@ if(typeof module!=='undefined')module.exports=Instalacion
 </script>
 <script>
 'use strict'
+// Casa seccionada en el centro de energía: qué se apaga y cuándo en un apagón de tres días. Cada número sale de ApagonGenesis (sesión B).
+const Reserva=(()=>{
+  const LUGAR=[-117.82,14.2],PUESTOS={reserva:[-116.6,16.9],carga:[-116.6,11.6]},PASO=2,UMBRALES=[0,15,30,50],CARGAS=[90,70,50],COLOR=['#e76624','#338ced']
+  const obstaculos={cajas:[[-117.9,-116.85,10.9,17.6,Infinity]],discos:[]}
+  const num=(v,d=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}),guardadas={}
+  let caso='febrero',datos={inicial:90,umbral:30,imprescindible:.4},version=0
+  const correr=(cambios={})=>{const c={...datos,...cambios};return guardadas[caso+JSON.stringify(c)]??=ApagonGenesis.correr(caso,c)}
+  function poner(c){const n={...datos};for(const k in c)if(k==='caso'){if(!ApagonGenesis.CASOS.some(x=>x.id===c.caso))throw Error('Caso desconocido')}else if(k in datos)n[k]=c[k];else throw Error('Dato desconocido: '+k);ApagonGenesis.correr(c.caso||caso,n);caso=c.caso||caso;datos=n;version++}
+  const siguiente=(k,l)=>{const i=l.findIndex(x=>x===datos[k]);poner({[k]:l[(i+1)%l.length]})}
+  const primeraResto=r=>{const i=r.serie.findIndex(s=>s.faltaResto_kWh>1e-8);return i<0?null:i}
+  // Estado al empezar la hora h. Fracción atendida de cada grupo durante esa hora.
+  function lectura(r,h){const s=r.serie[Math.min(r.serie.length-1,Math.max(0,Math.floor(h)))],f=Math.min(1,Math.max(0,h-s.hora));return {hora:s.hora,bateria:s.bateria0_kWh+(s.bateria_kWh-s.bateria0_kWh)*f,imprescindible:s.imprescindible_kWh?1-s.faltaImprescindible_kWh/s.imprescindible_kWh:1,resto:s.resto_kWh?1-s.faltaResto_kWh/s.resto_kWh:1,recorta:s.recorta}}
+  const cuando=h=>h===null?'No falta':'A las '+h+' h',METRICAS=[['Empieza a faltar lo imprescindible',r=>cuando(r.primeraImprescindible)],['Empieza a faltar el resto',r=>cuando(primeraResto(r))],['Falta de lo imprescindible',r=>num(r.imprescindible)+' kWh'],['Falta del resto',r=>num(r.resto)+' kWh'],['Falta total',r=>num(r.falta)+' kWh']]
+  function aviso(a=correr({umbral:0}),b=correr()){
+    if(a.falta<1e-8&&b.falta<1e-8)return 'Con este sol no falta nada. La reserva no cambia el resultado.'
+    if(!datos.umbral)return 'Sin reserva, todo comparte la misma batería y '+(a.primeraImprescindible===null?'lo imprescindible no llega a faltar.':'lo imprescindible empieza a faltar a las '+a.primeraImprescindible+' h.')
+    const gana=a.imprescindible-b.imprescindible,mas=b.resto-a.resto,ra=primeraResto(a),rb=primeraResto(b),l=[]
+    if(a.primeraImprescindible===null)l.push('Lo imprescindible no falta en ningún caso.');else if(b.primeraImprescindible===null)l.push('Con la reserva, lo imprescindible no falta en los tres días.');else l.push('La reserva da '+(b.primeraImprescindible-a.primeraImprescindible)+' h más a lo imprescindible.')
+    if(ra!==null&&rb!==null&&ra>rb)l.push('A cambio, el resto empieza a faltar '+(ra-rb)+' h antes.');else if(ra===null&&rb!==null)l.push('A cambio, el resto sí llega a faltar.')
+    l.push('Salva '+num(gana)+' kWh de lo imprescindible y quita '+num(mas)+' kWh al resto.');return l.join(' ')
+  }
+
+  function crear(){
+    const T=THREE,{Obra,cartel}=Nucleo,grupo=new T.Group(),o=new Obra(),azul='#1d4a63',gris='#59656d',claro='#eef1f2'
+    grupo.position.set(LUGAR[0],0,LUGAR[1]);grupo.rotation.y=Math.PI/2
+    const X=[-1.35,-.05,1.25],Y=[.56,1.58],HUECO=1.24,ALTO=.94 // Arriba lo imprescindible, abajo el resto.
+    o.caja('pintura',azul,0,0,.45,6.5,.08,1).caja('mate','#c9d0d3',-.05,.08,.4,4.1,.44,.7)
+    for(const y of [.5,1.52,2.54])o.caja('pintura',claro,-.05,y,.4,4.12,.06,.72);for(const x of [-2.06,-.7,.6,1.96])o.caja('pintura',claro,x,.5,.4,.06,2.06,.72)
+    const aparatos=[[['nevera',(x,y)=>o.caja('pintura','#dfe6e9',x+.15,y,.3,.4,.8,.36).caja('metal','#8a979f',x+.3,y+.35,.49,.02,.3,.02)],['luz',(x,y)=>o.cil('metal',gris,x,y+.62,.4,.012,.32,.012,8).poner('pintura','#f2b632',new T.ConeGeometry(.17,.14,20,1,true),x,y+.6,.4).caja('mate','#a8763f',x,y,.4,.7,.3,.3)],['router',(x,y)=>o.caja('mate','#a8763f',x,y,.35,.8,.34,.34).caja('pintura','#151b1f',x,y+.34,.38,.32,.06,.2).cil('pintura','#151b1f',x-.12,y+.4,.34,.01,.2,.01,8).cil('pintura','#151b1f',x+.12,y+.4,.34,.01,.2,.01,8)]],
+      [['lavadora',(x,y)=>o.caja('pintura','#f3f6f7',x,y,.35,.56,.66,.44).poner('metal','#8a979f',new T.TorusGeometry(.17,.025,8,26),x,y+.31,.58)],['horno',(x,y)=>o.caja('pintura','#39434a',x,y,.35,.62,.66,.44).caja('metal','#c9d2d6',x,y+.52,.58,.46,.025,.03)],['tele',(x,y)=>o.caja('mate','#a8763f',x,y,.3,.9,.24,.3).caja('pintura','#151b1f',x,y+.3,.28,.86,.5,.04)]]]
+    aparatos.forEach((fila,i)=>fila.forEach(([,f],j)=>f(X[j],Y[1-i])))
+    // Batería con su marca de reserva, palancas y conducciones.
+    o.caja('pintura','#22303a',-2.75,.08,.4,.72,2.2,.6).caja('metal',gris,-2.75,2.28,.4,.5,.1,.4).barra('metal','#8a979f',[-2.4,2.1,.4],[-2.06,2.1,.4],.03,8).barra('metal','#8a979f',[-2.4,1.1,.4],[-2.06,1.1,.4],.03,8);grupo.add(o.grupo())
+    for(const [w,t,x,y] of [[1.9,'IMPRESCINDIBLE',-1.08,2.74],[1.1,'EL RESTO',-1.48,.34]]){const c=cartel(w,.2,t,{fondo:null,color:'#14394b',alto:.8});c.position.set(x,y,.78);grupo.add(c)}
+    const caja=(w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial());m.position.set(x,y,z);grupo.add(m);return m}
+    const N=14,celdas=Array.from({length:N},(_,i)=>caja(.5,.1,.02,-2.75,.24+i*.142,.71)),marca=caja(.72,.03,.04,-2.75,.2,.73);marca.material.color.set('#ffb454')
+    const cuartos=[1,0].map(f=>X.map(x=>caja(HUECO,ALTO,.02,x,Y[f]+ALTO/2+.01,.07))),pilotos=[caja(.07,.07,.02,X[2]+.02,Y[1]+.44,.49),caja(.78,.42,.012,X[2],Y[0]+.55,.306)]
+    const lona=document.createElement('canvas');lona.width=1400;lona.height=290;const tex=new T.CanvasTexture(lona);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;const mural=new T.Mesh(new T.PlaneGeometry(6.3,1.305),new T.MeshBasicMaterial({map:tex}));mural.position.set(0,3.72,.06);grupo.add(mural);const g=lona.getContext('2d')
+    const calido=new T.Color('#ffd58a'),noche=new T.Color('#1b2830');let visto=-1,t0=0,ultimo=-1,ahora=null,hora=0
+    function pintar(a,b,l){
+      const W=1400,tx=(s,x,y,t,c='#e9f2f4',p=500)=>{g.fillStyle=c;g.font=p+' '+t+'px system-ui,sans-serif';g.fillText(s,x,y)};g.fillStyle='#071c26';g.fillRect(0,0,W,290)
+      tx('Apagón de tres días · '+ApagonGenesis.CASOS.find(c=>c.id===caso).nombre+' · batería de '+num(b.parametros.capacidad)+' kWh al '+datos.inicial+' %',20,34,24,'#a5bfc7')
+      const x0=90,x1=850,y0=246,y1=60,C=b.parametros.capacidad,X=h=>x0+(x1-x0)*h/72,Y=e=>y0-(y0-y1)*e/C;g.lineWidth=1.5
+      for(const p of [0,50,100]){g.strokeStyle='#24434f';g.beginPath();g.moveTo(x0,Y(C*p/100));g.lineTo(x1,Y(C*p/100));g.stroke();tx(p+' %',16,Y(C*p/100)+7,20,'#a5bfc7')}for(const h of [0,24,48,72])tx(h+' h',X(h)-12,276,20,'#a5bfc7')
+      if(datos.umbral){g.strokeStyle='#ffb454';g.setLineDash([10,8]);g.beginPath();g.moveTo(x0,Y(C*datos.umbral/100));g.lineTo(x1,Y(C*datos.umbral/100));g.stroke();g.setLineDash([])}
+      ;(datos.umbral?[a,b]:[a]).forEach((r,i)=>{g.strokeStyle=COLOR[i];g.lineWidth=4;g.beginPath();g.moveTo(X(0),Y(r.serie[0].bateria0_kWh));for(const s of r.serie)g.lineTo(X(s.hora+1),Y(s.bateria_kWh));g.stroke()});g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(X(hora),y1);g.lineTo(X(hora),y0);g.stroke()
+      tx('Han pasado '+Math.floor(hora)+' h'+(l.recorta?' · reserva activa':''),890,76,26,'#fff',650);(datos.umbral?[['Sin reserva',a],['Reserva del '+datos.umbral+' %',b]]:[['Sin reserva',a]]).forEach(([t,r],i)=>{const y=114+i*80;g.fillStyle=COLOR[i];g.fillRect(890,y-14,24,6);tx(t,924,y-4,22,'#a5bfc7',600);const fin=h=>h===null?'aguanta los tres días':'hasta las '+h+' h';tx('Imprescindible '+fin(r.primeraImprescindible),924,y+21,21,'#fff',600);tx('Resto '+fin(primeraResto(r)),924,y+45,21,'#fff',600)});tx('Simulación con supuestos, sin validar',890,280,18,'#a5bfc7');tex.needsUpdate=true
+    }
+    function actualizar(t,cerca){
+      if(visto!==version){visto=version;t0=t;ultimo=-1}hora=Math.min(71.999,((t-t0)*PASO)%(72+10));const a=correr({umbral:0}),b=correr(),l=ahora=lectura(b,hora);if(!cerca||t-ultimo<.2&&t>=ultimo)return;ultimo=t
+      const f=l.bateria/b.parametros.capacidad,n=Math.ceil(f*N-1e-9);celdas.forEach((c,i)=>c.material.color.set(i<n?(i+1)/N<=datos.umbral/100?'#ffb454':'#5fe3ba':'#33444d'));marca.visible=datos.umbral>0;marca.position.y=.175+N*.142*datos.umbral/100
+      cuartos.forEach((fila,i)=>fila.forEach(q=>q.material.color.copy(noche).lerp(calido,i?l.resto:l.imprescindible)));pilotos[0].material.color.set(l.imprescindible>0?'#5fe3ba':'#24343c');pilotos[1].material.color.set(l.resto>.02?'#3f93d8':'#0b1216');pintar(a,b,l)
+    }
+    return {grupo,actualizar,get lectura(){return ahora},get hora(){return hora}}
+  }
+
+  function montar(caja){
+    const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...h);return e},salida=el('div',{'aria-live':'polite'}),lista=el('select',{name:'casoReserva'},...ApagonGenesis.CASOS.map(c=>{const o=el('option',{value:c.id},c.nombre);o.selected=c.id===caso;return o}))
+    const campo=(k,texto,escala)=>{const [,,a,b,p]=ApagonGenesis.CAMPOS[k],s=el('output',{}),i=el('input',{type:'range',name:k,min:a*escala,max:b*escala,step:p*escala});i.value=datos[k]*escala;s.textContent=i.value+' %';i.oninput=()=>{s.textContent=i.value+' %';poner({[k]:i.valueAsNumber/escala});pintar()};return el('label',{},texto+' ',s,i)}
+    lista.onchange=()=>{poner({caso:lista.value});pintar()}
+    function pintar(){const a=correr({umbral:0}),b=correr();salida.replaceChildren(el('div',{class:'tabla'},el('table',{},el('tr',{},el('th',{},'En tres días'),el('th',{},'Sin reserva'),el('th',{},'Con '+datos.umbral+' %')),...METRICAS.map(([n,f])=>el('tr',{},el('td',{},n),el('td',{},f(a)),el('td',{},f(b)))))),el('p',{},aviso(a,b)))}
+    const bajar=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(correr(),null,1)],{type:'application/json'})),download:'genesis-apagon-reserva-'+caso+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+    caja.append(el('p',{},'Se va la luz y no sabes cuánto durará. ¿Cuánta batería guardas para la nevera, una luz y el router? La casa de la sala enseña qué se apaga y cuándo.'),el('div',{class:'dosColumnas'},el('div',{},el('label',{},'Sol de esos días ',lista),campo('umbral','Reserva para lo imprescindible',1),campo('inicial','Batería al empezar',1),campo('imprescindible','Parte del consumo que es imprescindible',100),el('p',{class:'fila'},el('button',{onclick:bajar},'Exportar la serie'))),salida),
+      el('p',{class:'fino'},'Simulación por horas con supuestos, sin validar. Batería de '+num(ApagonGenesis.BASE.capacidad)+' kWh y 25 m² de paneles, con el sol de un año típico a 45° N. Los aparatos dibujados son ejemplos: el cálculo solo reparte el consumo en dos grupos. Ninguna reserva es la mejor para todos: guardar más para unos aparatos es quitárselo a otros.'));pintar();return {desmontar(){caja.replaceChildren()}}
+  }
+  return {crear,montar,correr,poner,siguiente,lectura,aviso,primeraResto,METRICAS,LUGAR,PUESTOS,UMBRALES,CARGAS,obstaculos,get datos(){return {...datos,caso}}}
+})()
+if(typeof module!=='undefined')module.exports=Reserva
+
+</script>
+<script>
+'use strict'
 // Recorrido a pie. Colisiones puras en metros, comprobables sin pantalla. Planta: x este, z sur.
 const Paseo=(()=>{
   const LAB=typeof module!=='undefined'?require('./laboratorio'):Laboratorio
   const SEDE=typeof module!=='undefined'?require('./sede'):Sede
   const ENERGIA=typeof module!=='undefined'?require('./energia'):Energia
   const INSTALACION=typeof module!=='undefined'?require('./instalacion'):Instalacion
+  const RESERVA=typeof module!=='undefined'?require('./reserva'):Reserva
   const RADIO=.32,ESCALON=.45,OJOS=1.66,INF=Infinity,px=330,pz=-70
   // Cajas [x0,x1,z0,z1,altura]. Las bajas se suben, las altas cierran el paso.
   const cajas=[
@@ -7655,7 +7944,7 @@ const Paseo=(()=>{
     [-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
     [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
     ...[-3,1.5].flatMap(a=>Array.from({length:13},(_,i)=>[px+a,px+a+1.5,-61.5+2*i,-59.5+2*i,2.1*(1-(i+.5)/13)])),
-    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas]
+    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF],...LAB.obstaculos.cajas,...SEDE.obstaculos.cajas,...ENERGIA.obstaculos.cajas,...INSTALACION.obstaculos.cajas,...RESERVA.obstaculos.cajas]
   // Discos [x,z,radio].
   const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px+14,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
     ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15]),...LAB.obstaculos.discos,...SEDE.obstaculos.discos]
@@ -7678,7 +7967,7 @@ const Paseo=(()=>{
   // Interiores con alumbrado propio: límites, dos focos y su intensidad.
   const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]},{caja:[SEDE.X0,SEDE.X1,SEDE.Z0,SEDE.Z1],borde:1.6,focos:[[53.5,3.9,92.5],[69,3.9,92.5]],fuerza:[22,22]},{caja:[ENERGIA.X0,ENERGIA.X1,ENERGIA.Z0,ENERGIA.Z1],borde:1.6,focos:[[-113.5,3.7,14],[-105,3.7,14]],fuerza:[14,14]}]
   function dentro(x,z){let r={f:0,i:0};interiores.forEach((q,i)=>{const c=q.caja,d=Math.max(c[0]-x,x-c[1],c[2]-z,z-c[3]),f=Math.max(0,Math.min(1,.5-d/q.borde));if(f>r.f)r={f,i}});return r}
-  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Energía y observatorio':[-86,11,.55]}
+  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Apagón con reserva':[-112.1,14.2,Math.PI/2],'Energía y observatorio':[-86,11,.55]}
   // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
   function mandos(lienzo,palanca,activo){
     const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
@@ -9046,6 +9335,8 @@ const Salas=(()=>{
     investigacion:{titulo:'Centro de investigación',lugar:'Memoria, agenda y revisión por reglas, sin IA conectada.'},
     energia:{titulo:'Centro de energía',lugar:'El ensayo mueve los dos bancos de la sala.',montar:Energia.montar},
     instalacion:{titulo:'Electricidad y agua caliente',lugar:'Los cambios se ven en la instalación de la sala térmica.',montar:Instalacion.montar},
+    reserva:{titulo:'Apagón con reserva',lugar:'Los cambios se ven en la casa del centro de energía.',montar:Reserva.montar},
+    baterias:{titulo:'Baterías reales',lugar:'Predicciones registradas antes de abrir los datos.',montar:c=>BateriasGenesis.montar(c)},
     fuga:{titulo:'Medir la fuga de mi depósito',lugar:'Con un termómetro y unas horas. Tus lecturas se quedan en este navegador.',panel:(mia,o)=>FugaGenesis.montar(mia,o)}}
   let ciencia=null,fallo='',abierta=null,caja=null,panel=null,foco=null,foto=null
   const listo=CienciaGenesis.crear().then(s=>ciencia=s).catch(e=>{fallo=e.message})
@@ -9087,7 +9378,7 @@ const Salas=(()=>{
   // --- Reloj civil simulado y Sol. Independientes del reloj de montaje, del de vuelo y del ritmo de dibujo.
   const lugares=[['Costa ecuatorial (5,2° N, 52,8° O)',5.2,-52.8],['Madrid (40,4° N, 3,7° O)',40.4,-3.7],['Ecuador (0°, 0°)',0,0],['Sídney (33,9° S, 151,2° E)',-33.87,151.21],['Tromsø (69,7° N, 19,0° E)',69.65,18.96],['Polo Sur (90° S)',-90,0]]
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
-  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear(),porte=Porte.crear(),tras=Traslado.planificar();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo,porte.grupo)
+  const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear(),reserva=Reserva.crear(),porte=Porte.crear(),tras=Traslado.planificar();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo,reserva.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo,porte.grupo)
   const espacio=Espacio.crear($('rotulos'),fondo.tierra.material.map,fondo.velo.material.map),astro=Espacio.cieloCampus(fondo,espacio.S);espacio.ocultar()
   const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
   const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
@@ -9126,7 +9417,7 @@ const Salas=(()=>{
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
-  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',fuga:'Laboratorio térmico',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
+  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',fuga:'Laboratorio térmico',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
   function cercania(e){
     const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
     const ver=(x,z,r,titulo,texto,boton,hacer)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto,boton,hacer]}
@@ -9136,9 +9427,10 @@ const Salas=(()=>{
     taller.gente.lista.forEach((p,i)=>{if(p.y<1&&i<M.equipo.length){const k=e.activas.find(k=>k.personal.includes(i));ver(p.x,p.z,3.2,M.equipo[i].nombre,()=>k?faena(k):'Sin tarea asignada')}})
     ver(recinto.PAD[0],recinto.PAD[2],22,'Plataforma 1',()=>'Último ensayo calculado: '+reg.estado.toLowerCase()+'. Salida '+hora(new Date(civil.ms))+' UTC');if(!Paseo.dentro(pie.x,pie.z).f)ver(-116,limitar(pie.z,-60,-6),45,'Campo solar',()=>'Estimado '+num(SolCampus.campo(posSol).potencia/1000)+' kW con el Sol a '+num(posSol.altura)+'°')
     {const q=porteAhora();ver(q.x,q.z+2,9,'Transportador',()=>q.terminado?'Traslado terminado. Vehículo en la plataforma.':tT?q.nombre+'.':'En espera delante de la nave.','Ver el traslado',()=>ir('traslado'))}
+    if(!Paseo.dentro(pie.x,pie.z).f)ver(-100,-4,15,'Baterías del campus',()=>'Génesis comprobará su modelo con 21 baterías medidas en viviendas. Todavía no hay resultado.','Ver las predicciones',()=>abrirSala('baterias'))
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
     for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+(w?' · '+w.funcion:'')+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
-    if(Paseo.dentro(pie.x,pie.z).i===3){energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
+    if(Paseo.dentro(pie.x,pie.z).i===3){ver(...Reserva.PUESTOS.reserva,3.2,'Batería de la casa',()=>{const l=reserva.lectura,d=Reserva.datos;return (d.umbral?'Guarda el '+d.umbral+' % para lo imprescindible.':'Sin reserva.')+(l?' Quedan '+num(l.bateria,1)+' kWh.':'')},'Cambiar la reserva',()=>Reserva.siguiente('umbral',Reserva.UMBRALES));ver(Reserva.LUGAR[0]+1,Reserva.LUGAR[1],3.4,'Casa en un apagón de tres días',()=>Reserva.aviso(),'Comparar los números',()=>abrirSala('reserva'));energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
     if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Cambiar el sol y comparar',()=>abrirSala('instalacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...Laboratorio.TERMOMETRO,3,'Medir la fuga de un depósito',()=>'Dos lecturas de un termómetro separadas unas horas bastan para saber cuánto calor pierde el tuyo.','Meter mis lecturas',()=>abrirSala('fuga'))
     ver(-96,72,17,'Observatorio',()=>{const l=astro.luna();return l?'Luna '+l.nombre.toLowerCase().replace('luna ','')+', '+(l.altura>0?'a '+num(l.altura)+'° de altura.':'bajo el horizonte.'):'Tierra, Luna y Sol calculados.'},'Mirar al espacio',()=>ir('espacio'))
@@ -9397,7 +9689,7 @@ const Salas=(()=>{
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
     if(vista==='espacio'){cuadroEspacio(dt,t);return}
-    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta)energia.actualizar(t,Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120));if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
+    if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c)}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
@@ -9458,7 +9750,7 @@ const Salas=(()=>{
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
   const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     traslado:t=>{if(t!==undefined){tT=limitar(t,0,tras.duracion);correT=false;play()}return {...porteAhora(),parado,duracion:tras.duracion,cargado_s:tras.cargado,dibujo:porte.medir(),motores:vuelo.nave.visible&&vuelo.encendido(),nave:vuelo.nave.visible?vuelo.nave.position.toArray():null}},
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
