@@ -677,3 +677,24 @@ Con menos de 15 sesiones válidas, sin veredicto; Y4 necesita 8.
 Mi pronóstico: Y1 y Y4 se cumplen; Y2 es la dudosa, porque en media hora el aire cambia poco.
 Decisión: si se cumplen Y1, Y2 y Y5, el motor se entrega a A para el hábitat con su error medido. Si no, se entrega solo lo que haya quedado en pie.
 
+## Resultado de la parte 13
+
+Calculado después de publicar criterios, `d423ffe`, y programa, `8fe3cbf`. 55 sesiones, 51 distintas, 40 válidas. `aire/resumen-aulas.json`.
+
+| | Medido | Veredicto |
+|---|---|---|
+| Y1 · mejor que la media | 58 % de las sesiones | **Falla**, pedía 75 |
+| Y2 · mejor que el último valor | 55 % | **Falla**, pedía 60 |
+| Y3 · contar importa | 48 % | **Falla** |
+| Y4 · cruzada renueva más | 11 de 15, 73 % | **Falla**, por una sesión |
+| Y5 · acierta | 67 ppm, frente a 87 y 118 | Se cumple |
+
+Mi explicación de la parte 12 era incompleta. Dije que faltaba contar a la gente; contarla no mejoró la predicción.
+**Dato roto.** Una sesión trae lecturas de hasta 713.000 ppm, imposibles. Mi limpieza no lo preveía. Se queda en el juicio; quitarla no cambia ningún veredicto.
+
+Qué puede estar pasando, sin probarlo: «por un lado» no dice cuánto se abre ni el viento que hace, y con media hora estable repetir el último valor es difícil de ganar. En varios ajustes las renovaciones se van al borde de la rejilla: los datos no bastan para separar gente y aire.
+
+Qué permite comprender: esta ecuación, muy usada, no predice bien un aula concreta con los datos que alguien suele tener. **Para saber cómo está el aire de un cuarto, medirlo es mejor que calcularlo.**
+Decisión: el motor no se entrega como validado. En un hábitat **sellado**, sin renovación, el CO₂ sí es una suma: litros emitidos entre volumen. Eso es conservación de masa, no un ajuste, y es lo que A puede usar.
+Qué pregunta abre: ¿se puede estimar la renovación mirando solo cómo baja el CO₂ cuando se va la gente?
+

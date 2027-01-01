@@ -1,0 +1,1098 @@
+{
+ "fuente": "Marín y otros, Zenodo 14621677, CC BY 4.0",
+ "doi": "10.5281/zenodo.14621677",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 13",
+  "commit": "d423ffe"
+ },
+ "modelo": "aire-1.0",
+ "sesiones": 51,
+ "validas": 40,
+ "conAmbas": 15,
+ "medidas": {
+  "Y1": 0.575,
+  "Y2": 0.55,
+  "Y3": 0.475,
+  "Y4": 0.73333,
+  "Y5": {
+   "error": 66.715,
+   "media": 117.59,
+   "ultimo": 87.174,
+   "siNo": 63.493
+  }
+ },
+ "Y1": false,
+ "Y2": false,
+ "Y3": false,
+ "Y4": false,
+ "Y5": true,
+ "detalle": [
+  {
+   "id": "20220204_Escola Gaia_Bacho kira_20220204",
+   "aula": "Bacho kira",
+   "filas": 67,
+   "motivos": [],
+   "modos": {
+    "Cross": 46,
+    "SS": 21
+   },
+   "personas": 20,
+   "e": 38.715,
+   "ns": {
+    "Cross": 1.8359,
+    "SS": 0.64396
+   },
+   "errorAjuste": 15.817,
+   "error": 44.543,
+   "errorSiNo": 38.554,
+   "errorMedia": 105.75,
+   "errorUltimo": 48.246,
+   "maximo": 989,
+   "entera": {
+    "e": 68.376,
+    "ns": {
+     "Cross": 3.2855,
+     "SS": 2
+    },
+    "error": 17.636
+   }
+  },
+  {
+   "id": "20220204_Escola Gaia_Kebara_20220204",
+   "aula": "Kebara",
+   "filas": 81,
+   "motivos": [],
+   "modos": {
+    "Cross": 47,
+    "SS": 34
+   },
+   "personas": 25,
+   "e": 45.7,
+   "ns": {
+    "Cross": 1.0258,
+    "SS": 0.20106
+   },
+   "errorAjuste": 19.358,
+   "error": 60.21,
+   "errorSiNo": 29.568,
+   "errorMedia": 291.15,
+   "errorUltimo": 170.85,
+   "maximo": 1515,
+   "entera": {
+    "e": 46.35,
+    "ns": {
+     "Cross": 1.0258,
+     "SS": 0.51021
+    },
+    "error": 22.076
+   }
+  },
+  {
+   "id": "20211201_ETSEIB_10.15_20211201",
+   "aula": "10.15",
+   "filas": 152,
+   "motivos": [],
+   "modos": {
+    "None_v": 90,
+    "SS": 22,
+    "Cross": 40
+   },
+   "personas": 20,
+   "e": 69.631,
+   "ns": {
+    "None_v": 0.1,
+    "SS": 5.2338,
+    "Cross": 7.4213
+   },
+   "errorAjuste": 68.523,
+   "error": 174.86,
+   "errorSiNo": 224.26,
+   "errorMedia": 326.84,
+   "errorUltimo": 388.5,
+   "maximo": 1216,
+   "entera": {
+    "e": 102.19,
+    "ns": {
+     "None_v": 1.2947,
+     "SS": 5.8799,
+     "Cross": 11.822
+    },
+    "error": 64.096
+   }
+  },
+  {
+   "id": "20220511_ETSEIB_10.15_20220511",
+   "aula": "10.15",
+   "filas": 123,
+   "motivos": [],
+   "modos": {
+    "SS": 123
+   },
+   "personas": 14,
+   "e": 3.5945,
+   "ns": {
+    "SS": 5.8799
+   },
+   "errorAjuste": 13.501,
+   "error": 7.992,
+   "errorSiNo": 8.4785,
+   "errorMedia": 12.319,
+   "errorUltimo": 13.037,
+   "maximo": 517
+  },
+  {
+   "id": "20211116_ETSEIB_LS4_N_SE__10.39_20211116",
+   "aula": "10.39",
+   "filas": 95,
+   "motivos": [
+    "poca gente"
+   ]
+  },
+  {
+   "id": "20220301_Escola Vall de Palau_3rB_20220301",
+   "aula": "3rB",
+   "filas": 70,
+   "motivos": [],
+   "modos": {
+    "Cross": 20,
+    "SS": 50
+   },
+   "personas": 28,
+   "e": 46.141,
+   "ns": {
+    "Cross": 1.8359,
+    "SS": 0.1
+   },
+   "errorAjuste": 26.987,
+   "error": 35.839,
+   "errorSiNo": 45.812,
+   "errorMedia": 612.76,
+   "errorUltimo": 318.23,
+   "maximo": 1643.5,
+   "entera": {
+    "e": 47.133,
+    "ns": {
+     "Cross": 1.8359,
+     "SS": 0.1
+    },
+    "error": 24.186
+   }
+  },
+  {
+   "id": "20220301_Escola Vall de Palau_3rA_20220301",
+   "aula": "3rA",
+   "filas": 62,
+   "motivos": [],
+   "modos": {
+    "Cross": 62
+   },
+   "personas": 27,
+   "e": 0,
+   "ns": {
+    "Cross": 0.12621
+   },
+   "errorAjuste": 45.863,
+   "error": 97.894,
+   "errorSiNo": 97.894,
+   "errorMedia": 34.022,
+   "errorUltimo": 89.645,
+   "maximo": 882
+  },
+  {
+   "id": "20211214_ESEAAT_TR1.208_20211214",
+   "aula": "TR1.208",
+   "filas": 134,
+   "motivos": [
+    "ventilación nueva al final"
+   ]
+  },
+  {
+   "id": "20220321_Escola Roureda_A1_",
+   "aula": "P4",
+   "filas": 471,
+   "motivos": [],
+   "modos": {
+    "Cross": 318,
+    "SS": 153
+   },
+   "personas": 24,
+   "e": 37.036,
+   "ns": {
+    "Cross": 1.8359,
+    "SS": 3.2855
+   },
+   "errorAjuste": 39.561,
+   "error": 64.433,
+   "errorSiNo": 90.459,
+   "errorMedia": 136.94,
+   "errorUltimo": 143.3,
+   "maximo": 891,
+   "entera": {
+    "e": 35.65,
+    "ns": {
+     "Cross": 1.8359,
+     "SS": 2.6031
+    },
+    "error": 47.556
+   }
+  },
+  {
+   "id": "20220307_Escola St Julia_P4_",
+   "aula": "P4",
+   "filas": 462,
+   "motivos": [],
+   "modos": {
+    "Cross": 462
+   },
+   "personas": 15,
+   "e": 16.076,
+   "ns": {
+    "Cross": 2.6031
+   },
+   "errorAjuste": 28.034,
+   "error": 406.7,
+   "errorSiNo": 362.51,
+   "errorMedia": 349.16,
+   "errorUltimo": 376.19,
+   "maximo": 1145
+  },
+  {
+   "id": "20220303_Institut Escola Pere Lliscat_2A_20220303",
+   "aula": "2A",
+   "filas": 54,
+   "motivos": [
+    "corta"
+   ]
+  },
+  {
+   "id": "20220303_Institut Escola Pere Lliscat_3A_20220303",
+   "aula": "3A",
+   "filas": 122,
+   "motivos": [],
+   "modos": {
+    "Cross": 122
+   },
+   "personas": 21,
+   "e": 55595,
+   "ns": {
+    "Cross": 1.0258
+   },
+   "errorAjuste": 23513,
+   "error": 36147,
+   "errorSiNo": 34652,
+   "errorMedia": 81190,
+   "errorUltimo": 35325,
+   "maximo": 713000
+  },
+  {
+   "id": "20220314_Escola Catalunya_A2_",
+   "aula": "4to",
+   "filas": 434,
+   "motivos": [],
+   "modos": {
+    "None_v": 95,
+    "SS": 159,
+    "Cross": 180
+   },
+   "personas": 32,
+   "e": 81.366,
+   "ns": {
+    "None_v": 0.51021,
+    "SS": 0.9131,
+    "Cross": 2.3171
+   },
+   "errorAjuste": 132.94,
+   "error": 69.032,
+   "errorSiNo": 278.44,
+   "errorMedia": 1058.5,
+   "errorUltimo": 684.25,
+   "maximo": 3146,
+   "entera": {
+    "e": 77.887,
+    "ns": {
+     "None_v": 0.45415,
+     "SS": 0.9131,
+     "Cross": 2.0625
+    },
+    "error": 108.52
+   }
+  },
+  {
+   "id": "20220315_Institut Xalest_A2_",
+   "aula": "4to ESO",
+   "filas": 447,
+   "motivos": [],
+   "modos": {
+    "SS": 409,
+    "Cross": 29,
+    "None_v": 9
+   },
+   "personas": 20,
+   "e": 15.857,
+   "ns": {
+    "SS": 0.1,
+    "Cross": 0.1,
+    "None_v": 4.6587
+   },
+   "errorAjuste": 167.21,
+   "error": 232.86,
+   "errorSiNo": 208.25,
+   "errorMedia": 377.38,
+   "errorUltimo": 414.61,
+   "maximo": 1630,
+   "entera": {
+    "e": 92.436,
+    "ns": {
+     "SS": 2.3171,
+     "Cross": 2.6031,
+     "None_v": 1.6341
+    },
+    "error": 210.41
+   }
+  },
+  {
+   "id": "20211123_ETSEIB_LS.4_20211123",
+   "aula": "LS.4",
+   "filas": 173,
+   "motivos": [],
+   "modos": {
+    "Mech": 173
+   },
+   "personas": 16,
+   "e": 410.98,
+   "ns": {
+    "Mech": 30
+   },
+   "errorAjuste": 23.191,
+   "error": 44.689,
+   "errorSiNo": 121.75,
+   "errorMedia": 129.43,
+   "errorUltimo": 35.21,
+   "maximo": 686.5
+  },
+  {
+   "id": "20220311_ETSEIB_10.15_20220311",
+   "aula": "10.15",
+   "filas": 107,
+   "motivos": [],
+   "modos": {
+    "Cross": 107
+   },
+   "personas": 16,
+   "e": 2.0697,
+   "ns": {
+    "Cross": 0.1
+   },
+   "errorAjuste": 61.534,
+   "error": 18.889,
+   "errorSiNo": 66.575,
+   "errorMedia": 70.026,
+   "errorUltimo": 19.653,
+   "maximo": 726.5
+  },
+  {
+   "id": "20220310_Escola Lola Anglada_B_20220310",
+   "aula": "B",
+   "filas": 65,
+   "motivos": [],
+   "modos": {
+    "SS": 62,
+    "Cross": 3
+   },
+   "personas": 23,
+   "e": 439.65,
+   "ns": {
+    "SS": 30
+   },
+   "errorAjuste": 21.776,
+   "error": 35.31,
+   "errorSiNo": 55.806,
+   "errorMedia": 56.101,
+   "errorUltimo": 29.657,
+   "maximo": 804
+  },
+  {
+   "id": "20220310_Escola Lola Anglada_A_20220310",
+   "aula": "A",
+   "filas": 69,
+   "motivos": [],
+   "modos": {
+    "SS": 39,
+    "None_v": 30
+   },
+   "personas": 23,
+   "e": 68.786,
+   "ns": {
+    "SS": 3.2855,
+    "None_v": 0.1
+   },
+   "errorAjuste": 25.775,
+   "error": 121.1,
+   "errorSiNo": 194.46,
+   "errorMedia": 624.83,
+   "errorUltimo": 346.28,
+   "maximo": 1591
+  },
+  {
+   "id": "20220310_Escola Lola Anglada_C_20220310",
+   "aula": "C",
+   "filas": 65,
+   "motivos": [],
+   "modos": {
+    "None_v": 38,
+    "Cross": 27
+   },
+   "personas": 21,
+   "e": 22.191,
+   "ns": {
+    "None_v": 0.1,
+    "Cross": 0.5
+   },
+   "errorAjuste": 101.88,
+   "error": 413.06,
+   "errorSiNo": 414.24,
+   "errorMedia": 271.61,
+   "errorUltimo": 423.77,
+   "maximo": 1538
+  },
+  {
+   "id": "20211215_ETSEIB_SE_10.39_20211215",
+   "aula": "10.39",
+   "filas": 152,
+   "motivos": [
+    "poca gente"
+   ]
+  },
+  {
+   "id": "20220509_FNB_2_A23_20220509",
+   "aula": "A23",
+   "filas": 140,
+   "motivos": [],
+   "modos": {
+    "Cross": 140
+   },
+   "personas": 8,
+   "e": 106.45,
+   "ns": {
+    "Cross": 5.2338
+   },
+   "errorAjuste": 11.75,
+   "error": 20.238,
+   "errorSiNo": 18.03,
+   "errorMedia": 28.214,
+   "errorUltimo": 21.694,
+   "maximo": 607.5
+  },
+  {
+   "id": "20220204_Gaia_Gimo_20220204",
+   "aula": "Gimo",
+   "filas": 24,
+   "motivos": [
+    "corta"
+   ]
+  },
+  {
+   "id": "20211130_ETSEIB_LS.4_20211130",
+   "aula": "LS.4",
+   "filas": 75,
+   "motivos": [],
+   "modos": {
+    "Mech": 75
+   },
+   "personas": 20,
+   "e": 96.41,
+   "ns": {
+    "Mech": 4.6587
+   },
+   "errorAjuste": 8.3404,
+   "error": 12.915,
+   "errorSiNo": 19.919,
+   "errorMedia": 10.767,
+   "errorUltimo": 14.154,
+   "maximo": 812.5
+  },
+  {
+   "id": "20220331_Institut Escola Pere Lliscat_1B_20220331",
+   "aula": "1B",
+   "filas": 84,
+   "motivos": [],
+   "modos": {
+    "SS": 75,
+    "Cross": 9
+   },
+   "personas": 26,
+   "e": 0,
+   "ns": {
+    "SS": 4.1468,
+    "Cross": 4.1468
+   },
+   "errorAjuste": 8.5095,
+   "error": 139.68,
+   "errorSiNo": 139.68,
+   "errorMedia": 64.918,
+   "errorUltimo": 124.05,
+   "maximo": 850.5
+  },
+  {
+   "id": "20220331_Institut Escola Pere Lliscat_1C_20220331",
+   "aula": "1C",
+   "filas": 110,
+   "motivos": [
+    "huecos"
+   ]
+  },
+  {
+   "id": "20220314_Escola Catalunya_A1_",
+   "aula": "P4",
+   "filas": 451,
+   "motivos": [],
+   "modos": {
+    "SS": 158,
+    "Cross": 293
+   },
+   "personas": 27,
+   "e": 56.909,
+   "ns": {
+    "SS": 2.9245,
+    "Cross": 2.3171
+   },
+   "errorAjuste": 99.188,
+   "error": 97.505,
+   "errorSiNo": 167.11,
+   "errorMedia": 139.64,
+   "errorUltimo": 88.204,
+   "maximo": 1170,
+   "entera": {
+    "e": 45.65,
+    "ns": {
+     "SS": 2.6031,
+     "Cross": 2
+    },
+    "error": 93.302
+   }
+  },
+  {
+   "id": "20211122_ETSEIB_LS.4_20211122",
+   "aula": "LS.4",
+   "filas": 81,
+   "motivos": [
+    "poca gente"
+   ]
+  },
+  {
+   "id": "20211124_ETSEIB_10.15_20211124",
+   "aula": "10.15",
+   "filas": 317,
+   "motivos": [],
+   "modos": {
+    "None_v": 195,
+    "Cross": 122
+   },
+   "personas": 22,
+   "e": 116.35,
+   "ns": {
+    "None_v": 1.8359,
+    "Cross": 14.921
+   },
+   "errorAjuste": 37.376,
+   "error": 61.625,
+   "errorSiNo": 49.706,
+   "errorMedia": 303.27,
+   "errorUltimo": 21.188,
+   "maximo": 1527.5
+  },
+  {
+   "id": "20220315_Institut Xalest_A1_",
+   "aula": "ESO1",
+   "filas": 463,
+   "motivos": [],
+   "modos": {
+    "SS": 152,
+    "Cross": 311
+   },
+   "personas": 20,
+   "e": 50.73,
+   "ns": {
+    "SS": 0.1,
+    "Cross": 1.8359
+   },
+   "errorAjuste": 99.786,
+   "error": 361.5,
+   "errorSiNo": 229.08,
+   "errorMedia": 537.06,
+   "errorUltimo": 338.49,
+   "maximo": 1888,
+   "entera": {
+    "e": 97.469,
+    "ns": {
+     "SS": 0.1,
+     "Cross": 2.9245
+    },
+    "error": 192.91
+   }
+  },
+  {
+   "id": "20220621_ETSEIB_Biblioteca_20220621",
+   "aula": "Biblioteca",
+   "filas": 89,
+   "motivos": [],
+   "modos": {
+    "Mech": 89
+   },
+   "personas": 60,
+   "e": 0.39758,
+   "ns": {
+    "Mech": 0.1
+   },
+   "errorAjuste": 16.531,
+   "error": 18.747,
+   "errorSiNo": 18.747,
+   "errorMedia": 23.954,
+   "errorUltimo": 19.558,
+   "maximo": 621
+  },
+  {
+   "id": "20220621_ETSEIB_Sala estudi 1_20220621",
+   "aula": "Sala estudi 1",
+   "filas": 89,
+   "motivos": [],
+   "modos": {
+    "Cross": 89
+   },
+   "personas": 8,
+   "e": 120.96,
+   "ns": {
+    "Cross": 5.2338
+   },
+   "errorAjuste": 19.807,
+   "error": 62.16,
+   "errorSiNo": 42.903,
+   "errorMedia": 55.787,
+   "errorUltimo": 24.096,
+   "maximo": 636
+  },
+  {
+   "id": "20220620_ETSEIB_0.3_20220620",
+   "aula": "0.3",
+   "filas": 193,
+   "motivos": [],
+   "modos": {
+    "Cross": 193
+   },
+   "personas": 44,
+   "e": 14.06,
+   "ns": {
+    "Cross": 7.4213
+   },
+   "errorAjuste": 40.388,
+   "error": 11.223,
+   "errorSiNo": 55.134,
+   "errorMedia": 56.853,
+   "errorUltimo": 11.416,
+   "maximo": 618
+  },
+  {
+   "id": "20220509_FNB_1_A23_20220509",
+   "aula": "A23",
+   "filas": 128,
+   "motivos": [],
+   "modos": {
+    "SS": 100,
+    "Cross": 28
+   },
+   "personas": 27,
+   "e": 10.267,
+   "ns": {
+    "SS": 1.2947,
+    "Cross": 1.6341
+   },
+   "errorAjuste": 10.43,
+   "error": 41.034,
+   "errorSiNo": 43.053,
+   "errorMedia": 33.075,
+   "errorUltimo": 43.447,
+   "maximo": 613,
+   "entera": {
+    "e": 16.652,
+    "ns": {
+     "SS": 2.6031,
+     "Cross": 2.3171
+    },
+    "error": 18.215
+   }
+  },
+  {
+   "id": "20211126_ETSEIB_LS.4_20211126",
+   "aula": "LS.4",
+   "filas": 142,
+   "motivos": [],
+   "modos": {
+    "Mech": 142
+   },
+   "personas": 29,
+   "e": 36.596,
+   "ns": {
+    "Mech": 4.1468
+   },
+   "errorAjuste": 10.66,
+   "error": 83.242,
+   "errorSiNo": 17.995,
+   "errorMedia": 61.527,
+   "errorUltimo": 93.012,
+   "maximo": 702
+  },
+  {
+   "id": "20211126_ETSEIB_10.15_20211126",
+   "aula": "10.15",
+   "filas": 182,
+   "motivos": [],
+   "modos": {
+    "Cross": 61,
+    "SS": 43,
+    "None_v": 78
+   },
+   "personas": 19,
+   "e": 54,
+   "ns": {
+    "Cross": 2.0625,
+    "SS": 2.9245,
+    "None_v": 0.1
+   },
+   "errorAjuste": 23.131,
+   "error": 314.35,
+   "errorSiNo": 402.28,
+   "errorMedia": 295.01,
+   "errorUltimo": 208.53,
+   "maximo": 1104.5,
+   "entera": {
+    "e": 109.05,
+    "ns": {
+     "Cross": 3.2855,
+     "SS": 10.523,
+     "None_v": 2.3171
+    },
+    "error": 35.649
+   }
+  },
+  {
+   "id": "20220525_ETSEIB_10.15_1_20220525",
+   "aula": "10.15_1",
+   "filas": 118,
+   "motivos": [
+    "ventilación nueva al final"
+   ]
+  },
+  {
+   "id": "20220525_ETSEIB_10.15_c_20220525",
+   "aula": "10.15_c",
+   "filas": 138,
+   "motivos": [],
+   "modos": {
+    "SS": 138
+   },
+   "personas": 10,
+   "e": 67.384,
+   "ns": {
+    "SS": 3.6911
+   },
+   "errorAjuste": 18.601,
+   "error": 30.281,
+   "errorSiNo": 39.452,
+   "errorMedia": 20.974,
+   "errorUltimo": 34.246,
+   "maximo": 611.5
+  },
+  {
+   "id": "20220525_ETSEIB_10.15_b_20220525",
+   "aula": "10.15_b",
+   "filas": 109,
+   "motivos": [],
+   "modos": {
+    "SS": 109
+   },
+   "personas": 16,
+   "e": 441.37,
+   "ns": {
+    "SS": 30
+   },
+   "errorAjuste": 43.991,
+   "error": 33.716,
+   "errorSiNo": 26.426,
+   "errorMedia": 36.26,
+   "errorUltimo": 39.596,
+   "maximo": 1247
+  },
+  {
+   "id": "20220525_ETSEIB_10.15_2_20220525",
+   "aula": "10.15_2",
+   "filas": 114,
+   "motivos": [],
+   "modos": {
+    "SS": 114
+   },
+   "personas": 10,
+   "e": 169.65,
+   "ns": {
+    "SS": 9.3667
+   },
+   "errorAjuste": 9.7219,
+   "error": 26.885,
+   "errorSiNo": 31.668,
+   "errorMedia": 28.32,
+   "errorUltimo": 38.172,
+   "maximo": 611.5
+  },
+  {
+   "id": "20220525_ETSEIB_10.15_a_20220525",
+   "aula": "10.15_a",
+   "filas": 113,
+   "motivos": [
+    "ventilación nueva al final"
+   ]
+  },
+  {
+   "id": "20220308_Escola Bressol Joan Montllor_A2_",
+   "aula": "4to",
+   "filas": 177,
+   "motivos": [],
+   "modos": {
+    "SS": 174,
+    "Cross": 3
+   },
+   "personas": 12,
+   "e": 35.947,
+   "ns": {
+    "SS": 1.6341
+   },
+   "errorAjuste": 23.927,
+   "error": 98.126,
+   "errorSiNo": 64.829,
+   "errorMedia": 95.581,
+   "errorUltimo": 86.143,
+   "maximo": 732
+  },
+  {
+   "id": "20220321_Escola Roureda_A2_",
+   "aula": "4toA",
+   "filas": 455,
+   "motivos": [],
+   "modos": {
+    "SS": 230,
+    "Cross": 83,
+    "None_v": 142
+   },
+   "personas": 25,
+   "e": 142.38,
+   "ns": {
+    "SS": 5.8799,
+    "Cross": 14.921,
+    "None_v": 2.9245
+   },
+   "errorAjuste": 116.75,
+   "error": 171.35,
+   "errorSiNo": 141.38,
+   "errorMedia": 171.33,
+   "errorUltimo": 140.46,
+   "maximo": 1179,
+   "entera": {
+    "e": 109.25,
+    "ns": {
+     "SS": 5.8799,
+     "Cross": 10.523,
+     "None_v": 1.4546
+    },
+    "error": 119.51
+   }
+  },
+  {
+   "id": "20220308_Escola Bressol Joan Montllor_A1_",
+   "aula": "4to",
+   "filas": 454,
+   "motivos": [],
+   "modos": {
+    "SS": 451,
+    "Cross": 3
+   },
+   "personas": 13,
+   "e": 13.172,
+   "ns": {
+    "SS": 2.3171,
+    "Cross": 0.1
+   },
+   "errorAjuste": 45.65,
+   "error": 352.37,
+   "errorSiNo": 352.37,
+   "errorMedia": 340.28,
+   "errorUltimo": 362.08,
+   "maximo": 1144
+  },
+  {
+   "id": "20220527_ETSEIB_10.15_2_20220527",
+   "aula": "10.15_2",
+   "filas": 87,
+   "motivos": [],
+   "modos": {
+    "SS": 21,
+    "Cross": 66
+   },
+   "personas": 19,
+   "e": 93.228,
+   "ns": {
+    "SS": 0.1,
+    "Cross": 6.6058
+   },
+   "errorAjuste": 46.896,
+   "error": 72.146,
+   "errorSiNo": 62.158,
+   "errorMedia": 313.31,
+   "errorUltimo": 58.844,
+   "maximo": 1212.5,
+   "entera": {
+    "e": 93.389,
+    "ns": {
+     "SS": 0.1,
+     "Cross": 7.4213
+    },
+    "error": 56.234
+   }
+  },
+  {
+   "id": "20220527_ETSEIB_10.15_1_20220527",
+   "aula": "10.15_1",
+   "filas": 119,
+   "motivos": [],
+   "modos": {
+    "SS": 119
+   },
+   "personas": 17,
+   "e": 139.68,
+   "ns": {
+    "SS": 5.2338
+   },
+   "errorAjuste": 39.64,
+   "error": 41.944,
+   "errorSiNo": 41.453,
+   "errorMedia": 37.501,
+   "errorUltimo": 36.569,
+   "maximo": 906.5
+  },
+  {
+   "id": "20220505_FNB_E001 (AI2)_20220505",
+   "aula": "E001 (AI2)",
+   "filas": 117,
+   "motivos": [],
+   "modos": {
+    "Cross": 117
+   },
+   "personas": 22,
+   "e": 176.52,
+   "ns": {
+    "Cross": 30
+   },
+   "errorAjuste": 14.771,
+   "error": 68.997,
+   "errorSiNo": 37.989,
+   "errorMedia": 40.507,
+   "errorUltimo": 19.704,
+   "maximo": 615
+  },
+  {
+   "id": "20211119_ETSEIB_10.15_20211119",
+   "aula": "10.15",
+   "filas": 142,
+   "motivos": [
+    "ventilación nueva al final"
+   ]
+  },
+  {
+   "id": "20211119_ETSEIB_LS.4_20211119",
+   "aula": "LS.4",
+   "filas": 111,
+   "motivos": [],
+   "modos": {
+    "Mech": 111
+   },
+   "personas": 11,
+   "e": 108.81,
+   "ns": {
+    "Mech": 4.1468
+   },
+   "errorAjuste": 7.6239,
+   "error": 40.716,
+   "errorSiNo": 30.287,
+   "errorMedia": 25.083,
+   "errorUltimo": 30.858,
+   "maximo": 689
+  },
+  {
+   "id": "20220322_Escola Bressol Vapor Buxeda Nou_A1_",
+   "aula": "p4",
+   "filas": 489,
+   "motivos": [],
+   "modos": {
+    "Cross": 165,
+    "SS": 285,
+    "None_v": 39
+   },
+   "personas": 17,
+   "e": 61.658,
+   "ns": {
+    "Cross": 5.2338,
+    "SS": 1.0258
+   },
+   "errorAjuste": 43.859,
+   "error": 134.06,
+   "errorSiNo": 145.23,
+   "errorMedia": 361.85,
+   "errorUltimo": 300.03,
+   "maximo": 1384,
+   "entera": {
+    "e": 74.44,
+    "ns": {
+     "Cross": 4.6587,
+     "SS": 1.2947,
+     "None_v": 0.32028
+    },
+    "error": 56.362
+   }
+  },
+  {
+   "id": "20220307_Escola St Julia_4to_4to_20220307",
+   "aula": "4to",
+   "filas": 443,
+   "motivos": [],
+   "modos": {
+    "Cross": 286,
+    "SS": 157
+   },
+   "personas": 24,
+   "e": 0,
+   "ns": {
+    "Cross": 0.5732,
+    "SS": 0.1
+   },
+   "errorAjuste": 30.548,
+   "error": 409.05,
+   "errorSiNo": 362.69,
+   "errorMedia": 359.52,
+   "errorUltimo": 384.31,
+   "maximo": 1145,
+   "entera": {
+    "e": 43.902,
+    "ns": {
+     "Cross": 3.6911,
+     "SS": 0.64396
+    },
+    "error": 52.325
+   }
+  },
+  {
+   "id": "20211222_FNB_A12_20211222",
+   "aula": "A12",
+   "filas": 162,
+   "motivos": [
+    "huecos"
+   ]
+  }
+ ]
+}

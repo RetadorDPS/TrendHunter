@@ -25,8 +25,8 @@
    "Universitat Politècnica de Catalunya"
   ]
  },
- "estado": "localizada",
- "detalle": "Leído el diseño de las sesiones; ningún valor de CO₂",
+ "estado": "evaluado",
+ "detalle": "Archivo completo comprobado y juzgado una vez",
  "protocolo": {
   "archivo": "investigacion/PROTOCOLO_G09.md, parte 13",
   "commit": "d423ffe"
@@ -50,7 +50,9 @@
    "nombre": "ieq-dataset.csv",
    "bytes": 1878435,
    "md5": "4e79072861dc6c0ec9d5035769fbfb8c",
-   "url": "https://zenodo.org/api/records/14621677/files/ieq-dataset.csv/content"
+   "url": "https://zenodo.org/api/records/14621677/files/ieq-dataset.csv/content",
+   "sha256": "4a6e57349edf3ab2e0cdfef61f13cfd1941c059a4e2714eefc5dfa74430356a2",
+   "verificado_en": "2027-01-01T04:13:42.614Z"
   }
  ]
 }
