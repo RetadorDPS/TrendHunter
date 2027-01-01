@@ -929,4 +929,21 @@ La peor casa solo llega en el 26 % de los cortes.
 
 Qué permite comprender: el límite no es el tamaño de la batería, sino cuánto se sigue gastando. Con 2 kWh al día, las placas de invierno reponen lo que la noche gasta.
 Qué no es legítimo concluir: que valga en otro clima. Canberra tiene inviernos soleados. Con un cielo del norte de Europa puede fallar. Y la instalación tiene que funcionar sin red.
-Qué pregunta abre: lo mismo con el sol de invierno de España, que Génesis ya tiene en sus datos de PVGIS.
+Qué pregunta abre: lo mismo con un invierno más nublado. Parte 18.
+
+---
+# Parte 18 · las dos semanas, en un invierno más duro
+
+Registrada el 2027-01-01. Intenta tumbar la parte 17 con el sol que Génesis ya trae: año típico de PVGIS en el norte de Italia, 45° N, 8° E. Ya se usó en los apagones de tres días de enero y febrero, así que no es ciega del todo. No he calculado ningún corte de 14 días con él.
+
+Una sola casa supuesta, con la batería mediana de Canberra, 9,8 kWh, y 1,97 kWh al día imprescindibles. Empieza al 45 %, lo mediano allí. Energía de las placas: irradiancia **horizontal** × potencia × 0,75. Unas placas inclinadas dan más en invierno: el cálculo es pesimista. Un corte de 14 días que empieza cada día de diciembre, enero y febrero, a la hora `(7 × día) mod 24`; al acabar diciembre sigue enero del mismo año típico.
+
+| Predicción | Se cumple si |
+|---|---|
+| U1 · con 5 kW también llega | 50 % de los cortes o más |
+| U2 · y con 3 kW | 90 % de los cortes o más |
+| U3 · el inversor sí pesa aquí | Con 50 W siempre encendidos y 3 kW, menos del 90 % |
+
+Mi pronóstico: U1, 95 %. U2, justo en el límite. U3 se cumple.
+Decisión: si U1 falla, la ficha quitará la frase de las dos semanas. Si U2 o U3 fallan, se dice en la ficha con qué placas vale.
+

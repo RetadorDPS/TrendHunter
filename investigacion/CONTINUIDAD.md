@@ -61,5 +61,5 @@ Regla aprendida: antes de juzgar datos nuevos, comprobar signo, unidades y un to
 - Parte 16: lo imprescindible, medido, es un 15 % de mediana (11 a 35 %).
 - Parte 17: con solo eso, la casa mediana pasa 14 días de invierno; sin sol, 26 h.
 
-Siguiente: lo mismo con el sol de invierno de España.
+Siguiente: lo mismo con un invierno más nublado (parte 18, norte de Italia).
 
