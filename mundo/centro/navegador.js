@@ -44,14 +44,23 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     await p.evaluate(()=>GENESIS.hora(Date.UTC(2027,0,1,13),5.2,-52.8));await p.click('[data-ir=vuelo]');const r=A.volar();await p.evaluate(()=>GENESIS.vuelo(3000));await marco(p)
     const s=await p.evaluate(()=>GENESIS.sol()),d=G.aCampus(G.sol(s.ms,G.sitio(5.2,-52.8)).enu),a=A.en(r.serie,3000).s/A.R;assert(Math.abs(s.vuelo[1]-(d[0]*Math.sin(a)+d[1]*Math.cos(a)))<1e-4);assert.deepEqual(e,[])
   }
+  // Paseo: teclado, pared, ficha de la máquina cercana igual al planificador, y salida limpia.
+  const paseo=async()=>{
+    const [p,e]=await abrir({viewport:{width:900,height:600}});await p.click('#camaras >> text=A pie');const a=await p.evaluate(()=>GENESIS.pie());assert.equal(a.z,20)
+    await p.keyboard.down('KeyW');await p.waitForFunction(z=>GENESIS.pie().z<z-1,a.z,{timeout:15000});await p.keyboard.up('KeyW');await marco(p)
+    await p.evaluate(()=>GENESIS.pie({x:-20,z:12.4,yaw:Math.PI}));await p.keyboard.down('ArrowUp');await p.waitForTimeout(900);await p.keyboard.up('ArrowUp');assert((await p.evaluate(()=>GENESIS.pie().z))<12.8,'Atraviesa la fachada')
+    const r=await p.evaluate(()=>{const e=GENESIS.estado();GENESIS.pie({x:e.robot.x-2.2,z:-10.8,yaw:-1.9});return e.robot.activo});await p.waitForFunction(()=>document.querySelector('#cerca b')?.textContent==='Robot de soldadura',null,{timeout:10000});assert.equal(!(await p.locator('#cerca span').textContent()).includes('En espera'),r)
+    await foto(p,'paseo');await p.click('#andar');assert.equal(await p.evaluate(()=>GENESIS.pie()),null);assert(await p.locator('#cerca').isHidden());await p.click('[data-ir=vuelo]');await marco(p);assert.deepEqual(e,[])
+  }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
     const ancho=await p.evaluate(()=>document.documentElement.scrollWidth);assert(ancho<=390,'Desborde horizontal '+ancho)
     await p.tap('[data-ir=vuelo]');await p.tap('#play');const t=await p.evaluate(()=>GENESIS.lectura().tV);await p.waitForTimeout(600);assert(await p.evaluate(()=>GENESIS.lectura().tV)>t,'No reproduce')
     const c=await p.context().newCDPSession(p),g=(type,x)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:x}),antes=await p.evaluate(()=>GENESIS.camara())
     await g('touchStart',[{x:190,y:250}]);for(let i=1;i<6;i++)await g('touchMove',[{x:190+i*18,y:250}]);await g('touchEnd',[]);await marco(p)
-    const luego=await p.evaluate(()=>GENESIS.camara());assert(Math.hypot(...luego.map((v,i)=>v-antes[i]))>1,'El gesto no mueve la cámara');await foto(p,'movil');assert.deepEqual(e,[])
+    const luego=await p.evaluate(()=>GENESIS.camara());assert(Math.hypot(...luego.map((v,i)=>v-antes[i]))>1,'El gesto no mueve la cámara');await foto(p,'movil');
+    await p.tap('[data-ir=campus]');await p.tap('#andar');const q=await p.locator('#palanca').boundingBox(),z=(await p.evaluate(()=>GENESIS.pie())).z,X=q.x+q.width/2,Y=q.y+q.height/2;await g('touchStart',[{x:X,y:Y}]);await g('touchMove',[{x:X,y:Y-45}]);await p.waitForFunction(z=>GENESIS.pie().z<z-.5,z,{timeout:15000});await g('touchEnd',[]);assert.deepEqual(e,[])
   }
-  const [limite]=await Promise.all([escritorio(),movil(),sol()]);await b.close()
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, móvil emulado y gesto táctil')
+  const [limite]=await Promise.all([escritorio(),movil(),Promise.resolve(sol()).then(paseo)]);await b.close()
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

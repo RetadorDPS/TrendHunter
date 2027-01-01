@@ -50,6 +50,9 @@ details{border-top:1px solid var(--linea);margin-top:16px;padding-top:10px}summa
 .tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--linea);vertical-align:top}td{font-variant-numeric:tabular-nums}
 .lista{display:grid;gap:7px}#sitios{grid-template-columns:1fr 1fr}#sitios button{font-size:14px;line-height:1.25}.lista button{text-align:left}.ficha{display:block;color:var(--texto);text-decoration:none;background:var(--alto);border:1px solid var(--linea);border-radius:8px;padding:11px 13px}.ficha:hover{border-color:var(--suave)}.ficha b{display:block}.ficha span{font-size:13.5px;color:var(--suave)}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 input[type=number],input[type=date]{font:inherit;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:7px;padding:8px 10px;min-height:40px;width:100%}aside label select{width:100%;margin-top:4px}.pareja{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:10px 0}aside .casilla{display:flex;gap:9px;align-items:center;min-height:40px;margin:4px 0}.casilla input{width:20px;height:20px;accent-color:var(--acento)}
+#palanca{display:none;position:absolute;left:18px;bottom:78px;width:112px;height:112px;border-radius:50%;background:rgba(9,26,35,.5);border:2px solid rgba(233,242,244,.55);touch-action:none;z-index:2}#palanca i{position:absolute;inset:33px;border-radius:50%;background:#e9f2f4;opacity:.9}
+#cerca{position:absolute;left:50%;top:84px;transform:translateX(-50%);margin:0;max-width:min(92%,440px);background:rgba(9,26,35,.9);border-radius:9px;padding:9px 14px;pointer-events:none}#cerca b{display:block}
+.pie #lienzo{cursor:grab}.pie #nota{display:none}@media(pointer:coarse){.pie #palanca{display:block}}
 [hidden]{display:none!important}
 @media(max-width:820px){
   main{grid-template-columns:none;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--linea);padding:14px 14px 24px}
@@ -99,6 +102,8 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       </div>
       <p id="fase" role="status"></p>
     </div>
+    <p id="cerca" role="status" hidden></p>
+    <div id="palanca" aria-hidden="true"><i></i></div>
     <div id="camaras" role="group" aria-label="Cámara"></div>
     <p id="nota"></p>
     <div id="tiempo">
@@ -147,6 +152,8 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
     <section data-panel="campus" hidden>
       <h1>Campus</h1>
       <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
+      <button id="andar" class="principal grande">Recorrer a pie</button>
+      <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado en el planificador.</p>
       <div id="sitios" class="lista"></div>
       <h2>Sol y sombras</h2>
       <p class="fino" id="resumenDia"></p>
@@ -5542,6 +5549,9 @@ const Taller=(()=>{
       })
       primera=false;cabina.position.y+=(sube-cabina.position.y)*Math.min(1,dt*9);gente.dibujar(t);pintar(plan,e)
     }
+    // Cara interior de la fachada. Solo se ve desde dentro, así la vista de montaje sigue abierta.
+    const frente=new Obra();frente.plano('mate',pared,-23.5,6.5,12.9,25,13,0,Math.PI).plano('mate',zoc,-23.5,1.1,12.87,25,2.2,0,Math.PI).plano('mate',pared,-9.25,18,12.9,3.5,36,0,Math.PI).plano('mate',pared,11.25,18,12.9,3.5,36,0,Math.PI).plano('mate',pared,1,33.5,12.9,17,5,0,Math.PI)
+    frente.caja('pintura',amarillo,-7.5,0,12.75,.18,4,.1).caja('pintura',amarillo,9.5,0,12.75,.18,4,.1);interior.add(frente.grupo({sombra:false}))
     // --- Exterior del edificio, visible solo desde el campus.
     const x=new Obra(),chapa='#e3e9eb'
     const panel=(a,b,y0,y1,z,ry)=>{x.plano('pintura',chapa,(a+b)/2,(y0+y1)/2,z,Math.abs(b-a),y1-y0,0,ry||0);for(let u=Math.min(a,b)+1;u<Math.max(a,b);u+=1.5)x.caja('pintura','#cfd8dc',u,y0,z,.1,y1-y0,.09)}
@@ -5557,7 +5567,7 @@ const Taller=(()=>{
     for(let i=0;i<4;i++)x.caja('metal','#9aa6ad',-31+i*5.2,13.6,-4+(i%2)*7,2.2,1.3,2.2).cil('metal','#7d8a92',-31+i*5.2,14.9,-4+(i%2)*7,.6,.4,.6,16)
     casco.add(x.grupo());const c1=cartel(13,3.2,'GÉNESIS',{fondo:null,color:'#14394b',alto:.85});c1.position.set(13.5,26,0);c1.rotation.y=Math.PI/2;casco.add(c1)
     const c2=cartel(14,2.4,'GÉNESIS  ·  CENTRO AEROESPACIAL',{fondo:null,color:'#14394b',alto:.5});c2.position.set(-25,11,13.45);casco.add(c2)
-    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},tam(k){chispas.material.uniforms.k.value=k},medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
+    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
   }
   return {crear}
 })()
@@ -5594,8 +5604,8 @@ const Recinto=(()=>{
     for(const [a,b,c] of [[-42,14,'#f2f5f6'],[-42,26,'#f2f5f6'],[42,18,'#e8edef']]){o.esfera('pintura',c,px+a,6,pz+b,4.6,32);for(let i=0;i<8;i++){const k=i*Math.PI/4;o.barra('metal','#7d8a92',[px+a+Math.cos(k)*4.1,0,pz+b+Math.sin(k)*4.1],[px+a+Math.cos(k)*4.1,6,pz+b+Math.sin(k)*4.1],.14,8)}}
     o.barra('metal','#c5cdd1',[px-37,.6,pz+20],[px-9,.6,pz+4],.18,10).barra('metal','#c5cdd1',[px+37,.6,pz+18],[px+9,.6,pz+4],.18,10)
     o.cil('pintura',claro,px+30,0,pz-32,.9,26,.8,16).esfera('pintura',claro,px+30,29,pz-32,5,28).cil('pintura',naranja,px+30,28.6,pz-32,5.06,.7,5.06,32)
-    for(const s of [-1,1])for(let i=0;i<14;i++){o.caja('metal','#9aa6ad',px-55+i*8.4,0,pz+s*55,.08,2.2,.08)}
-    for(const s of [-1,1])for(const y of [1,2.1])o.barra('metal','#9aa6ad',[px-55,y,pz+s*55],[px+55,y,pz+s*55],.03,5)
+    for(const s of [-1,1])for(let i=0;i<14;i++)if(s<0||i!==6){o.caja('metal','#9aa6ad',px-55+i*8.4,0,pz+s*55,.08,2.2,.08)}
+    for(const s of [-1,1])for(const y of [1,2.1])for(const [a,b] of s>0?[[-55,-13.2],[3.8,55]]:[[-55,55]])o.barra('metal','#9aa6ad',[px+a,y,pz+s*55],[px+b,y,pz+s*55],.03,5) // Puerta en la carretera.
     // --- Centro de control.
     const cx=60,cz=92
     o.caja('pintura','#e9eef0',cx,0,cz,34,5,15).caja('pintura','#eef2f3',cx+3,5,cz,24,4.4,12).caja('pintura',azul,cx,5,cz,35,.4,16).caja('pintura',azul,cx+3,9.4,cz,25,.45,13)
@@ -5610,7 +5620,7 @@ const Recinto=(()=>{
     for(let i=0;i<9;i++){const x=42+i*3.6,c=['#c9d2d6','#27506a','#b33f34','#f2f5f6','#39434a'][i%5];o.caja('pintura',c,x,.35,76,1.8,.62,4.3).caja('metal','#22303a',x,.95,75.8,1.6,.55,2.2);for(const a of [-.85,.85])for(const b of [-1.4,1.4])o.poner('mate','#15191c',new T.CylinderGeometry(.34,.34,.22,14),x+a,.34,76+b,0,0,Math.PI/2)}
     for(let i=0;i<3;i++)o.cil('metal','#c5cdd1',30+i*4,0,70,.09,12,.05,8)
     grupo.add(o.grupo())
-    for(const [w,h,t,x,y,z,ry] of [[16,2,'CENTRO DE CONTROL',63,7.6,98.2,0],[7,1.2,'PLATAFORMA 1',px-20,3,pz+55.2,0],[6,1.1,'ENERGÍA',-100,4,-.5,0]]){const c=cartel(w,h,t,{fondo:t[0]==='C'?null:'#14394b',color:t[0]==='C'?'#14394b':'#fff'});c.position.set(x,y,z);c.rotation.y=ry;grupo.add(c)}
+    for(const [w,h,t,x,y,z,ry] of [[16,2,'CENTRO DE CONTROL',63,7.6,98.2,0],[7,1.2,'PLATAFORMA 1',px-20,3,pz+55.2,0],[6,1.1,'ENERGÍA',-100,4,-.5,0]]){const c=cartel(w,h,t,{fondo:'#14394b'});c.position.set(x,y,z);c.rotation.y=ry;grupo.add(c)}
     // --- Paneles solares, árboles y arbustos en instancias.
     const repetidos=[],m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),s=new T.Vector3(),v=new T.Vector3()
     const instancias=(g,mat,n,f,tono)=>{const k=new T.InstancedMesh(g,mat,n);for(let i=0;i<n;i++){const a=f(i);e.set(a.rx||0,a.ry||0,0);q.setFromEuler(e);m.compose(v.set(a.x,a.y||0,a.z),q,s.set(a.s||1,a.sy||a.s||1,a.s||1));k.setMatrixAt(i,m);if(tono)k.setColorAt(i,tono(i))}k.castShadow=k.receiveShadow=true;grupo.add(k);repetidos.push(k);return k}
@@ -5630,7 +5640,9 @@ const Recinto=(()=>{
     const charcos=new T.Group();grupo.add(charcos);const luzEn=(x,z,w,h)=>{const c=new T.Mesh(new T.PlaneGeometry(w,h),charco);c.rotation.x=-Math.PI/2;c.position.set(x,.09,z);charcos.add(c)}
     for(let x=26;x<318;x+=32)luzEn(x,41,26,22);luzEn(cx,cz+13,48,18);luzEn(-96,62,26,22);for(const x of [-46,-10])luzEn(x,22,40,24)
     const focos=[[-16,-14],[3,20]].map(([a,b])=>{const f=new T.PointLight('#ffeccb',0,75,1.3);f.position.set(px+a,13,pz+b);grupo.add(f);return f})
-    function noche(n){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;for(const f of focos)f.intensity=n*120}
+    // Los dos focos pasan a la nave cuando la persona está dentro.
+    function noche(n,dentro=0){focos.forEach((f,i)=>{if(dentro>0)f.position.set(...[[1,24,4],[-23,9.5,3]][i]);else f.position.set(px+[-16,3][i],13,pz+[-14,20][i])});if(dentro>0){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;focos.forEach((f,i)=>f.intensity=dentro*[120,60][i]);return}
+      charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;for(const f of focos)f.intensity=n*120}
     // --- Movimiento ilustrativo: camión, antena y banderas.
     const camion=new T.Group(),k=new Obra();k.caja('pintura',claro,0,.7,.5,2.3,2.3,4.6).caja('pintura',naranja,0,1.55,.5,2.33,.3,4.63).caja('pintura','#27506a',0,.6,-2.9,2.2,1.7,1.7).caja('metal','#1b2a33',0,1.4,-3.78,1.95,.7,.05);for(const a of [-1,1])for(const b of [-2.8,.4,1.9])k.poner('mate','#15191c',new T.CylinderGeometry(.48,.48,.3,18),a*.98,.48,b,0,0,Math.PI/2)
     camion.add(k.grupo());grupo.add(camion)
@@ -5645,7 +5657,7 @@ const Recinto=(()=>{
       antena.rotation.y=t*.12;telas.forEach((b,i)=>{const p=b.geometry.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j)+1.5;p.setZ(j,Math.sin(x*2.2-t*4.5+i)*.16*x)}p.needsUpdate=true})
     }
     const opacidad=v=>{for(const k of fundido){k.opacity=v;k.visible=v>.01}}
-    return {grupo,animar,sombras(v){for(const k of repetidos)k.castShadow=v},opacidad,noche,PAD,MESA}
+    return {grupo,animar,sombras(v){for(const k of repetidos)k.castShadow=v},opacidad,noche,camion,arboles:sitios.map(([x,z,s])=>[x,z,.26*s]),PAD,MESA}
   }
   return {crear,PAD,MESA}
 })()
@@ -5665,7 +5677,7 @@ const Cielo=(()=>{
       vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`varying vec3 d;uniform float aire;uniform vec3 sol;void main(){vec3 v=normalize(d);float y=max(v.y,0.);
         vec3 c=mix(vec3(.60,.76,.86),vec3(.10,.30,.62),pow(y,.48));float s=max(dot(v,sol),0.);c+=vec3(1.,.82,.55)*(pow(s,14.)*.22+pow(s,420.)*1.2);
-        float n=sin(v.x*9.+v.z*4.)*sin(v.z*13.-v.x*5.)+.5*sin(v.x*31.+v.z*23.)*sin(v.z*37.);c=mix(c,vec3(.95,.97,.98),smoothstep(.35,1.25,n)*.42*smoothstep(.03,.22,y)*(1.-smoothstep(.35,.95,y)));
+        vec2 p=v.xz/(y+.16)*.55;p+=.35*vec2(sin(p.y*2.3),sin(p.x*1.9));float n=sin(p.x*3.1+p.y*1.3)*sin(p.y*4.1-p.x*1.7)+.5*sin(p.x*9.7+p.y*6.1)*sin(p.y*11.3-p.x*3.)+.25*sin(p.x*23.+p.y*9.)*sin(p.y*27.);c=mix(c,vec3(.95,.97,.98),smoothstep(.35,1.25,n)*.42*smoothstep(.03,.22,y)*(1.-smoothstep(.35,.95,y)));
         // Día, crepúsculo y noche según la altura calculada del Sol. Colores ilustrativos.
         float dia=smoothstep(-.13,.17,sol.y),cre=smoothstep(-.24,-.03,sol.y)*(1.-smoothstep(.06,.34,sol.y)),z=dot(normalize(v.xz+1e-4),normalize(sol.xz+1e-4))*.5+.5;
         c=mix(vec3(.007,.012,.028)+vec3(.012,.016,.024)*exp(-y*6.),c,dia)+vec3(1.,.42,.14)*cre*(.12+.88*z*z*z)*exp(-y*6.5)*.85;
@@ -5750,6 +5762,59 @@ const SolCampus=(()=>{
   const campo=p=>{const G=Geo.enPanel(p,INCLINACION,180);return {irradiancia:G,potencia:G*AREA*RENDIMIENTO}}
   return {crear,vector,luz,campo,INCLINACION,AREA,RENDIMIENTO}
 })()
+
+</script>
+<script>
+'use strict'
+// Recorrido a pie. Colisiones puras en metros, comprobables sin pantalla. Planta: x este, z sur.
+const Paseo=(()=>{
+  const RADIO=.32,ESCALON=.45,OJOS=1.66,INF=Infinity,px=330,pz=-70
+  // Cajas [x0,x1,z0,z1,altura]. Las bajas se suben, las altas cierran el paso.
+  const cajas=[
+    [-36.4,13.4,-13.4,-12.45,INF],[-36.4,-35.7,-13.4,13.5,INF],[12.55,13.4,-13.4,13.5,INF],[-36.4,-7.4,12.8,13.5,INF],[9.4,13.4,12.8,13.5,INF],[-7.6,-5.1,13.2,14.3,INF],
+    [-34.6,-10.4,-10.05,-8.75,.16],[3.25,12.1,-12.3,-11,INF],[8.7,10.1,2.4,4.8,INF],[-35.4,-27,10.5,11.3,INF],[-22.6,-15.4,9.3,12.2,INF],[10.2,12.55,8.3,10.8,INF],[3.7,5,-4.15,-2.85,INF],
+    ...Array.from({length:7},(_,i)=>[-33.5+3.3*i,-30.5+3.3*i,-7.15,-4.85,INF]),
+    [43,77,84.5,99.5,INF],[-109.3,-90.7,-7.3,-.7,INF],...Array.from({length:8},(_,i)=>[-154.3,-79.2,-62+8*i,-58+8*i,INF]),...Array.from({length:9},(_,i)=>[41.1+3.6*i,42.9+3.6*i,73.8,78.2,INF]),
+    [px-8.5,px+8.5,pz-8.5,pz+8.5,2.1],...Array.from({length:8},(_,i)=>[px-8.75-.45*i,px-8.25-.45*i,pz-1.5,pz+1.5,2.1-.26*i]),
+    [275,317,-15.1,-14.9,INF],[333.8,385,-15.1,-14.9,INF],[275,385,-125.1,-124.9,INF]]
+  // Discos [x,z,radio].
+  const discos=[[-3.3,-3.7,.75],[3.3,-3.7,.75],[88,96,1.7],[30,70,.12],[34,70,.12],[38,70,.12],[-96,72,6.55],[px,pz,2],[px-34,pz-30,1.3],[px+34,pz-30,1.3],[px,pz+38,1.3],[px-42,pz+14,4.6],[px-42,pz+26,4.6],[px+42,pz+18,4.6],[px+30,pz-32,1],
+    ...[-7.5,-4.5].flatMap(a=>[-1.5,1.5].map(b=>[px+a,pz+b,.25])),...Array.from({length:10},(_,i)=>[26+32*i,44.5,.15])]
+  const LIMITE=[-225,690,-235,195]
+  function altura(x,z,y){let h=0;for(const c of cajas)if(c[4]<=y+ESCALON&&c[4]>h&&x>=c[0]&&x<=c[1]&&z>=c[2]&&z<=c[3])h=c[4];return h}
+  function libre(x,z,y,mas=[]){
+    if(x<LIMITE[0]||x>LIMITE[1]||z<LIMITE[2]||z>LIMITE[3])return false
+    for(const c of cajas)if(c[4]>y+ESCALON){const a=Math.max(c[0]-x,0,x-c[1]),b=Math.max(c[2]-z,0,z-c[3]);if(a*a+b*b<RADIO*RADIO)return false}
+    for(const l of [discos,mas])for(const d of l){const r=d[2]+RADIO,a=x-d[0],b=z-d[1];if(a*a+b*b<r*r)return false}
+    return true
+  }
+  // Avanza en tramos cortos y desliza por las paredes. Si algo móvil ya toca a la persona, puede alejarse.
+  function mover(p,dx,dz,mas=[]){
+    const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12)),vale=(x,z)=>{const y=altura(x,z,p.y);if(!libre(x,z,p.y)||!libre(x,z,y))return false // Un borde alto actúa como barandilla.
+      if(libre(x,z,y,mas))return true
+      return mas.every(d=>{const r=d[2]+RADIO,a=Math.hypot(x-d[0],z-d[1]);return a>=r||a>Math.hypot(p.x-d[0],p.z-d[1])+1e-9})}
+    for(let i=0;i<n;i++){const a=dx/n,b=dz/n;if(vale(p.x+a,p.z+b)){p.x+=a;p.z+=b}else if(vale(p.x+a,p.z))p.x+=a;else if(vale(p.x,p.z+b))p.z+=b;else break;p.y=altura(p.x,p.z,p.y)}
+    return p
+  }
+  const dentro=(x,z)=>{const d=Math.max(-36-x,x-13,-13-z,z-13);return Math.max(0,Math.min(1,.5-d/3))}
+  const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Centro de control':[72,111,.4],'Energía y observatorio':[-86,11,.55]}
+  // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
+  function mandos(lienzo,palanca,activo){
+    const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
+    const enCampo=e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)
+    addEventListener('keydown',e=>{if(activo()&&usa.includes(e.code)&&!enCampo(e)){teclas.add(e.code);e.preventDefault()}});addEventListener('keyup',e=>teclas.delete(e.code));addEventListener('blur',()=>teclas.clear())
+    let mira=null;lienzo.addEventListener('pointerdown',e=>{if(activo()&&mira===null){mira=[e.pointerId,e.clientX,e.clientY];lienzo.setPointerCapture(e.pointerId)}})
+    lienzo.addEventListener('pointermove',e=>{if(mira?.[0]!==e.pointerId)return;giro.yaw+=(e.clientX-mira[1])*.0045;giro.pitch+=(e.clientY-mira[2])*.0038;mira[1]=e.clientX;mira[2]=e.clientY})
+    for(const t of ['pointerup','pointercancel'])lienzo.addEventListener(t,e=>{if(mira?.[0]===e.pointerId)mira=null})
+    const bola=palanca.firstElementChild;let dedo=null
+    const lleva=e=>{const r=palanca.getBoundingClientRect(),R=r.width/2;let a=(e.clientX-r.left-R)/R,b=(e.clientY-r.top-R)/R;const n=Math.hypot(a,b);if(n>1){a/=n;b/=n}v.x=a;v.y=b;bola.style.transform='translate('+a*R*.6+'px,'+b*R*.6+'px)'}
+    palanca.addEventListener('pointerdown',e=>{dedo=e.pointerId;palanca.setPointerCapture(dedo);lleva(e)});palanca.addEventListener('pointermove',e=>{if(dedo===e.pointerId)lleva(e)})
+    for(const t of ['pointerup','pointercancel'])palanca.addEventListener(t,()=>{dedo=null;v.x=v.y=0;bola.style.transform=''})
+    return ()=>{const k=c=>teclas.has(c)?1:0,o={lado:v.x+k('KeyD')-k('KeyA'),frente:-v.y+k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),giro:k('ArrowLeft')-k('ArrowRight'),corre:k('ShiftLeft')||k('ShiftRight')||Math.hypot(v.x,v.y)>.97,yaw:giro.yaw,pitch:giro.pitch};giro.yaw=giro.pitch=0;return o}
+  }
+  return {RADIO,OJOS,ESCALON,cajas,discos,altura,libre,mover,dentro,entradas,mandos}
+})()
+if(typeof module!=='undefined')module.exports=Paseo
 
 </script>
 <script>
@@ -5854,9 +5919,38 @@ const Vuelo=(()=>{
     taller:{General:[[17,12,45],[-5.5,12.5,-1]],Grúa:[[9.5,29,17],[-3,26,0]],Robot:null,Plataforma:null,Suelo:[[-15,2.1,10.5],[-3,6,-1]]},
     campus:{'Sol y sombras':[[-95,120,330],[70,38,0]],'Vista general':[[-70,62,175],[70,8,-5]],'Nave de integración':[[62,19,72],[-2,16,0]],'Plataforma de ensayos':[[262,17,18],[332,17,-72]],'Centro de control':[[20,16,140],[62,6,90]],'Energía y observatorio':[[-168,26,40],[-104,2,-10]]}
   }
-  let sigue=null,camActual={taller:'General',campus:'Sol y sombras'}
+  let pie=null,sigue=null,camActual={taller:'General',campus:'Sol y sombras'}
   function mirar(p,t){mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.maxPolarAngle=3.1;camara.position.set(...p);mandos.target.set(...t);mandos.update()}
+  // --- A pie: la cámara es una persona de 1,66 m de mirada con colisiones.
+  const leerMandos=Paseo.mandos($('lienzo'),$('palanca'),()=>!!pie)
+  function andar(lugar='Nave de integración'){
+    const [x,z,yaw]=Paseo.entradas[lugar]||Paseo.entradas['Nave de integración'];if(vista!=='campus')ir('campus');sigue=null
+    if(!pie){civil.ritmo(ritmoS=60);$('velocidad').value=60}pie={x,z,y:0,yaw,pitch:0,ojo:0,balanceo:0};camActual.campus=lugar;mandos.enabled=false;document.body.classList.add('pie');camara.fov=camara.aspect<1?72:62;camara.near=.08;camara.updateProjectionMatrix();marcaPie();luces()
+  }
+  function dejarPie(){if(!pie)return;pie=null;mandos.enabled=true;document.body.classList.remove('pie');$('cerca').hidden=true;camara.fov=42;camara.near=.3;camara.updateProjectionMatrix();marcaPie()}
+  function marcaPie(){poner('andar',pie?'Volver a las cámaras':'Recorrer a pie');$('ayudaPie').hidden=!pie}
+  $('andar').onclick=()=>{if(pie)encuadre(camActual.campus in puntos.campus?camActual.campus:'Vista general','campus');else andar()}
+  const movilesPie=e=>{const c=taller.carro.position,t=recinto.camion.position,m=[[c.x,c.z,1.75],[t.x,t.z,2.2],[e.robot.x,M.CARRIL_ROBOT,.85],[0,0,e.plataforma.y<2.3?3.4:2.1]];for(const p of taller.gente.lista)if(p.y<1)m.push([p.x,p.z,.24]);for(const a of recinto.arboles)if(Math.abs(a[0]-pie.x)<3&&Math.abs(a[1]-pie.z)<3)m.push(a);return m}
+  function pasear(dt,e){
+    const o=leerMandos();pie.yaw+=o.yaw+o.giro*dt*1.9;pie.pitch=limitar(pie.pitch+o.pitch,-1.35,1.45);let a=o.lado,b=o.frente;const n=Math.hypot(a,b);if(n>1){a/=n;b/=n}
+    const v=(o.corre?6.5:2.1)*dt,s=Math.sin(pie.yaw),c=Math.cos(pie.yaw),x=pie.x,z=pie.z;Paseo.mover(pie,(a*c-b*s)*v,(-a*s-b*c)*v,movilesPie(e))
+    pie.balanceo+=Math.hypot(pie.x-x,pie.z-z);pie.ojo+=(pie.y-pie.ojo)*Math.min(1,dt*11)
+    camara.position.set(pie.x,pie.ojo+Paseo.OJOS+Math.sin(pie.balanceo*4.2)*.022,pie.z);camara.rotation.set(pie.pitch,pie.yaw,0,'YXZ')
+  }
+  // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
+  function cercania(e){
+    const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
+    const ver=(x,z,r,titulo,texto)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto]}
+    const previa=e.activas.find(k=>['soldadura','limpieza','ensayo'].includes(k.tipo)),iz=act('izado'),tr=act('transporte')
+    ver(e.robot.x,M.CARRIL_ROBOT,7,'Robot de soldadura',()=>e.robot.activo&&previa?faena(previa):'En espera');ver(e.carro.x,e.carro.z,5.5,'Carro de transporte',()=>tr?faena(tr):'En espera')
+    ver(0,0,8,'Vehículo en montaje',()=>e.colocadas+' de '+M.piezas.length+' piezas colocadas. Grúa: '+(iz?faena(iz):'en espera'))
+    taller.gente.lista.forEach((p,i)=>{if(p.y<1&&i<M.equipo.length){const k=e.activas.find(k=>k.personal.includes(i));ver(p.x,p.z,3.2,M.equipo[i].nombre,()=>k?faena(k):'Sin tarea asignada')}})
+    ver(recinto.PAD[0],recinto.PAD[2],22,'Plataforma 1',()=>'Último ensayo calculado: '+reg.estado.toLowerCase()+'. Salida '+hora(new Date(civil.ms))+' UTC');ver(-116,limitar(pie.z,-60,-6),45,'Campo solar',()=>'Estimado '+num(SolCampus.campo(posSol).potencia/1000)+' kW con el Sol a '+num(posSol.altura)+'°')
+    ver(60,92,20,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos')
+    const q=$('cerca');q.hidden=!mejor;if(mejor){const t=mejor[2]();if(q.dataset.t!==mejor[1]+t){q.dataset.t=mejor[1]+t;q.replaceChildren(nodo('b',mejor[1]),nodo('span',t))}}
+  }
   function encuadre(nombre,zona=vista){
+    dejarPie()
     camActual[zona]=nombre;sigue=null
     const c=puntos[zona][nombre]
     if(c){const v=new T.Vector3(...c[0]),t=new T.Vector3(...c[1]),f=limitar(1.25/camara.aspect,1,1.75);v.sub(t).multiplyScalar(f).add(t);mirar(v.toArray(),c[1])}
@@ -5869,6 +5963,7 @@ const Vuelo=(()=>{
     const lista=vista==='vuelo'?[['seguir','Seguimiento'],['plataforma','Desde tierra'],['global','Tierra completa']]:Object.keys(puntos[vista]||{}).map(k=>[k,k])
     if(vista==='campus')return
     for(const [id,t] of lista){const b=nodo('button',t);b.setAttribute('aria-pressed',vista==='vuelo'?modo===id:camActual[vista]===id);b.onclick=()=>vista==='vuelo'?cambiarModo(id):encuadre(id);c.append(b)}
+    if(vista==='taller'){const b=nodo('button','A pie');b.onclick=()=>{correM=true;andar()};c.append(b)}
   }
   function cambiarModo(m){
     modo=m;const f=limitar(1.1/camara.aspect,1,1.8),chico=reg.modelo==='vertical'
@@ -5878,6 +5973,7 @@ const Vuelo=(()=>{
   }
   // --- Paneles.
   function ir(v){
+    dejarPie()
     vista=v;document.body.dataset.vista=v
     document.querySelectorAll('[data-ir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===v));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==v)
     document.querySelector('aside').scrollTop=0
@@ -5913,9 +6009,10 @@ const Vuelo=(()=>{
   }
   function luces(){
     if(vista==='taller'){sol.color.set('#fff0d8');cielo.color.set('#cfe6f5');escena.environmentIntensity=.34;render.toneMappingExposure=.96;recinto.noche(0);fondo.alumbrar(dirSol)}else ambiente(dirSol)
-    const d=vista==='taller'?new T.Vector3(.34,.86,.62).normalize():dirSol,c=vista==='taller'?[-10,8,0]:vista==='vuelo'?recinto.PAD:[40,0,20],L=vista==='taller'?34:vista==='vuelo'?62:180
+    const den=pie?Paseo.dentro(pie.x,pie.z):0;if(den>0){const dia=SolCampus.luz(dirSol.y).dia;recinto.noche(1-Nucleo.suave(.02,.2,dirSol.y),den);cielo.intensity+=den*.28*(1-dia);escena.environmentIntensity+=den*(.3-.26*dia);render.toneMappingExposure+=den*(1-render.toneMappingExposure)}
+    const d=vista==='taller'?new T.Vector3(.34,.86,.62).normalize():dirSol,c=pie?[Math.round(pie.x/4)*4,0,Math.round(pie.z/4)*4]:vista==='taller'?[-10,8,0]:vista==='vuelo'?recinto.PAD:[40,0,20],L=pie?46:vista==='taller'?34:vista==='vuelo'?62:180
     sol.target.position.set(...c);sol.position.set(c[0]+d.x*220,c[1]+d.y*220,c[2]+d.z*220);const s=sol.shadow.camera;s.left=-L;s.right=L;s.top=L;s.bottom=-L;s.near=20;s.far=460;s.updateProjectionMatrix()
-    if(vista==='taller'){sol.intensity=1.9;cielo.intensity=.62}solar.grupo.visible=vista==='campus'&&$('verArco').checked;taller.casco.visible=vista!=='taller';recinto.sombras(vista!=='taller')
+    if(vista==='taller'){sol.intensity=1.9;cielo.intensity=.62}solar.grupo.visible=vista==='campus'&&!pie&&$('verArco').checked;taller.casco.visible=vista!=='taller';recinto.sombras(vista!=='taller')
   }
   function play(){const c=vista==='campus'?correS:vista==='vuelo'?correV:correM,fin=vista==='campus'?false:vista==='vuelo'?tV>=reg.t:tM>=plan.duracion;poner('play',fin?'Repetir':c?'Pausar':'Reproducir')}
   $('play').onclick=()=>{if(vista==='campus')correS=!correS;else if(vista==='vuelo'){if(tV>=reg.t){tV=0;correV=true;cambiarModo('seguir')}else correV=!correV}else{if(tM>=plan.duracion){tM=0;taller.reiniciar();correM=true}else correM=!correM}play()}
@@ -6010,7 +6107,7 @@ const Vuelo=(()=>{
     }
   }
   // --- Campus.
-  for(const k in puntos.campus){const b=nodo('button',k);b.onclick=()=>encuadre(k,'campus');$('sitios').append(b)}
+  for(const k in puntos.campus){const b=nodo('button',k);b.onclick=()=>pie&&Paseo.entradas[k]?andar(k):encuadre(k,'campus');$('sitios').append(b)}
   // --- Calidad: cambia resolución y sombras, nunca el cálculo.
   const niveles={alta:[2,2048],media:[1.25,1024],ligera:[.8,0]};let nivel,eleccion=params.get('calidad')||'auto'
   function calidad(n){nivel=n;const [d,s]=niveles[n];render.setPixelRatio(Math.min(d,Math.max(1,devicePixelRatio||1)*(n==='ligera'?.8:1)));sol.castShadow=s>0;if(s){sol.shadow.mapSize.set(s,s);sol.shadow.map?.dispose();sol.shadow.map=null}tamano(true)}
@@ -6055,12 +6152,12 @@ const Vuelo=(()=>{
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
       let e=M.estado(plan,tM);const r=ritmoMontaje(e);if(correM&&tM<plan.duracion){tM=Math.min(plan.duracion,tM+dt*r);e=M.estado(plan,tM);if(tM>=plan.duracion)play()}
-      if(vista==='taller'||(acum+=dt)>.12){taller.actualizar(plan,e,t,vista==='taller'?dt:acum);acum=0}
+      if(vista==='taller'||(pie&&Math.hypot(pie.x+10,pie.z)<120)||(acum+=dt)>.12){taller.actualizar(plan,e,t,vista==='taller'||pie?Math.max(dt,acum):acum);acum=0}
       vuelo.nave.visible=vuelo.humo.visible=false;if(vista==='campus'||vista==='medidas'){vuelo.nave.visible=reg.modelo==='orbital';vuelo.nave.position.copy(vuelo.origen);vuelo.actualizar(A.en(reg.serie,0),0,t);vuelo.nave.rotation.z=0}
       if(panel&&vista==='taller'){panelTaller(e);poner('ritmoM',correM&&!e.terminado?'×'+r:'Pausa')}
       if(sigue==='robot'){const d=taller.medir().robot-.2-mandos.target.x;if(Math.abs(d)<30&&!camara.userData.libre){camara.position.x+=d;mandos.target.x+=d}}
       if(sigue==='plataforma'){const y=taller.medir().plataforma+1;camara.position.y+=y-mandos.target.y;mandos.target.y=y}
-      mandos.minDistance=vista==='taller'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()
+      if(pie){pasear(dt,e);luces();if(panel)cercania(e)}else{mandos.minDistance=vista==='taller'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
       vPos.copy(camara.position);recinto.opacidad(1);escena.fog.near=700;escena.fog.far=vista==='campus'&&dirSol.y<.1?9000:15000;fondo.situar(0,0);fondo.aire(0);fondo.traza.visible=fondo.marca.visible=false
       pintar(vPos);return
     }
@@ -6106,6 +6203,7 @@ const Vuelo=(()=>{
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
   window.GENESIS={version:'07',camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
+    andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,
     lectura:()=>({vista,tM,tV,modo,nivel,listo,inicioCarga,peor,taller:taller.medir(),altura:vuelo.nave.position.y-mundo.position.y-vuelo.origen.y,dibujo:render.info.render.calls,triangulos:render.info.render.triangles})}
 })()

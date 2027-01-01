@@ -46,6 +46,8 @@
       </div>
       <p id="fase" role="status"></p>
     </div>
+    <p id="cerca" role="status" hidden></p>
+    <div id="palanca" aria-hidden="true"><i></i></div>
     <div id="camaras" role="group" aria-label="Cámara"></div>
     <p id="nota"></p>
     <div id="tiempo">
@@ -94,6 +96,8 @@
     <section data-panel="campus" hidden>
       <h1>Campus</h1>
       <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
+      <button id="andar" class="principal grande">Recorrer a pie</button>
+      <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado en el planificador.</p>
       <div id="sitios" class="lista"></div>
       <h2>Sol y sombras</h2>
       <p class="fino" id="resumenDia"></p>
@@ -132,6 +136,7 @@
 <script src="recinto.js"></script>
 <script src="cielo.js"></script>
 <script src="sol.js"></script>
+<script src="paseo.js"></script>
 <script src="vuelo.js"></script>
 <script>const MEDICIONES=@@MEDICIONES@@</script>
 <script src="centro.js"></script>

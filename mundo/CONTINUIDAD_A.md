@@ -25,7 +25,7 @@ Fecha 2027-01-01. Commit base 9914c19. Archivos reservados: `mundo/`, `fisica/`,
 ## Siguiente paso
 
 1. A1 entregada en G07-3, salvo la prueba en Android físico.
-2. Recorrido a pie por la nave y traslado visible del vehículo a la plataforma.
+2. Traslado visible del vehículo a la plataforma e interior del centro de control.
 3. Módulos de B: el compilador copia los HTML autónomos de `termica/` e `investigacion/` sin editarlos y los enlaza. Para otro módulo, añadir una entrada en `mundo/centro/compilar.js`.
 
 ## Entrega G07-2 · módulos de B
@@ -50,12 +50,20 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 
 **Error corregido de G07-1:** la distancia recorrida pasaba a negativa tras media vuelta a la Tierra, en pantalla y en el JSON exportado (`s_m`). Se corrige en `fisica/ascenso 1.1` y `fisica/test.js` lo vigila. Las alturas, velocidades y desenlaces no cambian.
 
+## Entrega G07-4 · recorrido a pie
+
+- «Recorrer a pie» en Campus y «A pie» en Montaje: cámara a 1,66 m, teclado, arrastre y palanca táctil. Entra en la nave mientras el montaje sigue.
+- `mundo/centro/paseo.js`: colisiones puras en metros. Prueba en Node con cuatro paseos aleatorios de 20.000 pasos, rutas de acceso y escalera de la plataforma (2,1 m). La prueba encontró que se podía quedar atrapado al saltar de la escalera; ahora los bordes altos frenan como una barandilla.
+- La ficha de cercanía lee el planificador (robot, carro, técnicos, vehículo, control) y el Sol. No hay IA.
+- Límites: no se entra en el centro de control ni en el observatorio, y no se sube a la plataforma anular ni a las pasarelas. Alumbrado interior ilustrativo.
+
 ## Publicación
 
 | Entrega | Commit | Despliegue de producción |
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G07-3 | a75daab21de289b78c02aa578773539dbca6e1b0 | dpl_BFzEq2aSqKBGf5NGWCQXsFFCfDE7 (version.json comprobado) |
 | G07-2 | 1b9f9cd89f367e6899c36cf702649ac99e487f76 | dpl_AHpAFRh5VYzqryjHye529JD6h2Kh (version.json comprobado) |
 
 `node despliegue/preparar.js <commit>` genera los dos ficheros para el proyecto `genesis-laboratorio`. Vercel descarga `publico/` de ese commit y rechaza cualquier archivo cuyo SHA-256 no coincida. Retorno a la 06: promover `dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH`.

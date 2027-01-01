@@ -28,8 +28,8 @@ const Recinto=(()=>{
     for(const [a,b,c] of [[-42,14,'#f2f5f6'],[-42,26,'#f2f5f6'],[42,18,'#e8edef']]){o.esfera('pintura',c,px+a,6,pz+b,4.6,32);for(let i=0;i<8;i++){const k=i*Math.PI/4;o.barra('metal','#7d8a92',[px+a+Math.cos(k)*4.1,0,pz+b+Math.sin(k)*4.1],[px+a+Math.cos(k)*4.1,6,pz+b+Math.sin(k)*4.1],.14,8)}}
     o.barra('metal','#c5cdd1',[px-37,.6,pz+20],[px-9,.6,pz+4],.18,10).barra('metal','#c5cdd1',[px+37,.6,pz+18],[px+9,.6,pz+4],.18,10)
     o.cil('pintura',claro,px+30,0,pz-32,.9,26,.8,16).esfera('pintura',claro,px+30,29,pz-32,5,28).cil('pintura',naranja,px+30,28.6,pz-32,5.06,.7,5.06,32)
-    for(const s of [-1,1])for(let i=0;i<14;i++){o.caja('metal','#9aa6ad',px-55+i*8.4,0,pz+s*55,.08,2.2,.08)}
-    for(const s of [-1,1])for(const y of [1,2.1])o.barra('metal','#9aa6ad',[px-55,y,pz+s*55],[px+55,y,pz+s*55],.03,5)
+    for(const s of [-1,1])for(let i=0;i<14;i++)if(s<0||i!==6){o.caja('metal','#9aa6ad',px-55+i*8.4,0,pz+s*55,.08,2.2,.08)}
+    for(const s of [-1,1])for(const y of [1,2.1])for(const [a,b] of s>0?[[-55,-13.2],[3.8,55]]:[[-55,55]])o.barra('metal','#9aa6ad',[px+a,y,pz+s*55],[px+b,y,pz+s*55],.03,5) // Puerta en la carretera.
     // --- Centro de control.
     const cx=60,cz=92
     o.caja('pintura','#e9eef0',cx,0,cz,34,5,15).caja('pintura','#eef2f3',cx+3,5,cz,24,4.4,12).caja('pintura',azul,cx,5,cz,35,.4,16).caja('pintura',azul,cx+3,9.4,cz,25,.45,13)
@@ -44,7 +44,7 @@ const Recinto=(()=>{
     for(let i=0;i<9;i++){const x=42+i*3.6,c=['#c9d2d6','#27506a','#b33f34','#f2f5f6','#39434a'][i%5];o.caja('pintura',c,x,.35,76,1.8,.62,4.3).caja('metal','#22303a',x,.95,75.8,1.6,.55,2.2);for(const a of [-.85,.85])for(const b of [-1.4,1.4])o.poner('mate','#15191c',new T.CylinderGeometry(.34,.34,.22,14),x+a,.34,76+b,0,0,Math.PI/2)}
     for(let i=0;i<3;i++)o.cil('metal','#c5cdd1',30+i*4,0,70,.09,12,.05,8)
     grupo.add(o.grupo())
-    for(const [w,h,t,x,y,z,ry] of [[16,2,'CENTRO DE CONTROL',63,7.6,98.2,0],[7,1.2,'PLATAFORMA 1',px-20,3,pz+55.2,0],[6,1.1,'ENERGÍA',-100,4,-.5,0]]){const c=cartel(w,h,t,{fondo:t[0]==='C'?null:'#14394b',color:t[0]==='C'?'#14394b':'#fff'});c.position.set(x,y,z);c.rotation.y=ry;grupo.add(c)}
+    for(const [w,h,t,x,y,z,ry] of [[16,2,'CENTRO DE CONTROL',63,7.6,98.2,0],[7,1.2,'PLATAFORMA 1',px-20,3,pz+55.2,0],[6,1.1,'ENERGÍA',-100,4,-.5,0]]){const c=cartel(w,h,t,{fondo:'#14394b'});c.position.set(x,y,z);c.rotation.y=ry;grupo.add(c)}
     // --- Paneles solares, árboles y arbustos en instancias.
     const repetidos=[],m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),s=new T.Vector3(),v=new T.Vector3()
     const instancias=(g,mat,n,f,tono)=>{const k=new T.InstancedMesh(g,mat,n);for(let i=0;i<n;i++){const a=f(i);e.set(a.rx||0,a.ry||0,0);q.setFromEuler(e);m.compose(v.set(a.x,a.y||0,a.z),q,s.set(a.s||1,a.sy||a.s||1,a.s||1));k.setMatrixAt(i,m);if(tono)k.setColorAt(i,tono(i))}k.castShadow=k.receiveShadow=true;grupo.add(k);repetidos.push(k);return k}
@@ -64,7 +64,9 @@ const Recinto=(()=>{
     const charcos=new T.Group();grupo.add(charcos);const luzEn=(x,z,w,h)=>{const c=new T.Mesh(new T.PlaneGeometry(w,h),charco);c.rotation.x=-Math.PI/2;c.position.set(x,.09,z);charcos.add(c)}
     for(let x=26;x<318;x+=32)luzEn(x,41,26,22);luzEn(cx,cz+13,48,18);luzEn(-96,62,26,22);for(const x of [-46,-10])luzEn(x,22,40,24)
     const focos=[[-16,-14],[3,20]].map(([a,b])=>{const f=new T.PointLight('#ffeccb',0,75,1.3);f.position.set(px+a,13,pz+b);grupo.add(f);return f})
-    function noche(n){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;for(const f of focos)f.intensity=n*120}
+    // Los dos focos pasan a la nave cuando la persona está dentro.
+    function noche(n,dentro=0){focos.forEach((f,i)=>{if(dentro>0)f.position.set(...[[1,24,4],[-23,9.5,3]][i]);else f.position.set(px+[-16,3][i],13,pz+[-14,20][i])});if(dentro>0){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;focos.forEach((f,i)=>f.intensity=dentro*[120,60][i]);return}
+      charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;for(const f of focos)f.intensity=n*120}
     // --- Movimiento ilustrativo: camión, antena y banderas.
     const camion=new T.Group(),k=new Obra();k.caja('pintura',claro,0,.7,.5,2.3,2.3,4.6).caja('pintura',naranja,0,1.55,.5,2.33,.3,4.63).caja('pintura','#27506a',0,.6,-2.9,2.2,1.7,1.7).caja('metal','#1b2a33',0,1.4,-3.78,1.95,.7,.05);for(const a of [-1,1])for(const b of [-2.8,.4,1.9])k.poner('mate','#15191c',new T.CylinderGeometry(.48,.48,.3,18),a*.98,.48,b,0,0,Math.PI/2)
     camion.add(k.grupo());grupo.add(camion)
@@ -79,7 +81,7 @@ const Recinto=(()=>{
       antena.rotation.y=t*.12;telas.forEach((b,i)=>{const p=b.geometry.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j)+1.5;p.setZ(j,Math.sin(x*2.2-t*4.5+i)*.16*x)}p.needsUpdate=true})
     }
     const opacidad=v=>{for(const k of fundido){k.opacity=v;k.visible=v>.01}}
-    return {grupo,animar,sombras(v){for(const k of repetidos)k.castShadow=v},opacidad,noche,PAD,MESA}
+    return {grupo,animar,sombras(v){for(const k of repetidos)k.castShadow=v},opacidad,noche,camion,arboles:sitios.map(([x,z,s])=>[x,z,.26*s]),PAD,MESA}
   }
   return {crear,PAD,MESA}
 })()

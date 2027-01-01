@@ -11,7 +11,7 @@ const Cielo=(()=>{
       vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`varying vec3 d;uniform float aire;uniform vec3 sol;void main(){vec3 v=normalize(d);float y=max(v.y,0.);
         vec3 c=mix(vec3(.60,.76,.86),vec3(.10,.30,.62),pow(y,.48));float s=max(dot(v,sol),0.);c+=vec3(1.,.82,.55)*(pow(s,14.)*.22+pow(s,420.)*1.2);
-        float n=sin(v.x*9.+v.z*4.)*sin(v.z*13.-v.x*5.)+.5*sin(v.x*31.+v.z*23.)*sin(v.z*37.);c=mix(c,vec3(.95,.97,.98),smoothstep(.35,1.25,n)*.42*smoothstep(.03,.22,y)*(1.-smoothstep(.35,.95,y)));
+        vec2 p=v.xz/(y+.16)*.55;p+=.35*vec2(sin(p.y*2.3),sin(p.x*1.9));float n=sin(p.x*3.1+p.y*1.3)*sin(p.y*4.1-p.x*1.7)+.5*sin(p.x*9.7+p.y*6.1)*sin(p.y*11.3-p.x*3.)+.25*sin(p.x*23.+p.y*9.)*sin(p.y*27.);c=mix(c,vec3(.95,.97,.98),smoothstep(.35,1.25,n)*.42*smoothstep(.03,.22,y)*(1.-smoothstep(.35,.95,y)));
         // Día, crepúsculo y noche según la altura calculada del Sol. Colores ilustrativos.
         float dia=smoothstep(-.13,.17,sol.y),cre=smoothstep(-.24,-.03,sol.y)*(1.-smoothstep(.06,.34,sol.y)),z=dot(normalize(v.xz+1e-4),normalize(sol.xz+1e-4))*.5+.5;
         c=mix(vec3(.007,.012,.028)+vec3(.012,.016,.024)*exp(-y*6.),c,dia)+vec3(1.,.42,.14)*cre*(.12+.88*z*z*z)*exp(-y*6.5)*.85;

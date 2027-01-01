@@ -198,6 +198,9 @@ const Taller=(()=>{
       })
       primera=false;cabina.position.y+=(sube-cabina.position.y)*Math.min(1,dt*9);gente.dibujar(t);pintar(plan,e)
     }
+    // Cara interior de la fachada. Solo se ve desde dentro, así la vista de montaje sigue abierta.
+    const frente=new Obra();frente.plano('mate',pared,-23.5,6.5,12.9,25,13,0,Math.PI).plano('mate',zoc,-23.5,1.1,12.87,25,2.2,0,Math.PI).plano('mate',pared,-9.25,18,12.9,3.5,36,0,Math.PI).plano('mate',pared,11.25,18,12.9,3.5,36,0,Math.PI).plano('mate',pared,1,33.5,12.9,17,5,0,Math.PI)
+    frente.caja('pintura',amarillo,-7.5,0,12.75,.18,4,.1).caja('pintura',amarillo,9.5,0,12.75,.18,4,.1);interior.add(frente.grupo({sombra:false}))
     // --- Exterior del edificio, visible solo desde el campus.
     const x=new Obra(),chapa='#e3e9eb'
     const panel=(a,b,y0,y1,z,ry)=>{x.plano('pintura',chapa,(a+b)/2,(y0+y1)/2,z,Math.abs(b-a),y1-y0,0,ry||0);for(let u=Math.min(a,b)+1;u<Math.max(a,b);u+=1.5)x.caja('pintura','#cfd8dc',u,y0,z,.1,y1-y0,.09)}
@@ -213,7 +216,7 @@ const Taller=(()=>{
     for(let i=0;i<4;i++)x.caja('metal','#9aa6ad',-31+i*5.2,13.6,-4+(i%2)*7,2.2,1.3,2.2).cil('metal','#7d8a92',-31+i*5.2,14.9,-4+(i%2)*7,.6,.4,.6,16)
     casco.add(x.grupo());const c1=cartel(13,3.2,'GÉNESIS',{fondo:null,color:'#14394b',alto:.85});c1.position.set(13.5,26,0);c1.rotation.y=Math.PI/2;casco.add(c1)
     const c2=cartel(14,2.4,'GÉNESIS  ·  CENTRO AEROESPACIAL',{fondo:null,color:'#14394b',alto:.5});c2.position.set(-25,11,13.45);casco.add(c2)
-    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},tam(k){chispas.material.uniforms.k.value=k},medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
+    return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
   }
   return {crear}
 })()
