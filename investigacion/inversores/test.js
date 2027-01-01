@@ -1,0 +1,5 @@
+'use strict'
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{leer,juzgar}=require('./juzgar'),w=j=>['N1','N2','N3','N4'].map(k=>j[k]),CAB='Name,Pso,Paco,Pnt,CEC_Type\nUnits,W,W,W,\n[0],a,b,c,d\n'
+const L=leer(CAB+'A: X [208V],30,4000,1,G\nA: X [240V],50,4000,3,G\nB: Y [240V],20,3000,.5,U\nC: Grande [480V],200,30000,9,U\nD: Z [240V],,3000,1,U\n');assert.equal(L.modelos.length,2);assert.equal(L.modelos[0].pso,40);assert.equal(L.modelos[0].pnt,2);assert.equal(L.malas,1);assert.throws(()=>leer('Name,Pso,Paco,Pnt,CEC_Type\nUnits,kW,W,W,\n\n'),/Unidades/)
+const m=(a,b)=>Array.from({length:10},(_,i)=>({pso:i<2?a:b,pnt:1}));assert.deepEqual(w(juzgar(m(5,40),x=>x>20?.7:.95)),[true,true,true,true]);assert.deepEqual(w(juzgar(m(70,80).map(x=>({...x,pnt:9})),x=>x>75?.95:.5)),[false,false,false,false])
+const f=path.join(__dirname,'resumen.json');let e='sin resultado todavía';if(fs.existsSync(f)){const d=JSON.parse(fs.readFileSync(f)),q=d.medidas;assert.deepEqual(w(d),[q.N1>=20&&q.N1<=60,q.N2<=5,q.N3<.9,q.N4>=.9]);e='resultado real coherente'}console.log('OK · inversores: modelos repetidos, unidades y cuatro criterios · '+e)
