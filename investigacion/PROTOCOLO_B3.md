@@ -53,3 +53,60 @@ Calculado el 2027-01-01 con `termica/evidencia.js`, sin ajustar nada. Estos crit
 Lectura: con la fuga conocida, el balance de energía es compatible con lo medido. El modelo ideal no predice esa fuga. Faltan 1,107 W/K, que aquí se atribuyen a tuberías, soportes y juntas sin haberlos medido por separado. Es el dato que el equipo autónomo ya había puesto el primero en su lista de mediciones, antes de este contraste.
 
 Consecuencias: el equipo repite sus preguntas en un depósito con +1,1 W/K. Esa condición nace de un solo depósito; no es un valor típico demostrado. La temperatura uniforme exige un modelo por capas antes de afirmar nada sobre el agua caliente disponible arriba.
+
+# Adenda 2 · temperatura por capas, antes de calcular
+
+Registrada el 2027-01-01, sin haber ejecutado el modelo. **No es una predicción a ciegas**: las temperaturas de 1, 6 y 24 h ya se conocen por la adenda 1. Por eso no se ajusta ningún número y se escriben antes los criterios.
+
+Motivo: el criterio D falló. Hasta 13,7 °C entre arriba y abajo.
+
+Depósito: el de Fan y Furbo (2009). Pérdidas medidas de tapa, pared y fondo por separado, ecuaciones 1 a 3 del artículo, evaluadas con la temperatura de cada capa. Ambiente 23,2 °C. Diez capas iguales, como en el artículo.
+
+| Hipótesis | Modelo |
+|---|---|
+| L0 | Temperatura uniforme con las mismas pérdidas. Referencia |
+| L1 | Cada capa pierde su calor. Solo hay conducción en el agua y mezcla cuando queda agua fría sobre caliente |
+| L2 | L1 y, además, el enfriamiento baja pegado a la pared con la fracción publicada `a = 0,25·Gr^−0,60` (ecuación 12), con Gr en K/m y a ≤ 1 |
+
+**Aviso de dependencia:** la ecuación 12 se ajustó a simulaciones CFD de este mismo depósito. Que L2 acierte aquí es coherencia, no validación. Hace falta otro depósito.
+
+| Criterio | Se cumple si |
+|---|---|
+| E1 · L1 basta | Arriba y abajo a 1, 6 y 24 h, los seis valores, con error ≤ 2,3 °C, el máximo que declara el CFD del artículo |
+| E2 · L2 basta | Lo mismo con L2 |
+| E3 · L2 mejora | El error máximo de L2 es menor que el de L0 y el de L1 |
+| E4 · salto | L2 da a 24 h una diferencia arriba-abajo de 13,7 ± 3 °C |
+
+Controles, que deben cumplirse para aceptar cualquier resultado: balance de energía con residuo relativo ≤ 1e-9; una sola capa igual a L0 (≤ 0,01 °C); paso de tiempo a la mitad cambia ≤ 0,02 °C; con ambiente igual al agua no cambia nada; L1 con 20 y 40 capas cambia ≤ 0,5 °C arriba.
+
+Mi pronóstico: E1 falla abajo; E2 dudoso, porque la capa más baja mide 17 cm y el sensor está «en el fondo mismo».
+
+Sensibilidades que se publicarán salga lo que salga: a ≤ 0,7; 20 y 40 capas con `a` repartida por capa (`a^(10/N)`); pared de acero de 3 mm, que es un supuesto porque el artículo no da el espesor; ambiente ±1,5 °C.
+
+## Resultado de la adenda 2
+
+Calculado el 2027-01-01 con `node termica/capas.contraste.js`, después de publicar los criterios en el commit `577f0ea`. Nada se ha ajustado.
+
+| Modelo | 1 h, abajo / arriba | 6 h | 24 h | Error máximo |
+|---|---|---|---|---|
+| Medido | 74,5 / 79,3 °C | 65,6 / 76,5 °C | 52,7 / 66,4 °C | |
+| L0 uniforme | 79,16 | 75,17 | 63,07 | 10,37 °C |
+| L1 conducción y mezcla | 77,99 / 79,29 | 69,35 / 75,87 | 50,55 / 65,15 | 3,75 °C |
+| L2 con ecuación 12 | 77,74 / 79,54 | 68,98 / 76,25 | 50,09 / 65,64 | 3,38 °C |
+
+| Criterio | Veredicto |
+|---|---|
+| E1 · L1 basta | **Falla**: 3,75 °C, abajo a las 6 h |
+| E2 · L2 basta | **Falla**: 3,38 °C, abajo a las 6 h |
+| E3 · L2 mejora | Se cumple, pero sobre L1 solo gana 0,37 °C |
+| E4 · salto de 13,7 ± 3 °C | Se cumple: 15,55 °C |
+| Los cinco controles | Se cumplen |
+
+Lectura:
+
+- **Arriba acierta.** Error máximo de L2 0,76 °C, frente a 3,33 °C del modelo uniforme. Con las seis sensibilidades no pasa de 1,15 °C.
+- **Abajo no se puede usar.** Con 10, 20 y 40 capas da 50,1, 45,8 y 43,6 °C a 24 h; medido, 52,7 °C. Repartir la ecuación 12 por capas no la hace independiente de la malla.
+- Una pared de acero de 3 mm, supuesta, sube el fondo a 54,4 °C a 24 h y empeora las 6 h. El calor que baja por el metal importa y el artículo no da su espesor.
+- La mezcla por sí sola explica casi toda la mejora. La ecuación 12 añade poco en este depósito.
+
+Uso permitido: explorar cuánto dura caliente el agua de arriba. No sustituye a `termica/modelo.js` ni entra en los veredictos del equipo. Falta contrastarlo en un depósito distinto, con espesor de pared conocido.
