@@ -29,6 +29,11 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   const golpe={x:0,z:20,y:0};P.mover(golpe,-20,0);P.mover(golpe,0,-30);assert(golpe.z>13.5,'Atraviesa la fachada');assert.equal(P.dentro(0,0).f,1);assert.equal(P.dentro(0,40).f,0);assert.deepEqual(P.dentro(92,57),{f:1,i:1});assert.deepEqual(P.dentro(60,92),{f:1,i:2});assert.deepEqual(P.dentro(-109,14),{f:1,i:3})
   assert.equal(M.CARRIL_ROBOT,-9.4);M.piezas.forEach((p,i)=>assert(!P.libre(...p.ranura,0),'Pieza '+i+' sin colisión'))
 }
+{ // Andar: mismo recorrido a 20, 60 y 144 imágenes por segundo, palanca gradual y cámara que no cruza paredes.
+  const P=require('./paseo'),ruta=f=>{let v=0,x=0;for(let i=0;i<f*2;i++){const r=P.impulso(v,i<f?2.4:0,1/f);v=r[0];x+=r[1]}return x};for(const f of [20,60,144])assert(Math.abs(ruta(f)-2.4)<1e-4,f+' fps: '+ruta(f))
+  assert.equal(P.rapidez(0),0);assert.equal(P.rapidez(.1),0);let u=0;for(let m=.12;m<=1;m+=.01){const r=P.rapidez(m);assert(r>=u&&r-u<.2);u=r}assert(Math.abs(P.rapidez(1)-5)<1e-9)
+  for(let i=0;i<4000;i++){const k=Object.values(P.entradas)[i%Object.keys(P.entradas).length],p={x:k[0],z:k[1],y:0},a=i*2.399,b=Math.sin(i)*.9,d=[Math.sin(a)*Math.cos(b),-Math.sin(b),Math.cos(a)*Math.cos(b)],L=P.alcance(p,P.OJOS,d,3);assert(L>=.25&&L<=3);if(L>.3&&P.OJOS+d[1]*L<1.9)assert(P.libre(p.x+d[0]*(L-.1),p.z+d[2]*(L-.1),Math.max(0,P.OJOS+d[1]*L-.9)),'Cámara dentro de un cuerpo')}
+}
 { // Laboratorio: la sala dibuja lo mismo que calcula B, también con cuadernos ausentes, rotos o alterados.
   const Lab=require('./laboratorio'),M=require('../../termica/modelo'),C=require('../../termica/campana'),{validarTelemetria}=require('../../investigacion/contrato'),leer2=(x,q)=>Lab.interpretar(x,M,C,q)
   const v=leer2('');assert(v.ejemplo&&v.corridas&&v.registrado===null);assert(leer2('{roto').aviso);assert(leer2('[{"x":1}]').ejemplo)
