@@ -18,6 +18,7 @@
   const lugares=[['Costa ecuatorial (5,2° N, 52,8° O)',5.2,-52.8],['Madrid (40,4° N, 3,7° O)',40.4,-3.7],['Ecuador (0°, 0°)',0,0],['Sídney (33,9° S, 151,2° E)',-33.87,151.21],['Tromsø (69,7° N, 19,0° E)',69.65,18.96],['Polo Sur (90° S)',-90,0]]
   let sitio=Geo.sitio(5.2,-52.8),diaSol,ritmoS=300,correS=true;const civil=Geo.reloj(Date.UTC(2027,0,1,13),ritmoS),dirSol=new T.Vector3(),dirV=new T.Vector3()
   const fondo=Cielo.crear(),solar=SolCampus.crear(),taller=Taller.crear(),recinto=Recinto.crear(),lab=Laboratorio.crear(),sede=Sede.crear(),energia=Energia.crear(),instalacion=Instalacion.crear();recinto.grupo.add(lab.grupo,sede.grupo,energia.grupo,instalacion.grupo);mundo.add(taller.grupo,recinto.grupo,solar.grupo)
+  const espacio=Espacio.crear($('rotulos'),fondo.tierra.material.map,fondo.velo.material.map),astro=Espacio.cieloCampus(fondo,espacio.S);espacio.ocultar()
   const vuelo=Vuelo.crear(mundo,recinto.PAD,recinto.MESA);escena.add(vuelo.nave)
   const mandos=new T.OrbitControls(camara,$('lienzo'));mandos.enableDamping=true;mandos.dampingFactor=.09;mandos.zoomSpeed=.8
   // --- Estado de la misión: una misma configuración para montar y volar.
@@ -32,7 +33,7 @@
     taller:{General:[[17,12,45],[-5.5,12.5,-1]],Grúa:[[9.5,29,17],[-3,26,0]],Robot:null,Plataforma:null,Suelo:[[-15,2.1,10.5],[-3,6,-1]]},
     campus:{'Sol y sombras':[[-95,120,330],[70,38,0]],'Vista general':[[-70,62,175],[70,8,-5]],'Nave de integración':[[62,19,72],[-2,16,0]],'Plataforma de ensayos':[[262,17,18],[332,17,-72]],'Centro de control':[[20,16,140],[62,6,90]],'Laboratorio térmico':[[113,13,86],[92,2,57]],'Centro de energía':[[-92,11,44],[-109,2,13]],'Energía y observatorio':[[-168,26,40],[-104,2,-10]]}
   }
-  let pie=null,sigue=null,camActual={taller:'General',campus:'Sol y sombras'}
+  let pie=null,sigue=null,camActual={taller:'General',campus:'Sol y sombras',espacio:'Tierra y Luna'}
   function mirar(p,t){mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.maxPolarAngle=3.1;camara.position.set(...p);mandos.target.set(...t);mandos.update()}
   // --- A pie: la cámara es una persona de 1,66 m de mirada con colisiones.
   const leerMandos=Paseo.mandos($('lienzo'),$('palanca'),()=>!!pie&&!Salas.abierta)
@@ -66,6 +67,7 @@
     if(Paseo.dentro(pie.x,pie.z).i===3){energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
     if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Comparar los números',()=>abrirSala('instalacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===1)ver(...Laboratorio.TERMOMETRO,3,'Medir la fuga de un depósito',()=>'Dos lecturas de un termómetro separadas unas horas bastan para saber cuánto calor pierde el tuyo.','Meter mis lecturas',()=>abrirSala('fuga'))
+    ver(-96,72,17,'Observatorio',()=>{const l=astro.luna();return l?'Luna '+l.nombre.toLowerCase().replace('luna ','')+', '+(l.altura>0?'a '+num(l.altura)+'° de altura.':'bajo el horizonte.'):'Tierra, Luna y Sol calculados.'},'Mirar al espacio',()=>ir('espacio'))
     const L=lab.dato;if(L&&Paseo.dentro(pie.x,pie.z).i===1){
       ver(...Laboratorio.MESA,3.4,'Newton · Física, sigue reglas',()=>L.ejemplo?'En espera. Aún no hay ninguna campaña en el cuaderno.':(L.estado==='activa'?'Campaña en marcha, ':L.estado==='interrumpida'?'Campaña interrumpida: se cerró la página o el navegador la suspendió. Abre el cuaderno para seguir. Lleva ':'Campaña '+L.estado+', ')+L.hechos+' de '+L.limite+' ensayos. '+(L.ultima?L.ultima.rol+': '+L.ultima.texto:''),'Abrir el cuaderno de ensayos',()=>abrirSala('termica'))
       if(L.corridas)Laboratorio.DEPOSITOS.forEach(([x,z],i)=>ver(x,z,4.6,['Depósito de referencia','Depósito de prueba'][i],()=>{const k=L.corridas[i],q=Laboratorio.instante(k,lab.t);return num(q.T_C,1)+' °C, '+(q.perdida_W<0?'gana ':'pierde ')+num(Math.abs(q.perdida_W))+' W. '+num(k.parametros.volumen_m3*1000)+' L, '+num(k.derivados.diametro_m*100)+' × '+num(k.derivados.altura_m*100)+' cm, aislante de '+num(k.parametros.e_m*1000)+' mm.'},'Ver la hipótesis '+((L.h+1)%L.total+1),()=>lab.siguiente()))
@@ -83,6 +85,7 @@
   }
   function botones(){
     const c=$('camaras');c.replaceChildren()
+    if(vista==='espacio'){for(const k of ['Tierra y Luna','Tierra','Luna','Sombra de la Luna','Sistema solar']){const b=nodo('button',k);b.setAttribute('aria-pressed',camActual.espacio===k);b.onclick=()=>apuntar(k);c.append(b)}return}
     const lista=vista==='vuelo'?[['seguir','Seguimiento'],['plataforma','Desde tierra'],['global','Tierra completa']]:Object.keys(puntos[vista]||{}).map(k=>[k,k])
     if(vista==='campus')return
     for(const [id,t] of lista){const b=nodo('button',t);b.setAttribute('aria-pressed',vista==='vuelo'?modo===id:camActual[vista]===id);b.onclick=()=>vista==='vuelo'?cambiarModo(id):encuadre(id);c.append(b)}
@@ -94,23 +97,50 @@
     if(m==='global'){const e=A.en(reg.serie,tV),a=e.s/A.R,R=fondo.R;mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.target.set(0,-R,0);camara.position.set(Math.sin(a+.15)*R*2.6*f,-R+Math.cos(a+.15)*R*1.9*f,R*1.5*f);mandos.update()}
     botones()
   }
+  // --- Espacio. La cámara se acerca o se aleja por escalas; el cuerpo enfocado es siempre el origen.
+  let viaje=null,ritmoE=21600,eclipse=null;const quieto=matchMedia('(prefers-reduced-motion:reduce)')
+  function dentroDeFechas(){const a=Astros.DESDE_ms+36e5,b=Astros.HASTA_ms-36e5,m=limitar(civil.ms,a,b);if(m!==civil.ms){civil.poner(m);correS=false;play()}}
+  function apuntar(nombre,desde){
+    const antes=espacio.foco,p0=desde||camara.position.clone();let origen=null;if(!desde){const a=espacio.S.pos(antes,civil.ms);camActual.espacio=nombre;const fin=espacio.vista(nombre,camara.aspect),b=espacio.S.pos(espacio.foco,civil.ms);origen=[p0.add(new T.Vector3((a[0]-b[0])/1000,(a[2]-b[2])/1000,-(a[1]-b[1])/1000)),fin]}else{camActual.espacio=nombre;origen=[p0,espacio.vista(nombre,camara.aspect)]}
+    mandos.target.set(0,0,0);const [x,y]=origen;viaje=quieto.matches?null:{t:0,a:x.clone().normalize(),b:y.clone().normalize(),la:Math.log(x.length()),lb:Math.log(y.length())};camara.position.copy(viaje?x:y);textoEscala();botones()
+  }
+  mandos.addEventListener('start',()=>viaje=null)
+  function textoEscala(){poner('eEscala',espacio.foco==='sol'?'Distancias a escala. Los puntos marcan dónde está cada planeta, no su tamaño. Las trayectorias cubren una vuelta, o los cuatro años calculados en Júpiter y Saturno.':espacio.aumento>1?'Distancias reales. Tierra y Luna dibujadas diez veces más grandes.':'Tamaños y distancias reales. Cada punto de la órbita de la Luna son seis horas.')}
+  const fechaE=ms=>new Date(ms).toLocaleString('es-ES',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  const CLASE={total:'total',anular:'anular',parcial:'parcial',penumbral:'de penumbra'}
+  function verEclipse(e){eclipse=e;civil.poner(e.ms-(e.tipo==='sol'?100:150)*60000);ritmoE=1200;civil.ritmo(ritmoE);$('velocidad').value=ritmoE;correS=true;espacio.aumento=1;$('eAmpliar').checked=false;play();espacio.colocar(civil.ms);apuntar(e.tipo==='sol'?'Sombra de la Luna':'Luna');listaEclipses()}
+  function listaEclipses(){$('eEclipses').replaceChildren(...espacio.eclipses.map(e=>{const b=nodo('button','Eclipse '+CLASE[e.clase]+' de '+(e.tipo==='sol'?'Sol':'Luna'));b.setAttribute('aria-pressed',e===eclipse);b.append(nodo('span',fechaE(e.ms)+' UTC'+(e.tipo==='sol'?'. '+(r=>r?'Desde el campus tapa el '+num(r.tapado*100)+' % del Sol':'No se ve desde el campus')(vistoDesde(e)):'')));b.onclick=()=>verEclipse(e);return b}));const i=eclipse?espacio.eclipses.indexOf(eclipse):espacio.eclipses.findIndex(e=>e.ms>civil.ms),l=$('eEclipses'),b=l.children[Math.max(0,i)];l.scrollTop=b.offsetTop-l.children[0].offsetTop}
+  const vistos=new Map();function vistoDesde(e){const k=e.ms+'|'+sitio.lat+'|'+sitio.lon;if(!vistos.has(k))vistos.set(k,Astros.desde(espacio.S,e,sitio,Geo));return vistos.get(k)}
+  function panelEspacio(){
+    const S=espacio.S,ms=civil.ms,l=S.desdeTierra('luna',ms),s=S.desdeTierra('sol',ms),f=Astros.fase(S,ms),d=camara.position.length(),ancho=2*d*Math.tan(camara.fov*Math.PI/360)*camara.aspect*1000;poner('eFecha',fechaE(ms));poner('eLuna',num(Math.hypot(...l))+' km');poner('eSol',num(Math.hypot(...s)/1e6,2)+' millones de km');poner('eAncho',ancho>2e6?num(ancho/1e6)+' millones de km':num(ancho,0)+' km')
+    const cerca=espacio.eclipses.find(e=>Math.abs(e.ms-ms)<(e.tipo==='sol'?2.6:3)*36e5);poner('eResumen',cerca?'Eclipse '+CLASE[cerca.clase]+' de '+(cerca.tipo==='sol'?'Sol':'Luna')+'. Máximo el '+fechaE(cerca.ms)+' UTC'+(cerca.lugar?', cerca de '+num(Math.abs(cerca.lugar.lat),1)+'° '+(cerca.lugar.lat<0?'S':'N')+' y '+num(Math.abs(cerca.lugar.lon),1)+'° '+(cerca.lugar.lon<0?'O':'E'):'')+'.':f.nombre+', iluminada al '+num(f.iluminada*100)+' %.')
+    const a=Date.UTC(new Date(ms).getUTCFullYear(),0,1),b=Date.UTC(new Date(ms).getUTCFullYear()+1,0,1);$('linea').value=Math.round((ms-a)/(b-a)*10000)
+  }
+  function cuadroEspacio(dt,t){
+    if(correS)civil.avanzar(dt);dentroDeFechas();espacio.colocar(civil.ms)
+    if(viaje){viaje.t=Math.min(1,viaje.t+dt/2.8);const k=viaje.t*viaje.t*(3-2*viaje.t),v=viaje.a.clone().lerp(viaje.b,k);if(v.lengthSq()<1e-4)v.set(0,1,0);camara.position.copy(v.normalize().multiplyScalar(Math.exp(viaje.la+(viaje.lb-viaje.la)*k)));if(viaje.t>=1)viaje=null}
+    const r=(Astros.RADIO[espacio.foco]/1000)*(espacio.foco==='sol'?1:espacio.aumento),m=espacio.medidas(),cerca=Math.min(...[['tierra',m.tierra],['luna',m.luna]].map(([k,p])=>camara.position.distanceTo(vPos.set(...p))-Astros.RADIO[k]/1000*espacio.aumento));mandos.target.set(0,0,0);mandos.minDistance=r*1.05;mandos.maxDistance=3e6;mandos.maxPolarAngle=3.13;if(!viaje)mandos.update();else camara.lookAt(0,0,0)
+    camara.near=limitar(cerca*.3,.02,2e4);camara.far=8e6;camara.updateProjectionMatrix();render.toneMappingExposure=1;render.clear();render.render(espacio.escena,camara);const e=$('escena');espacio.rotular(camara,e.clientWidth,e.clientHeight,render.getPixelRatio());if(t-ultimoPanel>.1){ultimoPanel=t;panelEspacio()}
+  }
+  $('eAmpliar').onchange=e=>{espacio.aumento=e.target.checked?10:1;espacio.colocar(civil.ms);textoEscala()};$('eConos').onchange=e=>{espacio.conos=e.target.checked};$('eConstel').onchange=e=>espacio.verConstelaciones(e.target.checked);$('eVolver').onclick=()=>ir('campus')
   // --- Paneles.
   function ir(v){
-    dejarPie()
-    vista=v;document.body.dataset.vista=v
+    dejarPie();const deCampus=vista==='campus'
+    if(vista==='espacio'&&v!=='espacio'){viaje=null;espacio.ocultar();mandos.enablePan=true;camara.near=.3;camara.far=60000;camara.updateProjectionMatrix();diaSol=null;situarSol()}
+    vista=v;civil.ritmo(v==='espacio'?ritmoE:ritmoS);document.body.dataset.vista=v
     document.querySelectorAll('[data-ir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===v));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==v)
     document.querySelector('aside').scrollTop=0
-    const op=v==='campus'?[[1,'×1'],[60,'×60'],[300,'×300'],[1800,'×1.800']]:v==='vuelo'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Ritmo auto'],[60,'×60'],[240,'×240'],[900,'×900']]
-    $('velocidad').replaceChildren(...op.map(([a,b])=>{const o=nodo('option',b);o.value=a;return o}));$('velocidad').value=v==='campus'?ritmoS:v==='vuelo'?ritmoV:ritmoM
-    $('nota').textContent=v==='vuelo'?'Fuego, humo y cielo son ilustrativos':v==='taller'?'Pared frontal retirada. Alumbrado interior fijo':'Sol calculado. Cielo y colores ilustrativos'
-    textoSalida();botones();luces();if(v==='vuelo')cambiarModo(modo);else{mundo.position.set(0,0,0);if(v!=='medidas')encuadre(camActual[v]);else encuadre('Vista general','campus')}
+    const op=v==='espacio'?[[60,'×60'],[1200,'20 min/s'],[21600,'6 h/s'],[86400,'1 día/s'],[604800,'1 semana/s']]:v==='campus'?[[1,'×1'],[60,'×60'],[300,'×300'],[1800,'×1.800']]:v==='vuelo'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Ritmo auto'],[60,'×60'],[240,'×240'],[900,'×900']]
+    $('velocidad').replaceChildren(...op.map(([a,b])=>{const o=nodo('option',b);o.value=a;return o}));$('velocidad').value=v==='espacio'?ritmoE:v==='campus'?ritmoS:v==='vuelo'?ritmoV:ritmoM
+    $('nota').textContent=v==='espacio'?'Posiciones calculadas. Nubes, relieve lunar y brillos ilustrativos':v==='vuelo'?'Fuego, humo y cielo son ilustrativos':v==='taller'?'Pared frontal retirada. Alumbrado interior fijo':'Sol calculado. Cielo y colores ilustrativos'
+    textoSalida();botones();luces();if(v==='espacio'){dentroDeFechas();mandos.enablePan=false;espacio.enfocar('tierra');espacio.colocar(civil.ms);listaEclipses();apuntar(camActual.espacio,deCampus?espacio.direccion(sitio.lat,sitio.lon).multiplyScalar(6.9):espacio.vista('Tierra',camara.aspect));panelEspacio()}else if(v==='vuelo')cambiarModo(modo);else{mundo.position.set(0,0,0);if(v!=='medidas')encuadre(camActual[v]);else encuadre('Vista general','campus')}
     play();if(v==='vuelo')graficas();if(v==='medidas')comparar()
     if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)
   }
   // --- Sol: una sola función lleva el cálculo a la escena.
   const fechaLocal=ms=>new Date(ms+sitio.lon*240000),dos=v=>String(v).padStart(2,'0'),hora=d=>dos(d.getUTCHours())+':'+dos(d.getUTCMinutes()),diaTexto=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
   let posSol
-  function situarSol(){posSol=Geo.sol(civil.ms,sitio);dirSol.copy(SolCampus.vector(posSol));solar.poner(dirSol);if(!diaSol||civil.ms<diaSol.inicio||civil.ms>=diaSol.inicio+864e5)nuevoDia()}
+  function situarSol(){posSol=Geo.sol(civil.ms,sitio);dirSol.copy(SolCampus.vector(posSol));solar.poner(dirSol);astro.poner(civil.ms,sitio);if(!diaSol||civil.ms<diaSol.inicio||civil.ms>=diaSol.inicio+864e5)nuevoDia()}
   function nuevoDia(){
     diaSol=Geo.dia(civil.ms,sitio);solar.trazar(diaSol.inicio,sitio);let E=0;for(let m=5;m<1440;m+=10)E+=SolCampus.campo(Geo.sol(diaSol.inicio+m*60000,sitio)).potencia/6
     const l=fechaLocal(civil.ms);$('fecha').value=l.getUTCFullYear()+'-'+dos(l.getUTCMonth()+1)+'-'+dos(l.getUTCDate())
@@ -118,7 +148,7 @@
     poner('energiaDia','Campo solar del campus: '+num(SolCampus.AREA)+' m², inclinado '+num(SolCampus.INCLINACION)+'° al sur, rendimiento supuesto del 20 %. Energía estimada del día sin nubes: '+num(E/1e6,1)+' MWh.')
   }
   function textoSalida(){const d=new Date(civil.ms);poner('salida','Despegue el '+diaTexto(d)+' a las '+hora(d)+' UTC, '+(posSol.altura>-.833?'con el Sol a '+num(posSol.altura)+'° de altura':'de noche')+'. Se cambia en Campus. La Tierra del modelo no gira, así que el Sol queda fijo durante el vuelo.')}
-  function panelSol(){poner('cHora',hora(fechaLocal(civil.ms)));poner('cUtc',hora(new Date(civil.ms)));poner('cAltura',num(posSol.altura,1)+'°');poner('cAzimut',num(posSol.azimut)+'°');poner('cPotencia',num(SolCampus.campo(posSol).potencia/1000)+' kW');$('linea').value=Math.round((civil.ms-diaSol.inicio)/8640)}
+  function panelSol(){const l=astro.luna();poner('lunaAhora',l?'Luna: '+l.nombre.toLowerCase()+', iluminada al '+num(l.iluminada*100)+' %, '+(l.altura>0?'a '+num(l.altura)+'° de altura y '+num(l.azimut)+'° de azimut.':'bajo el horizonte.')+' Estrellas reales de Hipparcos, giradas según la hora y el lugar.':'La Luna solo se calcula de 2025 a 2028.');poner('cHora',hora(fechaLocal(civil.ms)));poner('cUtc',hora(new Date(civil.ms)));poner('cAltura',num(posSol.altura,1)+'°');poner('cAzimut',num(posSol.azimut)+'°');poner('cPotencia',num(SolCampus.campo(posSol).potencia/1000)+' kW');$('linea').value=Math.round((civil.ms-diaSol.inicio)/8640)}
   function mover(lat,lon){const l=(civil.ms-diaSol.inicio)/864e5,f=fechaLocal(civil.ms);sitio=Geo.sitio(lat,lon);civil.poner(Date.UTC(f.getUTCFullYear(),f.getUTCMonth(),f.getUTCDate())-lon*240000+l*864e5);diaSol=null;fondo.sitio(sitio);fondo.trazar(reg.serie,reg.estado);situarSol();luces()}
   lugares.forEach(([t],i)=>{const o=nodo('option',t);o.value=i;$('lugar').append(o)});{const o=nodo('option','Otras coordenadas');o.value='propio';$('lugar').append(o)}
   $('lugar').onchange=e=>{const p=lugares[e.target.value];$('propio').hidden=!!p;if(p)mover(p[1],p[2]);else{$('lat').value=sitio.lat;$('lon').value=sitio.lon}}
@@ -137,10 +167,11 @@
     sol.target.position.set(...c);sol.position.set(c[0]+d.x*220,c[1]+d.y*220,c[2]+d.z*220);const s=sol.shadow.camera;s.left=-L;s.right=L;s.top=L;s.bottom=-L;s.near=20;s.far=460;s.updateProjectionMatrix()
     if(vista==='taller'){sol.intensity=1.9;cielo.intensity=.62}solar.grupo.visible=vista==='campus'&&!pie&&$('verArco').checked;taller.casco.visible=vista!=='taller';recinto.sombras(vista!=='taller')
   }
-  function play(){const c=vista==='campus'?correS:vista==='vuelo'?correV:correM,fin=vista==='campus'?false:vista==='vuelo'?tV>=reg.t:tM>=plan.duracion;poner('play',fin?'Repetir':c?'Pausar':'Reproducir')}
-  $('play').onclick=()=>{if(vista==='campus')correS=!correS;else if(vista==='vuelo'){if(tV>=reg.t){tV=0;correV=true;cambiarModo('seguir')}else correV=!correV}else{if(tM>=plan.duracion){tM=0;taller.reiniciar();correM=true}else correM=!correM}play()}
-  $('linea').oninput=e=>{const f=e.target.value/10000;if(vista==='campus'){civil.poner(diaSol.inicio+Math.min(f,.99999)*864e5);situarSol();luces()}else if(vista==='vuelo')tV=deLinea(f);else{tM=f*plan.duracion;taller.reiniciar()}play()}
-  $('velocidad').onchange=e=>{const v=e.target.value==='auto'?'auto':+e.target.value;if(vista==='campus')civil.ritmo(ritmoS=v);else if(vista==='vuelo')ritmoV=v;else ritmoM=v}
+  const enCivil=()=>vista==='campus'||vista==='espacio'
+  function play(){const c=enCivil()?correS:vista==='vuelo'?correV:correM,fin=enCivil()?false:vista==='vuelo'?tV>=reg.t:tM>=plan.duracion;poner('play',fin?'Repetir':c?'Pausar':'Reproducir')}
+  $('play').onclick=()=>{if(enCivil())correS=!correS;else if(vista==='vuelo'){if(tV>=reg.t){tV=0;correV=true;cambiarModo('seguir')}else correV=!correV}else{if(tM>=plan.duracion){tM=0;taller.reiniciar();correM=true}else correM=!correM}play()}
+  $('linea').oninput=e=>{const f=e.target.value/10000;if(vista==='espacio'){const y=new Date(civil.ms).getUTCFullYear(),a=Date.UTC(y,0,1);civil.poner(a+Math.min(f,.9999)*(Date.UTC(y+1,0,1)-a));dentroDeFechas()}else if(vista==='campus'){civil.poner(diaSol.inicio+Math.min(f,.99999)*864e5);situarSol();luces()}else if(vista==='vuelo')tV=deLinea(f);else{tM=f*plan.duracion;taller.reiniciar()}play()}
+  $('velocidad').onchange=e=>{const v=e.target.value==='auto'?'auto':+e.target.value;if(vista==='espacio')civil.ritmo(ritmoE=v);else if(vista==='campus')civil.ritmo(ritmoS=v);else if(vista==='vuelo')ritmoV=v;else ritmoM=v}
   document.querySelectorAll('[data-lugar]').forEach(b=>b.onclick=()=>andar(b.dataset.lugar));document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>abrirSala(b.dataset.abrir))
   document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir))
   // La línea de tiempo del vuelo dedica tres cuartos de su longitud al tramo con motor.
@@ -272,6 +303,7 @@
     const t=ms/1000,dt=Math.min(.1,Math.max(0,t-antes));antes=t
     if(!dt)return
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
+    if(vista==='espacio'){cuadroEspacio(dt,t);return}
     recinto.animar(t);if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta)energia.actualizar(t,Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120));if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
     const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
     if(vista!=='vuelo'){
@@ -307,7 +339,7 @@
     if(panel){panelVuelo(q);poner('ritmoV',correV&&tV<reg.t?'×'+num(r,r%1?1:0):'Pausa')}
     if(modo==='global'){
       fondo.globo.visible=fondo.halo.visible=true;fondo.situar(0,0);fondo.aire(4e5);fondo.traza.visible=fondo.marca.visible=true;fondo.marca.position.copy(fondo.punto(q.x,q.y));fondo.marca.scale.setScalar(camara.position.distanceTo(mandos.target)*.008)
-      camara.near=50;camara.far=90000;camara.updateProjectionMatrix();fondo.domo.position.copy(camara.position);fondo.astros.position.copy(camara.position);render.clear();render.render(fondo.escena,camara);camara.near=.3;camara.far=60000;camara.updateProjectionMatrix();return
+      camara.near=50;camara.far=90000;camara.updateProjectionMatrix();fondo.domo.position.copy(camara.position);fondo.astros.position.copy(camara.position);astro.dibujar(camara.position,0,1);render.clear();render.render(fondo.escena,camara);camara.near=.3;camara.far=60000;camara.updateProjectionMatrix();return
     }
     fondo.aire(q.h);const ver=suave(16000,6500,q.h);recinto.opacidad(ver);recinto.grupo.visible=ver>.01;taller.grupo.visible=ver>.01
     escena.fog.near=700+q.h*2;escena.fog.far=15000+q.h*2.4;
@@ -318,15 +350,15 @@
   function pintar(pos,altura=0){
     fondo.globo.visible=fondo.halo.visible=vista==='vuelo'&&reg.modelo==='orbital'&&altura>2500;recinto.grupo.visible=vista!=='vuelo'||recinto.grupo.visible;if(vista!=='vuelo')taller.grupo.visible=true
     const c=fondo.cam;c.quaternion.copy(camara.quaternion);c.fov=camara.fov;c.aspect=camara.aspect;c.near=.5;c.position.copy(pos).multiplyScalar(.001);c.updateProjectionMatrix()
-    fondo.domo.position.copy(c.position);fondo.astros.position.copy(c.position)
+    fondo.domo.position.copy(c.position);fondo.astros.position.copy(c.position);astro.dibujar(c.position,vista==='vuelo'?A.en(reg.serie,tV).s/A.R:0,1-.55*SolCampus.luz(dirSol.y).dia)
     render.clear();render.render(fondo.escena,c);render.clearDepth();render.render(escena,camara)
   }
   // --- Arranque.
   fondo.sitio(sitio);situarSol();simular('nominal');{const k=plan.tareas.find(k=>k.tipo==='izado'&&k.pieza===2);tM=k.inicio+380}
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
-  const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','medidas'].includes(pedido)?pedido:'taller')
+  const pedido=location.hash.slice(1);ir(['taller','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
-  window.GENESIS={version:'08',instalacion:()=>({cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
+  window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
     andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,

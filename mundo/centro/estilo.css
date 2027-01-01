@@ -22,7 +22,7 @@ h1{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:650}h2{font-size:15
 .lectura>div{padding:0 13px;border-right:1px solid var(--linea)}.lectura>div:last-child{border:0}
 .lectura small{display:block;font-size:12px;color:var(--suave)}.lectura b{font-size:18px;font-weight:620;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lectura .ancho b{white-space:normal;font-size:16px}
-[data-vista=campus] #hudCampus,[data-vista=taller] #hudTaller,[data-vista=vuelo] #hudVuelo{display:flex}
+[data-vista=campus] #hudCampus,[data-vista=espacio] #hudEspacio,[data-vista=taller] #hudTaller,[data-vista=vuelo] #hudVuelo{display:flex}
 #fase{display:none;width:fit-content;margin:8px 0 0;padding:5px 12px;border-radius:7px;background:rgba(9,26,35,.86);font-weight:600}[data-vista=vuelo] #fase{display:block}
 #fase.bien{background:#0f5b46}#fase.mal{background:#8a3420}
 #camaras{position:absolute;right:12px;bottom:74px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}#camaras button{background:rgba(9,26,35,.86);min-height:38px;padding:6px 12px}#camaras button[aria-pressed=true]{background:#e9f2f4}
@@ -59,3 +59,4 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
 
 @media(min-width:900px) and (pointer:fine){#cerca{top:auto;bottom:76px}}
 .ancha{width:100%}
+#rotulos{position:absolute;inset:0;overflow:hidden;pointer-events:none}#rotulos span{position:absolute;left:0;top:0;font-size:14px;color:#e9f2f4;text-shadow:0 0 4px #000,0 0 2px #000;white-space:nowrap}#eEclipses{max-height:300px;overflow:auto}#eEclipses button{font-size:14px;line-height:1.3}#eEclipses span{display:block;color:var(--suave);font-size:13px}#eEclipses [aria-pressed=true] span{color:inherit}
