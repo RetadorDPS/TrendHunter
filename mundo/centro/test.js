@@ -4,6 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const raiz=path.join(__dirname,'../..'),leer=n=>fs.readFileSync(path.join(raiz,n),'utf8')
 const a=construir(),termica=fs.existsSync(path.join(raiz,'publico/termica.html'))?['termica.html']:[],b=construir({web:true,modulos:termica})
 assert.equal(leer('Genesis-07.html'),a,'Recompilar Genesis-07.html');assert.equal(leer('publico/index.html'),b,'Recompilar publico/index.html')
+if(termica.length)assert.equal(leer('publico/termica.html'),leer('termica/Genesis-termica-01.html'),'Térmica distinta de la entregada por B')
 assert.equal(leer('publico/genesis-06.html'),leer('Genesis-06.html'))
 for(const h of [a,b]){
   assert(!h.includes('@@'));assert(!/<(script|img|link|iframe)[^>]+(src|href)=/.test(h.replace(/<script>[\s\S]*?<\/script>/g,'')))
