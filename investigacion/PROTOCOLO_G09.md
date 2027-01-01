@@ -629,3 +629,25 @@ Límites ya conocidos: el diario dice si hay alguien, no cuántos; las puertas y
 Mi pronóstico: X2 se cumple, X3 es la dudosa: la rutina de una familia predice mucho.
 Decisión: si X1 y X2 se cumplen, B entrega a A este motor para el hábitat con su error real. Si no, se entrega el fallo y se explica qué falta.
 
+## Resultado de la parte 12
+
+Calculado después de publicar criterios, `ffd265c`, y programa, `70c2937`. 16 habitaciones, 12 válidas, 5 dormitorios. `aire/resumen.json`.
+
+| | Medido | Veredicto |
+|---|---|---|
+| X1 · error de 200 ppm o menos | 99 ppm | Se cumple, **pero no significa nada**: la media sola también acierta a menos de 100 en la mitad |
+| X2 · mejor que la media en el 75 % | 67 % | **Falla** |
+| X3 · mejor que la rutina en la mitad | 25 % | **Falla** |
+| X4 · emisión creíble | 1 de 5 dormitorios | **Falla** |
+| X5 · los dormitorios se cargan | 0 % del tiempo ocupado por encima de 1.000 ppm | **Falla** |
+
+**Por qué falla.** En 10 de 12 habitaciones el ajuste se va al límite inferior, 0,05 renovaciones por hora, y la gente emitiría 1 a 5 L/h, imposible para un adulto. Lo que se acumula en una habitación se reparte por el piso. No es una caja cerrada.
+En el dormitorio 13, el que más se cargó, el modelo da valores creíbles, 0,9 renovaciones y 32 L/h, y mejora a la media: 292 ppm de error frente a 441. Es un caso, elegido al ver el resultado: no prueba nada.
+**Error mío en X1**: no lo comparé con lo que hace un adivino sencillo. Un umbral solo, sin comparación, no mide mérito.
+
+Exploración posterior, con el piso entero como una caja, `aire/exploracion-piso.json`: gana a la media en los cinco pisos, pero por poco. La emisión sube a 2–10 L/h por habitación ocupada. Ayuda y no basta.
+
+Qué permite comprender: saber si hay alguien no basta para predecir el aire de un cuarto con puertas abiertas. Hace falta saber cuánta gente hay y qué está abierto.
+Decisión: el motor **no se entrega como validado**. A puede usar la ecuación en un hábitat cerrado rotulándola «física conocida, sin contrastar».
+Qué pregunta abre: ¿acierta si se sabe cuántas personas hay y si las ventanas están cerradas?
+

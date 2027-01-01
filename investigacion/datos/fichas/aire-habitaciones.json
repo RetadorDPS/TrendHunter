@@ -28,9 +28,12 @@
    "Knudsen, Henrik N."
   ]
  },
- "estado": "localizada",
- "detalle": "Criterios registrados; ningún resultado leído",
- "protocolo": null,
+ "estado": "evaluado",
+ "detalle": "Archivo completo comprobado y juzgado una vez",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 12",
+  "commit": "ffd265c"
+ },
  "archivos": [
   {
    "nombre": "Dataset description.docx",
@@ -43,7 +46,9 @@
    "nombre": "Dataset.csv",
    "bytes": 1288904,
    "md5": "4b7fd01aa417fb84a6880bb61d94775d",
-   "url": "https://zenodo.org/api/records/10761326/files/Dataset.csv/content"
+   "url": "https://zenodo.org/api/records/10761326/files/Dataset.csv/content",
+   "sha256": "c08081438816078bdce5d607383dc3e610e2584c479de3d0a4d9b5ded1215ee9",
+   "verificado_en": "2027-01-01T04:11:28.595Z"
   }
  ]
 }

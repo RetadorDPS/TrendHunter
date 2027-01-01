@@ -1,0 +1,370 @@
+{
+ "fuente": "Andersen y otros, Aalborg, Zenodo 10761326, CC BY 4.0",
+ "doi": "10.5281/zenodo.10761326",
+ "protocolo": {
+  "archivo": "investigacion/PROTOCOLO_G09.md, parte 12",
+  "commit": "ffd265c"
+ },
+ "modelo": "aire-1.0",
+ "habitaciones": 16,
+ "validas": 12,
+ "dormitorios": 5,
+ "medidas": {
+  "X1": 98.802,
+  "X2": 0.66667,
+  "X3": 0.25,
+  "X4": 0.2,
+  "X5": 0
+ },
+ "X1": true,
+ "X2": false,
+ "X3": false,
+ "X4": false,
+ "X5": false,
+ "detalle": [
+  {
+   "id": 1,
+   "tipo": "1",
+   "piso": 1,
+   "m2": 16,
+   "dormitorio": true,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    76,
+    104
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 51.757,
+   "emite_L_h": 2.0703,
+   "errorAjuste": 79.529,
+   "error": 83.764,
+   "errorMedia": 94.678,
+   "errorRutina": 65.46,
+   "sobre1000": 0,
+   "maximo": 882.9,
+   "nEnBorde": true
+  },
+  {
+   "id": 2,
+   "tipo": "5",
+   "piso": 1,
+   "m2": 33,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    176,
+    245
+   ],
+   "valida": true,
+   "n": 0.093359,
+   "E": 50.82,
+   "emite_L_h": 4.1927,
+   "errorAjuste": 55.056,
+   "error": 81.604,
+   "errorMedia": 87.726,
+   "errorRutina": 76.237,
+   "sobre1000": 0,
+   "maximo": 934.2,
+   "nEnBorde": false
+  },
+  {
+   "id": 3,
+   "tipo": "1",
+   "piso": 2,
+   "m2": 16,
+   "dormitorio": true,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    94,
+    139
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 16.845,
+   "emite_L_h": 0.67378,
+   "errorAjuste": 69.599,
+   "error": 75.79,
+   "errorMedia": 81.851,
+   "errorRutina": 44.056,
+   "sobre1000": 0,
+   "maximo": 744.67,
+   "nEnBorde": true
+  },
+  {
+   "id": 4,
+   "tipo": "3",
+   "piso": 2,
+   "m2": 20,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    99,
+    116
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 34.236,
+   "emite_L_h": 1.7118,
+   "errorAjuste": 71.962,
+   "error": 56.418,
+   "errorMedia": 43.254,
+   "errorRutina": 46.878,
+   "sobre1000": 0,
+   "maximo": 775.7,
+   "nEnBorde": true
+  },
+  {
+   "id": 5,
+   "tipo": "4",
+   "piso": 2,
+   "m2": 21,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    57,
+    63
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 49.177,
+   "emite_L_h": 2.5818,
+   "errorAjuste": 64.573,
+   "error": 69.012,
+   "errorMedia": 44.99,
+   "errorRutina": 44.104,
+   "sobre1000": 0,
+   "maximo": 706.9,
+   "nEnBorde": true
+  },
+  {
+   "id": 6,
+   "tipo": "2",
+   "piso": 2,
+   "m2": 9,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    2,
+    13
+   ],
+   "valida": false
+  },
+  {
+   "id": 7,
+   "tipo": "1",
+   "piso": 3,
+   "m2": 16,
+   "dormitorio": true,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    93,
+    124
+   ],
+   "valida": true,
+   "n": 0.12757,
+   "E": 116.16,
+   "emite_L_h": 4.6463,
+   "errorAjuste": 143.78,
+   "error": 142.12,
+   "errorMedia": 164.45,
+   "errorRutina": 119.3,
+   "sobre1000": 0.37097,
+   "maximo": 1112,
+   "nEnBorde": false
+  },
+  {
+   "id": 8,
+   "tipo": "5",
+   "piso": 3,
+   "m2": 33,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    129,
+    220
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 27.508,
+   "emite_L_h": 2.2694,
+   "errorAjuste": 99.992,
+   "error": 115.31,
+   "errorMedia": 95.827,
+   "errorRutina": 101.29,
+   "sobre1000": 0.018182,
+   "maximo": 1048.7,
+   "nEnBorde": true
+  },
+  {
+   "id": 9,
+   "tipo": "1",
+   "piso": 4,
+   "m2": 16,
+   "dormitorio": true,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    107,
+    124
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 26.903,
+   "emite_L_h": 1.0761,
+   "errorAjuste": 94.381,
+   "error": 83.055,
+   "errorMedia": 98.931,
+   "errorRutina": 81.605,
+   "sobre1000": 0,
+   "maximo": 823.2,
+   "nEnBorde": true
+  },
+  {
+   "id": 10,
+   "tipo": "3",
+   "piso": 4,
+   "m2": 20,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    19,
+    17
+   ],
+   "valida": false
+  },
+  {
+   "id": 11,
+   "tipo": "4",
+   "piso": 4,
+   "m2": 21,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    38,
+    47
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 92.373,
+   "emite_L_h": 4.8496,
+   "errorAjuste": 63.729,
+   "error": 113.84,
+   "errorMedia": 78.057,
+   "errorRutina": 73.166,
+   "sobre1000": 0,
+   "maximo": 790.2,
+   "nEnBorde": true
+  },
+  {
+   "id": 12,
+   "tipo": "2",
+   "piso": 4,
+   "m2": 9,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    0,
+    15
+   ],
+   "valida": false
+  },
+  {
+   "id": 13,
+   "tipo": "1",
+   "piso": 5,
+   "m2": 16,
+   "dormitorio": true,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    133,
+    168
+   ],
+   "valida": true,
+   "n": 0.89786,
+   "E": 796.81,
+   "emite_L_h": 31.873,
+   "errorAjuste": 344.25,
+   "error": 291.86,
+   "errorMedia": 440.75,
+   "errorRutina": 308.1,
+   "sobre1000": 0.66071,
+   "maximo": 2168.5,
+   "nEnBorde": false
+  },
+  {
+   "id": 14,
+   "tipo": "3",
+   "piso": 5,
+   "m2": 20,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    45,
+    23
+   ],
+   "valida": false
+  },
+  {
+   "id": 15,
+   "tipo": "4",
+   "piso": 5,
+   "m2": 21,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    106,
+    115
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 54.743,
+   "emite_L_h": 2.874,
+   "errorAjuste": 123.34,
+   "error": 127.01,
+   "errorMedia": 133.05,
+   "errorRutina": 146.53,
+   "sobre1000": 0.1913,
+   "maximo": 1100.8,
+   "nEnBorde": true
+  },
+  {
+   "id": 16,
+   "tipo": "2",
+   "piso": 5,
+   "m2": 9,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    32,
+    33
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 184.28,
+   "emite_L_h": 4.1463,
+   "errorAjuste": 144.39,
+   "error": 133.67,
+   "errorMedia": 144.57,
+   "errorRutina": 181.17,
+   "sobre1000": 0.090909,
+   "maximo": 1125.1,
+   "nEnBorde": true
+  }
+ ]
+}

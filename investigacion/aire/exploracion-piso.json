@@ -1,0 +1,131 @@
+{
+ "evidencia": "exploracion",
+ "aviso": "Hecha después de ver el fallo por habitación. «ocupada» suma habitaciones con alguien, no personas.",
+ "pisos": [
+  {
+   "habitaciones": 2,
+   "id": 1,
+   "tipo": "piso",
+   "piso": 1,
+   "m2": 49,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    252,
+    349
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 16.83,
+   "emite_L_h": 2.061,
+   "errorAjuste": 45.94,
+   "error": 61.33,
+   "errorMedia": 68.74,
+   "errorRutina": 67.99,
+   "sobre1000": 0,
+   "maximo": 863.9,
+   "nEnBorde": true
+  },
+  {
+   "habitaciones": 4,
+   "id": 2,
+   "tipo": "piso",
+   "piso": 2,
+   "m2": 66,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    252,
+    331
+   ],
+   "valida": true,
+   "n": 0.05,
+   "E": 9.926,
+   "emite_L_h": 1.638,
+   "errorAjuste": 28.35,
+   "error": 33.49,
+   "errorMedia": 33.79,
+   "errorRutina": 32.46,
+   "sobre1000": 0,
+   "maximo": 663.5,
+   "nEnBorde": true
+  },
+  {
+   "habitaciones": 2,
+   "id": 3,
+   "tipo": "piso",
+   "piso": 3,
+   "m2": 49,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    222,
+    344
+   ],
+   "valida": true,
+   "n": 0.2038,
+   "E": 78,
+   "emite_L_h": 9.554,
+   "errorAjuste": 63.54,
+   "error": 84.56,
+   "errorMedia": 89.18,
+   "errorRutina": 94.82,
+   "sobre1000": 0.005814,
+   "maximo": 1006,
+   "nEnBorde": false
+  },
+  {
+   "habitaciones": 4,
+   "id": 4,
+   "tipo": "piso",
+   "piso": 4,
+   "m2": 66,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    164,
+    203
+   ],
+   "valida": true,
+   "n": 0.1276,
+   "E": 51.96,
+   "emite_L_h": 8.574,
+   "errorAjuste": 54.83,
+   "error": 69.53,
+   "errorMedia": 82.6,
+   "errorRutina": 74.52,
+   "sobre1000": 0,
+   "maximo": 777.7,
+   "nEnBorde": false
+  },
+  {
+   "habitaciones": 4,
+   "id": 5,
+   "tipo": "piso",
+   "piso": 5,
+   "m2": 66,
+   "dormitorio": false,
+   "cuartos": 673,
+   "huecos": 0,
+   "ocupada": [
+    316,
+    339
+   ],
+   "valida": true,
+   "n": 0.1276,
+   "E": 45.23,
+   "emite_L_h": 7.464,
+   "errorAjuste": 141.3,
+   "error": 135.4,
+   "errorMedia": 169.7,
+   "errorRutina": 135.9,
+   "sobre1000": 0.1919,
+   "maximo": 1178,
+   "nEnBorde": false
+  }
+ ]
+}

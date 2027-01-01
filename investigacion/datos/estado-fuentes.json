@@ -1,6 +1,6 @@
 {
  "formato": "genesis.fuentes/v1",
- "generado": "2027-01-01T04:05:34.978Z",
+ "generado": "2027-01-01T04:12:03.175Z",
  "estados": [
   "buscando",
   "localizada",
@@ -12,6 +12,27 @@
   "descartada"
  ],
  "preguntas": [
+  {
+   "id": "aire-habitaciones",
+   "pregunta": "¿Acierta un modelo sencillo cuánto se carga el aire de una habitación con gente?",
+   "estado": "evaluado",
+   "detalle": "Archivo completo comprobado y juzgado una vez",
+   "fuente": {
+    "titulo": "Dataset of room-level indoor environmental quality measurements and occupancy ground truth for five residential apartments in Denmark",
+    "doi": "10.5281/zenodo.10761326",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 2,
+   "verificados": 1,
+   "total_B": 1307144,
+   "verificado_B": 1288904,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 12",
+    "commit": "ffd265c"
+   }
+  },
   {
    "id": "baterias-domesticas",
    "pregunta": "¿Cuánto envejecen de verdad las baterías de casa?",
@@ -31,6 +52,27 @@
    "protocolo": {
     "archivo": "investigacion/PROTOCOLO_G09.md, parte 2",
     "commit": "58059b3"
+   }
+  },
+  {
+   "id": "cien-casas",
+   "pregunta": "¿Cuánto aguantarían casas reales con batería si se fuera la luz?",
+   "estado": "descargando",
+   "detalle": "Bajando uno a uno; ningún resultado leído",
+   "fuente": {
+    "titulo": "Select data from the NextGen energy storage trial in the ACT, Australia",
+    "doi": "10.5281/zenodo.14885589",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 100,
+   "verificados": 0,
+   "total_B": 915506988,
+   "verificado_B": 0,
+   "leido_B": null,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 11",
+    "commit": "bce7241"
    }
   },
   {
