@@ -1,0 +1,261 @@
+{
+ "que": "Mismos criterios con las medidas originales a unos 50 A",
+ "perdida": {
+  "35/ciclos": [
+   0.0755071,
+   0.0883537
+  ],
+  "35/100": [
+   0.0644308,
+   0.0380213
+  ],
+  "35/75": [
+   0.0543025,
+   0.0517624
+  ],
+  "50/ciclos": [
+   0.212773,
+   0.222383
+  ],
+  "50/100": [
+   0.122444,
+   0.10727
+  ],
+  "50/75": [
+   0.110268,
+   0.133034
+  ]
+ },
+ "perdidaTotal": {
+  "35/ciclos": [
+   0.105594,
+   0.113926
+  ],
+  "35/100": [
+   0.0836581,
+   0.0615582
+  ],
+  "35/75": [
+   0.0766242,
+   0.0733679
+  ],
+  "50/ciclos": [
+   0.221971,
+   0.224527
+  ],
+  "50/100": [
+   0.141382,
+   0.118372
+  ],
+  "50/75": [
+   0.127745,
+   0.145794
+  ]
+ },
+ "diferencia35": -0.00180638,
+ "porAnioA25": 0.0135083,
+ "factor35a25": 0.613675,
+ "cambian": [],
+ "L1": false,
+ "L2": false,
+ "L3": true,
+ "L4": true,
+ "L5": true,
+ "cambianConLaTabla": [
+  "L5"
+ ],
+ "celdas": [
+  {
+   "celda": 19,
+   "revision": "0",
+   "corriente_A": 56.2,
+   "medida_Ah": 191.854,
+   "tabla_Ah": 191.862,
+   "archivo": "CA-181103-19_20190327_Formation_C10.txt"
+  },
+  {
+   "celda": 20,
+   "revision": "0",
+   "corriente_A": 52.9,
+   "medida_Ah": 196.373,
+   "tabla_Ah": 196.379,
+   "archivo": "CA-181103-20_20190327_Formation_C09.txt"
+  },
+  {
+   "celda": 22,
+   "revision": "0",
+   "corriente_A": 54,
+   "medida_Ah": 198.119,
+   "tabla_Ah": 198.12,
+   "archivo": "CA-181103-22_20190327_Formation_C12.txt"
+  },
+  {
+   "celda": 24,
+   "revision": "0",
+   "corriente_A": 53.1,
+   "medida_Ah": 195.864,
+   "tabla_Ah": 195.858,
+   "archivo": "CA-181103-24_20190321_Formation_C08.txt"
+  },
+  {
+   "celda": 26,
+   "revision": "0",
+   "corriente_A": 54,
+   "medida_Ah": 196.375,
+   "tabla_Ah": 196.379,
+   "archivo": "CA-181103-26_20190327_Formation_C11.txt"
+  },
+  {
+   "celda": 28,
+   "revision": "0",
+   "corriente_A": 52.7,
+   "medida_Ah": 195.947,
+   "tabla_Ah": 195.948,
+   "archivo": "CA-181103-28_20190308_Formation_C08.txt"
+  },
+  {
+   "celda": 30,
+   "revision": "0",
+   "corriente_A": 54.3,
+   "medida_Ah": 193.171,
+   "tabla_Ah": 193.174,
+   "archivo": "CA-181103-30_20190308_Formation_C10.txt"
+  },
+  {
+   "celda": 31,
+   "revision": "0",
+   "corriente_A": 53.1,
+   "medida_Ah": 195.493,
+   "tabla_Ah": 195.501,
+   "archivo": "CA-181103-31_20190228_Formation_C08.txt"
+  },
+  {
+   "celda": 34,
+   "revision": "0",
+   "corriente_A": 54.7,
+   "medida_Ah": 198.675,
+   "tabla_Ah": 198.676,
+   "archivo": "CA-181103-34_20190226_Formation_C07.txt"
+  },
+  {
+   "celda": 35,
+   "revision": "0",
+   "corriente_A": 52.9,
+   "medida_Ah": 198.676,
+   "tabla_Ah": 198.681,
+   "archivo": "CA-181103-35_20190321_Formation_C09.txt"
+  },
+  {
+   "celda": 38,
+   "revision": "0",
+   "corriente_A": 52.6,
+   "medida_Ah": 194.958,
+   "tabla_Ah": 194.961,
+   "archivo": "CA-181103-38_20190315_Formation_C08.txt"
+  },
+  {
+   "celda": 42,
+   "revision": "0",
+   "corriente_A": 54.5,
+   "medida_Ah": 193.086,
+   "tabla_Ah": 193.089,
+   "archivo": "CA-181103-42_20190315_Formation_C10.txt"
+  },
+  {
+   "celda": 19,
+   "revision": "última",
+   "corriente_A": 50.1,
+   "medida_Ah": 177.368,
+   "tabla_Ah": 183.337,
+   "archivo": "CA-181103-19_3777_Checkup_1500cycles.txt"
+  },
+  {
+   "celda": 20,
+   "revision": "última",
+   "corriente_A": 50.1,
+   "medida_Ah": 185.71,
+   "tabla_Ah": 187.737,
+   "archivo": "CA-181103-20_3797_Checkup_1500cycles.txt"
+  },
+  {
+   "celda": 22,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 155.965,
+   "tabla_Ah": 166.009,
+   "archivo": "CA-181103-22_3848_Capacity_check.txt"
+  },
+  {
+   "celda": 24,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 174.266,
+   "tabla_Ah": 179.735,
+   "archivo": "CA-181103-24_3850_Capacity_check.txt"
+  },
+  {
+   "celda": 26,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 183.723,
+   "tabla_Ah": 186.084,
+   "archivo": "CA-181103-26_3798_Checkup_1500cycles.txt"
+  },
+  {
+   "celda": 28,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 152.372,
+   "tabla_Ah": 164.47,
+   "archivo": "CA-181103-28_3849_Capacity_check.txt"
+  },
+  {
+   "celda": 30,
+   "revision": "última",
+   "corriente_A": 50.1,
+   "medida_Ah": 185.827,
+   "tabla_Ah": 189.647,
+   "archivo": "CA-181103-30_3788_Checkup_1500cycles.txt"
+  },
+  {
+   "celda": 31,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 171.556,
+   "tabla_Ah": 177.785,
+   "archivo": "CA-181103-31_3851_Capacity_check.txt"
+  },
+  {
+   "celda": 34,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 172.244,
+   "tabla_Ah": 178.117,
+   "archivo": "CA-181103-34_3852_Capacity_check.txt"
+  },
+  {
+   "celda": 35,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 177.364,
+   "tabla_Ah": 181.725,
+   "archivo": "CA-181103-35_3853_Capacity_check.txt"
+  },
+  {
+   "celda": 38,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 184.866,
+   "tabla_Ah": 187.494,
+   "archivo": "CA-181103-38_3789_Checkup_1500cycles.txt"
+  },
+  {
+   "celda": 42,
+   "revision": "última",
+   "corriente_A": 50,
+   "medida_Ah": 176.026,
+   "tabla_Ah": 182.934,
+   "archivo": "CA-181103-42_3776_Checkup_1500cycles.txt"
+  }
+ ]
+}

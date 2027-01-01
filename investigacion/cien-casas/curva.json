@@ -1,0 +1,85 @@
+{
+ "evidencia": "descriptivo",
+ "fuente": "Sturmberg y Shaw, Zenodo 14885589, CC BY 4.0",
+ "doi": "10.5281/zenodo.14885589",
+ "casas": 100,
+ "reservas": [
+  {
+   "reserva": 0,
+   "horas": 35.17,
+   "horasP10": 14.24,
+   "horasP90": 57.39,
+   "unDia": 0.494
+  },
+  {
+   "reserva": 10,
+   "horas": 35.61,
+   "horasP10": 15.6,
+   "horasP90": 57.39,
+   "unDia": 0.4977
+  },
+  {
+   "reserva": 20,
+   "horas": 36.6,
+   "horasP10": 16.47,
+   "horasP90": 58.75,
+   "unDia": 0.5096
+  },
+  {
+   "reserva": 30,
+   "horas": 37.08,
+   "horasP10": 16.97,
+   "horasP90": 58.79,
+   "unDia": 0.5203
+  },
+  {
+   "reserva": 40,
+   "horas": 37.62,
+   "horasP10": 17.7,
+   "horasP90": 59.71,
+   "unDia": 0.5329
+  },
+  {
+   "reserva": 50,
+   "horas": 37.73,
+   "horasP10": 18.21,
+   "horasP90": 60.03,
+   "unDia": 0.5447
+  },
+  {
+   "reserva": 60,
+   "horas": 37.98,
+   "horasP10": 18.79,
+   "horasP90": 60.46,
+   "unDia": 0.5506
+  },
+  {
+   "reserva": 70,
+   "horas": 38.18,
+   "horasP10": 19.29,
+   "horasP90": 61.01,
+   "unDia": 0.5562
+  },
+  {
+   "reserva": 80,
+   "horas": 38.73,
+   "horasP10": 20.2,
+   "horasP90": 62.08,
+   "unDia": 0.5549
+  },
+  {
+   "reserva": 90,
+   "horas": 39.33,
+   "horasP10": 20.83,
+   "horasP90": 62.17,
+   "unDia": 0.5622
+  },
+  {
+   "reserva": 100,
+   "horas": 40.03,
+   "horasP10": 21.36,
+   "horasP90": 62.57,
+   "unDia": 0.5694
+  }
+ ]
+}

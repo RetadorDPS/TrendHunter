@@ -614,6 +614,29 @@ Corrección, escrita antes de repetir y con aquel resultado ya visto:
 
 Los criterios V1–V5 no cambian.
 
+## Resultado de la parte 11
+
+Repetido después de publicar la corrección, `8b09aa2`. Cien casas de cien, 36.300 cortes simulados sobre consumo y sol medidos. `cien-casas/resumen.json`.
+
+| | Obtenido | |
+|---|---|---|
+| V1 · sin preparar nada, poco | A las 9 h falta algo, mediana | Se cumple |
+| V2 · repartir ayuda | En 100 casas de 100 | Se cumple |
+| V3 · la casa supuesta no desentona | Mejora del 41 %, mediana. Supuesta: 52 % | Se cumple |
+| V4 · guardar siempre un 30 % | Añade 1,0 h, no 3 | **Falla** |
+| V5 · invierno | Aguanta menos en 93 de 100 | Se cumple |
+
+Me equivoqué en V3, que daba por perdida, y en V4, que llamé la más importante para una familia.
+
+Lo imprescindible aguanta, mediana de las casas: 24 h sin repartir y 35 h repartiendo. Entre casas hay mucha diferencia: de 14 a 57 h en las 80 centrales. **En invierno, 11 h; en verano, 47 h.**
+
+Descriptivo, sin predicción previa (`curva.json`): con la batería **siempre llena**, 40 h en vez de 35. Las reservas intermedias quedan entre las dos.
+En una casa, guardar el 30 % resta 0,3 h: con el 30 % justo, el motor da una hora más de consumo completo. Es un detalle del motor, no de la casa.
+
+Qué permite comprender: el número de la casa supuesta, 64 h en febrero, es optimista para casas como estas. Su mejora relativa sí se parece.
+Qué no es legítimo concluir: que esas casas aguantaran cortes. Son consumos y soles medidos con un corte simulado encima, en Canberra, y con un 40 % imprescindible que es supuesto.
+Qué pregunta abre: si la batería llena ayuda poco en invierno, ¿qué ayuda más? Parte 15.
+
 ---
 # Parte 12 · el aire de una habitación con gente dentro
 
@@ -766,3 +789,37 @@ Integré la corriente de las dos celdas guardadas llenas a 35 °C. La revisión 
 
 Regla para las doce celdas, escrita con solo esas dos vistas: capacidad a corriente constante de la **última** descarga completa, a 45–60 A, del archivo de formación y del archivo `Checkup_1500cycles`. Se repiten los cinco criterios. Si uno cambia respecto a la tabla, queda sin veredicto, y los números que se enseñan pasan a ser los de las medidas originales.
 
+### Resultado del control: doce celdas, medidas originales
+
+La revisión 0 coincide con la tabla en las doce. La última no coincide en ninguna: la tabla da entre 2 y 12 Ah de más. No sé por qué. A las celdas de 50 °C el archivo se llama `Capacity_check`, no `Checkup_1500cycles`: ajusté el nombre, no la regla.
+
+| Perdido según las medidas originales | 35 °C | 50 °C |
+|---|---|---|
+| Guardada al 100 % | 6,4 · 3,8 % | 12,2 · 10,7 % |
+| Guardada al 75 % | 5,4 · 5,2 % | 11,0 · 13,3 % |
+| 1.500 ciclos completos | 7,6 · 8,8 % | 21,3 · 22,2 % |
+
+L1 y L2 siguen fallando; L3 y L4 se siguen cumpliendo, con 1,35 % al año en vez de 0,9. L5 se cumple aquí y quedaba sin veredicto con la tabla: por la regla, **sigue sin veredicto**. La ficha pasa a usar estos números.
+
+---
+# Parte 15 · en invierno, ¿qué alarga más un apagón?
+
+Registrada el 2027-01-01, con la parte 11 ya vista: no es ciega para el caso de partida. No he calculado ningún caso con otro consumo imprescindible, ni con ahorro desde el principio, ni la batería llena solo en invierno.
+Mismas cien casas, mismos cortes, mismo motor. Junio, julio y agosto.
+
+Partida: lo que la batería tenía, 40 % imprescindible, y ahorrar solo por debajo del 30 %.
+
+| Cambio | Qué es |
+|---|---|
+| Llena | La batería empieza al 100 % |
+| Mitad | Lo imprescindible es el 20 % del consumo |
+| Desde el principio | Solo lo imprescindible desde el primer minuto |
+
+| Predicción | Se cumple si |
+|---|---|
+| W1 · gastar la mitad gana a tenerla llena | En el 70 % de las casas o más, «Mitad» da más horas que «Llena» |
+| W2 · ahorrar tarde cuesta poco | «Desde el principio» añade menos de 3 h a la partida, mediana de las casas |
+| W3 · las tres juntas pasan la noche y el día | 24 h o más, mediana de las casas |
+
+Mi pronóstico: W1 con un 80 %. W2 se cumple, porque en invierno el corte suele pillarla ya casi vacía. W3, por poco.
+Decisión: una ficha nueva dejará mover las tres cosas y verá el resultado en las cien casas.
