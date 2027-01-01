@@ -121,4 +121,12 @@ for(const k of Object.keys(C.PLANTILLAS)){
   const frio=Ca.simular({...plano,T0_K:K0+5});assert.ok(Math.max(...frio.serie.at(-1).T_K)<K0+20&&frio.serie.at(-1).perdida_J<0)
   for(const x of [{capas:0},{capas:1.5},{dt_s:7},{dt_s:-1},{modo:'x'},{T0_K:NaN},{altura_m:0},{capas:200,dt_s:3600,muestras_s:3600,diametro_m:.01,altura_m:.1}])assert.throws(()=>Ca.simular({...plano,...x}))
 }
+{ // Medir la fuga: los criterios previos dan lo que se registró, y el método recupera una fuga conocida.
+  const F=require('./fuga'),Ca=require('./capas'),V=Math.PI/4*.34**2*1.68,ff=(h,f,o={})=>({volumen_m3:V,diametro_m:.34,inicio_K:K0+80,fin_K:K0+f,Tamb_K:K0+23.2,duracion_s:h*3600,...o}),ref=f=>2.4+.00198*(80+f)/2
+  const d=[[6,76.5],[24,66.4]].map(([h,f])=>{const r=F.estimar(ff(h,f));return {e:r.fuga_W_K/ref(f)-1,dentro:r.rango_W_K[0]<=ref(f)&&r.rango_W_K[1]>=ref(f),u:r.uniforme_W_K/ref(f)-1}})
+  assert.equal(d.every(x=>Math.abs(x.e)<=.1),false,'M1 falla y así consta');cerca(d[0].e,-.127,.003);cerca(d[1].e,-.145,.003);assert.ok(d.every(x=>x.dentro));assert.ok(Math.abs(d[1].e)<Math.abs(d[1].u))
+  const A=Math.PI/4*.5**2,H=.2/A,Lat=Math.PI*.5*H,Sup=2*A+Lat,K=2.2,r=Ca.simular({diametro_m:.5,altura_m:H,T0_K:K0+60,Tamb_K:K0+20,duracion_s:43200,muestras_s:43200,dt_s:10,perdidas:{tapa:()=>K*A/Sup,pared:()=>K*Lat/Sup,fondo:()=>K*A/Sup}}),q={volumen_m3:.2,diametro_m:.5,inicio_K:K0+60,Tamb_K:K0+20,duracion_s:43200},x=F.estimar({...q,fin_K:r.serie.at(-1).T_K.at(-1)});cerca(x.fuga_W_K,K,.005);assert.ok(x.rango_W_K[0]<K&&x.rango_W_K[1]>K)
+  const m=M.simular({...B,puentes_W_K:1,duracion_s:43200}),y=F.estimar({...q,diametro_m:m.derivados.diametro_m,fin_K:m.metricas.T_final_K,sonda:'mezclada'});cerca(y.fuga_W_K,m.derivados.UA_W_K,1e-3);const l=F.enLaboratorio(y,B);cerca(l.puentes_W_K,1,2e-3);assert.ok(l.cuadra)
+  for(const o of [{fin_K:K0+79},{fin_K:K0+24},{duracion_s:60},{duracion_s:1e6},{volumen_m3:NaN},{diametro_m:3},{sonda:'x'},{inicio_K:'80'}])assert.throws(()=>F.estimar(ff(24,66.4,o)))
+}
 console.log('OK · depósito: geometría, solución exacta, órdenes 1 y 4, balance, límites, 400 casos, cortes, campañas, interrupciones, alteraciones, cadena autónoma, importador y HTML')

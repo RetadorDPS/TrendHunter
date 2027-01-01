@@ -118,3 +118,25 @@ Registrada el 2027-01-01. Mismo motor, casa, cortes de reserva y métrica que la
 | F4 | Con las fugas sin tocar, pasar de 100 a 200 mm añade menos de 10 puntos |
 
 Mi pronóstico: F1 falla por poco; F2 se cumple salvo en el depósito de 300 L; F3 y F4 se cumplen.
+
+## Resultado de la parte 3
+
+Calculado después de publicar los criterios en `93fefa7`, con `node investigacion/acople.campana.js fugas`. Simulación.
+
+| Cambio en el depósito | Reducción de minutos bajo 50 °C |
+|---|---:|
+| Fugas a la mitad | 19,6 % |
+| 100 mm de aislante | 23,1 % |
+| 200 mm de aislante | 40,8 % |
+| Sin fugas | 46,8 % |
+| Sin fugas y 100 mm | 100 % |
+
+| Hipótesis | Veredicto |
+|---|---|
+| F1 · media fuga vale como doblar el aislante | **Falla** por 3,5 puntos. Solo se cumple en el depósito de 100 L |
+| F2 · sin fugas gana a 100 mm | Se cumple en 11 de 11 casos |
+| F3 · juntas suman más que por separado | Se cumple |
+| F4 · de 100 a 200 mm apenas añade | **Falla**: añade 17,8 puntos |
+
+Lectura: a diferencia de la parte 1, aquí el orden no depende de los supuestos probados. Las dos medidas juntas eliminan el tiempo bajo 50 °C en nueve casos; en el depósito de 100 L y con ambiente a 10 °C lo reducen un 83 y un 84 %. Quitar **todas** las fugas es un límite ideal: una instalación real conserva alguna.
+El dato decisivo sigue siendo la fuga real de cada instalación. Se puede medir sin gastar: apagar el calentador una noche, sin usar agua, y anotar temperatura del agua, temperatura de la sala y hora al empezar y al acabar.
