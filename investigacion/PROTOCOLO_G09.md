@@ -874,3 +874,21 @@ Mi pronóstico: Z1, 16 %. Z2, 22 %. Z3 es la más arriesgada: la casa 4 tiene tr
 Decisión: si Z2 falla, la ficha `casas-reales` empezará en el 40 %. Si se cumple, seguirá en el 20 %. En los dos casos dirá lo medido.
 Límite de entrada: seis casas de un país donde se suele cocinar y calentar con gas. Una casa toda eléctrica gasta más, y la parte imprescindible sale más pequeña.
 
+---
+# Parte 17 · solo lo imprescindible, dos semanas de invierno
+
+Registrada el 2027-01-01, **antes de conocer el resultado de la parte 16**, del que toma el consumo. En la parte 15 dije que el sol de invierno basta y la batería solo pasa la noche. Era una lectura sin probar.
+
+Las mismas cien casas, junio a agosto, un corte de 14 días al día, mismo motor. La casa solo atiende lo imprescindible: una cantidad **fija** cada hora, igual a la mediana de las casas de la parte 16, en invierno y en kWh al día. Si la parte 16 queda sin veredicto, esta no se calcula. La batería empieza con lo que tenía.
+Por casa: parte de los cortes que llegan a los 14 días sin un solo fallo.
+
+| Predicción | Se cumple si |
+|---|---|
+| T1 · la mayoría llega | Mediana de las casas: 50 % de los cortes o más |
+| T2 · es el sol, no la batería | Con el sol a cero, la mediana de las casas de su corte mediano falla antes de 48 h |
+| T3 · empezar llena importa poco | Empezar al 100 % sube T1 menos de 10 puntos |
+| T4 · el aparato cuenta poco | Un inversor que gasta 50 W siempre baja T1 menos de 10 puntos |
+
+Mi pronóstico: T1, 80 %. T4 es la que más dudo: 50 W son 1,2 kWh al día.
+Decisión: si T1 se cumple, la ficha `casas-reales` podrá decir que, gastando solo lo imprescindible, las placas importan más que llenar la batería. Si falla, dirá cuánto falta.
+
