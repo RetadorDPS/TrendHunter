@@ -27,9 +27,14 @@ const o=ciencia.observacion()                       // en cada fotograma: qué d
 | `campus()` | El contrato `genesis.campus/v1` de siempre, validado por `validarCampus` | Si se necesita la lista completa |
 | `resultados({desde,limite,lab,estado,texto})` | Página de resultados, 50 como máximo | En listas |
 | `detalle(runId)` | Una investigación entera: parámetros, ensayos, decisiones, veredictos y fallos | Al abrirla |
+| `cuaderno()` | La campaña que debe verse en la sala, con el esquema 1 de `genesis.termica.v1` | En la sala térmica |
 | `equipos(runId,h)` | Los dos depósitos con su telemetría v1 completa | Para gráficas propias |
 
 `suscribir(f)` devuelve la función que cancela la suscripción. Cada aviso es pequeño: `{tipo:'memoria'|'observacion'|'borrador'|'estado', secuencia, sucesos, runId}`. No lleva resultados dentro.
+
+## Montar
+
+`CienciaGenesis.montar(contenedor, 'termica'|'investigacion', {servicio, alCambiar, alAbrir})` devuelve `{desmontar, leer}`. `leer()` da `cuaderno()` en la térmica y `campus()` en investigación. `alAbrir(sala)` pide cambiar de sala. No pone título: lo pone la sala. `para-A.patch` es el cambio completo en el mundo de A e `integracion.js` lo prueba en una copia temporal.
 
 ## Ordenar
 

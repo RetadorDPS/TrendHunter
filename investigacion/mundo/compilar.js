@@ -1,0 +1,28 @@
+'use strict'
+// Un solo archivo para A. Los motores van dentro de una función: la misma se ejecuta en la página y en el hilo de cálculo.
+const fs=require('node:fs'),path=require('node:path'),leer=x=>fs.readFileSync(path.join(__dirname,x),'utf8').replace(/^'use strict'\n/,'').trimEnd()
+const motores=['../../termica/modelo.js','../../termica/huella.js','../../termica/campana.js','../../termica/evidencia.js','../incertidumbre.js','../laboratorios.js','../memoria.js','../investigadores.js','../coordinador.js','../contrato.js','hilo.js']
+const nombres='Termica,Huella,CampanaTermica,EvidenciaTermica,Incertidumbre,Laboratorios,Memoria,Investigadores,Coordinador,Contrato,HiloCiencia'
+const js=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano.
+const CienciaGenesis=(()=>{
+const MOTORES=function(){'use strict'
+${motores.map(leer).join('\n')}
+return {${nombres}}}
+const {${nombres}}=MOTORES()
+${['lugares.js','almacen.js','servicio.js','paneles.js'].map(leer).join('\n')}
+// Si el navegador no permite un hilo aparte, calcula en el principal y lo dice en instantanea().ejecucion.hilo.
+function hilo(){try{return HiloCiencia.aparte(MOTORES)}catch{return HiloCiencia.directo()}}
+// Adaptador que pidió A en A-G08-01: montar(contenedor, sala, opciones) -> {desmontar, leer}.
+function montar(contenedor,sala,{servicio,alCambiar,alAbrir=()=>{}}){
+  const t=sala==='termica',leer=()=>t?servicio.cuaderno():servicio.campus();if(!t&&sala!=='investigacion')throw Error('Sala desconocida')
+  const p=t?PanelesCiencia.montarTermico(contenedor,{servicio,alAbrirInvestigacion:()=>alAbrir('investigacion')}):PanelesCiencia.montarInvestigacion(contenedor,{servicio,alAbrirEnsayo:()=>alAbrir('termica')})
+  p.elemento.shadowRoot?.querySelector('h2')?.remove() // La sala ya pone el título.
+  const fin=alCambiar?servicio.suscribir(a=>a.tipo==='memoria'&&alCambiar(leer())):()=>{};return {desmontar(){fin();p.desmontar()},leer}
+}
+return Object.freeze({version:'1.1',montar,contrato:ServicioCiencia.FORMATO+'/'+ServicioCiencia.CONTRATO,lugares:LugaresCiencia,almacenes:AlmacenCiencia,crear:(op={})=>ServicioCiencia.crear({hilo:hilo(),...op}),
+  validarCampus:Contrato.validarCampus,validarTelemetria:Contrato.validarTelemetria,...PanelesCiencia})
+})()
+`
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports=js

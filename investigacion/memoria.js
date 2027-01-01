@@ -35,7 +35,11 @@ const Memoria=(()=>{
         t.campana.ensayos.push(...ensayos);t.campana.decisiones.push(...decisiones);Object.assign(t.campana,resto);t.estado=t.campana.estado;t.ultimo=e.en
       }else if(e.tipo==='importado'){t.campana=d.campana;t.estado=d.campana.estado;t.importado=true;t.ultimo=e.en}
       else if(e.tipo==='error'){t.errores.push({en:e.en,mensaje:d.mensaje});m.errores++;if(d.definitivo)t.estado='error'}
-      else if(e.tipo==='orden'){if(d.accion==='cancelar')t.estado='cancelada'}
+      else if(e.tipo==='orden'){
+        if(d.accion==='cancelar')t.estado='cancelada'
+        // Continúa donde se dejó, delante de las propuestas del equipo. Lo anterior no se borra.
+        else if(d.accion==='reabrir'){t.estado='pendiente';t.prioridad=100;t.reabierta=true}
+      }
       else if(e.tipo==='conocimiento')m.conocimiento[d.clave]={...d,en:e.en}
       else if(e.tipo==='necesidad'){
         const n=m.necesidades[d.dato]??={dato:d.dato,nombre:d.nombre,medir:d.medir,trabajos:[]}

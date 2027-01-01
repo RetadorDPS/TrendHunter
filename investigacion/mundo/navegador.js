@@ -1,0 +1,49 @@
+'use strict'
+// Monta los paneles dentro de la página real de A (publico/index.html), sin modificarla, y la usa como una persona.
+const {chromium,devices}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createServer}=require('node:http'),M=require('../../termica/modelo')
+const dir=process.argv[2]||require('node:os').tmpdir(),publico=path.join(__dirname,'../../publico'),js=fs.readFileSync(path.join(__dirname,'ciencia.js'),'utf8'),fallos=[],medidas={}
+// Anfitrión mínimo: lo que A tendría que escribir. El contenedor vive dentro de su escena.
+const anfitrion=`(async()=>{const s=await CienciaGenesis.crear({ritmo_ms:60});let p=null;const c=document.createElement('section');c.id='panelCiencia';c.hidden=true;c.style.cssText='position:absolute;z-index:4;top:0;right:0;bottom:0;width:min(100%,440px);overflow:auto;background:var(--panel);padding:16px';document.getElementById('escena').append(c)
+const abrir=que=>{p?.desmontar();c.hidden=false;c.scrollTop=0;p=que==='termico'?CienciaGenesis.montarTermico(c,{servicio:s,alAbrirInvestigacion:()=>abrir('investigacion')}):CienciaGenesis.montarInvestigacion(c,{servicio:s,alAbrirEnsayo:()=>abrir('termico')})},cerrar=()=>{p?.desmontar();p=null;c.hidden=true};window.PRUEBA={s,c,abrir,cerrar}})()`
+async function mundo(b,url,op,n){
+  const x=await b.newContext({...op,acceptDownloads:true}),p=await x.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>fallos.push(n+': '+e.message));p.on('console',q=>q.type()==='error'&&fallos.push(n+': '+q.text()));p.on('request',r=>{if(!r.url().startsWith(url)&&!/^(blob|data):/.test(r.url()))fallos.push(n+' red: '+r.url())})
+  const entrar=async()=>{await p.goto(url+'?calidad=ligera');await p.waitForFunction(()=>document.getElementById('espera').hidden);await p.addScriptTag({content:js});await p.addScriptTag({content:anfitrion});await p.waitForFunction(()=>window.PRUEBA)};await entrar();return {x,p,entrar}
+}
+const quieto=p=>p.waitForFunction(()=>['parada','agotada'].includes(PRUEBA.s.instantanea().estado))
+async function movil(b,url){
+  const {x,p,entrar}=await mundo(b,url,devices['Pixel 7'],'movil'),dentro=s=>p.locator('#panelCiencia '+s)
+  // ir andando, abrir, ensayar y volver al mismo sitio
+  await p.evaluate(()=>{GENESIS.andar('Centro de control')});const sitio=await p.evaluate(()=>GENESIS.pie()),url0=p.url();await p.evaluate(()=>PRUEBA.abrir('termico'))
+  assert.equal(await p.evaluate(()=>PRUEBA.s.instantanea().ejecucion.hilo),'aparte');await dentro('input[aria-label="Volumen (L)"][type=number]').fill('150');await p.keyboard.press('Tab');assert.ok(Math.abs(await p.evaluate(()=>PRUEBA.s.borrador().base.volumen_m3)-.15)<1e-12)
+  await dentro('input[aria-label="Agua al empezar (°C)"][type=number]').focus();for(const k of ['ArrowUp','ArrowUp','w','d'])await p.keyboard.press(k);await dentro('input[aria-label="Agua al empezar (°C)"][type=number]').fill('900');await p.keyboard.press('Tab');assert.match(await dentro('#error').innerText(),/Agua al empezar admite/)
+  await dentro('#ejecutar').dblclick();await p.waitForFunction(()=>PRUEBA.s.instantanea().activo?.progreso.hechos>1);const id=await p.evaluate(()=>PRUEBA.s.observacion().runId)
+  await p.evaluate(()=>PRUEBA.abrir('investigacion'));await p.waitForFunction(()=>PRUEBA.s.instantanea().activo?.progreso.hechos>4);assert.match(await dentro('#porque').innerText(),new RegExp(id));assert.equal(await dentro('.equipo .activo').count(),1);await p.evaluate(()=>PRUEBA.cerrar());await quieto(p);await p.evaluate(()=>PRUEBA.abrir('termico'))
+  assert.equal(await dentro('#runId').innerText(),id);assert.match(await dentro('#estadoE').innerText(),/Terminado/);const t=await p.evaluate(()=>PRUEBA.s.instantanea().totales);assert.equal(t.encargos,1);assert.equal(t.rechazos,0)
+  const fin=await p.evaluate(()=>{PRUEBA.s.observar({t_s:1e9});return PRUEBA.s.observacion()});for(const e of fin.equipos)assert.ok(Math.abs(M.simular(e.parametros).metricas.T_final_K-e.lectura.temperatura_K)<1e-9);await p.waitForTimeout(150);assert.match(await dentro('#lectura').innerText(),new RegExp(fin.equipos[1].lectura.temperatura_C.toFixed(1).replace('.',',')))
+  await p.evaluate(()=>PRUEBA.s.observar({t_s:0}));await dentro('#play').click();await p.waitForFunction(()=>PRUEBA.s.observacion().t_s>3000);await dentro('#play').click();await dentro('#repetir').click();await p.waitForFunction(()=>/Reproducido: 12/.test(PRUEBA.c.firstElementChild.shadowRoot.getElementById('aviso').textContent))
+  const [d]=await Promise.all([p.waitForEvent('download'),dentro('#exportar').click()]);const f=path.join(dir,'ensayo.json');await d.saveAs(f);assert.equal(JSON.parse(fs.readFileSync(f)).runId,id)
+  assert.ok(await p.evaluate(()=>PRUEBA.c.scrollWidth<=PRUEBA.c.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth),'desborda');await p.evaluate(()=>PRUEBA.c.scrollTop=PRUEBA.c.firstElementChild.shadowRoot.getElementById('marcha').offsetTop);await p.screenshot({path:path.join(dir,'mundo-movil.png')})
+  await p.evaluate(()=>PRUEBA.cerrar());const ahora=await p.evaluate(()=>GENESIS.pie());assert.ok(Math.hypot(ahora.x-sitio.x,ahora.z-sitio.z)<1e-9&&ahora.yaw===sitio.yaw,'el visitante se ha movido');assert.equal(p.url(),url0)
+  // recargar a mitad de un ensayo
+  await p.evaluate(async()=>{PRUEBA.s.editar({base:{e_m:.07}});window.otro=(await PRUEBA.s.enviar({tipo:'ensayar'})).runId});const otro=await p.evaluate(()=>otro);await p.waitForFunction(()=>PRUEBA.s.instantanea().activo?.progreso.hechos>2);await entrar();await quieto(p);assert.equal(await p.evaluate(i=>PRUEBA.s.detalle(i).estado,otro),'completa');assert.equal(await p.evaluate(()=>PRUEBA.s.instantanea().totales.encargos),2);assert.equal(await p.evaluate(()=>PRUEBA.s.borrador().base.e_m),.07)
+  // la página antigua de B comparte memoria en el mismo sitio y ve lo mismo
+  const q=await x.newPage();await q.goto(url+'investigacion.html');await q.waitForFunction(()=>/2 investigaciones/.test(document.querySelector('#memoria').textContent));await x.close()
+}
+async function escritorio(b,url){
+  const {x,p}=await mundo(b,url,{viewport:{width:1280,height:820},deviceScaleFactor:2},'escritorio'),dentro=s=>p.locator('#panelCiencia '+s)
+  await p.evaluate(()=>PRUEBA.abrir('investigacion'));await dentro('#limite').selectOption('6');await dentro('#empezar').click();await p.waitForFunction(()=>PRUEBA.s.instantanea().activo?.progreso.hechos>3)
+  // entrar y salir 40 veces mientras trabaja: sin restos, sin oyentes de más
+  const r=await p.evaluate(async()=>{const antes=document.querySelectorAll('*').length;for(let i=0;i<40;i++){PRUEBA.abrir(i%2?'termico':'investigacion');if(i%8===0)await new Promise(r=>setTimeout(r,20))}const abiertos=PRUEBA.s.oyentes(),casas=document.querySelectorAll('.ciencia-genesis').length;PRUEBA.cerrar();return {abiertos,casas,quedan:PRUEBA.s.oyentes(),sobran:document.querySelectorAll('.ciencia-genesis').length,antes,despues:document.querySelectorAll('*').length}});assert.deepEqual([r.abiertos,r.casas,r.quedan,r.sobran],[1,1,0,0]);assert.ok(r.despues<=r.antes)
+  // el estilo del mundo no cambia con el panel puesto
+  const estilo=()=>p.evaluate(()=>['h1','button','nav','aside','#linea'].map(s=>{const c=getComputedStyle(document.querySelector(s));return c.font+c.color+c.backgroundColor+c.padding}).join());const e0=await estilo();await p.evaluate(()=>PRUEBA.abrir('investigacion'));assert.equal(await estilo(),e0)
+  const ritmo=await p.evaluate(async()=>{PRUEBA.s.ritmo(0);const a=PRUEBA.s.instantanea().secuencia,c=await GENESIS.contar(4000);return {fotogramas_s:+c.fps.toFixed(1),pasos_s:+((PRUEBA.s.instantanea().secuencia-a)/4).toFixed(1)}});Object.assign(medidas,ritmo);console.log('ritmo',ritmo)
+  await quieto(p);assert.equal(await p.evaluate(()=>PRUEBA.s.instantanea().ronda.hechas),6);await dentro('#lista summary >> nth=0').click();await dentro('#lista details[open] button >> nth=-1').click();await p.waitForFunction(()=>/Reproducido/.test(PRUEBA.c.firstElementChild.shadowRoot.querySelector('details[open] [role=status]').textContent));await p.evaluate(()=>PRUEBA.c.scrollTop=0);await p.screenshot({path:path.join(dir,'mundo-investigacion.png')})
+  // coste de leer en cada fotograma y de los avisos, con la memoria llena
+  Object.assign(medidas,await p.evaluate(()=>{const s=PRUEBA.s;s.observar({runId:s.resultados({lab:'termico'}).elementos[0].runId});const m=(n,f)=>{const t=performance.now();for(let i=0;i<n;i++)f(i);return (performance.now()-t)/n};return {observacion_us:Math.round(m(5000,()=>s.observacion())*1000),instantanea_us:Math.round(m(2000,()=>s.instantanea())*1000),eventos:s.instantanea().secuencia}}));assert.ok(medidas.observacion_us<1000)
+  await p.evaluate(()=>PRUEBA.abrir('termico'));await p.waitForTimeout(200);await p.screenshot({path:path.join(dir,'mundo-termico.png')});await x.close()
+}
+;(async()=>{
+  const srv=createServer((q,r)=>{const f=path.join(publico,path.basename(new URL(q.url,'http://x').pathname)||'index.html');if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(q.url.includes('favicon')?204:404);return r.end()}r.writeHead(200,{'Content-Type':f.endsWith('.json')?'application/json':'text/html; charset=utf-8'});r.end(fs.readFileSync(f))});await new Promise(r=>srv.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+srv.address().port+'/'
+  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});try{await Promise.all([movil(b,url),escritorio(b,url)])}finally{await b.close();srv.close()}
+  assert.deepEqual(fallos,[]);console.log('OK · paneles dentro del mundo real de A, móvil emulado y escritorio: ensayo, cambio de sala, retorno a la misma posición, recarga, 40 entradas y salidas, sin red externa',JSON.stringify(medidas))
+})().catch(e=>{console.error(e,fallos);process.exit(1)})

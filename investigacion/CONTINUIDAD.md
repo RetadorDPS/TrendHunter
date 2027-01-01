@@ -22,6 +22,14 @@ Auditoría de `estacion/`: no se ha modificado. Su coordinador y el de `resilien
 
 Una memoria creada con la versión 01 se abre, se comprueba y continúa con la 02.
 
+## G08-B1 · dentro del mundo
+
+`mundo/`: servicio, almacén, hilo de cálculo, paneles, ids y compilador. Pruebas: `node investigacion/mundo/test.js` y `navegador.js`.
+
+Decisiones: una sola memoria, la de siempre, para ensayos pedidos en la sala y para el equipo. Un ensayo pedido abre una ronda «solo encargos», que para al acabar. Un encargo descartado se puede reabrir y continúa donde quedó. La 02 entiende esa memoria.
+
+Errores encontrados: al fallar una prueba, su servidor local quedaba huérfano y bloqueaba la salida. Las teclas escritas en un panel movían al visitante. Con la escena dibujada por software, cada paso esperaba cuatro vueltas del hilo principal; ahora tres.
+
 ## Pendiente
 
 - **B3.** Primer contraste hecho; resultado en `PROTOCOLO_B3.md`. Sigue pendiente la serie de 150 L a ciegas: el sitio exige una comprobación anti-robots y no se ha eludido. Al recibir el archivo, comprobar el SHA-256 de `fuentes.json` y aplicar el protocolo sin cambiarlo.
