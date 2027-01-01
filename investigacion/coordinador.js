@@ -6,6 +6,7 @@ const Coordinador=(()=>{
   const copia=x=>JSON.parse(JSON.stringify(x))
   const activo=m=>Object.values(m.trabajos).find(t=>['activa','pausada'].includes(t.estado))
   const pendientes=m=>Object.values(m.trabajos).filter(t=>t.estado==='pendiente').sort((a,b)=>b.prioridad-a.prioridad||a.propuesto.localeCompare(b.propuesto))
+  const encargado=t=>t.regla==='encargo'||!!t.reabierta
   const hechos=m=>m.ronda?Object.values(m.trabajos).filter(t=>t.ronda===m.ronda.num&&t.campana).length:0
   const proponer=(m,x)=>({tipo:'propuesto',rol:x.rol,datos:{id:'I-'+x.clave.slice(0,12),clave:x.clave,lab:x.lab,entrada:x.entrada,regla:x.regla,motivo:x.motivo,padre:x.padre,prioridad:x.prioridad,nivel:x.nivel,ronda:m.ronda?.num??null}})
   // Solo se guardan los campos que cambian; los ensayos se añaden y nunca se reescriben.
@@ -18,8 +19,12 @@ const Coordinador=(()=>{
     if(m.estado!=='investigando')return []
     let t=activo(m)
     if(!t){
-      if(hechos(m)>=m.ronda.limite)return [{tipo:'ronda',rol:'Atlas',datos:{estado:'parada',motivo:'Ronda terminada: '+m.ronda.limite+' investigaciones. La memoria queda guardada para la siguiente.'}}]
-      t=pendientes(m)[0]
+      // Ronda solo de encargos: hace lo pedido por una persona y para, sin elegir preguntas propias.
+      if(m.ronda.solo==='encargos'){
+        t=pendientes(m).find(encargado)
+        if(!t)return [{tipo:'ronda',rol:'Atlas',datos:{estado:'parada',motivo:'Encargos terminados.'}}]
+      }else if(hechos(m)>=m.ronda.limite)return [{tipo:'ronda',rol:'Atlas',datos:{estado:'parada',motivo:'Ronda terminada: '+m.ronda.limite+' investigaciones. La memoria queda guardada para la siguiente.'}}]
+      t??=pendientes(m)[0]
       if(!t){
         const x=In.decidir(m)
         if(x)return [proponer(m,x)]
@@ -44,11 +49,12 @@ const Coordinador=(()=>{
     if(accion==='investigar'){
       if(m.estado==='investigando')throw Error('Ya se está investigando')
       const [a,b]=In.LIMITES.porRonda;if(!Number.isInteger(o.limite)||o.limite<a||o.limite>b)throw Error('El límite por ronda va de '+a+' a '+b)
-      return [{tipo:'ronda',rol:'Dirección',datos:{estado:'investigando',ronda:{num:(m.ronda?.num||0)+1,limite:o.limite}}}]
+      return [{tipo:'ronda',rol:'Dirección',datos:{estado:'investigando',ronda:{num:(m.ronda?.num||0)+1,limite:o.limite,...(o.solo==='encargos'?{solo:o.solo}:{})}}}]
     }
     if(accion==='pausar'&&m.estado==='investigando')return [{tipo:'ronda',rol:'Dirección',datos:{estado:'pausada',motivo:'Pausada por dirección.'}}]
     if(accion==='reanudar'&&m.estado==='pausada')return [{tipo:'ronda',rol:'Dirección',datos:{estado:'investigando'}}]
     if(accion==='cancelar'){const t=m.trabajos[o.id];if(!t||Me.terminado(t))throw Error('Ese encargo no se puede cancelar');return [{tipo:'orden',rol:'Dirección',datos:{id:o.id,accion}}]}
+    if(accion==='reabrir'){const t=m.trabajos[o.id];if(!t||!['cancelada','error','pendiente'].includes(t.estado))throw Error('Ese encargo no se puede reabrir');return [{tipo:'orden',rol:'Dirección',datos:{id:o.id,accion}}]}
     if(accion==='encargar'){
       const e=L.pedir(o.lab).normalizar(o.entrada),clave=L.clave(o.lab,e)
       if(m.claves[clave])return [{tipo:'rechazado',rol:'Minerva',datos:{clave,motivo:'Ya está en la memoria.',trabajo:m.claves[clave],origen:o.origen||'dirección'}}]
@@ -68,6 +74,6 @@ const Coordinador=(()=>{
     throw Error('Orden no válida ahora')
   }
   function verificarTodo(m){return Object.values(m.trabajos).filter(t=>t.campana&&['completa','inconclusa'].includes(t.estado)).map(t=>({id:t.id,...L.pedir(t.lab).verificar(t.campana)}))}
-  return {paso,orden,activo,pendientes,hechos,verificarTodo}
+  return {paso,orden,activo,pendientes,encargado,hechos,verificarTodo}
 })()
 if(typeof module==='object')module.exports=Coordinador

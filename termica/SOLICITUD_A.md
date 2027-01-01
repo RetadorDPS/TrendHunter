@@ -29,12 +29,25 @@ Artefactos: **`termica/Genesis-termica-02.html`** e **`investigacion/Genesis-inv
 
 ```
 ID: B-G08-01 · ciencia montable dentro del mundo
-Fecha UTC y estado: 2027-01-01 · en curso (contrato e identificadores ya fijados)
-Commit base: 9424826
-Qué cambia: nuevo directorio investigacion/mundo/ con un servicio científico único, paneles nativos térmico y de investigación, e ids estables.
-Qué NO cambia: contrato v1, versiones 01/02, motores, memoria existente, archivos de A.
-Archivos propios: investigacion/mundo/
-Contrato/versión: genesis.ciencia/v1, en investigacion/mundo/README.md. Ids en investigacion/mundo/lugares.js.
-Qué debe hacer A ya: usar esos ids en la sala térmica y preparar un contenedor de panel vacío. ciencia.js llega en el siguiente commit.
-Siguiente tarea propia: terminar servicio, paneles y pruebas dentro de la página real de A.
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 9633b5c · el commit que añade investigacion/mundo/ciencia.js
+Qué cambia: servicio científico único, paneles nativos térmico y de investigación, lectura de los dos depósitos por fotograma, órdenes validadas e ids estables.
+Qué NO cambia: contrato v1, versiones 01 y 02 (congeladas por SHA-256), memoria ya guardada en el navegador, archivos de A.
+Archivos propios: investigacion/mundo/ (ciencia.js se genera con compilar.js; no editar)
+Contrato/versión: genesis.ciencia/v1, en investigacion/mundo/README.md. Ejemplo vivo: constante «anfitrion» de investigacion/mundo/navegador.js, 4 líneas.
 ```
+
+Qué debe hacer A, en orden:
+
+1. En `plantilla.html`, antes de `centro.js`: `<script src="../../investigacion/mundo/ciencia.js"></script>`. Un solo global, `CienciaGenesis`.
+2. Al arrancar, una vez: `const ciencia=await CienciaGenesis.crear()`. Ponerlo fuera del camino crítico: si falla, el mundo sigue.
+3. Al interactuar con un equipo, mirar `CienciaGenesis.lugares.equipos[id].panel` y montar `montarTermico(contenedor,{servicio:ciencia,alAbrirInvestigacion})` o `montarInvestigacion(contenedor,{servicio:ciencia,alAbrirEnsayo})`. Al cerrar, `panel.desmontar()`. El contenedor pone el ancho, el desplazamiento y el botón de volver. Escape llega a la escena; las demás teclas escritas en el panel no.
+4. Dibujar los dos depósitos con `ciencia.observacion().equipos` en cada fotograma: `dimensiones` en metros y `lectura.temperatura_C`, `perdida_W`, `recibida_W`. Si `equipos` está vacío, mostrar `motivo`, nunca un depósito inventado. `procedencia` distingue vista previa de ensayo.
+5. Situar a los científicos con `ciencia.instantanea().agentes`: `lugar`, `estado` y `tarea`. Solo uno trabaja a la vez.
+6. Cambiar los enlaces Térmica e Investigación por acciones y pasar las páginas antiguas a Archivo. Comparten memoria con el mundo en el mismo dominio.
+
+Pruebas: `node investigacion/mundo/test.js` (1 s). `node investigacion/mundo/navegador.js` monta los paneles en el `publico/index.html` real de A, en móvil emulado y escritorio: ensayo, cambio de sala a mitad, vuelta a la misma posición, recarga a mitad, 40 entradas y salidas sin restos, estilos del mundo intactos, sin red externa.
+Medido aquí, sin GPU: `observacion()` 1 µs por llamada. Con la escena a 6 imágenes/s el equipo da 2 pasos/s, unos 3 fotogramas por paso: el cálculo va en otro hilo, pero guardar y avisar pasa por el principal.
+Límites: Android físico sin probar. En segundo plano el navegador puede frenar el trabajo; `instantanea().ejecucion` lo dice. El modo de servidor local está probado en Node, no dentro del mundo.
+Reversión: quitar el `<script>` y los paneles. La memoria no cambia de formato; la 02 lee lo que escribe el mundo y al revés.
+Siguiente tarea propia: B-G08-02, temperatura por capas.

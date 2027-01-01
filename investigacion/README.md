@@ -2,12 +2,13 @@
 
 El equipo por reglas decide qué estudiar, lo calcula con los motores aprobados, recuerda todo y para cuando solo queda medir.
 
-- **Sin instalar nada:** `Genesis-investigacion-02.html`. Trabaja mientras la página esté abierta, guarda en IndexedDB y continúa al volver.
+- **Dentro del mundo (principal):** `mundo/ciencia.js`, módulo que A monta en el campus. Contrato en `mundo/README.md`.
+- **Copia de respaldo, sin instalar nada:** `Genesis-investigacion-02.html`, congelada. Trabaja mientras la página esté abierta, guarda en IndexedDB y continúa al volver.
 - **Con el navegador cerrado:** `node investigacion/servidor.js` (Node 24) y abrir http://127.0.0.1:8788. Sigue mientras el equipo esté encendido. Memoria en `~/.genesis/investigacion.sqlite`, o en `GENESIS_HOME`.
 - **Sin pantalla:** `node investigacion/laboratorio.js investigar 30`, `estado`, `verificar`, `exportar copia.json`.
 
 ```sh
-node investigacion/compilar.js        # genera el HTML
+node investigacion/mundo/compilar.js  # genera ciencia.js para el mundo
 node investigacion/test.js            # memoria, reglas, contrato, SQLite, IA opcional
 node investigacion/servidor.test.js   # cortes reales con SIGKILL
 node investigacion/navegador.js dir   # opcional, Chromium con playwright

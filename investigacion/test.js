@@ -75,6 +75,6 @@ w.mas(Co.orden(w.m,{accion:'investigar',limite:14}));assert.throws(()=>Co.orden(
 }
 // 10. HTML portátil al día y sin red externa.
 {
-  const html=require('./compilar'),cita=require('../termica/evidencia').MEDIDO.url;assert.equal(fs.readFileSync(path.join(__dirname,'Genesis-investigacion-02.html'),'utf8'),html,'recompilar con node investigacion/compilar.js');assert.ok(!/<(script|link|img|iframe)[^>]+(src|href)=/i.test(html)&&!/https?:\/\/(?!www\.w3\.org)/.test(html.split(cita).join('')))
+  const html=require('./compilar'),cita=require('../termica/evidencia').MEDIDO.url;for(const [n,h] of [['01','f9104e62b1afe3ecd562257e0c04639fb95591c8f199c77877441d9fab0836ca'],['02','8064a3d4a8c9b4f678543d66bfca60af905a3d0cf31df13bb1c867610c07d1f4']])assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'Genesis-investigacion-'+n+'.html'))).digest('hex'),h,'La versión '+n+' está congelada');assert.ok(!/<(script|link|img|iframe)[^>]+(src|href)=/i.test(html)&&!/https?:\/\/(?!www\.w3\.org)/.test(html.split(cita).join('')))
 }
 console.log('OK · memoria: autonomía, cadena, cortes, órdenes, importación, fallos, incertidumbre, contrato, SQLite, IA opcional y HTML')
