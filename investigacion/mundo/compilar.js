@@ -35,6 +35,18 @@ return {simularBalance}})()
 ${leer('../acople.js')}
 return Acople})()
 `
+// Apagón con reserva: motor, tres casos de sol y la comparación con el equipo sin cambios. También aparte.
+const soles=require('./casos'),horas=Object.fromEntries(['enero','febrero','julio'].map(id=>[id,soles.horas(id)])),apagon=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Motor de energia/ sin modificar.
+const ApagonGenesis=(()=>{const module=undefined
+const EnergiaBalance=(()=>{
+${leer('../../energia/modelo.js')}
+return {simularBalance}})()
+${leer('../reserva.js')}
+const HORAS=${JSON.stringify(horas,(k,v)=>typeof v==='number'?+v.toFixed(6):v)},CASOS=${JSON.stringify(soles.CASOS.filter(c=>horas[c.id]).map(({id,nombre})=>({id,nombre})))}
+function correr(caso,cambios={}){if(!Object.hasOwn(HORAS,caso))throw Error('Caso desconocido: '+caso);const c=ReservaGenesis.validar(cambios);return {procedencia:'simulación con supuestos, sin validar',caso,parametros:c,...ReservaGenesis.corte(c,HORAS[caso],true)}}
+return Object.freeze({VERSION:ReservaGenesis.VERSION,BASE:ReservaGenesis.BASE,CAMPOS:ReservaGenesis.CAMPOS,CASOS,correr})})()
+`
 // Medir la fuga real con un termómetro. También aparte, con el mismo estilo que los demás paneles.
 const estilo=leer('paneles.js').match(/const CSS=(`[^`]*`)/)[1]
 const fuga=`'use strict'
@@ -57,5 +69,5 @@ const CSS_PANEL=${estilo}
 ${leer('baterias-panel.js')}
 return {contrato:${JSON.stringify(evidencia.CONTRATO)},montar:PanelBaterias.montar}})()
 `,baterias=panelBaterias(fs.existsSync(hay)?JSON.parse(fs.readFileSync(hay)):null)
-if(require.main===module){fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople,fuga,baterias,panelBaterias}
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople,fuga,apagon,baterias,panelBaterias}

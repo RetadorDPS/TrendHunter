@@ -81,3 +81,6 @@ Estado de la vista, sin efecto en la memoria: `editar({…})` cambia el borrador
 Cuando un científico trabaja, `lugar` pasa a ser la sala del encargo y `lugarBase` no cambia. **Solo uno trabaja a la vez**: los demás están en espera y así deben verse.
 
 `baterias.js`, aparte, da `BateriasGenesis.montar(contenedor)`: predicciones y, cuando exista, evidencia de 21 baterías medidas. Formato `genesis.baterias/v1`, hecho por `investigacion/baterias/evidencia.js`: cada sistema separa `medido`, `estimado` y `modelo`. No se mezcla con la simulación de `AcopleGenesis`.
+
+`apagon.js`, aparte, da `ApagonGenesis.correr(caso, cambios)`: 72 h sin red con una parte de la batería reservada para lo imprescindible. `CASOS` y `CAMPOS` traen nombres, unidades y límites para construir los controles. Cada hora de `serie` lleva `bateria0_kWh`, `bateria_kWh`, `sol_kWh`, `imprescindible_kWh`, `resto_kWh`, `faltaImprescindible_kWh`, `faltaResto_kWh`, `vertido_kWh` y `recorta`. Es simulación: mostrar `procedencia`.
+

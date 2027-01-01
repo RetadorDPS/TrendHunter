@@ -284,3 +284,50 @@ Definiciones: energía y carga entregadas en la descarga completa, de tensión m
 
 Mi pronóstico: se cumplen las cuatro. Reglas: una celda no es una batería completa ni representa a otras químicas; no se extrapola por debajo de 15 °C, donde el modelo **seguirá sin validar**. Si T1 falla, se propondrá una corrección y se evaluará con otra fuente, no con esta.
 
+---
+# Parte 2, modelo corregido · forma fijada antes de ver ningún resultado
+
+Registrada el 2027-01-01 con ocho de los 21 sistemas procesados y **ninguna evaluación ejecutada**. Del sistema 18 se vio un mes al escribir el lector; no tiene pruebas de capacidad. Solo se usa si P1, P2 o P3 fallan. Así la forma del arreglo no se elige mirando la respuesta.
+
+- **Envejecimiento**, si falla P2 o P3: la capacidad baja en línea recta con los años, `C(t) = C₀ · (1 − a · años desde la primera prueba)`. Un solo número `a`, igual para todas las químicas: con seis o siete baterías por química no se puede sostener uno para cada una. `a` es la mediana de las pendientes de los sistemas **impares** entre su primera y su última prueba válida.
+- **Rendimiento**, si falla P1: la mediana medida en los impares.
+
+Se evalúa **una vez** en los pares:
+
+| Criterio | Se cumple si |
+|---|---|
+| Q1 | El error mediano al prever la última capacidad desde la primera es del 5 % o menos |
+| Q2 | Mejora al modelo constante en más de la mitad de los pares con dos pruebas a 2 años o más |
+| Q3 | El error mediano de autonomía baja respecto al modelo constante |
+| Q4 | El rendimiento de los pares queda a 3 puntos o menos del de los impares |
+
+Si Q1 o Q2 fallan, el modelo corregido no entra en Génesis y se publica el fallo. No se probará una curva con más parámetros sobre los mismos pares. Las pendientes por química se enseñan como exploración, sin conclusión.
+
+---
+# Resultado de la parte 6 · el frío y la capacidad
+
+Calculado el 2027-01-01 con `node investigacion/celda-frio/juzgar.js`, después de publicar la predicción en `d0023d9` y el juicio en `18c06a9`. **Medidas reales** de una celda LFP de 280 Ah, una descarga completa por temperatura, a 28 A, unas 11 h. Números en `celda-frio/resumen.json`.
+
+| Cámara | Energía | Frente a 25 °C | Carga frente a 25 °C |
+|---|---:|---:|---:|
+| 15 °C | 964,2 Wh | −1,5 % | −1,1 % |
+| 20 °C | 973,1 Wh | −0,5 % | −0,4 % |
+| 25 °C | 978,4 Wh | | |
+| 30 °C | 983,7 Wh | +0,5 % | +0,4 % |
+| 35 °C | 985,6 Wh | +0,7 % | +0,5 % |
+
+| Predicción | Veredicto |
+|---|---|
+| T1 · sin temperatura, error de 5 % o menos a 15 °C | Se cumple: 1,5 % |
+| T2 · el frío nunca ayuda | Se cumple en los cuatro pasos |
+| T3 · la energía cae más que los amperios hora | Se cumple el criterio, **pero el criterio estaba mal planteado** |
+| T4 · pesa menos que perder un 20 % de capacidad | Se cumple |
+
+**Error de método en T3.** El título decía «es sobre todo tensión, no carga». El criterio solo comprobaba que la tensión cae algo. Los datos dicen lo contrario del título: tres cuartas partes de la pérdida son carga y una cuarta parte tensión. Para la próxima: el criterio tiene que poder refutar el título.
+
+Qué permite comprender: entre 15 y 35 °C y descargando despacio, ignorar la temperatura cuesta un 1,5 %. No justifica añadir ese término al modelo.
+Qué no es legítimo concluir: nada por debajo de 15 °C, donde el frío puede pesar mucho más; ni con descargas rápidas; ni para otras químicas; ni para cargar en frío. Es una sola celda, con una descarga por temperatura: no se conoce la repetibilidad, y los saltos de 0,2 a 0,5 % pueden estar dentro del error del ensayo. La superficie de la celda estuvo unos 1 °C por encima de la cámara.
+Qué pregunta abre: un garaje a 0 °C. Hace falta otra fuente con medidas entre −10 y 10 °C.
+
+**Control con el análisis de los autores**, abierto después de publicar lo anterior en `a7c661b`. Su capacidad en Ah y la nuestra difieren 0,008 Ah, un 0,003 %, en las cinco temperaturas. Comprueba nuestra integración, no la repetibilidad del ensayo: parten de las mismas series.
+

@@ -204,13 +204,25 @@
    "url": "https://zenodo.org/api/records/12091223/files/Data_ID_15.zip/content",
    "bytes": 814182405,
    "md5": "2fe4921f22003f866074f99d647374b0",
-   "sha256": null,
-   "estado": "pendiente",
-   "verificado_en": null,
-   "procesado_en": null,
-   "lector": null,
-   "resumen": null,
-   "calidad": null,
+   "sha256": "8b1ece47c97a0000f5410cc2b7f6163f21ea0a8732d510fb3d411d6c4c62414b",
+   "estado": "procesado",
+   "verificado_en": "2027-01-01T02:39:33.880Z",
+   "procesado_en": "2027-01-01T02:40:19.481Z",
+   "lector": "lector-1.1",
+   "resumen": {
+    "archivo": "15.json",
+    "sha256": "bdb9d0392b2f18eb288f6d9e3e3f4d8635d37f1f7cf3ff198069e957fd907388",
+    "bytes": 259558
+   },
+   "calidad": {
+    "meses": 66,
+    "filas": 121182452,
+    "medidas": 121175882,
+    "interpoladas": 6034,
+    "ilegibles": 536,
+    "desordenadas": 0,
+    "huecos": 454
+   },
    "errores": []
   },
   {
@@ -219,13 +231,25 @@
    "url": "https://zenodo.org/api/records/12091223/files/Data_ID_05.zip/content",
    "bytes": 855955141,
    "md5": "56a18e3491a39da227b89b4c0656da59",
-   "sha256": null,
-   "estado": "pendiente",
-   "verificado_en": null,
-   "procesado_en": null,
-   "lector": null,
-   "resumen": null,
-   "calidad": null,
+   "sha256": "534869ba19ec0885103c2366d802ae7d4f19fe4157988dd6ec314404084a5539",
+   "estado": "procesado",
+   "verificado_en": "2027-01-01T02:44:15.421Z",
+   "procesado_en": "2027-01-01T02:45:02.429Z",
+   "lector": "lector-1.1",
+   "resumen": {
+    "archivo": "05.json",
+    "sha256": "0d8aeae12fa961f99b4095e9a35c33f10b51870ea3648c17407639db4bd815e3",
+    "bytes": 238085
+   },
+   "calidad": {
+    "meses": 57,
+    "filas": 135715570,
+    "medidas": 135705839,
+    "interpoladas": 9731,
+    "ilegibles": 0,
+    "desordenadas": 0,
+    "huecos": 77
+   },
    "errores": []
   },
   {
@@ -234,13 +258,25 @@
    "url": "https://zenodo.org/api/records/12091223/files/Data_ID_11.zip/content",
    "bytes": 865844212,
    "md5": "fb7ebf1b5cde25badd7709282b6254d8",
-   "sha256": null,
-   "estado": "pendiente",
-   "verificado_en": null,
-   "procesado_en": null,
-   "lector": null,
-   "resumen": null,
-   "calidad": null,
+   "sha256": "ad54c7c18e086865cd1d8aa7e1bdc8bae2e4b08e0bfabaf395787b7c6fed3d82",
+   "estado": "procesado",
+   "verificado_en": "2027-01-01T02:47:21.364Z",
+   "procesado_en": "2027-01-01T02:48:04.671Z",
+   "lector": "lector-1.1",
+   "resumen": {
+    "archivo": "11.json",
+    "sha256": "b247f845719cddb64ad1266d683fb96133470ea6908b382620ca72e78e55a91b",
+    "bytes": 113420
+   },
+   "calidad": {
+    "meses": 47,
+    "filas": 121792149,
+    "medidas": 121791105,
+    "interpoladas": 1044,
+    "ilegibles": 0,
+    "desordenadas": 0,
+    "huecos": 2
+   },
    "errores": []
   },
   {

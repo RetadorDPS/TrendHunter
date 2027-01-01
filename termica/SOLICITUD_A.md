@@ -197,3 +197,33 @@ Qué debe hacer A: nada urgente. Si quiere llevarlo al centro energético, pedir
 Límites: simulación con supuestos, un lugar y un año típico. El tamaño de cada cambio es un supuesto.
 Qué pregunta abre: el frío, con datos medidos. Siguiente tarea propia: B-G09-07, parte 6 del protocolo.
 
+```
+ID: B-G09-08 · apagón con reserva, para el centro energético
+Fecha UTC y estado: 2027-01-01 · listo para revisión
+Commit base y entregado: 359ea93 · el que añade investigacion/mundo/apagon.js
+Pregunta: si la luz se va sin avisar, ¿cuánto conviene guardar para la nevera y lo que no puede parar?
+Valor: Daniel puede mover la reserva y ver a qué hora se queda sin lo imprescindible.
+Qué cambia: archivo nuevo y aparte, global único ApagonGenesis, 10 KB. casos.js gana la función horas(); correr() da lo mismo que antes.
+Qué NO cambia: ciencia.js, electricidad-calor.js, medir-fuga.js y baterias.js, byte a byte.
+Contrato/ejemplo: ApagonGenesis.correr('febrero', {umbral:30}).serie, 72 horas.
+```
+
+Qué debe hacer A: en el centro energético, un control «Reserva para lo imprescindible» y otro «Batería al empezar», con los límites de `CAMPOS`, y dos grupos de luces o equipos: imprescindible y resto. `faltaImprescindible_kWh` y `faltaResto_kWh` dicen qué se apaga y cuándo; `recorta` indica que la reserva está actuando.
+Caso que enseña algo: `febrero`. Sin reserva, lo imprescindible falla a la hora 42. Con un 30 %, a la 64, pero el resto se apaga antes, a la 27 en vez de a la 41.
+No presentar un umbral como el mejor. En la campaña, reservar el 50 % aumenta la falta total un 29 %: es un seguro con precio.
+Pruebas: `node investigacion/centro-energia.test.js`.
+Nota: el contraste con un termo de 66 sondas espera una descarga humana de cuatro archivos. Ver `PROTOCOLO_B3.md`, adenda 4.
+
+```
+ID: B-G09-07 · el frío y la batería, con medidas
+Fecha UTC y estado: 2027-01-01 · terminado; nada que integrar
+Commit base y entregado: 18c06a9 (juicio previo) · el que añade investigacion/celda-frio/resumen.json
+Pregunta: ¿se equivoca el modelo por no tener temperatura?
+Valor: primera comprobación de una hipótesis de batería contra medidas.
+Evidencia: celda LFP real, Zenodo 19632939. A 15 °C entrega un 1,5 % menos de energía que a 25 °C.
+Qué NO cambia: ningún módulo del mundo.
+```
+
+Qué debe hacer A: nada. Si el centro energético menciona la temperatura: «Entre 15 y 35 °C apenas cambia en la celda medida. Por debajo de 15 °C no lo sabemos».
+Límites: una celda, una descarga lenta por temperatura. Siguiente tarea propia: evaluar las 21 baterías cuando estén todas.
+
