@@ -331,3 +331,20 @@ Qué pregunta abre: un garaje a 0 °C. Hace falta otra fuente con medidas entre 
 
 **Control con el análisis de los autores**, abierto después de publicar lo anterior en `a7c661b`. Su capacidad en Ah y la nuestra difieren 0,008 Ah, un 0,003 %, en las cinco temperaturas. Comprueba nuestra integración, no la repetibilidad del ensayo: parten de las mismas series.
 
+---
+# Parte 7 · ¿y a 5 °C? Predicción antes de tener los datos
+
+Registrada el 2027-01-01. La parte 6 deja sin validar todo lo que hay por debajo de 15 °C. Fuente: [Catenaro y Onori (2021)](https://doi.org/10.17632/kxsbr4x3j2.2), Stanford, CC BY 4.0. Celdas pequeñas LFP y NMC descargadas a 5, 25 y 35 °C. Solo se han leído la ficha y los nombres. Ocho archivos, lista y huellas en `celda-frio/ensayos-5C.json`. Los debe bajar una persona.
+
+Descargas completas a C/20, lenta como en una casa, y a 1C, rápida. Una muestra por química. Energía entregada hasta la tensión mínima del ensayo.
+
+| Predicción | Se cumple si |
+|---|---|
+| C1 · LFP despacio | A C/20, a 5 °C entrega como mucho un 5 % menos que a 25 °C |
+| C2 · LFP deprisa | A 1C pierde al menos el doble, en proporción, que a C/20 |
+| C3 · química | A 1C, LFP pierde más que NMC |
+| C4 · decisión | Si C1 falla, el modelo de Génesis necesita temperatura por debajo de 15 °C. Si se cumple, no para una casa |
+
+Cada título puede salir falso con su criterio: es la corrección que pedía T3. Mi pronóstico: C1 y C2 se cumplen; C3 es dudosa.
+Límite conocido: celdas de 2,5 a 5 Ah, no de 280. El calor propio y la relación entre tamaño y superficie son otros.
+

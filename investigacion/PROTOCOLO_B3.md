@@ -245,3 +245,23 @@ Qué permite hacer: el panel «Mide en tu casa» pide ahora esperar unas 6 h. Co
 Límites: las ventanas se solapan, no son pruebas independientes; es un solo termo y las 6 h dependen de él. Las ventanas de 8 h casi nunca sirven: el agua baja menos de 2 °C.
 Qué pregunta abre: si corregir el reparto inicial de temperaturas basta para que el modelo por capas acierte desde la primera hora. Adenda 7.
 
+---
+# Adenda 7 · ¿predice la factura de un termo? Antes de tener los datos
+
+Registrada el 2027-01-01. Otros cinco ensayos del mismo termo, con calentador y termostato. **Nadie en esta sesión los ha visto**: solo sus nombres, que dicen ambiente y consigna. Lista y huellas en `termo-150/ensayos.json`.
+
+Es una prueba independiente de verdad: la fuga, 2,009 W/K, y la capacidad, 619,6 kJ/K, salen del **enfriamiento** y no se tocan. Con ellas se predice la **electricidad** al calentar y al mantener.
+
+`E = C · (T final − T inicial) + fuga · ∫(T − ambiente) dt`. T es la media de las nueve sondas del bus 0, con los pesos de la adenda 5. Calentar va del primer al último tramo de 10 min seguido con gasto. Mantener va desde ahí hasta el final del último encendido, para contar ciclos enteros: hacen falta 3 encendidos y 6 h como mínimo.
+
+| Predicción | Se cumple si |
+|---|---|
+| H1 · calentar | La electricidad prevista se desvía 5 % o menos de la medida en cada ensayo |
+| H2 · mantener | La potencia media prevista se desvía 10 % o menos en cada ensayo |
+| H3 · el ambiente no cambia la fuga | La fuga deducida a 20, 30 y 40 °C varía menos del 10 % entre la mayor y la menor |
+| H4 · solo con la consigna | Mantener 60 °C a 20 °C de ambiente gasta 1,93 kWh al día ± 15 %. A 30 °C, 1,45. A 40 °C, 0,96 |
+
+H4 no usa ninguna sonda: es lo que Génesis diría a alguien que solo conoce su fuga y su termostato.
+
+Mi pronóstico: H1 se queda corta un 2–5 %, porque no cuento el acero ni el aislante; H2 y H3 se cumplen; H4 es dudosa: la consigna no es la temperatura media del agua. Un ensayo sin las nueve sondas o sin ciclos suficientes no se juzga y se dice. No se ajusta la fuga ni la capacidad con estos ensayos, ni aunque fallen.
+

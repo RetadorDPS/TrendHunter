@@ -13,9 +13,9 @@ async function leer(lineas){
     // Salto de un día en una sola fila: se compara con la última hora buena.
     if(ult!==null&&Math.abs(t-ult)>DIA/2){saltos++;t-=Math.round((t-ult)/DIA)*DIA}if(ult!==null&&t<ult-60)throw Error('El tiempo retrocede en la fila '+n)
     t0??=t;ult=Math.max(t,ult??t);n++;const a=numero(f[c.agua]);if(a>0){agua_mL+=a;eventos++}if(numero(f[c.calor])>0||numero(f[c.cal])>0)energia++
-    const k=Math.floor((t-t0)/TRAMO_s),x=tramos[k]??={n:0,v:{}};x.n++;for(const [g,cols] of [['amb',c.amb],['b0',c.b0],['b1',c.b1],['b7',c.b7]])cols.forEach((j,q)=>{const v=numero(f[j]),l=(x.v[g]??=cols.map(()=>[]))[q];if(v===null)malas++;else l.push(v)})
+    const k=Math.floor((t-t0)/TRAMO_s),x=tramos[k]??={n:0,v:{},Wh:0,sinWh:0};x.n++;const w=numero(f[c.calor]);if(w===null||w<0)x.sinWh++;else x.Wh+=w;for(const [g,cols] of [['amb',c.amb],['b0',c.b0],['b1',c.b1],['b7',c.b7]])cols.forEach((j,q)=>{const v=numero(f[j]),l=(x.v[g]??=cols.map(()=>[]))[q];if(v===null)malas++;else l.push(v)})
   }
-  const serie=[],tipico=mediana(tramos.filter(Boolean).map(x=>x.n));for(let k=0;k<tramos.length;k++){const x=tramos[k];if(!x||x.n<tipico/2){serie.push({t_s:(k+.5)*TRAMO_s,b0:null,amb:null});continue}const m=g=>x.v[g].map(l=>l.length>=x.n/2?mediana(l):null),amb=m('amb').filter(v=>v!==null);serie.push({t_s:(k+.5)*TRAMO_s,amb:amb.length?amb.reduce((a,b)=>a+b)/amb.length:null,b0:m('b0'),b1:m('b1'),b7:m('b7')})}
+  const serie=[],tipico=mediana(tramos.filter(Boolean).map(x=>x.n));for(let k=0;k<tramos.length;k++){const x=tramos[k];if(!x||x.n<tipico/2){serie.push({t_s:(k+.5)*TRAMO_s,b0:null,amb:null,Wh:null});continue}const m=g=>x.v[g].map(l=>l.length>=x.n/2?mediana(l):null),amb=m('amb').filter(v=>v!==null);serie.push({t_s:(k+.5)*TRAMO_s,Wh:x.sinWh>x.n/10?null:x.Wh,amb:amb.length?amb.reduce((a,b)=>a+b)/amb.length:null,b0:m('b0'),b1:m('b1'),b7:m('b7')})}
   return {version:VERSION,filas:n,lecturasInvalidas:malas,saltosDeFecha:saltos,duracion_h:(ult-t0)/3600,agua_mL,eventosAgua:eventos,filasConCalentador:energia,serie}
 }
 const archivo=r=>leer(readline.createInterface({input:fs.createReadStream(r),crlfDelay:Infinity}))
