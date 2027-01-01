@@ -1,15 +1,17 @@
 'use strict'
 // Cuánta capacidad pierden celdas guardadas a distinta carga y temperatura. Criterios en PROTOCOLO_G09.md, parte 10.
 // Uso: node juzgar.js → trae por tramos lo que falte y escribe resumen.json
-const PLAN=[['25degC',30,'RPT_26022020','RPT__18022022'],['25degC',50,'RPT_07032020','RPT_25022022','RPT_07042021'],['25degC',90,'RPT_07032020','RPT_21022022'],['25degC',95,'RPT_07032020','RPT_21022022'],['25degC',100,'RPT_26022020','RPT_26042021'],['45degC',50,'RPT_26022020','RPT__18022022'],['45degC',95,'RPT_26022020','RPT_18022022']]
+const PLAN=[['25degC',30,'RPT_26022020','_RPT_18022022'],['25degC',50,'RPT_07032020','RPT_25022022','RPT_07042021'],['25degC',90,'RPT_07032020','RPT_21022022'],['25degC',95,'RPT_07032020','RPT_21022022'],['25degC',100,'RPT_26022020','RPT_26042021'],['45degC',50,'RPT_26022020','_RPT_18022022'],['45degC',95,'RPT_26022020','RPT_18022022']]
 const CAMPOS=['Step','Status','ProgTime','Voltage','Current','AhAccu','WhAccu','Procedure'],ALTA=4.05,BAJA=2.51,UNIDADES={s:3600,min:60,h:1},fecha=c=>{const m=/(\d\d)(\d\d)(\d{4})$/.exec(c);return m[3]+'-'+m[2]+'-'+m[1]},mediana=x=>{const a=[...x].sort((p,q)=>p-q),n=a.length;return n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2}
 // Primera descarga completa. Devuelve null si no hay. El contador del aparato se comprueba integrando la corriente.
 function capacidad(d){
   const n=d.Voltage.length;let a=0;for(let i=1;i<=n;i++){
-    if(i<n&&d.Step[i]===d.Step[a]&&d.Procedure[i]===d.Procedure[a])continue;const k=[];for(let j=a;j<i;j++)if(d.Status[j].trim()==='DCH')k.push(j);a=i;if(k.length<100)continue
-    const u=k.at(-1),A=mediana(k.map(j=>Math.abs(d.Current[j])));if(d.Voltage[k[0]]<ALTA||d.Voltage[u]>BAJA||A<1.6||A>1.8)continue
+    if(i<n&&d.Step[i]===d.Step[a]&&d.Procedure[i]===d.Procedure[a])continue;let k=[];for(let j=a;j<i;j++)if(d.Status[j].trim()==='DCH')k.push(j);a=i;if(k.length<100)continue
+    const u=k.at(-1),vi=d.Voltage[k[0]],A=mediana(k.map(j=>Math.abs(d.Current[j])));if(vi<ALTA||d.Voltage[u]>BAJA||A<1.6||A>1.8)continue
+    // La primera y la última fila de cada tramo llegan sin contador: se mide entre la primera y la última que lo tienen.
+    const c=k.filter(j=>Number.isFinite(d.AhAccu[j]));if(c.length<k.length-4)continue;k=c;const z=k.at(-1)
     let q=0,w=0;for(let j=1;j<k.length;j++){const [x,y]=[k[j-1],k[j]],dt=d.ProgTime[y]-d.ProgTime[x];if(!(dt>=0))throw Error('El tiempo retrocede');q+=(Math.abs(d.Current[x])+Math.abs(d.Current[y]))/2*dt;w+=(Math.abs(d.Current[x]*d.Voltage[x])+Math.abs(d.Current[y]*d.Voltage[y]))/2*dt}
-    const Ah=Math.abs(d.AhAccu[u]-d.AhAccu[k[0]]),[unidad,difiere,div]=Object.entries(UNIDADES).map(([t,v])=>[t,Math.abs(q/v/Ah-1),v]).sort((x,y)=>x[1]-y[1])[0];return {Ah,Wh:w/div,difiere,unidad,corriente_A:A,inicio_V:d.Voltage[k[0]],muestras:k.length,programa:d.Procedure[u].trim()}
+    const Ah=Math.abs(d.AhAccu[z]-d.AhAccu[k[0]]),[unidad,difiere,div]=Object.entries(UNIDADES).map(([t,v])=>[t,Math.abs(q/v/Ah-1),v]).sort((x,y)=>x[1]-y[1])[0];return {Ah,Wh:w/div,difiere,unidad,corriente_A:A,inicio_V:vi,muestras:k.length,programa:d.Procedure[u].trim()}
   }
   return null
 }
