@@ -33,19 +33,19 @@ const Interfaz=(()=>{
   for(const t of ['resize','orientationchange'])addEventListener(t,suelta)
   $('bPantalla').onclick=pantalla;$('bMenu').onclick=()=>menu(true);$('cerrarMenu').onclick=()=>menu(false);$('bCamara').onclick=()=>camaras($('camaras').hidden);$('bPanel').onclick=()=>modo(cuerpo.dataset.modo==='explorar'?ultima:'explorar');$('cerrarCajon').onclick=()=>{modo('explorar');$('bPanel').focus()}
   for(const b of document.querySelectorAll('[data-capa-de]'))b.onclick=()=>modo(b.dataset.capaDe)
-  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
+  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('menu').hidden)menu(false);else if(!$('camaras').hidden)camaras(false)}})
   // Ajustes.
   $('sensibilidad').value=prefs.sensibilidad;$('invertir').checked=prefs.invertir;$('reducir').checked=quieto();const marca=()=>{$('oSensibilidad').textContent='×'+prefs.sensibilidad.toLocaleString('es-ES');cuerpo.classList.toggle('quieto',quieto())}
   $('sensibilidad').oninput=e=>{prefs.sensibilidad=+e.target.value;marca();guardar()};$('invertir').onchange=e=>{prefs.invertir=e.target.checked;guardar()};$('reducir').onchange=e=>{prefs.quieto=e.target.checked;marca();guardar()};marca()
   // Todas las lecturas de la vista, también las que la escena no enseña.
   function lecturas(vista){
-    const d=$('ahoraMismo'),l=document.querySelector('#hud'+(cuerpo.classList.contains('pie')?'Pie':vista[0].toUpperCase()+vista.slice(1))),n=l?[...l.children]:[];if(d.children.length!==n.length)d.replaceChildren(...n.map(()=>{const f=document.createElement('div');f.append(document.createElement('dt'),document.createElement('dd'));return f}))
+    const d=$('ahoraMismo'),l=document.querySelector('#hud'+(cuerpo.classList.contains('ensayando')?'Ensayo':cuerpo.classList.contains('pie')?'Pie':vista[0].toUpperCase()+vista.slice(1))),n=l?[...l.children]:[];if(d.children.length!==n.length)d.replaceChildren(...n.map(()=>{const f=document.createElement('div');f.append(document.createElement('dt'),document.createElement('dd'));return f}))
     n.forEach((x,i)=>{const [a,b]=d.children[i].children,s=x.querySelector('small').textContent,v=x.querySelector('b').textContent;if(a.textContent!==s)a.textContent=s;if(b.textContent!==v)b.textContent=v})
   }
   // Tablero de quien va a pie: cambia con lo que tiene delante. Cada dato llega como [nombre, valor, señal].
-  function tablero(datos){
-    const h=$('hudPie');while(h.children.length>datos.length)h.lastChild.remove();while(h.children.length<datos.length){const d=document.createElement('div');d.append(document.createElement('small'),document.createElement('b'));h.append(d)}
+  function tablero(datos,donde='hudPie'){
+    const h=$(donde);while(h.children.length>datos.length)h.lastChild.remove();while(h.children.length<datos.length){const d=document.createElement('div');d.append(document.createElement('small'),document.createElement('b'));h.append(d)}
     datos.forEach(([t,v,c=''],i)=>{const d=h.children[i],[a,b]=d.children;if(a.textContent!==t)a.textContent=t;if(b.textContent!==v)b.textContent=v;if(b.className!==c)b.className=c;const k=c==='texto'?'ancho':'';if(d.className!==k)d.className=k})
   }
   // Fallos y paradas: siempre a la vista, con o sin panel.

@@ -14,6 +14,7 @@ function construir({web=false}={}){
   const fichas=modulos.map(m=>'<a class="ficha" href="'+(web?m.archivo:m.origen)+'"'+(web&&m.dato||'')+'><b>'+m.titulo+'</b><span>'+m.texto+'</span></a>').join('')
   return leer('plantilla.html').replace('@@CSS@@',()=>leer('estilo.css')).replace('@@ARCHIVO@@',()=>fichas)
     .replace('@@MEDICIONES@@',()=>json(JSON.parse(leer('mediciones.json'))))
+    .replace('@@MANTENER@@',()=>{const c=JSON.parse(fs.readFileSync(path.join(raiz,'investigacion/termo-150/calentar.json'),'utf8'));return json({ensayos:c.ensayos.map(({ambiente_C,consigna_C,mantener})=>({ambiente_C,consigna_C,mantener:mantener?{horas:mantener.horas,medida_Wh:mantener.medida_Wh,prevista_Wh:mantener.prevista_Wh,encendidos:mantener.encendidos,error:mantener.error}:null}))})})
     .replace(/<script src="([^"]+)"><\/script>/g,(_,p)=>'<script>\n'+leer(p)+'\n</script>')
 }
 if(require.main===module){

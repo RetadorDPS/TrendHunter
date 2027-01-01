@@ -47,6 +47,7 @@
         <div><small>Solar estimado</small><b id="cPotencia">0 kW</b></div>
       </div>
       <div class="lectura" id="hudPie"></div>
+      <div class="lectura" id="hudEnsayo"></div>
       <div class="lectura" id="hudEspacio">
         <div><small>Fecha UTC</small><b id="eFecha">—</b></div>
         <div><small>Distancia a la Luna</small><b id="eLuna">—</b></div>
@@ -73,6 +74,8 @@
   </section>
   <aside id="cajon" aria-label="Experimento y datos" hidden>
     <div class="pestanas"><div role="tablist" aria-label="Qué ver"><button role="tab" data-capa-de="experimento" aria-selected="true">Experimento</button><button role="tab" data-capa-de="datos" aria-selected="false">Datos técnicos</button></div><button id="cerrarCajon" aria-label="Cerrar el panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="ensayo" hidden></div>
+    <div id="portada" data-capa="experimento"></div>
     <div data-capa="datos"><dl id="ahoraMismo"></dl><p id="nota" class="fino"></p></div>
     <section data-panel="taller">
       <h1>Montaje del vehículo</h1>
@@ -182,6 +185,12 @@
       </div>
       <h3>Experimentos</h3>
       <div class="lista">
+        <button id="catalogo" class="principal">Buscar una pregunta</button>
+        <button data-ensayo="apagon-reserva">¿Cuánto aguanta la luz en un apagón?</button>
+        <button data-ensayo="termo-real">¿Cuánto tarda en enfriarse un termo?</button>
+        <button data-ensayo="noche">¿Qué puedo ver esta noche?</button>
+      </div>
+      <details><summary>Laboratorios y mesas completas</summary><div class="lista">
         <button data-abrir="reserva">¿Cuánta batería guardo para un apagón?</button>
         <button data-abrir="termo">¿Cuánto calor pierde un termo real?</button>
         <button data-abrir="observatorio">¿Qué puedo ver esta noche?</button>
@@ -192,7 +201,7 @@
         <button data-abrir="baterias">¿Acierta Génesis con baterías reales?</button>
         <button data-abrir="termica">Cuaderno del laboratorio térmico</button>
         <button data-abrir="investigacion">Equipo de investigación</button>
-      </div>
+      </div></details>
       <h3>Ir a pie a</h3>
       <div id="sitios" class="rejilla"></div>
     </nav>
@@ -247,9 +256,13 @@
 <script src="paseo.js"></script>
 <script src="vuelo.js"></script>
 <script>const MEDICIONES=@@MEDICIONES@@</script>
+<script>const TERMO_MANTENER=@@MANTENER@@</script>
+<script src="../../investigacion/mundo/preguntas.js"></script>
+<script src="catalogo.js"></script>
 <script src="../../investigacion/mundo/ciencia.js"></script>
 <script src="salas.js"></script>
 <script src="interfaz.js"></script>
+<script src="experimentos.js"></script>
 <script src="centro.js"></script>
 </body>
 </html>
