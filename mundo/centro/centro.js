@@ -76,7 +76,7 @@
     if(!ens)ens={antes:{vista,pie:pie&&{...pie},cam:[camara.position.toArray(),mandos.target.toArray()],ms:civil.ms,sitio,correS,tM,tT,tV,semilla,correM,correT,racha,cierres,caso,mision:{...mision},ritmoM,ritmoV,astro:Observatorio.objeto}};ens.e=e
     Reserva.mostrar(null);TermoReal.mostrar(null);const P=SITIOS[e.lugar];ens.en=P?{x:P[0][0],z:P[0][2]}:null
     if(nuevo){moviendo=true;try{if(vista!==vistaDe||pie)ir(vistaDe)}finally{moviendo=false}if(P){const v=new T.Vector3(...P[0]),t=new T.Vector3(...P[1]),cupula=e.lugar==='observatorio',f=cupula?1:limitar(1.5/camara.aspect,1,e.lugar==='termo'?1.18:1.35);camara.fov=cupula?58:42;camara.updateProjectionMatrix();v.sub(t).multiplyScalar(f).add(t);sigue=null;mirar(v.toArray(),P[1]);correS=false}if(vista==='vuelo')cambiarModo('seguir')}
-    if(e.lugar==='casa')Reserva.mostrar(ens.o={resultado:e.resultado,control:e.control,nombres:e.nombres,hora:0})
+    if(e.lugar==='casa')Reserva.mostrar(ens.o={resultado:e.resultado,control:e.control,nombres:e.nombres,duran:e.duran,hora:0})
     if(e.lugar==='termo')TermoReal.mostrar(ens.o={horas:e.horas,gasto:e.gasto,avance:0})
     if(e.lugar==='observatorio'){Observatorio.elegir(e.astro);sitio=Geo.sitio(e.lat,e.lon);fondo.sitio(sitio);ponerHora(e.desde)}
     if(e.lugar==='taller'){semilla=e.semilla;tM=0;planificar();tM=0;correM=false;ritmoM=e.ritmo;registroM()}

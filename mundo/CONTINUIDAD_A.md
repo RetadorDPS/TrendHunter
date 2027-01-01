@@ -19,8 +19,30 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G11-02, catálogo de experimentos con pregunta, predicción previa, comparación y glosario. Después A-G11-03 (identidades) y A-G11-04 (rendimiento). Hábitats y brazos del traslado quedan aplazados.
+Siguiente tarea de A: publicar G11.2 cuando Vercel libere cupo. Después A-G11-03 (identidades) y A-G11-04 (rendimiento). Hábitats y brazos del traslado quedan aplazados.
 ```
+
+## Entrega G11.2 · elegir una pregunta y comprobarla (A-G11-02)
+
+**Qué permite ahora:** abrir «Ver todas las preguntas», elegir una, decir qué crees que pasará y ver cómo responde el mundo. Después se cambia algo y se compara con el intento anterior.
+
+**Cómo probarlo:** 1) Menú → «¿Cuánto aguanta la luz…?». 2) Mueve «Mi predicción» y pulsa Empezar. 3) Pulsa «Cambiar algo y repetir» y pon la reserva a 0.
+
+- `catalogo.js`: 18 preguntas. 11 se ejecutan, 5 abren una mesa completa y 2 siguen abiertas, con lo que falta para responderlas. Seis son de B (`preguntas.js`, sin modificar).
+- `experimentos.js`: busca y filtra por tema, disponibilidad y evidencia. Da resultado, gráfico, tabla, límites, fuentes, glosario y comparación lado a lado. El cuaderno guarda hasta 80 entradas en el dispositivo y exporta `genesis.experimentos/v1`. Las preguntas propias quedan como hipótesis sin comprobar.
+- La escena usa el mismo cálculo y no enseña el final antes de tiempo. Al salir vuelven el sitio, la hora, el viento y el montaje de antes.
+- Resultados negativos a la vista: calentar desde frío no tiene veredicto, dos ensayos del termo no tienen medida de electricidad y cuatro de cinco predicciones del aula fallan.
+- Enlace directo a una pregunta: `#e=apagon-reserva`.
+
+**Evidencia:** [capturas](evidencias/G11-02-experimentos.jpg). `test.js` corre 97 ensayos, en el inicio y los extremos de cada control, y los compara con los motores. `navegador.js` tiene dos partes nuevas, `experimentos` y `fichas`.
+
+**Medido sin tarjeta gráfica, 844×390, calidad ligera (p50/p95 en ms):** montaje 101/109 → 101/108 y vuelo 83/86 → 84/86, sin cambio frente a G11.1. Dentro de un ensayo: apagón 51/56, termo 69/73, noche 93/96. El HTML pesa 1,41 MB, un 5,6 % más. La medida en 390×780 se cortó y queda para A-G11-04.
+
+**Límites:** táctil emulado, sin teléfono físico. Las horas del apagón son simuladas. En las cien casas solo se dibuja lo que se calculó: ni batería ni resto.
+
+**Acuse a B:** integradas las seis fichas, incluida `casas-reales`. Petición sin prisa, A-G11-01: una ficha de CO₂ en un cuarto **sellado**, con `Aire`, para abrir los hábitats.
+
+**Publicación bloqueada:** Vercel respondió 402, límite de 100 despliegues diarios. Otro proyecto, `trendhunter`, está conectado a este repositorio y gasta uno con cada envío: 84 de los 100 últimos, todos fallidos. Hasta resolverlo, agrupar los envíos. La web pública sigue en G10.5.
 
 ## Entrega G11.1 · ver el experimento y sus datos en el teléfono (A-G11-01)
 

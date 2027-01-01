@@ -14,27 +14,34 @@ const Catalogo=(()=>{
 
   // --- Apagón: las cuatro fichas de B que pasan por la casa.
   const hora72=f=>Math.min(71.999,f*72),dura=r=>r.primeraImprescindible,tres=h=>h===null?'los tres días':num(h)+' h'
-  const SERIES={'apagon-reserva':v=>['Guardando un '+v.umbral+' %','Sin guardar nada'],'bateria-frio':()=>['Con frío','Templada'],'bateria-vieja':()=>['Usada','Nueva'],'bateria-llena':v=>['Guardada al '+v.llena+' %','Guardada al '+(v.llena==='95'?'50':'95')+' %']}
+  const SERIES={'apagon-reserva':v=>['Guardando un '+v.umbral+' %','Sin guardar nada'],'bateria-frio':()=>['Con frío','Templada'],'bateria-vieja':()=>['Usada','Nueva'],'bateria-llena':(v,r)=>['Guardada al '+r.resultado.parametros.inicial+' %','Guardada al '+r.control.parametros.inicial+' %']}
   function casa(id,r,v){
-    const a=r.resultado,c=r.control,[n,m]=SERIES[id](v),linea=s=>[[0,s.serie[0].bateria0_kWh],...s.serie.map(h=>[h.hora+1,h.bateria_kWh])],tope=techo(Math.max(a.parametros.capacidad,c.parametros.capacidad)),u=a.parametros.umbral*a.parametros.capacidad/100
+    const a=r.resultado,c=r.control,[n,m]=SERIES[id](v,r),linea=s=>[[0,s.serie[0].bateria0_kWh],...s.serie.map(h=>[h.hora+1,h.bateria_kWh])],tope=techo(Math.max(a.parametros.capacidad,c.parametros.capacidad)),u=a.parametros.umbral*a.parametros.capacidad/100
     return {grafico:{tipo:'lineas',x:{titulo:'Horas desde que se va la luz',min:0,max:72,marcas:[0,12,24,36,48,60,72],f:h=>num(h),u:'h'},y:{titulo:'Energía en la batería, kWh',min:0,max:tope,marcas:marcas(0,tope),u:'kWh',d:1},hasta:72,series:[{serie:1,nombre:n,puntos:linea(a)},{serie:2,nombre:m,puntos:linea(c)}],horizontal:u?{y:u,texto:'Reserva'}:null,vertical:dura(a)===null?null:{x:dura(a),texto:'Falta lo imprescindible'}},
       instante:f=>{const l=Reserva.lectura(a,hora72(f)),va=(q,k)=>q>.99?['Funciona','bien']:q>.01?['A medias','mal']:['Sin luz','mal'];return [['Han pasado',num(f>=1?72:Math.floor(hora72(f)))+' h'],['Batería',num(l.bateria,1)+' kWh'],['Imprescindible',...va(l.imprescindible)],['El resto',...va(l.resto)]]},
       escena:{lugar:'casa',resultado:a,control:c,nombres:[n,m]}}
   }
   const menos=r=>dura(r.control)!==null&&dura(r.resultado)!==null?dura(r.control)-dura(r.resultado):null
+  // Cien casas medidas: no hay una serie por horas, solo cuánto aguanta cada una. La escena enseña la casa de en medio y nada más.
+  const ayudas=v=>[['40','100/30'],['20','0/30']].map(([gasto,preparar])=>PreguntasGenesis.correr('casas-reales',{estacion:v.estacion,gasto,preparar}).resultado.mediana)
+  function casas(r){
+    const a=r.resultado,c=r.control,t=h=>h>=72?'Más de 72 h':num(h)+' h';return {grafico:{tipo:'barras',titulo:'Horas con lo imprescindible funcionando',u:'h',d:0,max:72,tope:72,nota:'La barra es la casa de en medio. La raya va de una de cada diez a nueve de cada diez.',filas:[{serie:1,nombre:'Lo que has elegido',valor:a.mediana,de:a.p10,a:a.p90},{serie:2,nombre:'Un 40 % y sin preparar nada',valor:c.mediana,de:c.p10,a:c.p90}]},
+      instante:f=>{const h=f*72,va=x=>h<x||x>=72?['Funciona','bien']:['Sin luz','mal'];return [['Han pasado',num(f>=1?72:Math.floor(h))+' h'],['Casa de en medio',...va(a.mediana)],['La comparación',...va(c.mediana)],['Aguanta',f*72<a.mediana&&f<1?'…':t(a.mediana)]]},escena:{lugar:'casa',duran:[a.mediana,c.mediana]}}
+  }
   const APUESTA={
     'apagon-reserva':{tipo:'numero',min:0,max:72,paso:1,inicio:24,unidad:'h',real:r=>dura(r.resultado)??72,nulo:r=>dura(r.resultado)===null?'No llega a faltar en los tres días.':''},
     'bateria-frio':{tipo:'numero',min:0,max:40,paso:1,inicio:5,unidad:'h menos',real:menos},
     'bateria-vieja':{tipo:'numero',min:0,max:40,paso:1,inicio:5,unidad:'h menos',real:menos},
-    'bateria-llena':{tipo:'opciones',opciones:[['95','La que estuvo llena'],['50','La que estuvo a medias'],['0','Las dos igual']],real:(r,v)=>{const a=dura(r.resultado)??99,b=dura(r.control)??99,otra=v.llena==='95'?'50':'95';return a===b?'0':a>b?v.llena:otra}},
+    'bateria-llena':{tipo:'opciones',opciones:[['llena','La que estuvo llena'],['media','La otra'],['0','Las dos igual']],real:(r,v)=>{const a=dura(r.resultado)??99,b=dura(r.control)??99,otra=v.llena==='llena'?'media':'llena';return a===b?'0':a>b?v.llena:otra}},
+    'casas-reales':{tipo:'opciones',opciones:[['llena','Tener la batería llena'],['mitad','Gastar la mitad']],real:(r,v)=>{const [a,b]=ayudas(v);return a>b?'llena':'mitad'},explica:(r,v)=>{const [a,b]=ayudas(v);return ' Solo con la batería llena, '+num(a)+' h. Solo gastando la mitad, '+num(b)+' h.'}},
     'termo-real':{tipo:'numero',min:15,max:49,paso:1,inicio:35,unidad:'°C',real:r=>r.control.at(-1)[1],d:1}}
   function termo(r){
     const fin=r.control.at(-1)[0],a=r.resultado,en=(l,h)=>{const i=Math.max(1,l.findIndex(p=>p[0]>=h)),p=l[i-1],q=l[i];return p[1]+(q[1]-p[1])*lim((h-p[0])/(q[0]-p[0]),0,1)}
     return {grafico:{tipo:'lineas',x:{titulo:'Días con el termo apagado',min:0,max:fin/24,marcas:[0,2,4,6,8].filter(d=>d<=fin/24),f:d=>num(d,d%1?1:0),u:'días'},y:{titulo:'Temperatura media del agua, °C',min:15,max:50,marcas:[20,30,40,50],u:'°C',d:1},hasta:fin/24,series:[{serie:1,nombre:'Medido',puntos:r.control.map(p=>[p[0]/24,p[1]])},{serie:2,nombre:'Previsto',puntos:a.serie.map(p=>[p[0]/24,p[1]])}],vertical:{x:a.horas/24,texto:'Deja de mirar y predice'}},
       instante:f=>{const h=f*fin,m=en(r.control,h),p=h>a.horas?en(a.serie,h):null;return [['Día',num(h/24,1)],['Medido',num(m,1)+' °C'],['Previsto',p===null?'Midiendo':num(p,1)+' °C'],['Se equivoca',p===null?'—':num(Math.abs(p-m),1)+' °C',p!==null&&Math.abs(p-m)>1?'mal':'']]},escena:{lugar:'termo',horas:a.horas,fin},frase:'En '+num(fin/24)+' días bajó de '+num(r.control[0][1])+' a '+num(r.control.at(-1)[1],1)+' °C.',comparacion:r.frase+' '+r.comparacion,numeros:[{etiqueta:'Temperatura final medida',valor:r.control.at(-1)[1],unidad:'°C',d:1},...r.numeros]}
   }
-  const ADAPTA={'termo-real':r=>termo(r)},deB=()=>PreguntasGenesis.lista().map(f=>({...f,estado:'listo',clase:/medid/.test(f.evidencia)?'medido':'simulado',apuesta:{texto:f.prediccion,...APUESTA[f.id]},
-    sala:f.id==='termo-real'?'termo':f.id==='apagon-reserva'?'reserva':'baterias',correr:v=>{const r=PreguntasGenesis.correr(f.id,v);return {...r,...(ADAPTA[f.id]?ADAPTA[f.id](r):casa(f.id,r,r.valores))}}}))
+  const ADAPTA={'termo-real':termo,'casas-reales':casas},deB=()=>PreguntasGenesis.lista().map(f=>({...f,estado:'listo',clase:/medid/.test(f.evidencia)?'medido':'simulado',apuesta:{texto:f.prediccion,...APUESTA[f.id]},
+    sala:{'termo-real':'termo','apagon-reserva':'reserva','casas-reales':'reserva'}[f.id]||'baterias',correr:v=>{const r=PreguntasGenesis.correr(f.id,v);return {...r,...(ADAPTA[f.id]?ADAPTA[f.id](r):casa(f.id,r,r.valores))}}}))
 
   // --- Mantener caliente el termo: cinco ensayos reales, dos sin la medida que hacía falta.
   const ENSAYOS=()=>TERMO_MANTENER.ensayos.map((e,i)=>({...e,valor:String(i),texto:'Agua a '+e.consigna_C+' °C, sala a '+e.ambiente_C+' °C'}))
@@ -98,7 +105,7 @@ const Catalogo=(()=>{
     {id:'calentar',tema:'Calor',pregunta:'¿Cuánto tarda en calentarse un termo desde frío?',importa:'Serviría para encenderlo solo cuando hace falta.',estado:'abierto',clase:'medido',evidencia:'sin veredicto',respuesta:'No lo sabemos todavía. Hay cinco ensayos reales y ninguno permite juzgar la predicción.',porque:'En todos, el calentador ya estaba encendido en la primera lectura. La regla, escrita antes de mirar, pedía un tramo apagado.',falta:'Un ensayo que empiece con el termo frío y apagado.',protocolo:'investigacion/PROTOCOLO_B3.md, adenda 7',fuente:{titulo:'Van Schalkwyk, Engelbrecht y Booysen',doi:'10.17632/ddmv4w434g.1',licencia:'CC BY 4.0'}}]
 
   let todo=null,cielo=null
-  const lista=()=>{if(!todo){const S=cielo||=Astros.crear(),b=deB(),q=id=>b.find(f=>f.id===id);todo=[q('apagon-reserva'),q('termo-real'),noche(S),vuelo,traslado,montaje,mantener,q('bateria-frio'),q('bateria-vieja'),q('bateria-llena'),...MESAS,...ABIERTAS]}return todo}
+  const lista=()=>{if(!todo){const S=cielo||=Astros.crear(),b=deB(),q=id=>b.find(f=>f.id===id);todo=[q('apagon-reserva'),q('casas-reales'),q('termo-real'),noche(S),vuelo,traslado,montaje,mantener,q('bateria-frio'),q('bateria-vieja'),q('bateria-llena'),...MESAS,...ABIERTAS]}return todo}
   const una=id=>{const f=lista().find(x=>x.id===id);if(!f)throw Error('Experimento desconocido: '+id);return f}
   const inicio=f=>Object.fromEntries((f.controles||[]).map(c=>[c.clave,c.inicio]))
   const llano=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -106,7 +113,7 @@ const Catalogo=(()=>{
   // Cómo quedó la apuesta. Sin número que comparar, se dice.
   function juzgar(f,r,v,a){
     if(a===null||a===undefined)return null;const q=f.apuesta,real=q.real(r,v);if(real===null||real===undefined)return {texto:q.nulo?.(r)||'Esta vez no hay un número con el que comparar.',real:null}
-    if(q.tipo==='opciones'){const t=x=>q.opciones.find(o=>o[0]===x)[1];return {real,acierta:a===real,texto:a===real?'Acertaste: '+t(real).toLowerCase()+'.':'Dijiste «'+t(a).toLowerCase()+'». Salió: '+t(real).toLowerCase()+'.'}}
+    if(q.tipo==='opciones'){const t=x=>q.opciones.find(o=>o[0]===x)[1];return {real,acierta:a===real,texto:(a===real?'Acertaste: '+t(real).toLowerCase()+'.':'Dijiste «'+t(a).toLowerCase()+'». Salió: '+t(real).toLowerCase()+'.')+(q.explica?.(r,v)||'')}}
     const d=q.d||0,dif=Math.abs(real-a),cerca=dif<=Math.max(q.paso,(q.max-q.min)*.05),n=q.nulo?.(r);return {real,acierta:cerca,texto:'Dijiste '+num(a,a%1?Math.max(d,1):0)+' '+q.unidad+'. '+(n||'Salieron '+num(real,d)+'.')+(cerca?' Muy cerca.':n?'':' Te quedaste '+(real>a?'corto':'largo')+'.')}
   }
   return {usarCielo:S=>{cielo=S;todo=null},lista,una,inicio,buscar,juzgar,palabras,marcas,EVIDENCIA,ESTADOS,get temas(){return [...new Set(lista().map(f=>f.tema.split(' ')[0]))]}}
