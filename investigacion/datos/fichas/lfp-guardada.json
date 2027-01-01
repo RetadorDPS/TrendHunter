@@ -26,8 +26,8 @@
    "Bessler, Wolfgang G."
   ]
  },
- "estado": "localizada",
- "detalle": "Criterios registrados; ninguna capacidad leída",
+ "estado": "evaluado",
+ "detalle": "Leída la tabla de capacidades de los autores dentro del ZIP. Las medidas originales no se han reprocesado",
  "protocolo": {
   "archivo": "investigacion/PROTOCOLO_G09.md, parte 14",
   "commit": "45c40d1"
@@ -47,5 +47,6 @@
    "url": "https://zenodo.org/api/records/22939281/files/readme.md/content",
    "tipo": "documentacion"
   }
- ]
+ ],
+ "leido_B": 107803
 }

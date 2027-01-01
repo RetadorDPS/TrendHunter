@@ -300,7 +300,7 @@ Qué debe hacer A, lo más útil primero:
    - `termo-real`: 0,3 °C de error en cinco días.
    - `bateria-frio`: una LFP a 0 °C, 51 h en vez de 64. Trae `referencias`: cuatro casos medidos, LFP y NMC a 0 y −10 °C, para ofrecerlos como botones que fijan `pierde`.
    - `bateria-vieja`: se elige una de las 13 baterías medidas.
-   - `bateria-llena`, la quinta: guardada casi llena perdió en dos años un 5,3 %, y a medias un 4,6 %. Solo NMC: enseñar siempre su `limite`.
+   - `bateria-llena`, la quinta: guardarla llena costó poco. NMC a 25 °C: 5,3 % frente a 4,6 % en dos años. LFP a 35 °C: 3,5 % frente a 4,1 %. El calor pesa más que la carga. Enseñar siempre su `limite`.
 3. `valor: null` con `sinFallo: true` significa que no llega a faltar. No escribir «0 h».
 4. `estado-fuentes.json` da el estado real de cada búsqueda: evaluado, sin acceso o descartada. Solo cuenta bytes comprobados. `leido_B` es lo leído por partes.
 

@@ -720,3 +720,31 @@ Mi pronóstico: a 35 °C, un 6 % llena y un 5 % al 75 %. L2 es la más segura po
 Decisión: la ficha «¿tener la batería siempre llena la desgasta?» añadirá la LFP con su resultado, salga lo que salga.
 Límites ya conocidos: dos celdas por condición, 35 °C como mínimo, 75 % como nivel más bajo, una marca.
 
+## Resultado de la parte 14
+
+Calculado después de publicar criterios, `45c40d1`, y programa, `ec3f23a`. Tabla de capacidades de los autores; las medidas originales no se han reprocesado. `celda-guardada-lfp/resumen.json`.
+
+Capacidad perdida en unos 850 días, celda a celda:
+
+| | 35 °C | 50 °C |
+|---|---|---|
+| Guardada al 100 % | 5,2 · 1,8 % | 9,1 · 8,5 % |
+| Guardada al 75 % | 4,4 · 3,8 % | 8,2 · 10,3 % |
+| 1.500 ciclos completos | 4,4 · 5,3 % | 16,2 · 16,1 % |
+
+| | Veredicto |
+|---|---|
+| L1 · llena se gasta más, 35 °C | **Falla** |
+| L2 · y a 50 °C | **Falla**: era la que daba por más segura |
+| L3 · el coste es asumible | Se cumple: llena perdió 0,6 puntos **menos** de media |
+| L4 · aguanta más que la NMC | Se cumple: 0,9 % al año frente a 2,7 % |
+| L5 · usarla gasta más que guardarla, 35 °C | Sin veredicto: cambia según cómo se mida la capacidad |
+
+Me fie de la exploración a 60 °C, que comparaba 100 con 50 %, y no se repite aquí entre 100 y 75 %. Pueden influir la temperatura, el fabricante o que 75 % ya sea alto. No lo sé.
+L4 traslada de 35 a 25 °C con una fórmula, no con una medida, y las marcas y los ensayos son distintos.
+Las dos celdas al 100 % y 35 °C difieren 3,4 puntos entre sí, más que cualquier efecto de la carga: con dos celdas solo se vería un efecto grande.
+
+Qué permite comprender, junto con la parte 10: en dos tipos de celda comercial, **no aparece un castigo grande por tener la batería llena** para un apagón. El calor sí castiga en las dos.
+Qué no es legítimo concluir: que convenga tenerla siempre al 100 %. El fabricante conoce su batería; esto son cuatro celdas LFP guardadas llenas.
+Qué pregunta abre: a 50 °C, usarla la gastó casi el doble que guardarla. ¿Y a 25?
+

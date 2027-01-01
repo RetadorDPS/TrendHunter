@@ -1,6 +1,6 @@
 {
  "formato": "genesis.fuentes/v1",
- "generado": "2027-01-01T04:14:09.826Z",
+ "generado": "2027-01-01T04:17:47.854Z",
  "estados": [
   "buscando",
   "localizada",
@@ -178,6 +178,27 @@
    "protocolo": {
     "archivo": "investigacion/PROTOCOLO_G09.md, partes 8 y 8 b",
     "commit": "4b5c55a"
+   }
+  },
+  {
+   "id": "lfp-guardada",
+   "pregunta": "¿Guardar llena una batería LFP de casa la desgasta más?",
+   "estado": "evaluado",
+   "detalle": "Leída la tabla de capacidades de los autores dentro del ZIP. Las medidas originales no se han reprocesado",
+   "fuente": {
+    "titulo": "Research data: Degradation modes of large-format stationary-storage LFP-based lithium-ion cells during calendaric and cyclic aging",
+    "doi": "10.5281/zenodo.22939281",
+    "licencia": "cc-by-4.0"
+   },
+   "archivos": 2,
+   "verificados": 0,
+   "total_B": 2456148711,
+   "verificado_B": 0,
+   "leido_B": 107803,
+   "alternativa": null,
+   "protocolo": {
+    "archivo": "investigacion/PROTOCOLO_G09.md, parte 14",
+    "commit": "45c40d1"
    }
   },
   {
