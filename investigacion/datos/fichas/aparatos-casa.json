@@ -1,0 +1,68 @@
+{
+ "formato": "genesis.ficha/v1",
+ "id": "aparatos-casa",
+ "pregunta": "¿Cuánto es de verdad lo imprescindible en una casa?",
+ "necesidad": "Los cálculos de apagones suponen un 20 o un 40 %, sin medirlo",
+ "valor": "Es el dato que más cambia cuánto aguanta una casa",
+ "criterios": {
+  "incluir": [
+   "Consumo total y de neveras en la misma casa, al menos 180 días"
+  ],
+  "excluir": [
+   "Casas donde los aparatos suman más que el total"
+  ]
+ },
+ "registro": {
+  "repositorio": "zenodo",
+  "id": "5063428",
+  "titulo": "REFIT: Electrical Load Measurements (Cleaned)",
+  "doi": "10.5281/zenodo.5063428",
+  "licencia": "cc-by-4.0",
+  "publicado": "2016-06-16",
+  "autores": [
+   "Murray, David",
+   "Stankovic,Lina"
+  ]
+ },
+ "estado": "descargando",
+ "detalle": "Criterios registrados; ningún vatio leído",
+ "protocolo": null,
+ "archivos": [
+  {
+   "nombre": "CLEAN_House4.csv",
+   "bytes": 395763806,
+   "md5": "efbfab2b04a61fbf7595422f15cacfb1",
+   "url": "https://zenodo.org/api/records/5063428/files/CLEAN_House4.csv/content"
+  },
+  {
+   "nombre": "CLEAN_House11.csv",
+   "bytes": 255832544,
+   "md5": "5b41bae97ab28871fcfe5167b41c0347",
+   "url": "https://zenodo.org/api/records/5063428/files/CLEAN_House11.csv/content"
+  },
+  {
+   "nombre": "CLEAN_House1.csv",
+   "bytes": 400840083,
+   "md5": "f5336d80c700f866af0d997ea8d39146",
+   "url": "https://zenodo.org/api/records/5063428/files/CLEAN_House1.csv/content"
+  },
+  {
+   "nombre": "CLEAN_House2.csv",
+   "bytes": 325391201,
+   "md5": "13957fd139bf8f6ba8bceea36e85bb3d",
+   "url": "https://zenodo.org/api/records/5063428/files/CLEAN_House2.csv/content"
+  },
+  {
+   "nombre": "CLEAN_House3.csv",
+   "bytes": 407273065,
+   "md5": "ab6e34ea386eb4563bfcb9762619dc8f",
+   "url": "https://zenodo.org/api/records/5063428/files/CLEAN_House3.csv/content"
+  },
+  {
+   "nombre": "CLEAN_House5.csv",
+   "bytes": 435272416,
+   "md5": "03938c844fdb09d787eb637bcf65f956",
+   "url": "https://zenodo.org/api/records/5063428/files/CLEAN_House5.csv/content"
+  }
+ ]
+}

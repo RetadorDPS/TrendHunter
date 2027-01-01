@@ -852,3 +852,25 @@ Qué permite hacer: comparar medidas antes de gastar dinero. Dos de las tres no 
 Qué no es legítimo concluir: que tu casa aguante 68 h. El 20 % imprescindible es un supuesto, no una medida. Muchas instalaciones se apagan sin red. El corte se detiene a las 72 h, así que los valores altos están recortados.
 Qué pregunta abre: ¿cuánto es de verdad lo imprescindible en una casa? Hace falta consumo medido por aparato.
 
+---
+# Parte 16 · ¿cuánto es de verdad lo imprescindible en una casa?
+
+Registrada el 2027-01-01. Las partes 5, 11 y 15 suponen que lo imprescindible es un 20 o un 40 % del consumo. Nunca lo he medido, y mueve el resultado más que la batería.
+
+Fuente: [REFIT, Murray y otros](https://doi.org/10.5281/zenodo.5063428), CC BY 4.0. Casas británicas, consumo total y nueve aparatos cada 8 segundos. Esta copia trae seis casas de veinte: 1, 2, 3, 4, 5 y 11. La copia no dice qué aparato es cada canal: lo tomo de los metadatos del paquete público NILMTK 0.4.3, sha256 `2c5a04e132c8d8984fa9fa5d1158e1ed245e2b102f67a33414c40516b5d1cd67`. Leído: descripción, una cabecera y esos metadatos. Ningún vatio.
+
+**Frío** = todas las neveras y congeladores de la casa, medidos. **Imprescindible** = frío medido más 0,6 kWh al día **supuestos** para luz, router y teléfonos.
+Energía: potencia por tiempo hasta la lectura siguiente; un hueco de más de 60 s no cuenta, ni en el frío ni en el total.
+Casa excluida si los nueve aparatos suman más que el total, con margen del 10 % y 20 W, durante más del 5 % del tiempo, o si hay menos de 180 días medidos. Con menos de cuatro casas, sin veredicto.
+
+| Predicción | Se cumple si |
+|---|---|
+| Z1 · el frío pesa | Entre el 10 y el 25 % del consumo, mediana de las casas |
+| Z2 · el 20 % se acerca más que el 40 % | Lo imprescindible es el 30 % o menos, mediana |
+| Z3 · el 40 % deja margen | Lo imprescindible es el 40 % o menos en todas las casas |
+| Z4 · en invierno la nevera gasta menos | El frío de diciembre a febrero, por día, es menor que el de junio a agosto en todas las casas |
+
+Mi pronóstico: Z1, 16 %. Z2, 22 %. Z3 es la más arriesgada: la casa 4 tiene tres aparatos de frío.
+Decisión: si Z2 falla, la ficha `casas-reales` empezará en el 40 %. Si se cumple, seguirá en el 20 %. En los dos casos dirá lo medido.
+Límite de entrada: seis casas de un país donde se suele cocinar y calentar con gas. Una casa toda eléctrica gasta más, y la parte imprescindible sale más pequeña.
+
