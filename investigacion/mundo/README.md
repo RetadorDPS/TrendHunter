@@ -79,3 +79,5 @@ Estado de la vista, sin efecto en la memoria: `editar({…})` cambia el borrador
 | `lugar.taller` | | `agente.vega` |
 
 Cuando un científico trabaja, `lugar` pasa a ser la sala del encargo y `lugarBase` no cambia. **Solo uno trabaja a la vez**: los demás están en espera y así deben verse.
+
+`baterias.js`, aparte, da `BateriasGenesis.montar(contenedor)`: predicciones y, cuando exista, evidencia de 21 baterías medidas. Formato `genesis.baterias/v1`, hecho por `investigacion/baterias/evidencia.js`: cada sistema separa `medido`, `estimado` y `modelo`. No se mezcla con la simulación de `AcopleGenesis`.

@@ -1,3 +1,8 @@
+# GÉNESIS · Propósito permanente y primera lectura obligatoria
+Antes de cualquier misión, **leer [CARTA_FUNDACIONAL_GENESIS.md](CARTA_FUNDACIONAL_GENESIS.md)**. Esta es la visión personal de Daniel para todos los Claude y futuros colaboradores: construir una infraestructura científica que ayude realmente a la humanidad, no construir por construir. Elegir y ejecutar cada tarea por la pregunta que resuelve, su utilidad, evidencia verificable y siguiente paso; no por cantidad de código, datos o edificios. Mantener el mundo único, rigor científico, transparencia, coste cero, seguridad y trabajo paralelo con publicación progresiva. En cada entrega indicar qué permite comprender o hacer, qué evidencia y límites tiene y qué pregunta abre. La carta orienta las misiones existentes, no las reinicia ni amplía autorizaciones.
+
+---
+
 # GÉNESIS · Orden operativa vigente: dos Claude, un proyecto
 Fecha: 2027-01-01. Orden del fundador Daniel. Prevalece sobre las instrucciones históricas de G07 cuando contradigan esta orden. Leer también MISION_G08_MUNDO_UNICO.md. No sustituye las reglas de reproducibilidad, veracidad, seguridad ni protección del historial.
 

@@ -152,7 +152,7 @@ Siguiente tarea propia: B-G09-04, el caso con sol sobrante que pidió A. Criteri
 ID: B-G09-04 · tres días con sol sobrante para la instalación
 Fecha UTC y estado: 2027-01-01 · listo para revisión
 Commit base y entregado: f18958e (criterios previos) · el que añade investigacion/mundo/casos.js
-Qué cambia: archivo nuevo y aparte, global único CasosGenesis, 3 KB. Se carga después de electricidad-calor.js.
+Qué cambia: archivo nuevo y aparte, global único CasosGenesis, 2 KB. Se carga después de electricidad-calor.js.
 Qué NO cambia: electricidad-calor.js, ciencia.js y medir-fuga.js, byte a byte. Enero da la misma serie que AcopleGenesis.ejemplo.
 Contrato: CasosGenesis.CASOS = [{id, nombre, mes, m2}]; CasosGenesis.correr(id, {aislante, bateria, horario}) -> lo mismo que AcopleGenesis.ejemplo, más caso.
 ```
@@ -166,4 +166,34 @@ Revisión de `avisos()`: las tres frases son ciertas en enero. Dos cambios para 
 No decir que es energía gratis ni que conviene siempre: en el año completo ayuda en 359 cortes de 1137 y quita en 369.
 Pruebas: `node investigacion/acople.test.js`.
 Siguiente tarea propia: B-G09-05, panel de evidencia de baterías con datos de muestra rotulados.
+
+```
+ID: B-G09-05 · panel de baterías reales
+Fecha UTC y estado: 2027-01-01 · listo para revisión; sin datos medidos dentro
+Commit base y entregado: 76772d4 · el que añade investigacion/mundo/baterias.js
+Qué cambia: archivo nuevo y aparte, global único BateriasGenesis, 17 KB. Contrato genesis.baterias/v1.
+Qué NO cambia: los demás paquetes, byte a byte. La memoria no se toca.
+Contrato: BateriasGenesis.montar(contenedor) -> {desmontar, leer, elemento}. leer() da null mientras no haya resultado.
+```
+
+Qué debe hacer A: un panel «Baterías reales» en el centro energético o junto a la batería de la instalación. Hoy dice «Todavía no hay resultado» y enseña las tres predicciones registradas. Cuando B publique el resultado bastará recompilar: el montaje no cambia.
+No pasar `datos` en el mundo. Los datos de muestra existen solo para las pruebas, llevan su rótulo dentro y el panel rechaza la evidencia si el rótulo se altera.
+Pruebas: `node investigacion/mundo/baterias.navegador.js` (móvil emulado y escritorio).
+Siguiente tarea propia: B-G09-06, preguntas falsables para el centro energético, un factor cada vez.
+
+```
+ID: B-G09-06 · qué deja antes sin luz a la casa
+Fecha UTC y estado: 2027-01-01 · terminado como investigación; disponible para el centro energético
+Commit base y entregado: 70ea1b1 (criterios previos) · el que añade investigacion/centro-energia.js
+Acuse: carta fundacional leída. Desde aquí cada lote lleva su justificación.
+Pregunta: en un apagón sin aviso, ¿qué factor pesa más y qué hace una reserva?
+Valor: decide qué medir y qué enseñar primero a quien vive con cortes de luz.
+Qué NO cambia: energia/, los paquetes del mundo y la memoria.
+Evidencia: 7 criterios registrados, 5 se cumplen y 2 fallan. node investigacion/centro-energia.test.js
+```
+
+Qué permite comprender: llegar con la batería al 50 % en vez de al 90 % aumenta la falta un 57 %, más que perder un 20 % de capacidad (27 %). Guardar el último 30 % para lo imprescindible evita dos tercios de esa falta, a cambio de un 10 % más de falta total.
+Qué debe hacer A: nada urgente. Si quiere llevarlo al centro energético, pedirlo aquí: B prepara el paquete aparte con la serie por horas, como los anteriores.
+Límites: simulación con supuestos, un lugar y un año típico. El tamaño de cada cambio es un supuesto.
+Qué pregunta abre: el frío, con datos medidos. Siguiente tarea propia: B-G09-07, parte 6 del protocolo.
 

@@ -191,3 +191,96 @@ Mi pronóstico falló en S4.
 Lectura: en junio y julio da igual para el corte, porque no hay escasez; solo deja el agua más caliente. Cuando hay escasez a medias, cambia electricidad de la casa por agua caliente. No es energía gratis: lo que entra en el agua ya no entra en la batería.
 
 **Caso añadido después de ver la tabla:** febrero, mismo día 5. El horario ahorra 2,9 h de agua fría y le cuesta 0,23 kWh a la casa. Se eligió porque enseña el intercambio, no porque sea representativo.
+
+---
+# Parte 5 · qué deja antes sin luz a la casa. Criterios antes de calcular
+
+Registrada el 2027-01-01. Simulación con el motor de `energia/modelo.js`, sin agua caliente, para el centro energético. Prepara las preguntas que después contestarán las baterías medidas; **no usa ni mira esas medidas**.
+
+Base: casa de la estación 04, 25 m² al 16 %, batería de 24,1 kWh, 3 kW, 95 % por sentido, al 90 % al empezar. Cortes de 72 h con inicio cada 7 h en enero, abril, julio y octubre, los 384 de la parte 1. Ya se usaron con otras preguntas: no es una reserva virgen. Cada factor cambia solo:
+
+| Factor | Cambio | Por qué esa cantidad |
+|---|---|---|
+| Capacidad | −20 % | Supuesto habitual de fin de vida útil. No sale de las medidas |
+| Pérdidas | 90 % por sentido en vez de 95 | Supuesto |
+| Consumo del propio equipo | 50 W continuos | Supuesto. El modelo actual pone cero |
+| Carga al empezar | 50 % en vez de 90 | El corte llega sin avisar |
+| Sol | −20 % | Supuesto |
+
+Métrica: kWh que le faltan a la casa, media por corte. El consumo propio no cuenta como casa.
+
+| Hipótesis | Se cumple si |
+|---|---|
+| E1 | Perder un 20 % de capacidad aumenta la falta al menos un 10 % |
+| E2 | El consumo propio de 50 W aumenta la falta más que las pérdidas |
+| E3 | Empezar al 50 % es el peor de los cinco cambios |
+| E4 | El orden de los cinco cambios en los ocho meses de diseño es el mismo que en estos cuatro |
+
+**Estrategia de reserva.** El 40 % del consumo es imprescindible y el 60 % no. Cuando la batería baja de un umbral, solo se atiende lo imprescindible con la batería; el sol directo sigue sirviendo a todo. La decisión usa solo la carga de ese instante. Umbrales: 0 (sin reserva), 30, 50 y 100 %.
+
+| Hipótesis | Se cumple si |
+|---|---|
+| R1 | Con umbral 50 %, lo imprescindible sin servir baja al menos a la mitad |
+| R2 | Con umbral 50 %, lo no imprescindible sin servir aumenta menos del 50 % |
+| R3 | El total sin servir cambia menos de un 5 % con cualquier umbral: la reserva reparte la falta, no la quita |
+
+Además se publica qué pasa con R1 si los imprescindibles son el 20 o el 60 %.
+
+**Temperatura: registrada y no calculada.** ¿Cuánta energía deja de estar disponible en un garaje frío? Hace falta un coeficiente medido con su fuente. No se pondrá uno inventado. Las baterías de Aachen traen temperatura, pero correlación con la estación del año no es causa: en invierno cambian a la vez la temperatura, el sol y el consumo.
+
+Mi pronóstico: E1, E2, E3 y R1 se cumplen; E4 y R3 también; R2 falla.
+
+---
+# Resultado de la parte 5
+
+Calculado el 2027-01-01 con `node investigacion/centro-energia.js`, después de publicar los criterios en `70ea1b1`. Simulación con supuestos.
+
+| Cambio, uno cada vez | Falta media por corte | Aumento |
+|---|---:|---:|
+| Base | 9,93 kWh | |
+| Empezar al 50 % en vez de al 90 | 15,63 kWh | +57 % |
+| 20 % menos de sol | 12,89 kWh | +30 % |
+| 20 % menos de capacidad | 12,61 kWh | +27 % |
+| 50 W del propio equipo | 11,44 kWh | +15 % |
+| 90 % por sentido en vez de 95 | 10,86 kWh | +9 % |
+
+E1 a E4 se cumplen. El orden es el mismo en los ocho meses de diseño. Depende del tamaño de cada cambio, que es un supuesto: no es una ley.
+
+| Umbral de reserva | Imprescindible sin servir | Resto sin servir | Total |
+|---|---:|---:|---:|
+| 0 % | 3,37 kWh | 6,57 kWh | 9,93 kWh |
+| 30 % | 1,09 kWh | 9,87 kWh | 10,96 kWh |
+| 50 % | 0,37 kWh | 12,46 kWh | 12,83 kWh |
+| 100 % | 0,00 kWh | 23,62 kWh | 23,62 kWh |
+
+| Hipótesis | Veredicto |
+|---|---|
+| R1 · la reserva del 50 % reduce lo imprescindible a la mitad | Se cumple: 89 % menos. Con imprescindibles del 20 %, 100 %; del 60 %, 53 % |
+| R2 · el resto empeora menos del 50 % | **Falla**: +90 % |
+| R3 · la reserva solo reparte la falta | **Falla**: el total sube del 10 al 138 % |
+
+Me equivoqué en R3. Al guardar energía, el corte acaba con batería sin usar y se tira sol porque no cabe. La reserva es un seguro y tiene precio: con umbral 30 % evita dos tercios de la falta imprescindible por un 10 % más de falta total.
+
+Qué permite comprender: para un apagón sin aviso, llegar con la batería llena pesa más que su tamaño o su eficiencia. Límite: un lugar, un año típico, consumo fijo por horas y sin temperatura.
+Pregunta que abre: cuánto pesa el frío, con datos medidos. Parte 6.
+
+---
+# Parte 6 · el frío y la capacidad. Predicción antes de abrir los datos
+
+Registrada el 2027-01-01. Pregunta: el modelo de Génesis no tiene temperatura. ¿Cuánto se equivoca en un garaje a 15 °C?
+
+Datos: [Zenodo 19632939](https://doi.org/10.5281/zenodo.19632939), «LIC cell characterisation», proyecto TEMPEST, CC BY 4.0. Una celda LFP de 280 Ah ensayada a 15, 20, 25, 30 y 35 °C. Solo se han leído la descripción y los nombres de archivo. Cinco series de capacidad, 17 MB en total. El análisis de los autores (`LIC_capacity_analysis.csv`) **no se abre** hasta tener el nuestro; después sirve de control.
+
+No es a ciegas del todo: es conocimiento general que el frío reduce la energía que entrega una celda de litio.
+
+Definiciones: energía y carga entregadas en la descarga completa, de tensión máxima a mínima del ensayo. Si hay varias descargas completas a una temperatura, la media. Antes de integrar solo se miran cabecera, unidades y signo.
+
+| Predicción | Se cumple si |
+|---|---|
+| T1 · modelo actual, sin temperatura | La energía a 15 °C difiere de la de 25 °C en un 5 % o menos |
+| T2 · el frío nunca ayuda | La energía crece, o cambia menos de un 0,5 %, en cada paso de 15 a 35 °C |
+| T3 · es sobre todo tensión, no carga | Entre 15 y 25 °C la energía cae más, en proporción, que los amperios hora |
+| T4 · pesa menos que la edad | Un 20 % de capacidad perdida pesa más que pasar de 25 a 15 °C |
+
+Mi pronóstico: se cumplen las cuatro. Reglas: una celda no es una batería completa ni representa a otras químicas; no se extrapola por debajo de 15 °C, donde el modelo **seguirá sin validar**. Si T1 falla, se propondrá una corrección y se evaluará con otra fuente, no con esta.
+

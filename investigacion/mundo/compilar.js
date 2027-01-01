@@ -45,5 +45,17 @@ const CSS_PANEL=${estilo}
 ${leer('fuga-panel.js')}
 return {estimar:FugaTermica.estimar,montar:PanelFuga.montar}})()
 `
-if(require.main===module){fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople,fuga}
+// Baterías reales. Sin evidencia.json el panel dice que no hay resultado. El validador es el mismo que usa Node.
+const evidencia=require('../baterias/evidencia.js'),hay=path.join(__dirname,'../baterias/evidencia.json'),panelBaterias=datos=>`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano.
+const BateriasGenesis=(()=>{
+const EvidenciaBaterias=(()=>{const CONTRATO=${JSON.stringify(evidencia.CONTRATO)},PROCEDENCIAS=${JSON.stringify(evidencia.PROCEDENCIAS)}
+${evidencia.validar}
+return {validar,PREGUNTAS:${JSON.stringify(evidencia.PREDICCIONES.map(([id,texto,criterio])=>({id,texto,criterio})))}}})()
+const DATOS_BATERIAS=${JSON.stringify(datos)}
+const CSS_PANEL=${estilo}
+${leer('baterias-panel.js')}
+return {contrato:${JSON.stringify(evidencia.CONTRATO)},montar:PanelBaterias.montar}})()
+`,baterias=panelBaterias(fs.existsSync(hay)?JSON.parse(fs.readFileSync(hay)):null)
+if(require.main===module){fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople,fuga,baterias,panelBaterias}
