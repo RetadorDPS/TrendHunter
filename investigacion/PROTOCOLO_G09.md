@@ -284,3 +284,22 @@ Definiciones: energía y carga entregadas en la descarga completa, de tensión m
 
 Mi pronóstico: se cumplen las cuatro. Reglas: una celda no es una batería completa ni representa a otras químicas; no se extrapola por debajo de 15 °C, donde el modelo **seguirá sin validar**. Si T1 falla, se propondrá una corrección y se evaluará con otra fuente, no con esta.
 
+---
+# Parte 2, modelo corregido · forma fijada antes de ver ningún resultado
+
+Registrada el 2027-01-01 con ocho de los 21 sistemas procesados y **ninguna evaluación ejecutada**. Solo se usa si P1, P2 o P3 fallan. Así la forma del arreglo no se elige mirando la respuesta.
+
+- **Envejecimiento**, si falla P2 o P3: la capacidad baja en línea recta con los años, `C(t) = C₀ · (1 − a · años desde la primera prueba)`. Un solo número `a`, igual para todas las químicas: con seis o siete baterías por química no se puede sostener uno para cada una. `a` es la mediana de las pendientes de los sistemas **impares** entre su primera y su última prueba válida.
+- **Rendimiento**, si falla P1: la mediana medida en los impares.
+
+Se evalúa **una vez** en los pares:
+
+| Criterio | Se cumple si |
+|---|---|
+| Q1 | El error mediano al prever la última capacidad desde la primera es del 5 % o menos |
+| Q2 | Mejora al modelo constante en más de la mitad de los pares con dos pruebas a 2 años o más |
+| Q3 | El error mediano de autonomía baja respecto al modelo constante |
+| Q4 | El rendimiento de los pares queda a 3 puntos o menos del de los impares |
+
+Si Q1 o Q2 fallan, el modelo corregido no entra en Génesis y se publica el fallo. No se probará una curva con más parámetros sobre los mismos pares. Las pendientes por química se enseñan como exploración, sin conclusión.
+
