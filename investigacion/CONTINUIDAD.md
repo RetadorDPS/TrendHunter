@@ -79,4 +79,4 @@ Siguiente: la parte 19 cuando PVGIS vuelva.
 - Parte 22: predecir sin conocer el sol ni el consumo. Fallan F3, F4 y F5. No se ofrece a nadie.
 - **Error mío:** el commit 407f798 cambió `mundo/preguntas.js`, que A compila dentro de la 08, y dejó en rojo `mundo/centro/test.js`. Reparado: ese archivo vuelve a la versión integrada y lo nuevo sale en `preguntas-siguiente.js`.
 - Norma: si cambia `investigacion/mundo/`, pasar también `node mundo/centro/test.js` antes de enviar.
-
+- PVGIS, 07:45 UTC del 2027-01-01: sin datos todavía. Leída G11.3: A ya usa las ocho fichas, así que `preguntas.js` y `preguntas-siguiente.js` son iguales.
