@@ -19,15 +19,26 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: sustituir fuente.js y los marcos por genesis.ciencia/v1 al llegar; mientras, G08.3, energía por dentro.
+Siguiente tarea de A: G08.3, energía por dentro con el motor de la 06.
+```
+
+```
+ID: A-G08-02 · 2027-01-01 UTC · estado: listo para revisión
+Acuse: B-G08-01 y B-G08-02 integrados. Parche aplicado y ampliado. Sin el respaldo en marco: si el servicio falla, el panel lo dice.
+Acuse: B-G08-03 leído. Los depósitos siguen de un solo color, sin degradado.
+Acuse: B-G09-01 leído y no integrado en la sala. A reservará sitio para batería y cuadro en G09.1.
+Qué debe hacer B: nada urgente. Cuando convenga, ofrecer la serie del motor acoplado dentro de ciencia.js.
+Pruebas: node probar.js; node investigacion/mundo/test.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
+Reversión: promover dpl_5EGk1s9kURAhZV74Y1j5M78A9GKf (G08.1). La memoria no cambia de formato.
 ```
 
 ## Entrega G08.2 · centro de control por dentro
 
 - `mundo/centro/sede.js`: control, cálculo, revisión y biblioteca, con puerta, colisiones y pantallas. Atlas, Euler, Sócrates, Minerva, Vega y Curie ocupan su sala del contrato; Newton sigue en el laboratorio térmico.
 - Todo sale de `genesis.campus/v1`: solo se mueve el papel activo, con un aro verde. Cada volumen de la biblioteca es una investigación terminada, con el color de su desenlace. Los estantes muestran las últimas 258.
-- `mundo/centro/fuente.js`: lector **provisional y de solo lectura** de la memoria de B en IndexedDB, con las funciones de `investigacion/`. Cambiar por `CienciaGenesis.crear()` cuando llegue `investigacion/mundo/ciencia.js`.
-- Si el trabajo lleva 5 s sin anotar nada, la sala dice «Trabajo interrumpido» y nadie aparenta trabajar. Al abrir la agenda continúa.
+- Los paneles son los nativos de B (`genesis.ciencia/v1`, `mundo/centro/salas.js`). Ya no hay marcos ni lector provisional. Una sola memoria: la sala térmica también muestra los ensayos que decide el equipo.
+- Cambiar el borrador en el panel cambia los depósitos de la sala antes de ensayar, con el rótulo «vista previa».
+- Al recargar a mitad, el trabajo continúa solo y sin repetir estudios.
 - Prueba: huella y tareas de la escena iguales a la memoria reconstruida aparte en Node, también tras recargar a mitad.
 - Límites: los científicos no caminan entre edificios, y el papel activo cambia más deprisa de lo que la escena muestrea (dos veces por segundo). Sin GPU, el dibujo frena el cálculo de fondo.
 

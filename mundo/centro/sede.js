@@ -4,7 +4,7 @@ const Sede=(()=>{
   const X0=43,X1=77,Z0=84.5,Z1=99.5,ALTO=4.6,PUERTA=[58.5,61.5],TABIQUES=[51,66,71.5],FONDO=94.5
   // Puesto fijo de cada científico. Newton está en el laboratorio térmico.
   const PUESTOS=Object.freeze({Atlas:[62.1,90.3,0],Euler:[68.75,88.2,0],Sócrates:[74.25,91.35,0],Minerva:[47.4,88.4,.5],Vega:[6.6,10.2,0],Curie:[321.5,-11,.3]})
-  const ESTADO={espera:'En espera',trabajando:'Trabajando',revisando:'Revisando',fallo:'Anota un fallo'},EQUIPO={parada:'En espera',investigando:'Investigando',pausada:'En pausa',agotada:'Sin más preguntas que calcular',interrumpida:'Trabajo interrumpido'}
+  const ESTADO={espera:'En espera',trabajando:'Trabajando',revisando:'Revisando',fallo:'Anota un fallo'},EQUIPO={parada:'En espera',investigando:'Investigando',pausada:'En pausa',agotada:'Sin más preguntas que calcular'}
   const TONO={completa:'#3f93d8',inconclusa:'#ffb454',cancelada:'#8f9aa1',error:'#ff7a5c'},NIVELES=3,PASO=.17,OESTE=46,NORTE=40,CABEN=NIVELES*(OESTE+NORTE)
   // Resumen puro de la instantánea, comprobable sin pantalla.
   function resumir(c){
@@ -67,7 +67,7 @@ const Sede=(()=>{
     let dato=null,resumen=resumir(null),firma='',revisado=-9
     // «leer» devuelve una instantánea o null. Se consulta como mucho dos veces por segundo.
     function actualizar(t,leer,cerca){
-      if(t-revisado>.5||t<revisado){revisado=t;const c=leer(),f=c?c.secuencia+'|'+c.estado:'nada';if(f!==firma){firma=f;dato=c;const antes=resumen.volumenes;resumen=resumir(c);pintar(c,resumen);if(antes.length!==resumen.volumenes.length||antes.at(-1)?.id!==resumen.volumenes.at(-1)?.id)ordenar(resumen.volumenes)}}
+      if(t-revisado>.5||t<revisado){revisado=t;const c=leer(),f=c?c.secuencia+'|'+c.motivo:'nada';if(f!==firma){firma=f;dato=c;const antes=resumen.volumenes;resumen=resumir(c);pintar(c,resumen);if(antes.length!==resumen.volumenes.length||antes.at(-1)?.id!==resumen.volumenes.at(-1)?.id)ordenar(resumen.volumenes)}}
       gente.grupo.visible=aro.visible=cerca;if(!cerca)return
       nombres.forEach((n,i)=>{const a=resumen.activo?.nombre===n;gente.lista[i].accion=a?{Atlas:'teclear',Euler:'teclear',Sócrates:'senalar'}[n]||'tableta':'esperar'});gente.dibujar(t)
       const p=PUESTOS[resumen.activo?.nombre];aro.visible=!!p;if(p)aro.position.set(p[0],.09,p[1])

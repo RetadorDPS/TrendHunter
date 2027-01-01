@@ -52,36 +52,35 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
     const r=await p.evaluate(()=>{const e=GENESIS.estado();GENESIS.pie({x:e.robot.x-2.2,z:-10.8,yaw:-1.9});return e.robot.activo});await p.waitForFunction(()=>document.querySelector('#cerca b')?.textContent==='Robot de soldadura',null,{timeout:10000});assert.equal(!(await p.locator('#cerca span').textContent()).includes('En espera'),r)
     await foto(p,'paseo');await p.click('#andar');assert.equal(await p.evaluate(()=>GENESIS.pie()),null);assert(await p.locator('#cerca').isHidden());await p.click('[data-ir=vuelo]');await marco(p);assert.deepEqual(e,[]);await p.close()
   }
-  // Un solo mundo: la campaña se lanza desde la sala, sigue al volver y es la misma que mueve los depósitos.
+  // Un solo mundo: el ensayo se lanza desde la sala, sigue al volver y es el mismo que mueve los depósitos.
+  const M=require('../../termica/modelo'),C=require('../../termica/campana'),Me=require('../../investigacion/memoria'),K=require('../../investigacion/contrato'),L='#marcoPanel '
+  const lista=p=>p.waitForFunction(()=>Salas.ciencia,null,{timeout:20000}),memoria=p=>p.evaluate(async()=>(await Salas.ciencia.exportar()).eventos)
   const laboratorio=async()=>{
-    const [p,e]=await abrir({viewport:{width:1100,height:700}}),M=require('../../termica/modelo'),C=require('../../termica/campana'),lee=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('genesis.termica.v1')||'[]'))
+    const [p,e]=await abrir({viewport:{width:1100,height:700}});await lista(p)
     await p.click('nav [data-lugar="Laboratorio térmico"]');await p.waitForFunction(()=>GENESIS.laboratorio().corridas);const v=await p.evaluate(()=>GENESIS.laboratorio());assert(v.ejemplo&&v.id===null)
     v.corridas.forEach((r,i)=>{const d=M.derivar(r.parametros);assert(Math.abs(v.medidas[i].radio-d.diametro_m/2)<1e-9);assert(Math.abs(v.medidas[i].altura-d.altura_m)<1e-9)});await foto(p,'laboratorio')
-    await p.evaluate(()=>GENESIS.pie({x:97.4,z:53.9,yaw:0,pitch:0}));await p.waitForSelector('#usar:visible');const antes=await p.evaluate(()=>GENESIS.pie());await p.keyboard.press('KeyE');assert(await p.locator('#panel').isVisible())
-    const f=p.frameLocator('#marcoPanel iframe');await f.locator('#iniciar').click();await p.waitForFunction(()=>GENESIS.laboratorio().estado==='activa',null,{timeout:10000});await foto(p,'panel');await p.click('#cerrarPanel');assert(await p.locator('#panel').isHidden())
+    await p.evaluate(()=>GENESIS.pie({x:97.4,z:53.9,yaw:0,pitch:0}));await p.waitForSelector('#usar:visible');const antes=await p.evaluate(()=>GENESIS.pie());await p.keyboard.press('KeyE');await p.locator(L+'#ejecutar').waitFor()
+    // Cambiar el volumen en el panel cambia el depósito de la sala antes de ensayar.
+    await p.locator(L+'input[aria-label="Volumen (L)"][type=number]').fill('150');await p.keyboard.press('Tab');await p.waitForFunction(()=>GENESIS.laboratorio().corridas[0].parametros.volumen_m3===.15,null,{timeout:10000});assert(await p.evaluate(()=>GENESIS.laboratorio().ejemplo))
+    await p.locator(L+'#ejecutar').click();await p.waitForFunction(()=>GENESIS.laboratorio().estado==='activa',null,{timeout:10000});await foto(p,'panel');await p.click('#cerrarPanel');assert(await p.locator('#panel').isHidden())
     const q=await p.evaluate(()=>GENESIS.pie());for(const k of ['x','z','yaw','pitch'])assert.equal(q[k],antes[k],'Volver cambia '+k)
-    const n0=(await lee())[0].ensayos.length;assert(n0<12);await p.waitForFunction(()=>GENESIS.laboratorio().estado==='completa',null,{timeout:30000});const [c,...otras]=await lee();assert.equal(otras.length,0,'Segunda campaña');assert(c.ensayos.length>n0,'La campaña se paró al volver')
+    const n0=await p.evaluate(()=>GENESIS.laboratorio().hechos);assert(n0<12);await p.waitForFunction(()=>GENESIS.laboratorio().estado==='completa',null,{timeout:40000});const c=(await p.evaluate(()=>Salas.cuaderno()))[0];assert(c.ensayos.length>n0)
     // La sala enseña la misma campaña y los mismos números que un cálculo independiente en Node.
     for(let i=0;i<3;i++){const l=await p.evaluate(()=>GENESIS.laboratorio()),h=c.hipotesis[l.h],r=[h.ref,h.prueba].map(o=>M.simular({...c.base,...o}));assert.equal(l.id,c.id);assert.equal(l.coincide,true);assert.equal(l.veredicto,c.veredictos[l.h].estado)
       assert(Math.abs(C.METRICAS[h.metrica].calcular(...r)-l.valor)<1e-9);r.forEach((x,k)=>{assert(Math.abs(l.corridas[k].metricas.T_final_K-x.metricas.T_final_K)<1e-9);assert(Math.abs(l.medidas[k].radio-x.derivados.diametro_m/2)<1e-9)});await p.evaluate(()=>GENESIS.siguiente())}
-    // Entrar y salir muchas veces no crea marcos ni campañas.
-    for(let i=0;i<8;i++){await p.evaluate(()=>GENESIS.abrir('termica'));await p.evaluate(()=>GENESIS.cerrar())}assert.equal(await p.locator('#marcoPanel iframe').count(),1);assert.equal((await lee()).length,1);await foto(p,'laboratorio-campana')
-    assert.deepEqual(e,[]);await p.close()
+    // Entrar y salir muchas veces, incluso antes de que termine de abrirse, no deja paneles, oyentes ni ensayos.
+    for(let i=0;i<20;i++)await p.evaluate(i=>{GENESIS.abrir(i%2?'termica':'investigacion');if(i%3)GENESIS.cerrar()},i);await p.evaluate(()=>GENESIS.cerrar());await marco(p)
+    assert.equal(await p.locator('#marcoPanel>div').count(),0);assert.equal(await p.evaluate(()=>Salas.ciencia.oyentes()),0);assert.equal(await p.evaluate(()=>Salas.ciencia.instantanea().totales.encargos),1);await foto(p,'laboratorio-campana');assert.deepEqual(e,[]);await p.close()
   }
-  // El equipo de B trabaja mientras se recorre el campus.
+  // El equipo trabaja mientras se recorre el campus. Cada cosa que se mueve se contrasta con la memoria reconstruida en Node.
   const ciencia=async()=>{
-    const [p,e]=await abrir({viewport:{width:1100,height:700}})
-    await p.click('nav [data-abrir=investigacion]');const g=p.frameLocator('#marcoPanel iframe[title="Centro de investigación"]');await g.locator('#limite').selectOption('6');await g.locator('#empezar').click();await g.locator('#pausa').waitFor();await p.keyboard.press('Escape');assert(await p.locator('#panel').isHidden());await p.click('nav [data-abrir=investigacion]')
-    assert(await g.locator('#pausa').isVisible(),'La investigación se reinició');assert.equal(await p.locator('#marcoPanel iframe').count(),1)
-    // El centro de control refleja esa misma memoria. Se contrasta reconstruyéndola aparte en Node.
-    await p.keyboard.press('Escape');const quieta=()=>p.waitForFunction(()=>{const c=GENESIS.sede().campus;return c&&c.estado==='parada'&&c.tareas.length>=6},null,{timeout:60000})
+    const [p,e]=await abrir({viewport:{width:1100,height:700}});await lista(p);await p.click('nav [data-abrir=investigacion]');await p.locator(L+'#limite').selectOption('6');await p.locator(L+'#empezar').click();await p.waitForFunction(()=>Salas.ciencia.instantanea().estado==='investigando');await p.keyboard.press('Escape');assert(await p.locator('#panel').isHidden())
     await p.waitForFunction(()=>Object.values(GENESIS.sede().acciones).some(a=>a!=='esperar'),null,{timeout:20000});await p.evaluate(()=>GENESIS.pie({x:60.4,z:97.2,yaw:.1,pitch:0}));await marco(p);await foto(p,'sede')
-    const Me=require('../../investigacion/memoria'),K=require('../../investigacion/contrato'),memoria=()=>p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.open('genesis-investigacion');r.onsuccess=()=>{const q=r.result.transaction('eventos').objectStore('eventos').getAll();q.onsuccess=()=>{r.result.close();ok(q.result)}};r.onerror=no}))
-    await quieta();let s=await p.evaluate(()=>GENESIS.sede()),k=K.campus(Me.reconstruir(await memoria()));assert.equal(s.campus.huella,k.huella);assert.deepEqual(s.campus.tareas,k.tareas);assert.equal(s.libros,s.resumen.total);assert(Object.values(s.acciones).every(a=>a==='esperar'),'Alguien finge trabajar');await p.evaluate(()=>GENESIS.pie({x:48.6,z:94,yaw:.25,pitch:.02}));await marco(p);await foto(p,'biblioteca')
-    // Recargar a mitad: la escena lo dice, nadie finge trabajar y al abrir la agenda sigue sin duplicar.
-    await p.evaluate(()=>GENESIS.abrir('investigacion'));await g.locator('#limite').selectOption('6');await g.locator('#empezar').click();await p.waitForFunction(n=>GENESIS.sede().campus.secuencia>n+5,k.secuencia,{timeout:20000});await p.reload();await p.waitForFunction(()=>window.GENESIS&&document.getElementById('espera').hidden,null,{timeout:60000});await p.click('[data-ir=campus]')
-    await p.waitForFunction(()=>GENESIS.sede().campus?.estado==='interrumpida',null,{timeout:20000});s=await p.evaluate(()=>GENESIS.sede());assert(s.campus.trabajadores.every(w=>w.estado==='espera'));await p.click('nav [data-abrir=investigacion]');await quieta()
-    k=K.campus(Me.reconstruir(await memoria()));assert.equal(new Set(k.tareas.map(t=>t.titulo+t.id)).size,k.tareas.length);assert(k.secuencia>s.campus.secuencia);assert.deepEqual(e,[]);await p.close()
+    // Recargar a mitad: continúa sola, sin perder ni repetir estudios.
+    await p.waitForFunction(()=>Salas.ciencia.instantanea().secuencia>14,null,{timeout:30000});const s0=await p.evaluate(()=>Salas.ciencia.instantanea().secuencia);await p.reload();await p.waitForFunction(()=>window.GENESIS&&document.getElementById('espera').hidden,null,{timeout:60000});await p.click('[data-ir=campus]');await p.evaluate(()=>GENESIS.andar('Centro de control'))
+    await p.waitForFunction(()=>{const c=GENESIS.sede().campus;return c&&c.estado==='parada'&&c.tareas.filter(t=>t.estado!=='pendiente').length===6},null,{timeout:70000})
+    const s=await p.evaluate(()=>GENESIS.sede()),ev=await memoria(p),k=K.campus(Me.reconstruir(ev));assert(ev.length>s0);assert.equal(s.campus.huella,k.huella);assert.deepEqual(s.campus.tareas,k.tareas);assert.equal(s.libros,6);assert.equal(s.resumen.total,6);await p.waitForFunction(()=>Object.values(GENESIS.sede().acciones).every(a=>a==='esperar'))
+    await p.evaluate(()=>GENESIS.pie({x:48.6,z:94,yaw:.25,pitch:.02}));await marco(p);await foto(p,'biblioteca');assert.deepEqual(e,[]);await p.close()
   }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
@@ -96,5 +95,5 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
   let limite='';const cola=[['ciencia',ciencia],['laboratorio',laboratorio],['escritorio',async()=>limite=await escritorio()],['sol',sol],['paseo',paseo],['movil',movil]].filter(([n])=>!process.argv[3]||process.argv[3].split(',').includes(n)),hechas=cola.map(x=>x[0]).join(', ')
   await Promise.all([0,1].map(async()=>{while(cola.length){const [n,f]=cola.shift(),t=Date.now();try{await f()}catch(x){x.message=n+': '+x.message;throw x}console.log('  '+n+' '+((Date.now()-t)/1000).toFixed(0)+' s')}}));await b.close()
   if(process.argv[3])return console.log('OK parcial · '+hechas)
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, campaña térmica y centro de investigación dentro del mundo, recarga a mitad, móvil emulado y gesto táctil')
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, recorrido a pie, ensayo térmico y equipo de investigación dentro del mundo sin marcos, recarga a mitad, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

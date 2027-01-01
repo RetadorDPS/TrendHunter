@@ -1,20 +1,20 @@
 'use strict'
 // Laboratorio térmico del campus. Los depósitos se dibujan con la serie que calcula termica/modelo.js (sesión B).
 const Laboratorio=(()=>{
-  const X0=83,X1=101,Z0=50,Z1=62,ALTO=4.6,DEPOSITOS=[[87.2,53.5],[91.8,53.5]],MESA=[97.6,52.2],CLAVE='genesis.termica.v1',REPASO=40
+  const X0=83,X1=101,Z0=50,Z1=62,ALTO=4.6,DEPOSITOS=[[87.2,53.5],[91.8,53.5]],MESA=[97.6,52.2],REPASO=40
   const COLOR=['#e76624','#338ced'],NOMBRES=['Referencia','Prueba']
   const num=(v,d=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})
   // --- Lectura pura del cuaderno de B. No escribe ni corrige nada: lo que no cuadra se dice.
   const SIN_AVANCE_ms=5000 // B da un paso cada 0,4 s. Más de 5 s sin anotar nada es una interrupción, no trabajo.
   const callada=(d,ahora)=>d.estado==='activa'&&!(ahora-Date.parse(d.ultima?.en)<SIN_AVANCE_ms)
-  function interpretar(texto,modelo,campana,quiere,ahora=Date.now()){
+  function interpretar(texto,modelo,campana,quiere,ahora=Date.now(),previo=null){
     let c=null,aviso=''
     try{const l=JSON.parse(texto||'[]').filter(c=>c&&c.esquema===1&&c.base&&Array.isArray(c.hipotesis)&&c.hipotesis.length&&Array.isArray(c.ensayos)&&Array.isArray(c.decisiones))
       const hasta=c=>c.decisiones.at(-1)?.en||c.creada||'';c=l.find(c=>c.estado==='activa')||l.sort((a,b)=>hasta(a)<hasta(b)?1:-1)[0]||null
     }catch{aviso='El cuaderno no se puede leer.'}
-    const ejemplo=!c,base=c?c.base:modelo.BASE,hip=c?c.hipotesis:campana.PLANTILLAS.aislamiento.crear(modelo.BASE)
+    const ejemplo=!c,base=(c||previo)?.base||modelo.BASE,hip=(c||previo)?.hipotesis||campana.PLANTILLAS.aislamiento.crear(modelo.BASE)
     const hechas=c?c.ensayos.filter(e=>e.tipo==='comparacion'):[],h=Number.isInteger(quiere)?(quiere%hip.length+hip.length)%hip.length:c?.estado==='activa'&&hechas.length?hechas.at(-1).h:0
-    const e=hechas.find(e=>e.h===h)||null,m=campana.METRICAS[hip[h].metrica],r={id:c?.id||null,ejemplo,estado:c?.estado||'sin campaña',pregunta:c?.pregunta||campana.PLANTILLAS.aislamiento.pregunta,h,total:hip.length,hipotesis:hip[h],metrica:m,
+    const e=hechas.find(e=>e.h===h)||null,m=campana.METRICAS[hip[h].metrica],r={id:c?.id||null,ejemplo,estado:c?.estado||'sin campaña',pregunta:(c||previo)?.pregunta||campana.PLANTILLAS.aislamiento.pregunta,h,total:hip.length,hipotesis:hip[h],metrica:m,
       hechos:c?.ensayos.length||0,limite:c?.presupuesto||campana.PRESUPUESTO,ultima:c?.decisiones.at(-1)||null,veredicto:c?.veredictos?.[h]?.estado||(e?e.valor===null?'no evaluable':e.cumple?'respaldada':'refutada':'pendiente'),runId:e?e.id:null,registrado:e?.valor??null,corridas:null,valor:null,coincide:null,aviso}
     if(callada(r,ahora))r.estado='interrumpida'
     try{r.corridas=[hip[h].ref,hip[h].prueba].map((o,i)=>modelo.simular({...base,...o},{runId:(r.runId||'ejemplo')+['-ref','-prueba'][i]}));r.valor=m.calcular(...r.corridas)
@@ -76,8 +76,8 @@ const Laboratorio=(()=>{
     let crudo=null,quiere=null,dato=null,ultimo=-1,fase=0,visto='',revisado=-9
     // Relee el cuaderno compartido. La reproducción solo vuelve a empezar si cambia la campaña o la hipótesis.
     function leer(forzar){
-      let t='';try{t=localStorage.getItem(CLAVE)||''}catch{}if(!forzar&&t===crudo&&!callada(dato,Date.now()))return dato;crudo=t
-      let d=interpretar(t,Termica,CampanaTermica,quiere);if(!forzar&&dato&&d.id!==dato.id&&quiere!==null){quiere=null;d=interpretar(t,Termica,CampanaTermica,null)}dato=d
+      const c=Salas.cuaderno(),previo=c.length?null:Salas.borrador(),t=JSON.stringify(c),llave=t+JSON.stringify(previo);if(!forzar&&llave===crudo&&!callada(dato,Date.now()))return dato;crudo=llave
+      let d=interpretar(t,Termica,CampanaTermica,quiere,Date.now(),previo);if(!forzar&&dato&&d.id!==dato.id&&quiere!==null){quiere=null;d=interpretar(t,Termica,CampanaTermica,null,Date.now(),previo)}dato=d
       if(d.id+'|'+d.h!==visto){visto=d.id+'|'+d.h;fase=null}ultimo=-1
       const f=d.corridas?JSON.stringify(d.corridas.map(r=>r.parametros)):'';if(f!==firma&&d.corridas){firma=f;construir(d.corridas)}return d
     }
@@ -85,7 +85,7 @@ const Laboratorio=(()=>{
     function pintar(t){
       const d=dato,r=d.corridas,g=mural.g,W=mural.W,H=mural.H;g.fillStyle='#071c26';g.fillRect(0,0,W,H);g.textAlign='left';g.textBaseline='alphabetic'
       const texto=(s,x,y,tam,c='#e9f2f4',peso=500,ancho)=>{g.fillStyle=c;g.font=peso+' '+tam+'px system-ui,sans-serif';if(ancho)while(g.measureText(s).width>ancho&&s.length>4)s=s.slice(0,-2).trimEnd()+'…';g.fillText(s,x,y)}
-      texto(d.ejemplo?'Condiciones de partida, sin campaña todavía':'Campaña '+d.id+' · '+d.hechos+' de '+d.limite+' ensayos · '+d.estado,34,46,27,'#a5bfc7',500,W-60)
+      texto(d.ejemplo?'Vista previa de las condiciones elegidas, sin ensayar':'Campaña '+d.id+' · '+d.hechos+' de '+d.limite+' ensayos · '+d.estado,34,46,27,'#a5bfc7',500,W-60)
       texto('H'+(d.h+1)+' de '+d.total+'. '+d.hipotesis.texto,34,90,31,'#ffffff',650,W-60)
       if(!r){texto('No se puede calcular: '+d.aviso,34,160,28,'#ff9377');mural.t.needsUpdate=true;return}
       const fin=r[0].parametros.duracion_s,x0=92,x1=780,y0=H-52,y1=122,ys=r.flatMap(k=>[k.metricas.T_min_K,k.metricas.T_max_K]).map(v=>v-273.15);let a=Math.floor(Math.min(...ys)/5)*5,b=Math.ceil(Math.max(...ys)/5)*5;if(a===b)b+=5
@@ -108,6 +108,6 @@ const Laboratorio=(()=>{
     const api={grupo,actualizar,leer,t:0,get dato(){return dato},get escala(){return escala},medidas:()=>cuerpos.filter(g=>g.children.length).map(g=>{const c=g.children[0].geometry.parameters;return {radio:c.radiusTop,altura:c.height,color:g.children[0].material.color.getHex()}}),siguiente(){quiere=(dato?.h??0)+1;leer(true)},gente}
     return api
   }
-  return {X0,X1,Z0,Z1,DEPOSITOS,MESA,CLAVE,obstaculos,interpretar,instante,crear}
+  return {X0,X1,Z0,Z1,DEPOSITOS,MESA,obstaculos,interpretar,instante,crear}
 })()
 if(typeof module!=='undefined')module.exports=Laboratorio

@@ -42,6 +42,5 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias),'El centro
   ap(Co.orden(m,{accion:'investigar',limite:8}));const vistos=new Set();for(let i=0;i<400&&m.estado==='investigando';i++){ap(Co.paso(m));const c=K.campus(m);K.validarCampus(c);const r=S.resumir(c),a=c.trabajadores.filter(w=>w.estado!=='espera')
     assert.equal(r.activo,a[0]||null);if(a[0])vistos.add(a[0].nombre);const fin=c.tareas.filter(t=>!['pendiente','activa'].includes(t.estado));assert.equal(r.total,fin.length);assert.deepEqual(r.volumenes.map(v=>v.id),fin.slice(-S.CABEN).map(t=>t.id))}
   assert(vistos.size>=4,'Solo actúan '+[...vistos]);assert(S.resumir(K.campus(m)).total>=8)
-  globalThis.Memoria=Me;globalThis.Contrato=K;const F=require('./fuente'),viva={...K.campus(m),estado:'investigando'};assert.equal(F.interpretar(viva,1000,2000),viva);const rota=F.interpretar(viva,1000,9000);assert.equal(rota.estado,'interrumpida');assert(rota.trabajadores.every(w=>w.estado==='espera'))
 }
 console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, 06 y 07 intactas')
