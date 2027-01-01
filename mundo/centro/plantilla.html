@@ -37,6 +37,13 @@
         <div class="extra"><small>Distancia</small><b id="vDist">0 km</b></div>
         <div class="extra"><small>Ritmo</small><b id="ritmoV">×1</b></div>
       </div>
+      <div class="lectura" id="hudCampus">
+        <div><small>Hora solar local</small><b id="cHora">00:00</b></div>
+        <div><small>UTC</small><b id="cUtc">00:00</b></div>
+        <div><small>Altura del Sol</small><b id="cAltura">0°</b></div>
+        <div class="extra"><small>Azimut</small><b id="cAzimut">0°</b></div>
+        <div><small>Campo solar, estimado</small><b id="cPotencia">0 kW</b></div>
+      </div>
       <p id="fase" role="status"></p>
     </div>
     <div id="camaras" role="group" aria-label="Cámara"></div>
@@ -80,6 +87,7 @@
         <label>Fallo de la segunda etapa <output id="oFallo"></output><input id="fallo" type="range" min="0" max="400" step="10"></label>
         <button id="buscar">Buscar la carga máxima</button><p id="busqueda" class="fino" role="status"></p>
       </details>
+      <p class="fino" id="salida"></p>
       <button id="exportarV">Exportar telemetría JSON</button>
       <p class="fino" id="limitesV"></p>
     </section>
@@ -87,8 +95,16 @@
       <h1>Campus</h1>
       <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
       <div id="sitios" class="lista"></div>
+      <h2>Sol y sombras</h2>
+      <p class="fino" id="resumenDia"></p>
+      <label>Emplazamiento <select id="lugar"></select></label>
+      <div class="pareja" id="propio" hidden><label>Latitud <input id="lat" type="number" min="-90" max="90" step="0.1"></label><label>Longitud <input id="lon" type="number" min="-180" max="180" step="0.1"></label></div>
+      <div class="pareja"><label>Fecha <input id="fecha" type="date" min="1950-01-01" max="2100-12-31"></label><button id="ahora">Hora actual</button></div>
+      <label class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
+      <p class="fino" id="energiaDia"></p>
+      <p class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
       <h2>Otros laboratorios</h2><div class="lista">@@LABORATORIOS@@</div>
-      <p class="fino">Luz fija ilustrativa. El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
+      <p class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
     </section>
     <section data-panel="medidas" hidden>
       <h1>Versión 06 y versión 07</h1>
@@ -107,6 +123,7 @@
 <script src="../../motor.js"></script>
 <script src="../../fisica/ascenso.js"></script>
 <script src="../../fisica/montaje.js"></script>
+<script src="../../fisica/geo.js"></script>
 <script src="../tierra.js"></script>
 <script src="nucleo.js"></script>
 <script src="vehiculo.js"></script>
@@ -114,6 +131,7 @@
 <script src="taller.js"></script>
 <script src="recinto.js"></script>
 <script src="cielo.js"></script>
+<script src="sol.js"></script>
 <script src="vuelo.js"></script>
 <script>const MEDICIONES=@@MEDICIONES@@</script>
 <script src="centro.js"></script>

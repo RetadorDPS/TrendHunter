@@ -1,7 +1,7 @@
 'use strict'
 // Prueba en Chromium real. Requiere Playwright instalado. Uso: node mundo/centro/navegador.js [carpeta de capturas]
 const assert=require('node:assert/strict'),path=require('node:path'),{chromium}=require('playwright'),{pathToFileURL}=require('node:url')
-const A=require('../../fisica/ascenso'),salida=process.argv[2]
+const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=process.argv[2]
 ;(async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
   const url=pathToFileURL(path.join(__dirname,'../../Genesis-07.html')).href
@@ -31,6 +31,19 @@ const A=require('../../fisica/ascenso'),salida=process.argv[2]
     await p.click('text=Tierra completa');await marco(p);await foto(p,'tierra');await p.click('[data-ir=campus]');await marco(p);await p.click('[data-ir=medidas]');await marco(p);assert(await p.locator('#comparacion tr').count()>=4);await foto(p,'medidas')
     assert.deepEqual(e,[]);return m.slice(1).join('–')
   }
+  // La luz que dibuja la escena coincide con el cálculo independiente en Node, de día, de noche y en otros lugares.
+  const sol=async()=>{
+    const [p,e]=await abrir({viewport:{width:1100,height:700}});await p.click('[data-ir=campus]');let peor=0
+    const m0=await p.evaluate(()=>GENESIS.sol().ms);await p.waitForFunction(m=>GENESIS.sol().ms>m+60000,m0,{timeout:10000})
+    for(const [lat,lon,ms] of [[5.2,-52.8,Date.UTC(2027,0,1,13)],[5.2,-52.8,Date.UTC(2027,0,2,2)],[69.65,18.96,Date.UTC(2027,5,21,23)],[-90,0,Date.UTC(2027,11,31,23,59)],[40.4,-3.7,Date.UTC(2028,1,29,7)]]){
+      await p.evaluate(a=>GENESIS.hora(...a),[ms,lat,lon]);await marco(p);const s=await p.evaluate(()=>GENESIS.sol()),r=G.aCampus(G.sol(ms,G.sitio(lat,lon)).enu);peor=Math.max(peor,...r.map((v,i)=>Math.abs(v-s.luz[i])))}
+    assert(peor<1e-5,'Luz distinta del cálculo '+peor);await p.evaluate(()=>GENESIS.hora(Date.UTC(2027,0,2,1),5.2,-52.8));await marco(p);assert.equal(await p.locator('#cPotencia').textContent(),'0 kW');await foto(p,'noche')
+    await p.selectOption('#lugar','4');await p.fill('#fecha','2027-12-22');await p.dispatchEvent('#fecha','change');assert.match(await p.locator('#resumenDia').textContent(),/Noche polar/)
+    await p.selectOption('#lugar','propio');await p.fill('#lat','95');await p.dispatchEvent('#lat','change');assert.equal(await p.evaluate(()=>GENESIS.sol().sitio.lat),69.65,'Latitud imposible aceptada')
+    // En vuelo, el Sol gira con el ángulo recorrido.
+    await p.evaluate(()=>GENESIS.hora(Date.UTC(2027,0,1,13),5.2,-52.8));await p.click('[data-ir=vuelo]');const r=A.volar();await p.evaluate(()=>GENESIS.vuelo(3000));await marco(p)
+    const s=await p.evaluate(()=>GENESIS.sol()),d=G.aCampus(G.sol(s.ms,G.sitio(5.2,-52.8)).enu),a=A.en(r.serie,3000).s/A.R;assert(Math.abs(s.vuelo[1]-(d[0]*Math.sin(a)+d[1]*Math.cos(a)))<1e-4);assert.deepEqual(e,[])
+  }
   const movil=async()=>{
     const [p,e]=await abrir({viewport:{width:390,height:780},isMobile:true,hasTouch:true})
     const ancho=await p.evaluate(()=>document.documentElement.scrollWidth);assert(ancho<=390,'Desborde horizontal '+ancho)
@@ -39,6 +52,6 @@ const A=require('../../fisica/ascenso'),salida=process.argv[2]
     await g('touchStart',[{x:190,y:250}]);for(let i=1;i<6;i++)await g('touchMove',[{x:190+i*18,y:250}]);await g('touchEnd',[]);await marco(p)
     const luego=await p.evaluate(()=>GENESIS.camara());assert(Math.hypot(...luego.map((v,i)=>v-antes[i]))>1,'El gesto no mueve la cámara');await foto(p,'movil');assert.deepEqual(e,[])
   }
-  const [limite]=await Promise.all([escritorio(),movil()]);await b.close()
-  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, móvil emulado y gesto táctil')
+  const [limite]=await Promise.all([escritorio(),movil(),sol()]);await b.close()
+  console.log('OK · Chromium: montaje, seis vuelos contrastados con Node, búsqueda de carga ('+limite+' kg), cámaras, Sol en cinco fechas y lugares, móvil emulado y gesto táctil')
 })().catch(e=>{console.error(e);process.exit(1)})

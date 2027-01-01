@@ -36,3 +36,13 @@ Planificador determinista. 36 tareas sin rechazos, con dependencias, máquinas e
 ## Contrato
 
 `Ascenso.exportar()` entrega `genesis.telemetria/v1`: tiempos en s, posiciones en m, marco y época explícitos, `stepIndex`, `tStart_s`, `dt_s` (nulo solo en la última muestra), versión del modelo y procedencia. Propuesta abierta a revisión de la sesión B.
+
+## Coordenadas y Sol (`geo.js`)
+
+`Geo.sitio(lat,lon,h)` en grados y metros. `Geo.sol(ms,sitio)` recibe milisegundos UTC y devuelve altura geométrica, azimut desde el norte y dirección este-norte-arriba. `Geo.dia(ms,sitio)` da orto, ocaso y horas de luz del día solar medio local. `Geo.irradiancia` y `Geo.enPanel` son estimaciones sin nubes. Ejemplo:
+
+```bash
+node -e "const G=require('./fisica/geo');console.log(G.sol(Date.UTC(2027,0,1,13),G.sitio(5.2,-52.8)))"
+```
+
+`node fisica/geo.test.js` contrasta 240 casos con Astropy y pyproj, con tolerancias escritas antes de comparar.

@@ -33,8 +33,8 @@ const Recinto=(()=>{
     // --- Centro de control.
     const cx=60,cz=92
     o.caja('pintura','#e9eef0',cx,0,cz,34,5,15).caja('pintura','#eef2f3',cx+3,5,cz,24,4.4,12).caja('pintura',azul,cx,5,cz,35,.4,16).caja('pintura',azul,cx+3,9.4,cz,25,.45,13)
-    for(const s of [-1,1]){for(let i=0;i<11;i++)o.caja('metal','#2a5266',cx-15+i*3,1.2,cz+s*7.52,2.7,2.7,.08);for(let i=0;i<8;i++)o.caja('metal','#2f6076',cx-7.4+i*3,6,cz+s*6.03,2.75,2.6,.08)}
-    o.cil('pintura',claro,cx-11,5.4,cz,3.2,9,2.7,28).cil('metal','#2f6076',cx-11,14.4,cz,4.1,2.9,4.6,28).cil('pintura',azul,cx-11,17.3,cz,4.9,.5,4.9,28)
+    for(const s of [-1,1]){for(let i=0;i<11;i++)o.caja('ventana','#2a5266',cx-15+i*3,1.2,cz+s*7.52,2.7,2.7,.08);for(let i=0;i<8;i++)o.caja('ventana','#2f6076',cx-7.4+i*3,6,cz+s*6.03,2.75,2.6,.08)}
+    o.cil('pintura',claro,cx-11,5.4,cz,3.2,9,2.7,28).cil('ventana','#2f6076',cx-11,14.4,cz,4.1,2.9,4.6,28).cil('pintura',azul,cx-11,17.3,cz,4.9,.5,4.9,28)
     for(let i=0;i<3;i++)o.cil('metal','#aab5bb',cx-12+i,17.8,cz,.06,3+i*1.6,.03,6)
     // --- Observatorio y energía.
     o.cil('pintura',claro,-96,0,72,6.4,6.5,6.4,36).cil('pintura',naranja,-96,6.5,72,6.55,.4,6.55,36).esfera('pintura','#f2f5f6',-96,6.9,72,6.3,36,Math.PI/2).caja('mate','#1b2a33',-96,7,77.2,1.9,5.6,2.4,-.55)
@@ -59,6 +59,12 @@ const Recinto=(()=>{
     const verde=['#4f7a3d','#5d8a48','#3f6b39','#6e944d'].map(c=>new T.Color(c))
     instancias(copas,new T.MeshStandardMaterial({roughness:.95}),sitios.length,i=>({x:sitios[i][0],z:sitios[i][1],s:sitios[i][2],ry:i}),i=>verde[i%4])
     instancias(new T.CylinderGeometry(.14,.24,3.2,7).translate(0,1.6,0),new T.MeshStandardMaterial({color:'#6b4f38',roughness:1}),sitios.length,i=>({x:sitios[i][0],z:sitios[i][1],s:sitios[i][2]}))
+    // --- Alumbrado nocturno: charcos de luz sin coste y dos focos sobre la plataforma.
+    const charco=new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0,polygonOffset:true,polygonOffsetFactor:-2,map:lienzo(128,128,(g,w)=>{g.fillStyle='#000';g.fillRect(0,0,w,w);const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'#ffe2ac');r.addColorStop(.45,'#7c6238');r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(0,0,w,w)})})
+    const charcos=new T.Group();grupo.add(charcos);const luzEn=(x,z,w,h)=>{const c=new T.Mesh(new T.PlaneGeometry(w,h),charco);c.rotation.x=-Math.PI/2;c.position.set(x,.09,z);charcos.add(c)}
+    for(let x=26;x<318;x+=32)luzEn(x,41,26,22);luzEn(cx,cz+13,48,18);luzEn(-96,62,26,22);for(const x of [-46,-10])luzEn(x,22,40,24)
+    const focos=[[-16,-14],[3,20]].map(([a,b])=>{const f=new T.PointLight('#ffeccb',0,75,1.3);f.position.set(px+a,13,pz+b);grupo.add(f);return f})
+    function noche(n){charco.opacity=n*.62;charcos.visible=n>.01;Nucleo.mat.ventana.emissiveIntensity=n*.95;for(const f of focos)f.intensity=n*120}
     // --- Movimiento ilustrativo: camión, antena y banderas.
     const camion=new T.Group(),k=new Obra();k.caja('pintura',claro,0,.7,.5,2.3,2.3,4.6).caja('pintura',naranja,0,1.55,.5,2.33,.3,4.63).caja('pintura','#27506a',0,.6,-2.9,2.2,1.7,1.7).caja('metal','#1b2a33',0,1.4,-3.78,1.95,.7,.05);for(const a of [-1,1])for(const b of [-2.8,.4,1.9])k.poner('mate','#15191c',new T.CylinderGeometry(.48,.48,.3,18),a*.98,.48,b,0,0,Math.PI/2)
     camion.add(k.grupo());grupo.add(camion)
@@ -73,7 +79,7 @@ const Recinto=(()=>{
       antena.rotation.y=t*.12;telas.forEach((b,i)=>{const p=b.geometry.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j)+1.5;p.setZ(j,Math.sin(x*2.2-t*4.5+i)*.16*x)}p.needsUpdate=true})
     }
     const opacidad=v=>{for(const k of fundido){k.opacity=v;k.visible=v>.01}}
-    return {grupo,animar,sombras(v){for(const k of repetidos)k.castShadow=v},opacidad,PAD,MESA}
+    return {grupo,animar,sombras(v){for(const k of repetidos)k.castShadow=v},opacidad,noche,PAD,MESA}
   }
   return {crear,PAD,MESA}
 })()

@@ -16,6 +16,7 @@ const Nucleo=(()=>{
     mate:estandar({roughness:.88,metalness:0}),
     pintura:estandar({roughness:.38,metalness:.05}),
     metal:estandar({roughness:.34,metalness:.85}),
+    ventana:estandar({roughness:.16,metalness:.55,emissive:new T.Color('#ffd08a'),emissiveIntensity:0}),
     luz:new T.MeshBasicMaterial({vertexColors:true}),
     vidrio:new T.MeshStandardMaterial({color:0x7fb4c8,roughness:.08,metalness:.3,transparent:true,opacity:.34,depthWrite:false})
   }

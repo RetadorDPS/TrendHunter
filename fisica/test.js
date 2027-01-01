@@ -63,3 +63,5 @@ for(let semilla=1;semilla<=200;semilla++){
   informe.montaje={tareas:p.tareas.length,horas:+(p.duracion/3600).toFixed(1),rechazos:p.tareas.filter(t=>t.ok===false).length,rechazos200:rechazos,salto_m:+salto.toFixed(3)}
   assert.throws(()=>M.planificar({semilla:0}))}
 console.log('OK · atmósfera 1976, Kepler, Tsiolkovsky, cuatro desenlaces, convergencia, referencia y montaje');console.log(informe)
+// La distancia recorrida en órbita crece siempre y da más de una vuelta en 98 minutos.
+{const A=require('./ascenso'),r=A.volar();let p=0;for(let t=0;t<=r.t;t+=.7){const q=A.en(r.serie,t);require('node:assert/strict')(q.s-p>-1&&q.s-p<7800,'Salto de distancia en '+t);p=q.s}require('node:assert/strict')(p>2*Math.PI*A.R);console.log('OK · distancia en órbita continua, '+(p/1000).toFixed(0)+' km')}

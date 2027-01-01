@@ -3,15 +3,18 @@
 const Cielo=(()=>{
   const T=THREE,R=Ascenso.R/1000,{lienzo,azar}=Nucleo
   const dir=(lat,lon)=>new T.Vector3(Math.cos(lat)*Math.cos(lon),Math.sin(lat),-Math.cos(lat)*Math.sin(lon))
-  function crear(sol,sitio){
+  function crear(){
     const escena=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.5,90000)
-    escena.add(new T.HemisphereLight('#8fb6dd','#10202c',.18));const luz=new T.DirectionalLight('#fff4e2',3.1);luz.position.copy(sol);escena.add(luz)
-    const un={aire:{value:1},sol:{value:sol.clone().normalize()}}
+    escena.add(new T.HemisphereLight('#8fb6dd','#10202c',.18));const luz=new T.DirectionalLight('#fff4e2',3.1);escena.add(luz)
+    const un={aire:{value:1},sol:{value:new T.Vector3(0,1,0)}}
     const domo=new T.Mesh(new T.SphereGeometry(40000,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:un,
       vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`varying vec3 d;uniform float aire;uniform vec3 sol;void main(){vec3 v=normalize(d);float y=max(v.y,0.);
         vec3 c=mix(vec3(.60,.76,.86),vec3(.10,.30,.62),pow(y,.48));float s=max(dot(v,sol),0.);c+=vec3(1.,.82,.55)*(pow(s,14.)*.22+pow(s,420.)*1.2);
         float n=sin(v.x*9.+v.z*4.)*sin(v.z*13.-v.x*5.)+.5*sin(v.x*31.+v.z*23.)*sin(v.z*37.);c=mix(c,vec3(.95,.97,.98),smoothstep(.35,1.25,n)*.42*smoothstep(.03,.22,y)*(1.-smoothstep(.35,.95,y)));
+        // Día, crepúsculo y noche según la altura calculada del Sol. Colores ilustrativos.
+        float dia=smoothstep(-.13,.17,sol.y),cre=smoothstep(-.24,-.03,sol.y)*(1.-smoothstep(.06,.34,sol.y)),z=dot(normalize(v.xz+1e-4),normalize(sol.xz+1e-4))*.5+.5;
+        c=mix(vec3(.007,.012,.028)+vec3(.012,.016,.024)*exp(-y*6.),c,dia)+vec3(1.,.42,.14)*cre*(.12+.88*z*z*z)*exp(-y*6.5)*.85;
         c=mix(vec3(.004,.007,.016),c,aire);c+=vec3(1.,.96,.88)*smoothstep(.99988,.99996,s)*6.;gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -42,7 +45,9 @@ const Cielo=(()=>{
         float h=((b>0.?length(o):d)-${R.toFixed(1)})/95.;float a=h<0.?1.:exp(-h*5.5);vec3 n=normalize(w-ojo);float l=smoothstep(-.25,.35,dot(n,sol));gl_FragColor=vec4(vec3(.26,.55,1.)*a*l*1.15*f,1.);}`}))
     escena.add(halo)
     // Base local del emplazamiento: arriba, este y norte.
-    const la=sitio.lat*Math.PI/180,lo=sitio.lon*Math.PI/180,U=dir(la,lo),E=new T.Vector3(-Math.sin(lo),0,-Math.cos(lo)),Nn=new T.Vector3().crossVectors(U,E)
+    const U=new T.Vector3(),E=new T.Vector3(),Nn=new T.Vector3()
+    function sitio(s){const la=s.lat*Math.PI/180,lo=s.lon*Math.PI/180;U.copy(dir(la,lo));E.set(-Math.sin(lo),0,-Math.cos(lo));Nn.crossVectors(U,E)}
+    function alumbrar(d){luz.position.copy(d);un.sol.value.copy(d)}
     const traza=new T.Group();globo.add(traza);const m=new T.Matrix4(),u=new T.Vector3(),e=new T.Vector3()
     const punto=(x,y)=>new T.Vector3().addScaledVector(U,y/1000).addScaledVector(E,x/1000)
     const marca=new T.Mesh(new T.SphereGeometry(1,14,10),new T.MeshBasicMaterial({color:'#ffd27a'}));globo.add(marca)
@@ -56,8 +61,8 @@ const Cielo=(()=>{
       const c=Math.cos(ang),s=Math.sin(ang);u.copy(U).multiplyScalar(c).addScaledVector(E,s);e.copy(E).multiplyScalar(c).addScaledVector(U,-s)
       m.makeBasis(e,u,new T.Vector3().copy(Nn).negate()).transpose();globo.quaternion.setFromRotationMatrix(m);globo.position.set(0,-(R+h/1000),0);halo.position.copy(globo.position);halo.material.uniforms.ojo.value.copy(globo.position)
     }
-    function aire(h){const a=Math.exp(-h/15000);un.aire.value=a;astros.material.uniforms.f.value=1-Math.min(1,a*1.6);halo.material.uniforms.f.value=Math.pow(1-a,2);return a}
-    return {escena,cam,globo,velo,tierra,halo,traza,marca,astros,domo,trazar,situar,aire,punto,R}
+    function aire(h){const a=Math.exp(-h/15000);un.aire.value=a;astros.material.uniforms.f.value=Math.max(1-Math.min(1,a*1.6),.9*(1-Nucleo.suave(-.22,-.03,un.sol.value.y)));halo.material.uniforms.f.value=Math.pow(1-a,2);return a}
+    return {escena,cam,globo,velo,tierra,halo,traza,marca,astros,domo,trazar,situar,aire,sitio,alumbrar,punto,R}
   }
   return {crear}
 })()

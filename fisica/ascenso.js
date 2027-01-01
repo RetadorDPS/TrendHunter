@@ -3,7 +3,7 @@
 // Masa puntual, Tierra esférica sin rotación, atmósfera estándar y guiado por reglas.
 // Parámetros ilustrativos: no describen un vehículo real ni sirven para fabricar nada.
 const Ascenso=(()=>{
-  const version='fisica/ascenso 1.0'
+  const version='fisica/ascenso 1.1'
   const MU=3.98600435507e14, R=6371008.4, G0=9.80665
   const nominal={carga:400,empuje:1,altura:300000,fallo:0}
   const limites={carga:[50,4000],empuje:[.5,1.1],altura:[200000,600000],fallo:[0,400]}
@@ -81,7 +81,9 @@ const Ascenso=(()=>{
       if(f.motor&&q>maxQ.q)maxQ={q,t}
       if(f.motor&&a>maxA)maxA=a
       cima=Math.max(cima,h)
-      const fila={t,h,s:R*Math.atan2(s[0],s[1]),v,vr,vh,a,q,m:s[4],p1,p2,T,D,cabeceo,fase,x:s[0],y:s[1],vx:s[2],vy:s[3]}
+      // La distancia se acumula: sin esto saltaba una vuelta entera al pasar media Tierra.
+      const vuelta=2*Math.PI*R,arco=R*Math.atan2(s[0],s[1]),recorrido=arco+Math.round(((serie.at(-1)?.s??0)-arco)/vuelta)*vuelta
+      const fila={t,h,s:recorrido,v,vr,vh,a,q,m:s[4],p1,p2,T,D,cabeceo,fase,x:s[0],y:s[1],vx:s[2],vy:s[3]}
       if(serie.length&&t-serie.at(-1).t<1e-9)serie[serie.length-1]=fila
       else serie.push(fila)
     }
