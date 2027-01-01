@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GÉNESIS · Laboratorio térmico</title>
+<style>
+:root{color-scheme:dark;--t:#edf6f6;--sub:#aac2cd;--m:#8ce5ce;--line:#284050;--panel:#102430;--gold:#ffce85;--ref:#e76624;--prueba:#338ced}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#08151e;color:var(--t);font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;padding:14px max(calc((100vw - 1180px)/2),16px);border-bottom:1px solid var(--line)}
+header b{letter-spacing:3px;color:var(--m);font-size:17px}header span{color:var(--sub);font-size:13px}
+main{max-width:1212px;margin:auto;padding:20px 16px 60px}
+h1{font-size:clamp(23px,3.6vw,36px);line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 4px}
+p{color:var(--sub);margin:6px 0 10px}a{color:var(--m)}
+button,input,select,textarea{font:inherit;font-size:15px;color:var(--t);background:#142e3d;border:1px solid #385366;border-radius:9px;padding:9px 12px;min-height:44px;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:enabled{border-color:var(--m)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:var(--m);color:#072833;font-weight:650;border-color:var(--m)}
+button[aria-pressed=true],button[aria-selected=true]{border-color:var(--m);box-shadow:inset 0 0 0 1px var(--m)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start}.grid .card{margin:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px 18px}
+label{display:block;color:var(--sub);font-size:14px}label input,label select,label textarea{display:block;width:100%;margin-top:4px}
+.slider{display:grid;grid-template-columns:1fr 84px;gap:2px 10px;align-items:center}.slider span{grid-column:1/-1}.slider input{margin:0}input[type=range]{padding:0;accent-color:var(--m);background:none;border:0}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}summary{font-weight:600;min-height:32px}
+.hip{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#0c1e29}.hip p{margin:4px 0;font-size:14px}.hip strong{font-weight:600}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;border:1px solid #4a6576;color:var(--t);white-space:nowrap}
+.ok{border-color:#4fbf8b;background:#123c30}.no{border-color:#e08a7c;background:#45221f}.duda{border-color:#c9a04e;background:#3a2f18}
+#tiras{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:10px 0}
+#tiras button{padding:4px 2px;font-size:13px;min-height:44px;line-height:1.2}#tiras .vacio{border:1px dashed #385366;border-radius:9px;min-height:44px;display:grid;place-items:center;color:#7f98a5;font-size:13px}
+#rango{display:block;width:100%;height:58px}
+svg text{fill:var(--sub);font:12px system-ui}svg .fuerte{fill:var(--t);font-size:13px}
+.leyenda{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--t)}.leyenda i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.lienzo{position:relative}.lienzo svg{display:block;width:100%;touch-action:pan-y}#globo{position:absolute;pointer-events:none;background:#08151e;border:1px solid #4a6576;border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:500}.scroll{overflow:auto;max-height:340px}
+#decisiones{list-style:none;padding:0;margin:0;max-height:380px;overflow:auto}#decisiones li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--sub);overflow-wrap:anywhere}#decisiones b{color:var(--t)}
+.aviso{border-left:3px solid var(--gold);padding:4px 0 4px 12px;color:#ebdac4}#error{color:#ffb4a6;font-weight:600;min-height:0}
+#cuaderno .card{margin:8px 0;padding:12px;background:#0c1e29}.fino{font-size:13px;color:var(--sub)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){main{padding:14px 10px 50px}.card{padding:12px}#tiras{grid-template-columns:repeat(6,minmax(0,1fr))}.acciones button{flex:1 1 46%}}
+</style>
+<body>
+<header><b>◈ GÉNESIS</b><span>Laboratorio térmico · <span id="version"></span></span></header>
+<main>
+<h1 id="pregunta"></h1>
+<p>Un depósito de agua caliente se enfría. Escribe qué crees que pasará, deja que el laboratorio lo ponga a prueba y mira qué sobrevive.</p>
+<div class="row" id="plantillas" role="group" aria-label="Pregunta de partida"></div>
+
+<section class="card" aria-labelledby="t1"><h2 id="t1">Condiciones</h2>
+<div class="fields" id="principales"></div>
+<details><summary>Calefacción, corte y temperatura mínima</summary><div class="fields" id="electricos"></div></details>
+<details><summary>Materiales y cálculo</summary><div class="fields" id="avanzados"></div>
+<p class="fino">Los valores de aislante y superficie son supuestos ilustrativos hasta que los midas en tu depósito.</p></details>
+</section>
+
+<section class="card" aria-labelledby="t2"><h2 id="t2">Hipótesis, antes de calcular</h2>
+<div id="hipotesis"></div>
+<details id="propia"><summary>Añadir mi hipótesis</summary>
+<form id="formHip"><div class="fields">
+<label>Cambio una sola cosa<select id="hVar"></select></label>
+<label>Valor de referencia<input id="hRef" type="number" step="any" required></label>
+<label>Valor de prueba<input id="hPrueba" type="number" step="any" required></label>
+<label>Lo que mido<select id="hMetrica"></select></label>
+<label>Se cumple si es<select id="hOp"><option value="&gt;=">al menos</option><option value="&lt;=">como máximo</option></select></label>
+<label>Umbral<input id="hUmbral" type="number" step="any" value="50" required></label>
+</div><div class="row" style="margin-top:10px"><button>Añadir hipótesis</button><span class="fino">La primera que añadas sustituye a las de partida. Hasta tres en total.</span></div></form></details>
+<div class="row acciones" style="margin-top:14px">
+<button class="primary" id="iniciar">Iniciar campaña</button><button id="sola">Investigar sola hasta agotar preguntas</button>
+<button id="pausa" hidden>Pausar</button><button id="parar" hidden>Detener</button></div>
+<p id="error" role="alert"></p>
+</section>
+
+<section id="resultados" hidden>
+<div class="card"><div class="row" style="justify-content:space-between"><h2 id="tituloCampana"></h2><span class="chip" id="estado"></span></div>
+<p id="progreso" aria-live="polite"></p><div id="tiras"></div><p id="detalle" class="fino">Toca un ensayo para ver qué se hizo.</p>
+<p id="informe"></p><div class="row"><button id="siguiente" hidden class="primary">Investigar la pregunta propuesta</button><button id="exportar">Exportar JSON</button><button id="verificar">Repetir y comprobar</button></div><p id="comprobacion" class="fino" aria-live="polite"></p></div>
+<div class="card"><h2>¿Qué hipótesis sobrevive?</h2><div id="comparacion"></div></div>
+</section>
+
+<section class="card" aria-labelledby="t3"><div class="row" style="justify-content:space-between"><h2 id="t3">Observar los depósitos</h2><div class="row" id="pares" role="tablist" aria-label="Comparación visible"></div></div>
+<p id="parTexto"></p>
+<div class="grid"><div><svg id="depositos" role="img" aria-label="Dos depósitos a la misma escala" viewBox="0 0 420 300"></svg>
+<div class="row"><button id="reproducir">Reproducir</button><input type="range" id="reloj" min="0" max="1000" value="1000" aria-label="Instante" style="flex:1"><output id="hora" style="min-width:74px;text-align:right"></output></div>
+<p class="fino">Medidas a la misma escala. El color indica la temperatura calculada en ese instante. La reproducción está acelerada.</p></div>
+<div><div class="leyenda"><span><i style="background:var(--ref)"></i>Referencia</span><span><i style="background:var(--prueba)"></i>Prueba</span></div>
+<h3>Temperatura del agua (°C)</h3><div class="lienzo"><svg id="gT"></svg></div>
+<h3>Energía perdida acumulada (kWh)</h3><div class="lienzo"><svg id="gQ"></svg><div id="globo" hidden></div></div></div></div>
+<div class="scroll" style="max-height:none"><table id="tabla"></table></div>
+<p id="uniforme" class="aviso" hidden></p>
+<details><summary>Ver la serie en una tabla</summary><div class="scroll"><table id="serie"></table></div></details>
+</section>
+
+<section class="card" id="diario" hidden><h2>Lo que fue decidiendo el equipo</h2><p class="fino">Los nombres son papeles que ejecutan reglas escritas de antemano. No hay inteligencia artificial conectada.</p><ol id="decisiones"></ol></section>
+
+<section class="card"><h2>Contrastar con mediciones reales</h2>
+<p class="aviso">Sin validación externa. Ninguna medición real se ha comparado todavía con este modelo.</p>
+<details><summary>Cargar mi serie de temperaturas</summary>
+<p>Ajusta arriba las condiciones de tu depósito y fija la tolerancia antes de cargar el archivo. El modelo no se ajusta a tus datos.</p>
+<form id="formMed"><div class="fields"><label>CSV con cabecera tiempo_s,temperatura_C<input type="file" id="mArchivo" accept=".csv,text/csv" required></label>
+<label>Tolerancia máxima (°C)<input id="mTol" type="number" min="0.01" max="20" step="any" value="2" required></label>
+<label>Procedencia, instrumento y fecha<input id="mFuente" maxlength="300" required></label></div>
+<div class="row" style="margin-top:10px"><button>Comparar con la predicción</button></div></form></details><p id="mResultado" aria-live="polite"></p></section>
+
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Cuaderno</h2><button id="exportarTodo">Exportar todo</button></div>
+<p class="fino" id="almacen"></p><div id="cuaderno"></div></section>
+
+<section class="card"><h2>Qué puede y qué no puede decir este modelo</h2>
+<p>Trata toda el agua como si tuviera la misma temperatura. Suma dos resistencias al paso del calor, la del aislante y la de la superficie exterior, para un cilindro con pared y dos tapas. Integra la ecuación <span style="white-space:nowrap">C·dT/dt = P − UA·(T − T ambiente)</span> y la compara en cada paso con su solución exacta.</p>
+<p>No incluye capas de agua a distinta temperatura, esquinas, chapa, grifos, evaporación ni cambios de la superficie con la temperatura. Un depósito real pierde más por tuberías y soportes: usa «Puentes térmicos» para representarlo. Solo admite agua líquida entre 0 y 99 °C a presión atmosférica.</p>
+<p>Propiedades del agua: formulación <a href="https://iapws.org/relguide/IAPWS-95.html" target="_blank" rel="noopener">IAPWS-95</a> a 0,101325 MPa. Una hipótesis respaldada aquí es una predicción, no un descubrimiento.</p></section>
+</main>
+<script src="modelo.js"></script>
+<script src="huella.js"></script>
+<script src="campana.js"></script>
+<script src="contraste.js"></script>
+<script src="panel.js"></script>
+</html>
