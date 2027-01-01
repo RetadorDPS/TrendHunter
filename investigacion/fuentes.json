@@ -95,6 +95,53 @@
    "url": "https://backend.orbit.dtu.dk/ws/files/4036196/260%20Fan%20J.pdf",
    "condicionesDeUso": "derechos de los autores; solo se citan datos",
    "estado": "comprobada"
+  },
+  {
+   "id": "termo-150-stellenbosch",
+   "dato": "Enfriamiento de un termo horizontal de 150 L con 66 sondas y ambiente controlado",
+   "valor": null,
+   "unidades": "°C, W",
+   "dominio": "150 L, arranque a 50–60 °C, ambiente 20 °C",
+   "procedencia": "Mendeley Data ddmv4w434g v1, van Schalkwyk, Engelbrecht y Booysen, Data in Brief 2024, doi 10.1016/j.dib.2024.110082",
+   "incertidumbre": "por leer en la hoja de descripciones",
+   "url": "https://data.mendeley.com/datasets/ddmv4w434g/1",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "pendiente",
+   "archivos": [
+    {
+     "nombre": "Dataset descriptions.xlsx",
+     "bytes": 12444,
+     "sha256Esperado": "a06635fc7eca5674ef091afbddbc2100c8690e14a6faf7045af73aae2298472e"
+    },
+    {
+     "nombre": "Sensor references.png",
+     "bytes": 4274889,
+     "sha256Esperado": "4e2606aa7ccaac6b078686ff47e527c95aca8273fda57c535290e326bcf1ff57"
+    },
+    {
+     "nombre": "Exp3_2-CoolDown_Init50_Amb20.csv",
+     "bytes": 34075518,
+     "sha256Esperado": "e34c3cae13cd4acb5ab3d86e0af8e396ab74a86c903aa79e02144561faf5af57"
+    },
+    {
+     "nombre": "CoolDownData.csv",
+     "bytes": 17823956,
+     "sha256Esperado": "af5b428bfc3ddede3785d6f3bc5980ee9e91e1783025032d747d04013aa597e0"
+    }
+   ],
+   "bloqueo": "La descarga exige una comprobación anti-robots; debe bajarla una persona"
+  },
+  {
+   "id": "celda-lfp-tempest",
+   "dato": "Capacidad de una celda LFP de 280 Ah a 15, 20, 25, 30 y 35 °C",
+   "valor": "ver PROTOCOLO_G09.md, parte 6",
+   "unidades": "Wh, Ah",
+   "dominio": "15 a 35 °C, una celda",
+   "procedencia": "Zenodo 19632939, proyecto TEMPEST",
+   "incertidumbre": "no declarada en la ficha",
+   "url": "https://doi.org/10.5281/zenodo.19632939",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "en proceso"
   }
  ]
 }

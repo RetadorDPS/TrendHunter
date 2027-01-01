@@ -145,3 +145,22 @@ Calculado después de publicar los criterios en `5ca2a09`. Código en `termica/f
 | M3 · mejora al método uniforme | Se cumple |
 
 Lectura: se queda corto porque ese depósito pierde más por el fondo de lo que le toca por superficie. Una sonda arriba no lo ve. Por eso el panel da el **intervalo** como respuesta y el valor central en segundo lugar. Aun así basta para descartar el depósito ideal del laboratorio, 1,44 W/K, que queda fuera de ambos intervalos. Falta probarlo en otro depósito.
+
+---
+# Adenda 4 · termo de 150 L con 66 sondas, predicción antes de abrir
+
+Registrada el 2027-01-01. Fuente: [Mendeley Data ddmv4w434g](https://data.mendeley.com/datasets/ddmv4w434g/1), van Schalkwyk, Engelbrecht y Booysen, CC BY 4.0. Solo leídos la ficha y los nombres de archivo. Son medidas originales, con ambiente controlado: **vale más que la serie de 150 L digitalizada** que estaba pendiente.
+
+**Bloqueo:** la descarga pide una comprobación anti-robots. No se elude. Una persona puede bajar cuatro archivos, unos 57 MB: `Dataset descriptions.xlsx`, `Sensor references.png`, `Exp3_2-CoolDown_Init50_Amb20.csv` y `CoolDownData.csv`. Huellas esperadas en `fuentes.json`.
+
+El termo es horizontal y la geometría de `termica/modelo.js` es vertical: no se predice la fuga desde las dimensiones. Se prueba lo que no depende de la forma, que un solo número de fuga basta para todo el enfriamiento. La fuga se mide en el **primer tercio** de la serie, sin calentador ni consumo, y se predice el resto sin tocar nada.
+
+| Predicción | Se cumple si |
+|---|---|
+| W1 · temperatura media | Error máximo de 1,5 °C en los dos tercios finales |
+| W2 · un solo número de fuga | La fuga medida en el último tercio difiere menos del 10 % de la del primero |
+| W3 · temperatura uniforme | La diferencia entre la sonda más alta y la más baja no pasa de 3 °C en ningún momento |
+| W4 · medir con un termómetro | `termica/fuga.js`, con una sola sonda alta y las lecturas del primer tercio, da un intervalo que contiene la fuga media de las 66 |
+
+La media se hace por volumen de agua a cada altura, no contando sondas. Mi pronóstico: W1 y W4 se cumplen; W2 es dudosa, porque la pérdida crece con la temperatura; W3 falla.
+
