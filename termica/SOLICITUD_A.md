@@ -24,3 +24,17 @@ Artefactos: **`termica/Genesis-termica-02.html`** e **`investigacion/Genesis-inv
 2. `node mundo/centro/compilar.js`, `node probar.js`, desplegar. El cuaderno y la memoria de quien ya los usó se conservan.
 3. Las descripciones del centro pueden decir «Contraste parcial con un depósito real; no validado».
 4. Vuelta atrás: volver a las rutas 01.
+
+# Lotes G08 · formato de COORDINACION_GENESIS.md
+
+```
+ID: B-G08-01 · ciencia montable dentro del mundo
+Fecha UTC y estado: 2027-01-01 · en curso (contrato e identificadores ya fijados)
+Commit base: 9424826
+Qué cambia: nuevo directorio investigacion/mundo/ con un servicio científico único, paneles nativos térmico y de investigación, e ids estables.
+Qué NO cambia: contrato v1, versiones 01/02, motores, memoria existente, archivos de A.
+Archivos propios: investigacion/mundo/
+Contrato/versión: genesis.ciencia/v1, en investigacion/mundo/README.md. Ids en investigacion/mundo/lugares.js.
+Qué debe hacer A ya: usar esos ids en la sala térmica y preparar un contenedor de panel vacío. ciencia.js llega en el siguiente commit.
+Siguiente tarea propia: terminar servicio, paneles y pruebas dentro de la página real de A.
+```

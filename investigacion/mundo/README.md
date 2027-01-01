@@ -1,0 +1,64 @@
+# Ciencia dentro del mundo · `genesis.ciencia/v1`
+
+Un solo archivo, `ciencia.js`, para incluir en la aplicación de A como cualquier otro `<script>`. Define **una** variable global, `CienciaGenesis`. No toca el documento, no crea una escena y no usa la red.
+
+```js
+const ciencia=await CienciaGenesis.crear()          // una vez, al arrancar el mundo
+ciencia.suscribir(aviso=>{ /* algo cambió: leer lo que haga falta */ })
+
+const panel=CienciaGenesis.montarTermico(contenedor,{servicio:ciencia})   // al abrir el panel
+panel.desmontar()                                                         // al cerrarlo. El ensayo sigue.
+
+const o=ciencia.observacion()                       // en cada fotograma: qué deben mostrar los depósitos
+```
+
+## Reparto
+
+- **El servicio** guarda la memoria, calcula en un hilo aparte y recibe órdenes. Vive mientras viva la página, con o sin paneles.
+- **Los paneles** se montan y desmontan cuantas veces haga falta. Sus estilos e identificadores están aislados (Shadow DOM) y toman los colores del mundo si existen `--panel`, `--alto`, `--linea`, `--texto`, `--suave`, `--acento`, `--bien` y `--mal`.
+- **La escena** solo lee. Para cambiar algo, envía una orden.
+
+## Leer
+
+| Función | Devuelve | Cuándo |
+|---|---|---|
+| `observacion()` | Depósitos de referencia y de prueba: medidas en metros y lectura en el instante `t_s` | Cada fotograma |
+| `instantanea()` | Estado del equipo, encargo en curso, científicos con su `lugar`, secuencia y huella | Al recibir un aviso |
+| `campus()` | El contrato `genesis.campus/v1` de siempre, validado por `validarCampus` | Si se necesita la lista completa |
+| `resultados({desde,limite,lab,estado,texto})` | Página de resultados, 50 como máximo | En listas |
+| `detalle(runId)` | Una investigación entera: parámetros, ensayos, decisiones, veredictos y fallos | Al abrirla |
+| `equipos(runId,h)` | Los dos depósitos con su telemetría v1 completa | Para gráficas propias |
+
+`suscribir(f)` devuelve la función que cancela la suscripción. Cada aviso es pequeño: `{tipo:'memoria'|'observacion'|'borrador'|'estado', secuencia, sucesos, runId}`. No lleva resultados dentro.
+
+## Ordenar
+
+`await ciencia.enviar({tipo,…})` responde siempre `{ok,codigo,motivo,runId,estado,secuencia}`. Nunca lanza una excepción por una orden incorrecta.
+
+| Orden | Campos | Efecto |
+|---|---|---|
+| `ensayar` | `entrada` (si falta, el borrador actual), `comandoId` | Encarga un ensayo térmico y lo ejecuta. Dos órdenes iguales dan un solo ensayo |
+| `investigar` | `limite` de 1 a 60 | El equipo elige sus preguntas |
+| `pausar`, `reanudar` | | |
+| `cancelar` | `runId` | Lo descarta y conserva lo hecho |
+| `repetir` | `runId` | Lo recalcula desde cero y dice si coincide. No escribe en la memoria |
+| `traerCuaderno` | `entradas` | Añade campañas de la página térmica antigua, tras reproducirlas |
+| `importar` | `copia` | Solo si continúa la memoria actual. Nunca mezcla historias distintas |
+
+Estado de la vista, sin efecto en la memoria: `editar({…})` cambia el borrador, `observar({runId,h,t_s})` elige qué muestran los depósitos y `reproducir(activo,velocidad)` mueve el instante.
+
+## Identificadores
+
+`lugares.js`. El mismo id aparece en la escena, en los paneles y en los registros. Se añaden, no se renombran.
+
+| Lugar | Equipos | Quién trabaja allí |
+|---|---|---|
+| `lugar.termico` | `equipo.deposito-referencia`, `equipo.deposito-prueba`, `equipo.consola-termica` | `agente.newton` |
+| `lugar.calculo` | `equipo.consola-calculo` | `agente.euler` |
+| `lugar.ensayos` | | `agente.curie` |
+| `lugar.revision` | `equipo.mesa-revision` | `agente.socrates` |
+| `lugar.biblioteca` | `equipo.archivo` | `agente.minerva` |
+| `lugar.control` | `equipo.agenda` | `agente.atlas` |
+| `lugar.taller` | | `agente.vega` |
+
+Cuando un científico trabaja, `lugar` pasa a ser la sala del encargo y `lugarBase` no cambia. **Solo uno trabaja a la vez**: los demás están en espera y así deben verse.
