@@ -19,8 +19,38 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: hábitats (misión G10+), empezando por una pregunta medible. Propuesta: cuánto sube el CO₂ en un cuarto cerrado según personas y ventilación. Después, resistencia de los brazos del traslado.
+Siguiente tarea de A: A-G11-02, catálogo de experimentos con pregunta, predicción previa, comparación y glosario. Después A-G11-03 (identidades) y A-G11-04 (rendimiento). Hábitats y brazos del traslado quedan aplazados.
 ```
+
+## Entrega G11.1 · ver el experimento y sus datos en el teléfono (A-G11-01)
+
+**Qué permite ahora:** mirar el vuelo a pantalla completa, en horizontal o vertical, con tiempo, fase, altitud, velocidad y aceleración siempre a la vista. A pie, el tablero cambia con lo que se tiene delante.
+
+- **Pantalla completa** con un toque y salida con el mismo botón. Pide el giro a horizontal si el sistema lo permite. Si el navegador no la da, la página se queda sin panel y dice que no puede ocultar las barras. Al salir vuelve el panel que había, en el mismo instante del vuelo.
+- **Vista normal:** escena y panel. Pestañas Experimento (mandos y resultado) y Datos técnicos (todas las lecturas explicadas, gráficas, tablas y supuestos). El panel se pliega con Datos.
+- **Un solo menú** para vistas, experimentos, lugares y ajustes. Sustituye a los nueve botones de la cabecera. Las cámaras tienen su botón.
+- **Tablero** (`Interfaz.tablero`, `delante()` en `centro.js`): las mismas lecturas que dibuja cada equipo. Al tocar un dato sale qué significa. Los fallos y las paradas salen en un aviso fijo.
+- **Manos:** la palanca nace donde se pone el pulgar izquierdo, con zona muerta y velocidad gradual. El derecho mira. Cada dedo se sigue por separado y se sueltan al girar, al cambiar de ventana y al abrir un panel. Sensibilidad, inversión y menos movimiento se guardan en el equipo.
+- **Desde mis ojos o desde atrás**, con la persona visible. La cámara se acerca si hay una pared o alguien detrás. Pellizco o rueda para acercar.
+- El recorrido no depende de las imágenes por segundo: 2,4 m a 20, 60 y 144 con menos de 0,1 mm de diferencia.
+
+**Evidencia:** [antes y ahora](evidencias/G11-01-antes-ahora.jpg). Partes nuevas de `navegador.js`: `telefono` y `mesa` (siete tamaños, cinco vistas, tres estados, sin solapes, cortes ni botones de menos de 44 px), `tablero` (tres vuelos en cinco tamaños, cifras iguales a las de Node), `equipos` (ocho lugares a pie) e `inmersion` (pantalla completa real de Chromium, alternativa sin ella, dos dedos, giro, cancelación, tercera persona, recarga). Las trece partes anteriores pasan. Solo se cambió cómo llegan a cada botón.
+
+**Medido sin tarjeta gráfica, calidad ligera, antes → ahora (p50/p95 en ms):**
+
+| Pantalla | Montaje | Vuelo | Laboratorio |
+| --- | --- | --- | --- |
+| 844×390 | 77/82 → 103/110 | 60/64 → 84/87 | 70/76 → 92/97 |
+| 390×780 | 74/79 → 100/107 | 54/55 → 74/75 | 61/67 → 76/81 |
+| 1280×720 | 162/168 → 162/167 | 108/116 → 108/109 | 126/136 → 125/134 |
+
+En teléfono cada imagen tarda entre un 21 % y un 40 % más porque la escena tiene 1,8 o 1,9 veces más píxeles. Con superficie parecida (1280×720) no cambia. Supera el 10 % admitido y se trata en A-G11-04.
+
+**Límites:** todo lo táctil es emulado. Falta un Android físico, una tarjeta gráfica real y comprobar el bloqueo en horizontal. En iPhone, Safari no suele dar pantalla completa a una página. Sin vídeo.
+
+**Baterías reales (B-G11-02):** publicadas las 21 medidas. De las tres predicciones registradas se cumple una. Fallan la capacidad constante (cambio mediano −10,7 %) y la autonomía prevista (error mediano 14,9 %, límite 10 %). El mundo lo dice así y `apagon` lo comprueba.
+
+**Acuse a B:** B-G11-01 y B-G11-02 recibidas. `preguntas.js` y la electricidad del termo entran en A-G11-02.
 
 ## Entrega G10.5 · cuánto se hundirá un estante
 
@@ -201,6 +231,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | --- | --- | --- |
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
+| G10.5 | 9437986bb3b2de098edae4dfb8456c16735ba5d9 | dpl_AtdkCsNzs7Gw1cjgLryxUZmxi1Fh (version.json comprobado) |
 | G10.4 | 1fc7dfd3df7306e588f749bc5808348dac92142d | dpl_FB5GoP8YVQDowhLD4AmHepmytvYZ (version.json comprobado) |
 | G10.3 | 8882ed8b8cfde7e49bee415b8bc3159a8c340f2b | dpl_DeaZhsmHpGpUpcMr8KicA92hkJgC (version.json comprobado) |
 | G10.2 | 373e4d09bbea7b765a9fd4045910d65637c593a1 | dpl_47q8khG8CVzc6jjNh17H31X2Cipi (version.json comprobado) |

@@ -14,28 +14,11 @@ button,select{font:inherit;color:var(--texto);background:var(--alto);border:1px 
 button:hover{border-color:var(--suave)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 .principal{background:var(--acento);border-color:var(--acento);color:#1d1606;font-weight:650}.grande{width:100%;min-height:48px;margin:4px 0 12px}
 [aria-pressed=true]{background:#e9f2f4;color:#0c1f29;border-color:#e9f2f4}
-header{display:flex;align-items:center;gap:20px;padding:8px max(14px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));background:var(--fondo);border-bottom:1px solid var(--linea)}
 .marca{font-size:18px;letter-spacing:.02em;white-space:nowrap}.marca span{color:var(--acento)}
-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}nav button,nav a{white-space:nowrap;border-color:transparent;background:none}nav button[aria-pressed=true]{background:#e9f2f4}
-nav a{color:var(--suave);text-decoration:none;padding:9px 12px;border-radius:7px}nav a:hover{color:var(--texto)}
-main{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 370px}
-#escena{position:relative;min-width:0;min-height:0;overflow:hidden;background:#8fb0bd}
 #lienzo{width:100%;height:100%;display:block;touch-action:none}
 #espera{position:absolute;inset:0;display:grid;place-items:center;background:var(--fondo);z-index:5;padding:24px;text-align:center}#espera[hidden]{display:none}
-aside{background:var(--panel);border-left:1px solid var(--linea);overflow-y:auto;padding:18px 18px 28px}
 h1{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:650}h2{font-size:15px;margin:20px 0 8px;font-weight:650}
 .entrada{margin:0 0 14px;color:var(--suave)}.fino{font-size:13px;color:var(--suave)}
-#hud{position:absolute;top:12px;left:12px;right:12px;pointer-events:none}
-.lectura{display:none;width:fit-content;max-width:100%;background:rgba(9,26,35,.86);border-radius:9px;padding:9px 4px}
-.lectura>div{padding:0 13px;border-right:1px solid var(--linea)}.lectura>div:last-child{border:0}
-.lectura small{display:block;font-size:12px;color:var(--suave)}.lectura b{font-size:18px;font-weight:620;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lectura .ancho b{white-space:normal;font-size:16px}
-[data-vista=campus] #hudCampus,[data-vista=espacio] #hudEspacio,[data-vista=taller] #hudTaller,[data-vista=traslado] #hudTraslado,[data-vista=vuelo] #hudVuelo{display:flex}
-#fase{display:none;width:fit-content;margin:8px 0 0;padding:5px 12px;border-radius:7px;background:rgba(9,26,35,.86);font-weight:600}[data-vista=vuelo] #fase{display:block}
-#fase.bien{background:#0f5b46}#fase.mal{background:#8a3420}
-#camaras{position:absolute;right:12px;bottom:74px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}#camaras button{background:rgba(9,26,35,.86);min-height:38px;padding:6px 12px}#camaras button[aria-pressed=true]{background:#e9f2f4}
-#nota{position:absolute;left:12px;bottom:66px;margin:0;font-size:12.5px;color:#fff;background:rgba(9,26,35,.74);border-radius:6px;padding:3px 9px;max-width:60%}#nota:empty{display:none}
-#tiempo{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:center;background:rgba(9,26,35,.86);border-radius:9px;padding:6px 8px}#tiempo input{flex:1;min-width:0}
 [data-vista=medidas] #tiempo{display:none}[data-vista=medidas] #camaras{display:none}
 input[type=range]{accent-color:var(--acento);width:100%;height:30px;margin:0}
 ol{list-style:none;margin:0;padding:0}#piezas li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--linea)}#piezas span{color:var(--suave);font-size:13.5px}#piezas .ok{color:var(--bien)}#piezas .no{color:var(--mal)}
@@ -50,86 +33,107 @@ details{border-top:1px solid var(--linea);margin-top:16px;padding-top:10px}summa
 .tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--linea);vertical-align:top}td{font-variant-numeric:tabular-nums}
 .lista{display:grid;gap:7px}#sitios{grid-template-columns:1fr 1fr}#sitios button{font-size:14px;line-height:1.25}.lista button{text-align:left}.ficha{display:block;color:var(--texto);text-decoration:none;background:var(--alto);border:1px solid var(--linea);border-radius:8px;padding:11px 13px}.ficha:hover{border-color:var(--suave)}.ficha b{display:block}.ficha span{font-size:13.5px;color:var(--suave)}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 input[type=number],input[type=date]{font:inherit;color:var(--texto);background:var(--alto);border:1px solid var(--linea);border-radius:7px;padding:8px 10px;min-height:40px;width:100%}aside label select,#panel label select{width:100%;margin-top:4px}.pareja{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:10px 0}aside .casilla{display:flex;gap:9px;align-items:center;min-height:40px;margin:4px 0}.casilla input{width:20px;height:20px;accent-color:var(--acento)}
-#palanca{display:none;position:absolute;left:18px;bottom:78px;width:112px;height:112px;border-radius:50%;background:rgba(9,26,35,.5);border:2px solid rgba(233,242,244,.55);touch-action:none;z-index:2}#palanca i{position:absolute;inset:33px;border-radius:50%;background:#e9f2f4;opacity:.9}
-#cerca{position:absolute;left:50%;top:84px;transform:translateX(-50%);margin:0;max-width:min(92%,440px);background:rgba(9,26,35,.9);border-radius:9px;padding:9px 14px;pointer-events:none;text-align:center}#cerca p{margin:0}#cerca b{display:block}#cerca button{pointer-events:auto;margin-top:8px}
 .dosColumnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 28px}#panel h3{margin:14px 0 6px;font-size:16px}#panel .mal{color:var(--mal)}#panel .fila{display:flex;flex-wrap:wrap;gap:8px}#panel .pareja label{display:block}#panel .dosColumnas .casilla{display:flex;gap:10px;align-items:flex-start;margin:12px 0}#panel .dosColumnas .casilla input{flex:none}
 #panel{position:absolute;inset:0 0 0 auto;width:min(1080px,100%);z-index:10;display:flex;flex-direction:column;background:var(--fondo);border-left:1px solid var(--linea)}#panel header{justify-content:space-between;padding:10px 16px}#panel h2{margin:0;font-size:18px}#panel header p{margin:0}#marcoPanel{flex:1;min-height:0}#marcoPanel>div{height:100%;overflow:auto;box-sizing:border-box;padding:0 16px 24px}#cerrarPanel{white-space:nowrap}
-.pie #lienzo{cursor:grab}.pie #nota{display:none}@media(pointer:coarse){.pie #palanca{display:block}}
 [hidden]{display:none!important}
-@media(max-width:820px){
-  main{grid-template-columns:none;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--linea);padding:14px 14px 24px}
-  header{gap:10px;padding:5px 8px 5px 12px}.marca{font-size:15px}nav button,nav a{padding:8px 10px}
-  .lectura{width:100%;padding:7px 0}.lectura>div{padding:0 9px;flex:1}.lectura b{font-size:15px}.lectura .ancho{flex:2.4}.lectura .ancho b{font-size:14px;line-height:1.2;display:block}.lectura small{font-size:11.5px}.lectura .extra{display:none}
-  #hud{top:8px;left:8px;right:8px}#tiempo{left:8px;right:8px;bottom:8px}#camaras{left:8px;right:8px;bottom:66px;flex-direction:row;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}#camaras button{white-space:nowrap;min-height:40px;padding:6px 11px;font-size:13.5px;flex:none}#nota{left:8px;bottom:112px;font-size:11.5px;max-width:80%}#tiempo select{padding:6px;max-width:92px}
-}
-@media(max-height:520px) and (min-width:560px){main{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:none}aside{border-top:0;border-left:1px solid var(--linea)}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
 
-@media(min-width:900px) and (pointer:fine){#cerca{top:auto;bottom:76px}}
 .ancha{width:100%}
 #rotulos{position:absolute;inset:0;overflow:hidden;pointer-events:none}#rotulos span{position:absolute;left:0;top:0;font-size:14px;color:#e9f2f4;text-shadow:0 0 4px #000,0 0 2px #000;white-space:nowrap}#eEclipses{max-height:300px;overflow:auto}#eEclipses button{font-size:14px;line-height:1.3}#eEclipses span{display:block;color:var(--suave);font-size:13px}#eEclipses [aria-pressed=true] span{color:inherit}
+
+/* La escena ocupa todo. Lo demás se abre encima o a un lado y se cierra. */
+body{overscroll-behavior:none}
+main{position:relative;flex:1;min-height:0;--cajon:clamp(280px,34vw,400px);--si:env(safe-area-inset-left,0px);--sd:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+#escena{position:absolute;inset:0;overflow:hidden;background:#8fb0bd;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body:not([data-modo=explorar]) #escena{right:var(--cajon)}
+#cajon{position:absolute;inset:0 0 0 auto;width:var(--cajon);background:var(--panel);border-left:1px solid var(--linea);overflow-y:auto;overscroll-behavior:contain;padding:0 calc(16px + var(--sd)) calc(24px + var(--sb)) 16px}
+.pestanas{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:space-between;align-items:center;background:var(--panel);margin:0 -4px 12px;padding:8px 4px;border-bottom:1px solid var(--linea)}.pestanas>div{display:flex;gap:4px}.pestanas{gap:4px}.pestanas button{min-height:44px;padding:6px 7px;font-size:13.5px;white-space:nowrap}#cerrarCajon{min-width:44px;display:grid;place-items:center}.pestanas [aria-selected=true]{background:#e9f2f4;color:#0c1f29;border-color:#e9f2f4}
+[data-modo=experimento] [data-capa=datos],[data-modo=datos] [data-capa=experimento]{display:none!important}
+#ahoraMismo{margin:0 0 10px}#ahoraMismo div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--linea)}#ahoraMismo dt{color:var(--suave)}#ahoraMismo dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#barra{position:absolute;z-index:3;top:calc(6px + var(--st));left:calc(6px + var(--si));right:calc(6px + var(--sd));display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start;pointer-events:none}body:not([data-modo=explorar]) #barra{right:6px}
+#barra button{pointer-events:auto;display:grid;justify-items:center;align-content:center;gap:1px;height:46px;min-width:50px;padding:2px 7px;font-size:12px;line-height:1.15;background:rgba(9,26,35,.86)}#barra button b{font-weight:600;white-space:nowrap}#barra button i{display:none;font-style:normal;font-weight:600}#barra button[aria-pressed=true],#barra button[aria-expanded=true]{background:#e9f2f4;color:#0c1f29}#barra svg,#cerrarCajon svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#hud{flex:1 1 0;min-width:0;display:flex}
+/* Tablero: el estado esencial no se oculta nunca. Lo secundario baja a Datos cuando falta ancho. */
+.lectura{display:none;max-width:100%;background:rgba(9,26,35,.86);border-radius:8px;padding:0 2px;min-height:46px;align-items:center}.lectura>div{padding:3px 9px;min-width:0;pointer-events:auto;cursor:help;align-self:stretch;display:grid;align-content:center}.lectura>.solo{display:none}.lectura>div+div{border-left:1px solid var(--linea)}
+.lectura small{display:block;font-size:12px;line-height:1.2;color:var(--suave);white-space:nowrap}.lectura b{display:block;min-width:4.1em;font-size:16px;line-height:1.25;font-weight:620;font-variant-numeric:tabular-nums;white-space:nowrap}.lectura .ancho b{min-width:8.2em}.lectura b.bien{color:var(--bien,#5fe3ba)}.lectura b.mal{color:#ffb454}
+[data-vista=campus]:not(.pie) #hudCampus,[data-vista=espacio] #hudEspacio,[data-vista=taller] #hudTaller,[data-vista=traslado] #hudTraslado,[data-vista=vuelo] #hudVuelo,.pie #hudPie{display:flex}
+#alerta{order:10;flex:0 0 100%;margin:0}#alerta span{display:inline-block;padding:5px 12px;border-radius:8px;font-weight:600;font-size:14px;line-height:1.3;background:#4a2f0c;color:#ffe2b8;border-left:4px solid #ffb454}#alerta.bien span{background:#0d3a31;color:#d3fff0;border-color:#5fe3ba}
+#camaras{position:absolute;z-index:4;top:calc(56px + var(--st));right:calc(6px + var(--sd));display:grid;gap:6px;max-height:calc(100cqh - 66px - var(--st));overflow-y:auto;background:rgba(9,26,35,.94);border-radius:10px;padding:8px}#camaras button{min-height:44px;text-align:left}
+#consejo{position:absolute;z-index:4;left:50%;top:44%;transform:translateX(-50%);margin:0;width:max-content;max-width:88%;background:rgba(9,26,35,.94);border-radius:9px;padding:9px 14px;text-align:center;pointer-events:none}
+#tiempo{position:absolute;z-index:2;left:calc(8px + var(--si));right:calc(8px + var(--sd));bottom:calc(8px + var(--sb));display:flex;gap:10px;align-items:center;background:rgba(9,26,35,.86);border-radius:9px;padding:4px 6px}#tiempo input{flex:1;min-width:0}#tiempo button,#tiempo select{min-height:44px}#tiempo select{max-width:124px}
+[data-vista=medidas] #tiempo{display:none}.pie #tiempo{left:auto}.pie #tiempo input{display:none}[data-vista=medidas] #bCamara{display:none}
+#palanca{display:none;position:absolute;left:calc(26px + var(--si));bottom:calc(26px + var(--sb));width:116px;height:116px;border-radius:50%;background:rgba(9,26,35,.38);border:2px solid rgba(233,242,244,.5);pointer-events:none;z-index:1}#palanca i{position:absolute;inset:34px;border-radius:50%;background:#e9f2f4;opacity:.9}#palanca.usa{background:rgba(9,26,35,.55)}
+.pie #lienzo{cursor:grab}@media(pointer:coarse){.pie #palanca{display:block}}
+#cerca{position:absolute;z-index:2;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:min(560px,calc(100cqw - 430px));background:rgba(9,26,35,.9);border-radius:10px;padding:8px 8px 8px 14px;pointer-events:none}#cerca p{margin:0;font-size:14px;line-height:1.35}#cerca b{display:block;font-size:15px}#cerca button{pointer-events:auto;min-height:44px;flex:none;max-width:150px;line-height:1.2}#cerca span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#menu{position:absolute;z-index:9;inset:0 auto 0 0;width:min(460px,100%);overflow-y:auto;overscroll-behavior:contain;background:var(--fondo);border-right:1px solid var(--linea);padding:0 16px calc(24px + var(--sb)) calc(16px + var(--si))}#menu .cabeza{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--fondo);padding:calc(10px + var(--st)) 0 10px;border-bottom:1px solid var(--linea)}#menu h2{margin:0}#menu h3{font-size:15px;margin:18px 0 8px}#menu button{min-height:44px;line-height:1.25}#menu label{display:block;margin:10px 0}#menu label output{float:right}#menu select{width:100%;min-height:44px;margin-top:4px}#menu .casilla{display:flex;gap:10px;align-items:center;min-height:44px;margin:0}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:7px}.rejilla button{text-align:left}
+#panel header{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--linea);padding:calc(8px + var(--st)) calc(16px + var(--sd)) 8px calc(16px + var(--si))}#cerrarPanel{min-height:44px}
+@container (max-width:904px){.lectura>.extra{display:none}.lectura>div{padding:3px 7px}.lectura b{font-size:15px;min-width:3.7em}.lectura .ancho b{min-width:7.9em}}
+@container (min-width:761px) and (max-width:1000px){#bPantalla b{display:none}#barra #bPantalla i{display:inline}#barra{gap:4px}#barra button{min-width:46px;padding:2px 5px}}
+@container (max-width:760px){#barra #hud{order:9;flex-basis:100%}#bMenu{margin-right:auto}
+  .pie #cerca span{-webkit-line-clamp:3}.pie #cerca b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pie #cerca p{min-width:0}.pie #cerca{left:8px;right:8px;width:auto;max-width:none;transform:none;justify-content:space-between}.pie #tiempo{bottom:calc(114px + var(--sb))}#palanca{bottom:calc(114px + var(--sb))}.pie:not([data-modo=explorar]) #palanca{display:none}.pie:not([data-modo=explorar]) #cerca{max-width:calc(100cqw - 16px)}}
+@container (max-width:480px){.lectura{width:100%;flex-wrap:wrap}.lectura>div{flex:1 1 30%}.lectura>.ancho{flex-basis:62%}.lectura b,.lectura .ancho b{min-width:0}#tiempo select{max-width:96px}}
+@media(max-aspect-ratio:1/1) and (max-width:820px){main{--alto:42%}body:not([data-modo=explorar]) #escena{right:0;bottom:var(--alto)}#cajon{inset:auto 0 0 0;width:auto;height:var(--alto);border-left:0;border-top:1px solid var(--linea)}}
+@media(max-height:520px){#panel header p{display:none}#panel h2{font-size:16px}#cajon h1{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){body:not(.quieto) #menu{animation:entra .16s ease-out}@keyframes entra{from{transform:translateX(-24px);opacity:0}}}
 </style>
 </head>
-<body data-vista="taller">
-<header>
-  <strong class="marca">GÉNESIS <span>08</span></strong>
-  <nav aria-label="Áreas del centro">
-    <button data-ir="taller" aria-pressed="true">Montaje</button>
-    <button data-ir="traslado" aria-pressed="false">Traslado</button>
-    <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
-    <button data-ir="campus" aria-pressed="false">Campus</button>
-    <button data-lugar="Laboratorio térmico">Laboratorio térmico</button>
-    <button data-ir="espacio" aria-pressed="false">Espacio</button>
-    <button data-abrir="investigacion">Investigación</button>
-    <button data-lugar="Centro de energía">Energía</button>
-    <button data-ir="medidas" aria-pressed="false">Medidas</button>
-  </nav>
-</header>
+<body data-vista="taller" data-modo="explorar">
 <main>
   <section id="escena" aria-label="Vista tridimensional">
     <canvas id="lienzo" tabindex="0" aria-label="Escena 3D. Arrastra para girar, pellizca o usa la rueda para acercarte."></canvas>
     <div id="espera"><p>Preparando el centro…</p></div>
-    <div id="hud">
+    <div id="barra">
+      <button id="bMenu" aria-haspopup="dialog" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>Menú</b></button>
+      <div id="hud">
       <div class="lectura" id="hudTaller">
         <div><small>Montaje</small><b id="relojM">0 h 00 min</b></div>
         <div class="ancho"><small id="piezaAhora">Pieza</small><b id="tareaAhora">—</b></div>
-        <div><small>Ritmo</small><b id="ritmoM">×1</b></div>
+        <div><small>Piezas aprobadas</small><b id="mPiezas">0 de 7</b></div>
+        <div class="solo"><small>Ritmo</small><b id="ritmoM">×1</b></div>
       </div>
       <div class="lectura" id="hudTraslado">
         <div><small>Traslado</small><b id="relojT">0 min</b></div>
         <div class="ancho"><small>Maniobra</small><b id="tAhora">—</b></div>
         <div><small>Velocidad</small><b id="tVel">0 km/h</b></div>
+        <div><small>Viento</small><b id="tViento">—</b></div>
         <div class="extra"><small>Recorrido cargado</small><b id="tCamino">0 m</b></div>
-        <div class="extra"><small>Ritmo</small><b id="ritmoT">×1</b></div>
+        <div class="solo"><small>Ritmo</small><b id="ritmoT">×1</b></div>
       </div>
       <div class="lectura" id="hudVuelo">
-        <div><small>Vuelo</small><b id="relojV">T+00:00</b></div>
+        <div><small>Tiempo</small><b id="relojV">T+00:00</b></div>
+        <div class="ancho"><small>Fase</small><b id="fase" role="status">—</b></div>
         <div><small>Altitud</small><b id="vAltura">0 m</b></div>
         <div><small>Velocidad</small><b id="vVel">0 m/s</b></div>
         <div><small>Aceleración</small><b id="vAcel">1,00 g</b></div>
         <div class="extra"><small>Distancia</small><b id="vDist">0 km</b></div>
-        <div class="extra"><small>Ritmo</small><b id="ritmoV">×1</b></div>
+        <div class="solo"><small>Ritmo</small><b id="ritmoV">×1</b></div>
       </div>
       <div class="lectura" id="hudCampus">
         <div><small>Hora solar local</small><b id="cHora">00:00</b></div>
-        <div><small>UTC</small><b id="cUtc">00:00</b></div>
+        <div class="solo"><small>UTC</small><b id="cUtc">00:00</b></div>
         <div><small>Altura del Sol</small><b id="cAltura">0°</b></div>
-        <div class="extra"><small>Azimut</small><b id="cAzimut">0°</b></div>
-        <div><small>Campo solar, estimado</small><b id="cPotencia">0 kW</b></div>
+        <div class="solo"><small>Azimut</small><b id="cAzimut">0°</b></div>
+        <div><small>Solar estimado</small><b id="cPotencia">0 kW</b></div>
       </div>
+      <div class="lectura" id="hudPie"></div>
       <div class="lectura" id="hudEspacio">
         <div><small>Fecha UTC</small><b id="eFecha">—</b></div>
         <div><small>Distancia a la Luna</small><b id="eLuna">—</b></div>
         <div class="extra"><small>Distancia al Sol</small><b id="eSol">—</b></div>
-        <div><small>Ancho de la vista</small><b id="eAncho">—</b></div>
+        <div class="solo"><small>Ancho de la vista</small><b id="eAncho">—</b></div>
       </div>
-      <p id="fase" role="status"></p>
+      </div>
+      <button id="bCamara" aria-expanded="false" aria-controls="camaras" aria-label="Cámara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><b>Cámara</b></button>
+      <button id="bPanel" aria-expanded="false" aria-controls="cajon" aria-label="Datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><b>Datos</b></button>
+      <button id="bPantalla" aria-pressed="false" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><b>Pantalla completa</b><i>Pantalla</i></button>
+      <p id="alerta" role="alert" hidden><span></span></p>
     </div>
+    <p id="consejo" role="status" hidden></p>
     <div id="cerca" hidden><p role="status"></p><button id="usar" class="principal"></button></div>
     <div id="rotulos" aria-hidden="true"></div>
     <div id="palanca" aria-hidden="true"><i></i></div>
-    <div id="camaras" role="group" aria-label="Cámara"></div>
-    <p id="nota"></p>
+    <div id="camaras" role="group" aria-label="Cámara" hidden></div>
     <div id="tiempo">
       <button id="play" class="principal">Pausar</button>
       <input id="linea" type="range" min="0" max="10000" value="0" step="1" aria-label="Instante de la reproducción">
@@ -137,98 +141,92 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       <select id="velocidad"></select>
     </div>
   </section>
-  <aside>
+  <aside id="cajon" aria-label="Experimento y datos" hidden>
+    <div class="pestanas"><div role="tablist" aria-label="Qué ver"><button role="tab" data-capa-de="experimento" aria-selected="true">Experimento</button><button role="tab" data-capa-de="datos" aria-selected="false">Datos técnicos</button></div><button id="cerrarCajon" aria-label="Cerrar el panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div data-capa="datos"><dl id="ahoraMismo"></dl><p id="nota" class="fino"></p></div>
     <section data-panel="taller">
       <h1>Montaje del vehículo</h1>
-      <p class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
-      <ol id="piezas"></ol>
-      <div id="revision" class="aviso" hidden></div>
-      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma</button>
-      <h2>Registro</h2>
-      <ol id="registroM" class="registro"></ol>
-      <details><summary>Cambiar el ensayo</summary>
+      <p data-capa="experimento" class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
+      <ol data-capa="experimento" id="piezas"></ol>
+      <div data-capa="experimento" id="revision" class="aviso" hidden></div>
+      <button data-capa="experimento" id="alVuelo" class="principal grande" hidden>Llevar a la plataforma</button>
+      <h2 data-capa="datos">Registro</h2>
+      <ol data-capa="datos" id="registroM" class="registro"></ol>
+      <details data-capa="experimento"><summary>Cambiar el ensayo</summary>
         <label>Semilla de inspecciones <output id="oSemilla"></output><input id="semilla" type="range" min="1" max="200" step="1"></label>
         <p class="fino">La semilla fija las desviaciones simuladas. La inicial se eligió porque incluye dos rechazos.</p>
         <button id="reiniciarM">Empezar de cero</button> <button id="exportarM">Exportar plan JSON</button>
       </details>
-      <p class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
+      <p data-capa="datos" class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
     </section>
     <section data-panel="traslado" hidden>
       <h1>Traslado a la plataforma</h1>
-      <p class="entrada">El vehículo viaja vacío y de pie, apoyado en dos brazos. Cambia el viento y mira si puede salir.</p>
-      <div id="tEstado" class="aviso" role="status"></div>
-      <button id="tLanzar" class="principal grande" hidden>Lanzar</button>
-      <label>Racha de viento <output id="oRacha"></output><input id="racha" type="range" min="0" max="150" step="5" value="30"></label>
-      <label class="casilla"><input id="tCierres" type="checkbox" checked> Cierres de los brazos puestos</label>
-      <div class="tabla"><table><tbody>
+      <p data-capa="experimento" class="entrada">El vehículo viaja vacío y de pie, apoyado en dos brazos. Cambia el viento y mira si puede salir.</p>
+      <div data-capa="experimento" id="tEstado" class="aviso" role="status"></div>
+      <button data-capa="experimento" id="tLanzar" class="principal grande" hidden>Lanzar</button>
+      <label data-capa="experimento">Racha de viento <output id="oRacha"></output><input id="racha" type="range" min="0" max="150" step="5" value="30"></label>
+      <label data-capa="experimento" class="casilla"><input id="tCierres" type="checkbox" checked> Cierres de los brazos puestos</label>
+      <div data-capa="datos" class="tabla"><table><tbody>
         <tr><th>Racha límite con cierres</th><td id="tCon"></td></tr>
         <tr><th>Racha límite sin cierres</th><td id="tSin"></td></tr>
         <tr><th>Lo que aguantan los cierres</th><td id="tFuerza"></td></tr>
       </tbody></table></div>
-      <h2>Maniobras</h2>
-      <ol id="tEtapas" class="registro"></ol>
-      <p class="fila"><button id="tReiniciar">Empezar de cero</button></p>
-      <p class="fino">Solo se calcula el vuelco, con el viento de lado, una frenada de emergencia y medio grado de inclinación. La regla pide que lo que sujeta sea 1,5 veces lo que vuelca. No se calcula si los brazos resisten, ni la vibración, ni la flexión.</p>
-      <p class="fino">Masas, velocidades y coeficiente del viento son supuestos. No sirve para autorizar un traslado real. Al abrir esta vista se da por terminado el montaje.</p>
+      <h2 data-capa="datos">Maniobras</h2>
+      <ol data-capa="datos" id="tEtapas" class="registro"></ol>
+      <p data-capa="experimento" class="fila"><button id="tReiniciar">Empezar de cero</button></p>
+      <p data-capa="datos" class="fino">Solo se calcula el vuelco, con el viento de lado, una frenada de emergencia y medio grado de inclinación. La regla pide que lo que sujeta sea 1,5 veces lo que vuelca. No se calcula si los brazos resisten, ni la vibración, ni la flexión.</p>
+      <p data-capa="datos" class="fino">Masas, velocidades y coeficiente del viento son supuestos. No sirve para autorizar un traslado real. Al abrir esta vista se da por terminado el montaje.</p>
     </section>
     <section data-panel="vuelo" hidden>
       <h1>Ensayo de vuelo</h1>
-      <div id="casos" role="group" aria-label="Ensayos"></div>
-      <div id="resultado" class="aviso"></div>
-      <div class="depositos"><label>Primera etapa<meter id="m1" min="0" max="1"></meter><output id="o1"></output></label><label>Segunda etapa<meter id="m2" min="0" max="1"></meter><output id="o2"></output></label></div>
-      <figure><figcaption>Altitud <output id="lecturaH"></output></figcaption><canvas id="grafH" aria-label="Altitud en función del tiempo"></canvas></figure>
-      <figure><figcaption>Velocidad <output id="lecturaVg"></output></figcaption><canvas id="grafV" aria-label="Velocidad en función del tiempo"></canvas></figure>
-      <h2>Sucesos</h2>
-      <ol id="sucesos" class="registro"></ol>
-      <details id="ajustes" open><summary>Cambiar parámetros</summary>
+      <div data-capa="experimento" id="casos" role="group" aria-label="Ensayos"></div>
+      <div data-capa="experimento" id="resultado" class="aviso"></div>
+      <div data-capa="datos" class="depositos"><label>Primera etapa<meter id="m1" min="0" max="1"></meter><output id="o1"></output></label><label>Segunda etapa<meter id="m2" min="0" max="1"></meter><output id="o2"></output></label></div>
+      <figure data-capa="datos"><figcaption>Altitud <output id="lecturaH"></output></figcaption><canvas id="grafH" aria-label="Altitud en función del tiempo"></canvas></figure>
+      <figure data-capa="datos"><figcaption>Velocidad <output id="lecturaVg"></output></figcaption><canvas id="grafV" aria-label="Velocidad en función del tiempo"></canvas></figure>
+      <h2 data-capa="datos">Sucesos</h2>
+      <ol data-capa="datos" id="sucesos" class="registro"></ol>
+      <details data-capa="experimento" id="ajustes"><summary>Cambiar parámetros</summary>
         <label>Carga útil <output id="oCarga"></output><input id="carga" type="range" min="50" max="4000" step="50"></label>
         <label>Empuje de la primera etapa <output id="oEmpuje"></output><input id="empuje" type="range" min="50" max="110" step="1"></label>
         <label>Órbita objetivo <output id="oAltura"></output><input id="alturaObj" type="range" min="200" max="600" step="10"></label>
         <label>Fallo de la segunda etapa <output id="oFallo"></output><input id="fallo" type="range" min="0" max="400" step="10"></label>
         <button id="buscar">Buscar la carga máxima</button><p id="busqueda" class="fino" role="status"></p>
       </details>
-      <p class="fino" id="salida"></p>
-      <button id="exportarV">Exportar telemetría JSON</button>
-      <p class="fino" id="limitesV"></p>
+      <p data-capa="datos" class="fino" id="salida"></p>
+      <button data-capa="datos" id="exportarV">Exportar telemetría JSON</button>
+      <p data-capa="datos" class="fino" id="limitesV"></p>
     </section>
     <section data-panel="campus" hidden>
       <h1>Campus</h1>
-      <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
-      <button id="andar" class="principal grande">Recorrer a pie</button>
-      <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
-      <div id="sitios" class="lista"></div>
-      <p><button data-abrir="observatorio" class="ancha">Qué se ve esta noche</button></p>
-      <p><button data-abrir="estante" class="ancha">Cuánto se hundirá un estante</button></p>
-      <p><button data-abrir="termo" class="ancha">Un termo de verdad</button></p>
-      <p><button data-abrir="fuga" class="ancha">Medir la fuga de mi depósito</button></p>
-      <p><button data-abrir="reserva" class="ancha">Cuánta batería guardar en un apagón</button></p>
-      <p><button data-abrir="baterias" class="ancha">Baterías reales: predicciones</button></p>
-      <h2>Sol y sombras</h2>
-      <p class="fino" id="resumenDia"></p>
-      <label>Emplazamiento <select id="lugar"></select></label>
-      <div class="pareja" id="propio" hidden><label>Latitud <input id="lat" type="number" min="-90" max="90" step="0.1"></label><label>Longitud <input id="lon" type="number" min="-180" max="180" step="0.1"></label></div>
-      <div class="pareja"><label>Fecha <input id="fecha" type="date" min="1950-01-01" max="2100-12-31"></label><button id="ahora">Hora actual</button></div>
-      <label class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
-      <p class="fino" id="energiaDia"></p>
-      <p class="fino" id="lunaAhora"></p>
-      <p class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
-      <details><summary>Archivo histórico</summary><p class="fino">Versiones anteriores y módulos sueltos. Se conservan para consulta. Lo vigente está dentro del campus.</p><div class="lista"><a class="ficha" href="termica/Genesis-termica-02.html"><b>Laboratorio térmico suelto</b><span>Versión 02, sin la escena. Guarda su propio cuaderno, que se puede traer al campus.</span></a><a class="ficha" href="investigacion/Genesis-investigacion-02.html"><b>Centro de investigación suelto</b><span>Versión 02, sin la escena. Comparte la memoria del campus.</span></a><a class="ficha" href="Genesis-07.html"><b>Versión 07</b><span>Centro aeroespacial antes de unificar los laboratorios.</span></a><a class="ficha" href="Genesis-06.html"><b>Experimentos 06</b><span>Apagón doméstico, órbitas, energía y cuaderno de ensayos.</span></a></div></details>
-      <p class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
+      <p data-capa="experimento" class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
+      <button data-capa="experimento" id="andar" class="principal grande">Recorrer a pie</button>
+      <p data-capa="experimento" class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
+      <h2 data-capa="experimento">Sol y sombras</h2>
+      <p data-capa="experimento" class="fino" id="resumenDia"></p>
+      <label data-capa="experimento">Emplazamiento <select id="lugar"></select></label>
+      <div data-capa="experimento" class="pareja" id="propio" hidden><label>Latitud <input id="lat" type="number" min="-90" max="90" step="0.1"></label><label>Longitud <input id="lon" type="number" min="-180" max="180" step="0.1"></label></div>
+      <div data-capa="experimento" class="pareja"><label>Fecha <input id="fecha" type="date" min="1950-01-01" max="2100-12-31"></label><button id="ahora">Hora actual</button></div>
+      <label data-capa="experimento" class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
+      <p data-capa="datos" class="fino" id="energiaDia"></p>
+      <p data-capa="datos" class="fino" id="lunaAhora"></p>
+      <p data-capa="datos" class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
+      <p data-capa="datos" class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
     </section>
     <section data-panel="espacio" hidden>
       <h1>Tierra, Luna y Sol</h1>
-      <p id="eResumen" class="aviso"></p>
-      <p class="fino" id="eEscala"></p>
-      <label class="casilla"><input id="eAmpliar" type="checkbox"> Tierra y Luna diez veces más grandes</label>
-      <label class="casilla"><input id="eConos" type="checkbox" checked> Conos de sombra</label>
-      <label class="casilla"><input id="eConstel" type="checkbox" checked> Constelaciones</label>
-      <h2>Eclipses de 2025 a 2028</h2>
-      <p class="fino">Elige uno y mira cómo cae la sombra. Calculados aquí, no copiados de una lista.</p>
-      <div id="eEclipses" class="lista"></div>
-      <h2>Cuánto acierta</h2>
-      <p class="fino">Ocho cuerpos que se atraen según Newton, desde la posición de JPL (DE421) del 1 de enero de 2027. En cuatro años, la Luna se separa de la efeméride de JPL menos de 2 km y 0,006°. Salen los mismos 18 eclipses, con menos de 1 minuto de diferencia en el instante máximo.</p>
-      <p class="fino">No incluye relatividad, mareas ni el achatamiento de la Tierra. Nubes, relieve lunar y brillos son ilustrativos. Costas de Natural Earth y estrellas de Hipparcos. Los movimientos de cámara no son un vuelo.</p>
-      <p class="fila"><button id="eVolver">Volver al campus</button></p>
+      <p data-capa="experimento" id="eResumen" class="aviso"></p>
+      <p data-capa="datos" class="fino" id="eEscala"></p>
+      <label data-capa="experimento" class="casilla"><input id="eAmpliar" type="checkbox"> Tierra y Luna diez veces más grandes</label>
+      <label data-capa="experimento" class="casilla"><input id="eConos" type="checkbox" checked> Conos de sombra</label>
+      <label data-capa="experimento" class="casilla"><input id="eConstel" type="checkbox" checked> Constelaciones</label>
+      <h2 data-capa="experimento">Eclipses de 2025 a 2028</h2>
+      <p data-capa="experimento" class="fino">Elige uno y mira cómo cae la sombra. Calculados aquí, no copiados de una lista.</p>
+      <div data-capa="experimento" id="eEclipses" class="lista"></div>
+      <h2 data-capa="datos">Cuánto acierta</h2>
+      <p data-capa="datos" class="fino">Ocho cuerpos que se atraen según Newton, desde la posición de JPL (DE421) del 1 de enero de 2027. En cuatro años, la Luna se separa de la efeméride de JPL menos de 2 km y 0,006°. Salen los mismos 18 eclipses, con menos de 1 minuto de diferencia en el instante máximo.</p>
+      <p data-capa="datos" class="fino">No incluye relatividad, mareas ni el achatamiento de la Tierra. Nubes, relieve lunar y brillos son ilustrativos. Costas de Natural Earth y estrellas de Hipparcos. Los movimientos de cámara no son un vuelo.</p>
+      <p data-capa="experimento" class="fila"><button id="eVolver">Volver al campus</button></p>
     </section>
     <section data-panel="medidas" hidden>
       <h1>Versión 06 y versión 08</h1>
@@ -238,10 +236,44 @@ input[type=number],input[type=date]{font:inherit;color:var(--texto);background:v
       <p id="equipo" class="fino"></p>
       <button id="medir" class="principal">Medir ahora (unos 10 s)</button>
       <p id="medicion" role="status"></p>
-      <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="ligera">Ligera</option></select></label>
       <p class="fino">La calidad gráfica no cambia ningún cálculo.</p>
     </section>
   </aside>
+  <div id="menu" role="dialog" aria-modal="true" aria-labelledby="tituloMenu" hidden>
+    <div class="cabeza"><h2 id="tituloMenu" class="marca">GÉNESIS <span>08</span></h2><button id="cerrarMenu" class="principal">Cerrar</button></div>
+    <nav aria-label="Áreas del centro">
+      <h3>Ver</h3>
+      <div class="rejilla">
+        <button data-ir="taller" aria-pressed="true">Montaje del cohete</button>
+        <button data-ir="traslado" aria-pressed="false">Traslado a la plataforma</button>
+        <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
+        <button data-ir="campus" aria-pressed="false">Campus</button>
+        <button data-ir="espacio" aria-pressed="false">Tierra, Luna y Sol</button>
+      </div>
+      <h3>Experimentos</h3>
+      <div class="lista">
+        <button data-abrir="reserva">¿Cuánta batería guardo para un apagón?</button>
+        <button data-abrir="termo">¿Cuánto calor pierde un termo real?</button>
+        <button data-abrir="observatorio">¿Qué puedo ver esta noche?</button>
+        <button data-abrir="estante">¿Cuánto se hundirá un estante?</button>
+        <button data-abrir="fuga">¿Cuánto calor pierde mi depósito?</button>
+        <button data-abrir="energia">¿Cuánto aguantan mis aparatos sin luz?</button>
+        <button data-abrir="instalacion">¿Qué mejora una casa con placas solares?</button>
+        <button data-abrir="baterias">¿Acierta Génesis con baterías reales?</button>
+        <button data-abrir="termica">Cuaderno del laboratorio térmico</button>
+        <button data-abrir="investigacion">Equipo de investigación</button>
+      </div>
+      <h3>Ir a pie a</h3>
+      <div id="sitios" class="rejilla"></div>
+    </nav>
+    <h3>Ajustes</h3>
+    <label>Sensibilidad al mirar <output id="oSensibilidad"></output><input id="sensibilidad" type="range" min="0.4" max="2" step="0.1"></label>
+    <label class="casilla"><input id="invertir" type="checkbox"> Invertir arriba y abajo</label>
+    <label class="casilla"><input id="reducir" type="checkbox"> Reducir el movimiento</label>
+    <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="ligera">Ligera</option></select></label>
+    <p><button data-ir="medidas" aria-pressed="false">Medir el rendimiento</button></p>
+    <details><summary>Archivo histórico</summary><p class="fino">Versiones anteriores y módulos sueltos. Se conservan para consulta. Lo vigente está dentro del campus.</p><div class="lista"><a class="ficha" href="termica/Genesis-termica-02.html"><b>Laboratorio térmico suelto</b><span>Versión 02, sin la escena. Guarda su propio cuaderno, que se puede traer al campus.</span></a><a class="ficha" href="investigacion/Genesis-investigacion-02.html"><b>Centro de investigación suelto</b><span>Versión 02, sin la escena. Comparte la memoria del campus.</span></a><a class="ficha" href="Genesis-07.html"><b>Versión 07</b><span>Centro aeroespacial antes de unificar los laboratorios.</span></a><a class="ficha" href="Genesis-06.html"><b>Experimentos 06</b><span>Apagón doméstico, órbitas, energía y cuaderno de ensayos.</span></a></div></details>
+  </div>
   <div id="panel" role="dialog" aria-modal="true" aria-labelledby="tituloPanel" hidden><header><div><h2 id="tituloPanel"></h2><p id="lugarPanel" class="fino"></p></div><button id="cerrarPanel" class="principal">Volver al mundo</button></header><div id="marcoPanel"></div></div>
 </main>
 <script>
@@ -6638,7 +6670,7 @@ const Espacio=(()=>{
       const l=new T.Vector3().crossVectors(polo,s).normalize();return s.multiplyScalar(n==='Sombra de la Luna'?17*f:22*f).addScaledVector(l,n==='Sombra de la Luna'?1:12*f).addScaledVector(polo,3)
     }
     const q=new T.Vector3();api.rotular=(cam,w,h,escala=1)=>{
-      const d=cam.position.length(),solar=d>2e4,lejos=(k)=>q.copy(P[k]).distanceTo(cam.position);for(const k in NOMBRE){const r=(R[k]*(k==='tierra'||k==='luna'?api.aumento:1))/lejos(k)*h/2/Math.tan(cam.fov*Math.PI/360);marcas[k].material.uniforms.f.value=k==='luna'&&solar?0:Math.max(0,Math.min(1,2.5-r));q.copy(P[k]).project(cam);const ver=q.z<1&&Math.abs(q.x)<.97&&Math.abs(q.y)<.93&&(solar?k!=='luna':['tierra','luna'].includes(k)||k==='sol')&&r<h*.2;textos[k].hidden=!ver;if(ver)textos[k].style.transform='translate('+((q.x+1)*w/2+r+8).toFixed(1)+'px,'+((1-q.y)*h/2-9).toFixed(1)+'px)'}
+      const d=cam.position.length(),solar=d>2e4,puestos=[],lejos=(k)=>q.copy(P[k]).distanceTo(cam.position);for(const k in NOMBRE){const r=(R[k]*(k==='tierra'||k==='luna'?api.aumento:1))/lejos(k)*h/2/Math.tan(cam.fov*Math.PI/360);marcas[k].material.uniforms.f.value=k==='luna'&&solar?0:Math.max(0,Math.min(1,2.5-r));q.copy(P[k]).project(cam);let ver=q.z<1&&Math.abs(q.x)<.97&&Math.abs(q.y)<.93&&(solar?k!=='luna':['tierra','luna'].includes(k)||k==='sol')&&r<h*.2;if(ver){const X=(q.x+1)*w/2+r+8,Y=(1-q.y)*h/2,L=NOMBRE[k].length*8.5+6;if(puestos.some(p=>X<p[0]+p[2]&&p[0]<X+L&&Math.abs(Y-p[1])<20))ver=false;else puestos.push([X,Y,L])}textos[k].hidden=!ver;if(ver)textos[k].style.transform='translate('+((q.x+1)*w/2+r+8).toFixed(1)+'px,'+((1-q.y)*h/2-9).toFixed(1)+'px)'}
       sombraL.visible=sombraT.visible=api.conos&&api.aumento===1&&d>60&&!solar;fondo.material.uniforms.k.value=3.1*Math.max(1,escala);brillo.material.uniforms.k.value=Math.max(40,h*.22);brillo.material.uniforms.f.value=.8;mes.visible=!solar&&d>40;for(const o of Object.values(orbitas))o.visible=solar
     }
     api.proyectar=(lat,lon,cam)=>{const p=direccion(lat,lon).multiplyScalar(R.tierra).add(P.tierra);return p.project(cam).toArray()}
@@ -7741,11 +7773,12 @@ const EvidenciaBaterias=(()=>{const CONTRATO="genesis.baterias/v1",PROCEDENCIAS=
 function validar(d){
   const no=m=>{throw Error('Evidencia no válida: '+m)};if(d?.contrato!==CONTRATO)no('contrato');if(!Object.hasOwn(PROCEDENCIAS,d.procedencia)||d.rotulo!==PROCEDENCIAS[d.procedencia])no('procedencia')
   if(d.procedencia==='medidas'&&!d.fuente?.doi)no('sin fuente');if(d.parcial!==(d.faltan?.length>0))no('parcialidad');if(!Array.isArray(d.sistemas)||d.predicciones?.length!==3)no('contenido')
+  const c=d.correccion;if(c&&(c.entra!==(c.cumple.Q1&&c.cumple.Q2)||c.cumple.Q1!==(c.errorMediano<=c.limite)))no('corrección')
   const ids=new Set;for(const s of d.sistemas){if(ids.has(s.id))no('sistema repetido');ids.add(s.id);if(s.medido.autonomia_h.length!==s.modelo.autonomia_h.length)no('autonomía');const r=s.medido.rendimiento;if(r!==null&&!(r>0&&r<2))no('rendimiento');for(const c of s.medido.capacidad)if(!(c.kWh>0&&Number.isFinite(c.anios)))no('capacidad')}
   return d
 }
 return {validar,PREGUNTAS:[{"id":"P1","texto":"Devuelve el 90 % de la energía que recibe","criterio":"En continua, sin el inversor. Se cumple si la mediana está entre 85,25 y 95,25 %."},{"id":"P2","texto":"La capacidad no cambia con los años","criterio":"Se cumple si el cambio mediano, tras 2 años o más, es de 5 % o menos."},{"id":"P3","texto":"La autonomía se puede prever con la primera prueba","criterio":"Se cumple si el error mediano es de 10 % o menos."}]}})()
-const DATOS_BATERIAS=null
+const DATOS_BATERIAS={"contrato":"genesis.baterias/v1","procedencia":"medidas","rotulo":"Medidas en viviendas","parcial":false,"faltan":[],"excluidos":[],"fuente":{"titulo":"Figgener y otros (2024), 21 baterías domésticas, RWTH Aachen","doi":"10.5281/zenodo.12091223","licencia":"CC BY 4.0"},"modelo":{"rendimiento":0.9025,"cambioCapacidad":0,"nota":"El modelo de Génesis supone un 95 % por sentido y capacidad constante. No se ha ajustado con estos datos."},"predicciones":[{"id":"P1","texto":"Devuelve el 90 % de la energía que recibe","criterio":"En continua, sin el inversor. Se cumple si la mediana está entre 85,25 y 95,25 %.","mediana":0.924371,"n":21,"cumple":true},{"id":"P2","texto":"La capacidad no cambia con los años","criterio":"Se cumple si el cambio mediano, tras 2 años o más, es de 5 % o menos.","mediana":-0.106712,"n":13,"cumple":false},{"id":"P3","texto":"La autonomía se puede prever con la primera prueba","criterio":"Se cumple si el error mediano es de 10 % o menos.","mediana":0.149464,"n":17,"cumple":false}],"correccion":{"pierdePorAnio":0.0238,"ajustadas":7,"evaluadas":6,"errorMediano":0.0533,"errorSinArreglo":0.1253,"limite":0.05,"mejoran":5,"cumple":{"Q1":false,"Q2":true,"Q3":true,"Q4":true},"entra":false},"sistemas":[{"id":1,"quimica":"LMO","util_kWh":2,"medido":{"meses":80,"mesesValidos":53,"rendimiento":0.9428,"capacidad":[{"anios":2.26,"kWh":2.101},{"anios":2.98,"kWh":2.007},{"anios":4.3,"kWh":2.021},{"anios":7.63,"kWh":1.832}],"autonomia_h":[1.145,3.621,1.044]},"estimado":{"rendimientoIncertidumbre":0.0009,"sensorDudoso":true},"modelo":{"autonomia_h":[1.098,3.488,1.19]},"pruebas":4,"pruebasValidas":4},{"id":2,"quimica":"LMO","util_kWh":2,"medido":{"meses":76,"mesesValidos":56,"rendimiento":0.9251,"capacidad":[{"anios":2.45,"kWh":1.936},{"anios":3.33,"kWh":1.942},{"anios":4.47,"kWh":1.702},{"anios":7.34,"kWh":1.435}],"autonomia_h":[1.119,0.895,0.814]},"estimado":{"rendimientoIncertidumbre":0.0008,"sensorDudoso":true},"modelo":{"autonomia_h":[1.08,1.127,1.336]},"pruebas":4,"pruebasValidas":4},{"id":3,"quimica":"LMO","util_kWh":2,"medido":{"meses":71,"mesesValidos":55,"rendimiento":0.9458,"capacidad":[{"anios":2.07,"kWh":2.086},{"anios":2.82,"kWh":2.064},{"anios":4.29,"kWh":1.96}],"autonomia_h":[1.225,1.882]},"estimado":{"rendimientoIncertidumbre":0.0008,"sensorDudoso":false},"modelo":{"autonomia_h":[1.161,1.589]},"pruebas":3,"pruebasValidas":3},{"id":4,"quimica":"LMO","util_kWh":2,"medido":{"meses":69,"mesesValidos":50,"rendimiento":0.9244,"capacidad":[{"anios":2.13,"kWh":1.961},{"anios":3.29,"kWh":1.861}],"autonomia_h":[11.271]},"estimado":{"rendimientoIncertidumbre":0.0008,"sensorDudoso":true},"modelo":{"autonomia_h":[30.356]},"pruebas":2,"pruebasValidas":2},{"id":5,"quimica":"LMO","util_kWh":2,"medido":{"meses":57,"mesesValidos":40,"rendimiento":0.9466,"capacidad":[{"anios":2.56,"kWh":1.983},{"anios":3.31,"kWh":1.996},{"anios":4.53,"kWh":1.867},{"anios":7.39,"kWh":1.771}],"autonomia_h":[3.75,0.987,4.607]},"estimado":{"rendimientoIncertidumbre":0.0009,"sensorDudoso":false},"modelo":{"autonomia_h":[5.569,1.057,3.918]},"pruebas":4,"pruebasValidas":4},{"id":6,"quimica":"LMO","util_kWh":2,"medido":{"meses":66,"mesesValidos":46,"rendimiento":0.9593,"capacidad":[{"anios":2.73,"kWh":2.008},{"anios":3.57,"kWh":2.036},{"anios":4.71,"kWh":1.902},{"anios":5.66,"kWh":1.884},{"anios":8.1,"kWh":1.594}],"autonomia_h":[4.718,1.019,0.995,0.876]},"estimado":{"rendimientoIncertidumbre":0.0009,"sensorDudoso":false},"modelo":{"autonomia_h":[7.561,1.064,1.064,1.249]},"pruebas":5,"pruebasValidas":5},{"id":7,"quimica":"NMC","util_kWh":8.464,"medido":{"meses":76,"mesesValidos":56,"rendimiento":0.9441,"capacidad":[{"anios":2.92,"kWh":7.573},{"anios":3.61,"kWh":7.245},{"anios":5.09,"kWh":7.097},{"anios":5.79,"kWh":6.978},{"anios":7.24,"kWh":6.608},{"anios":7.74,"kWh":6.368}],"autonomia_h":[8.408,4.454,9.62,6.209,3.133]},"estimado":{"rendimientoIncertidumbre":0.0011,"sensorDudoso":false},"modelo":{"autonomia_h":[2.578,2.559,2.559,2.609,2.626]},"pruebas":6,"pruebasValidas":6},{"id":8,"quimica":"NMC","util_kWh":8.464,"medido":{"meses":72,"mesesValidos":52,"rendimiento":0.9589,"capacidad":[{"anios":1.74,"kWh":8.086},{"anios":2.48,"kWh":8.451},{"anios":3.79,"kWh":8.169},{"anios":6.62,"kWh":7.267}],"autonomia_h":[2.976,2.94,3.056]},"estimado":{"rendimientoIncertidumbre":0.0009,"sensorDudoso":false},"modelo":{"autonomia_h":[2.707,2.723,2.779]},"pruebas":4,"pruebasValidas":4},{"id":9,"quimica":"NMC","util_kWh":8.464,"medido":{"meses":70,"mesesValidos":45,"rendimiento":0.9688,"capacidad":[{"anios":2.56,"kWh":7.479},{"anios":3.39,"kWh":7.36}],"autonomia_h":[4.09]},"estimado":{"rendimientoIncertidumbre":0.0011,"sensorDudoso":false},"modelo":{"autonomia_h":[2.538]},"pruebas":2,"pruebasValidas":2},{"id":10,"quimica":"NMC","util_kWh":8.464,"medido":{"meses":66,"mesesValidos":32,"rendimiento":0.9519,"capacidad":[{"anios":1,"kWh":8.984},{"anios":1.83,"kWh":8.49},{"anios":3.21,"kWh":8.263},{"anios":5.84,"kWh":7.913}],"autonomia_h":[3.002,3.018,3.67]},"estimado":{"rendimientoIncertidumbre":0.0017,"sensorDudoso":false},"modelo":{"autonomia_h":[3.016,3.042,3.064]},"pruebas":4,"pruebasValidas":4},{"id":11,"quimica":"NMC","util_kWh":7.5,"medido":{"meses":47,"mesesValidos":46,"rendimiento":0.9425,"capacidad":[{"anios":0.14,"kWh":7.336}],"autonomia_h":[]},"estimado":{"rendimientoIncertidumbre":0.001,"sensorDudoso":true},"modelo":{"autonomia_h":[]},"pruebas":1,"pruebasValidas":1},{"id":12,"quimica":"NMC","util_kWh":10,"medido":{"meses":43,"mesesValidos":36,"rendimiento":0.9116,"capacidad":[{"anios":0.08,"kWh":9.632},{"anios":3.47,"kWh":9.326}],"autonomia_h":[4.167]},"estimado":{"rendimientoIncertidumbre":0.0018,"sensorDudoso":true},"modelo":{"autonomia_h":[3.98]},"pruebas":2,"pruebasValidas":2},{"id":13,"quimica":"NMC","util_kWh":8.8,"medido":{"meses":42,"mesesValidos":41,"rendimiento":0.9223,"capacidad":[],"autonomia_h":[]},"estimado":{"rendimientoIncertidumbre":0.0015,"sensorDudoso":true},"modelo":{"autonomia_h":[]},"pruebas":0,"pruebasValidas":0},{"id":14,"quimica":"LFP","util_kWh":8,"medido":{"meses":60,"mesesValidos":42,"rendimiento":0.8827,"capacidad":[{"anios":2.08,"kWh":7.319},{"anios":2.79,"kWh":7.217},{"anios":4.01,"kWh":7.252}],"autonomia_h":[2.133,6.213]},"estimado":{"rendimientoIncertidumbre":0.0013,"sensorDudoso":true},"modelo":{"autonomia_h":[2.168,4.86]},"pruebas":3,"pruebasValidas":3},{"id":15,"quimica":"LFP","util_kWh":10,"medido":{"meses":66,"mesesValidos":27,"rendimiento":0.8686,"capacidad":[{"anios":1.87,"kWh":6.989},{"anios":2.61,"kWh":7.258},{"anios":4.22,"kWh":7.069},{"anios":7.31,"kWh":6.553}],"autonomia_h":[2.172,1.974,1.82]},"estimado":{"rendimientoIncertidumbre":0.0018,"sensorDudoso":true},"modelo":{"autonomia_h":[2.092,1.921,1.921]},"pruebas":4,"pruebasValidas":4},{"id":16,"quimica":"LFP","util_kWh":8,"medido":{"meses":47,"mesesValidos":43,"rendimiento":0.904,"capacidad":[],"autonomia_h":[]},"estimado":{"rendimientoIncertidumbre":0.0011,"sensorDudoso":true},"modelo":{"autonomia_h":[]},"pruebas":0,"pruebasValidas":0},{"id":17,"quimica":"LFP","util_kWh":8,"medido":{"meses":46,"mesesValidos":43,"rendimiento":0.875,"capacidad":[{"anios":1.28,"kWh":7.331},{"anios":2.43,"kWh":7.295},{"anios":3.68,"kWh":7.08},{"anios":4.14,"kWh":7.667}],"autonomia_h":[2.288,2.207,2.326]},"estimado":{"rendimientoIncertidumbre":0.0014,"sensorDudoso":true},"modelo":{"autonomia_h":[2.209,2.193,2.151]},"pruebas":4,"pruebasValidas":4},{"id":18,"quimica":"LFP","util_kWh":8,"medido":{"meses":34,"mesesValidos":1,"rendimiento":0.9181,"capacidad":[],"autonomia_h":[]},"estimado":{"rendimientoIncertidumbre":0.0574,"sensorDudoso":true},"modelo":{"autonomia_h":[]},"pruebas":0,"pruebasValidas":0},{"id":19,"quimica":"LFP","util_kWh":7,"medido":{"meses":72,"mesesValidos":17,"rendimiento":0.9033,"capacidad":[{"anios":2.91,"kWh":6.836},{"anios":4.13,"kWh":6.823}],"autonomia_h":[3.889]},"estimado":{"rendimientoIncertidumbre":0.0025,"sensorDudoso":true},"modelo":{"autonomia_h":[2.247]},"pruebas":2,"pruebasValidas":2},{"id":20,"quimica":"LFP","util_kWh":7,"medido":{"meses":57,"mesesValidos":40,"rendimiento":0.8675,"capacidad":[{"anios":1.81,"kWh":6.974},{"anios":2.56,"kWh":7.001},{"anios":4.03,"kWh":6.254}],"autonomia_h":[2.344,3.863]},"estimado":{"rendimientoIncertidumbre":0.001,"sensorDudoso":true},"modelo":{"autonomia_h":[2.327,2.286]},"pruebas":3,"pruebasValidas":3},{"id":21,"quimica":"LFP","util_kWh":10.5,"medido":{"meses":52,"mesesValidos":29,"rendimiento":0.9088,"capacidad":[{"anios":2.55,"kWh":10.674},{"anios":3.28,"kWh":10.65},{"anios":4.64,"kWh":8.879}],"autonomia_h":[3.359,12.058]},"estimado":{"rendimientoIncertidumbre":0.0015,"sensorDudoso":true},"modelo":{"autonomia_h":[3.141,3.116]},"pruebas":3,"pruebasValidas":3}]}
 const CSS_PANEL=`:host{all:initial;display:block;color:var(--texto,#e9f2f4);font:15px/1.45 "Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;--ref:#e76624;--pru:#338ced;container-type:inline-size}
 *{box-sizing:border-box}[hidden]{display:none!important}h2{font-size:20px;line-height:1.2;margin:0 0 6px}h3{font-size:15px;margin:22px 0 8px}p{margin:6px 0;color:var(--suave,#a5bfc7);overflow-wrap:anywhere}p strong,li strong{color:var(--texto,#e9f2f4)}.fino{font-size:13px}
 button,select,input[type=number],input[type=text]{font:inherit;color:var(--texto,#e9f2f4);background:var(--alto,#173642);border:1px solid var(--linea,#2a4b58);border-radius:7px;padding:8px 12px;min-height:44px;max-width:100%}button{cursor:pointer;text-align:left}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--suave,#a5bfc7)}:focus-visible{outline:2px solid var(--acento,#ffb454);outline-offset:2px}
@@ -7806,7 +7839,7 @@ const PanelBaterias=(()=>{
   function montar(contenedor,{datos=DATOS_BATERIAS}={}){
     if(datos)EvidenciaBaterias.validar(datos)
     const casa=el('div',{class:'ciencia-genesis'}),raiz=casa.attachShadow({mode:'open'});for(const t of ['keydown','keyup'])raiz.addEventListener(t,e=>{if(e.key!=='Escape')e.stopPropagation()});raiz.append(el('style',{},CSS_PANEL+CSS))
-    const pregunta=p=>el('div',{class:'caja'},el('p',{},el('strong',{},p.texto)),el('p',{class:'fino'},p.criterio),datos?el('p',{},el('span',{class:'chip '+VER[p.cumple][1]},VER[p.cumple][0]),p.mediana===null?'':' '+({P1:'Mediana medida: ',P2:'Cambio mediano: ',P3:'Error mediano: '}[p.id])+pct(p.mediana,1)+', '+p.n+' baterías'):el('p',{},el('span',{class:'chip duda'},'Sin evaluar')))
+    const pregunta=p=>el('div',{class:'caja'},el('p',{},el('strong',{},p.texto)),el('p',{class:'fino'},p.criterio),datos?el('p',{},el('span',{class:'chip '+VER[p.cumple][1]},VER[p.cumple][0]),p.mediana===null?'':' '+({P1:'Mediana medida: ',P2:'Cambio mediano: ',P3:'Error mediano: '}[p.id])+pct(p.mediana,1)+', '+p.n+' baterías'+(p.id==='P1'?', '+datos.sistemas.filter(s=>s.estimado.sensorDudoso).length+' con sensor dudoso':'')):el('p',{},el('span',{class:'chip duda'},'Sin evaluar')))
     if(!datos)raiz.append(el('p',{},'Génesis compara su modelo de batería con 21 baterías medidas en viviendas durante años. ',el('strong',{},'Todavía no hay resultado: '),'no se mira ninguno hasta procesar los 21 sistemas. Estas son las predicciones, registradas antes de abrir los datos.'),...EvidenciaBaterias.PREGUNTAS.map(pregunta))
     else{
       const W=(contenedor.clientWidth||560)<520?360:560 // en el móvil, menos ancho de dibujo para que la letra se lea
@@ -7814,6 +7847,7 @@ const PanelBaterias=(()=>{
       if(datos.parcial)raiz.append(el('p',{},el('strong',{},'Resultado parcial. '),'Faltan las baterías '+datos.faltan.join(', ')+'.'))
       raiz.append(el('div',{class:'dos'},el('div',{},el('h3',{},'Predicciones registradas antes de mirar'),datos.predicciones.map(pregunta),el('p',{class:'fino'},datos.modelo.nota)),el('div',{},capacidad(datos,W))),el('div',{class:'dos'},rendimiento(datos,W),autonomia(datos,W)),el('p',{class:'fino'},'Son 21 baterías concretas, no una muestra de todas las que existen. No sirven para recomendar una compra.'))
     }
+    const c=datos?.correccion;if(c)raiz.append(el('div',{class:'caja',id:'arreglo'},el('h3',{style:'margin-top:0'},c.entra?'Un arreglo que pasó la prueba':'Un arreglo que no pasó la prueba'),el('p',{},'Génesis probó a restar un '+pct(c.pierdePorAnio,1)+' de capacidad al año. Lo ajustó con '+c.ajustadas+' baterías y lo probó en otras '+c.evaluadas+'.'),el('p',{},'Acertó más que «no envejece» en '+c.mejoran+' de '+c.evaluadas+'. Su error mediano fue del '+pct(c.errorMediano,1)+', frente al '+pct(c.errorSinArreglo,1)+' sin arreglo. El límite, fijado antes, era el '+pct(c.limite)+'.'),el('p',{},el('strong',{},c.entra?'Puede entrar en Génesis.':'No entra en Génesis. Hacen falta otras baterías para volver a probarlo.'))))
     contenedor.append(casa);return {elemento:casa,leer:()=>datos,desmontar(){casa.remove()}}
   }
   return {montar}
@@ -8291,21 +8325,40 @@ const Paseo=(()=>{
   const interiores=[{caja:[-36,13,-13,13],borde:3,focos:[[1,24,4],[-23,9.5,3]],fuerza:[120,60]},{caja:[LAB.X0,LAB.X1,LAB.Z0,LAB.Z1],borde:1.6,focos:[[88.5,3.9,57],[96.5,3.9,56]],fuerza:[15,15]},{caja:[SEDE.X0,SEDE.X1,SEDE.Z0,SEDE.Z1],borde:1.6,focos:[[53.5,3.9,92.5],[69,3.9,92.5]],fuerza:[22,22]},{caja:[ENERGIA.X0,ENERGIA.X1,ENERGIA.Z0,ENERGIA.Z1],borde:1.6,focos:[[-113.5,3.7,14],[-105,3.7,14]],fuerza:[14,14]},{caja:[OBS.CX-4.9,OBS.CX+4.9,OBS.CZ-4.9,OBS.CZ+4.9],borde:2.4,focos:[[OBS.CX-3.5,2.6,OBS.CZ-3],[OBS.CX+3.5,2.6,OBS.CZ+2]],fuerza:[3.5,3.5]}]
   function dentro(x,z){let r={f:0,i:0};interiores.forEach((q,i)=>{const c=q.caja,d=Math.max(c[0]-x,x-c[1],c[2]-z,z-c[3]),f=Math.max(0,Math.min(1,.5-d/q.borde));if(f>r.f)r={f,i}});return r}
   const entradas={'Nave de integración':[3,20,0],'Plataforma de ensayos':[326,-8,-.1],'Laboratorio térmico':[94.3,57.6,.66],'Electricidad y agua caliente':[89.1,55.4,Math.PI],'Banco de flexión':[-25.3,8.1,Math.PI+.12],'Un termo de verdad':[98.2,59.2,-.2],'Centro de control':[60.4,97.2,.1],'Centro de energía':[-110,17.3,0],'Apagón con reserva':[-112.1,14.2,Math.PI/2],Observatorio:[-95.2,66.6,Math.PI+.5],'Energía y observatorio':[-86,11,.55]}
-  // Mandos: teclado, arrastre y palanca táctil. Devuelve lo que pide la persona, sin moverla.
-  function mandos(lienzo,palanca,activo){
-    const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
-    const enCampo=e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)
-    addEventListener('keydown',e=>{if(activo()&&usa.includes(e.code)&&!enCampo(e)){teclas.add(e.code);e.preventDefault()}});addEventListener('keyup',e=>teclas.delete(e.code));addEventListener('blur',()=>teclas.clear())
-    let mira=null;lienzo.addEventListener('pointerdown',e=>{if(activo()&&mira===null){mira=[e.pointerId,e.clientX,e.clientY];lienzo.setPointerCapture(e.pointerId)}})
-    lienzo.addEventListener('pointermove',e=>{if(mira?.[0]!==e.pointerId)return;giro.yaw+=(e.clientX-mira[1])*.0045;giro.pitch+=(e.clientY-mira[2])*.0038;mira[1]=e.clientX;mira[2]=e.clientY})
-    for(const t of ['pointerup','pointercancel'])lienzo.addEventListener(t,e=>{if(mira?.[0]===e.pointerId)mira=null})
-    const bola=palanca.firstElementChild;let dedo=null
-    const lleva=e=>{const r=palanca.getBoundingClientRect(),R=r.width/2;let a=(e.clientX-r.left-R)/R,b=(e.clientY-r.top-R)/R;const n=Math.hypot(a,b);if(n>1){a/=n;b/=n}v.x=a;v.y=b;bola.style.transform='translate('+a*R*.6+'px,'+b*R*.6+'px)'}
-    palanca.addEventListener('pointerdown',e=>{dedo=e.pointerId;palanca.setPointerCapture(dedo);lleva(e)});palanca.addEventListener('pointermove',e=>{if(dedo===e.pointerId)lleva(e)})
-    for(const t of ['pointerup','pointercancel'])palanca.addEventListener(t,()=>{dedo=null;v.x=v.y=0;bola.style.transform=''})
-    return ()=>{const k=c=>teclas.has(c)?1:0,o={lado:v.x+k('KeyD')-k('KeyA'),frente:-v.y+k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown'),giro:k('ArrowLeft')-k('ArrowRight'),corre:k('ShiftLeft')||k('ShiftRight')||Math.hypot(v.x,v.y)>.97,yaw:giro.yaw,pitch:giro.pitch};giro.yaw=giro.pitch=0;return o}
+  // Rapidez en m/s según cuánto se empuja la palanca: fina al principio, trote solo en el borde.
+  const MUERTA=.12,ANDAR=2.4,rapidez=m=>{const u=Math.max(0,Math.min(1,(m-MUERTA)/(1-MUERTA)));return u<=.8?ANDAR*(u/.8)**1.4:ANDAR+(u-.8)/.2*2.6}
+  // Arranque y frenada suaves. Solución exacta en cada intervalo: el recorrido no depende de las imágenes por segundo.
+  function impulso(v,objetivo,dt,tau=.09){const k=Math.exp(-dt/tau),d=objetivo*dt+(v-objetivo)*tau*(1-k);return [objetivo+(v-objetivo)*k,d]}
+  // Distancia libre para la cámara de tercera persona, desde la cabeza hacia atrás.
+  function alcance(p,y,dir,lejos,mas=[]){let d=.25;for(let s=.25;s<=lejos;s+=.12){const X=p.x+dir[0]*s,Z=p.z+dir[2]*s,Y=y+dir[1]*s,q=dentro(X,Z);if(Y<p.y+.3||(q.f>.3&&q.i&&Y>3.5)||!libre(X,Z,Math.max(0,Y-ESCALON-.25),Y<2?mas:[]))break;d=s}return Math.min(d,lejos)}
+  // Mandos. Con los dedos: la mitad izquierda anda y la derecha mira, a la vez y cada dedo por su lado. Con ratón se mira arrastrando.
+  function mandos(lienzo,palanca,activo,prefs={sensibilidad:1,invertir:false}){
+    const teclas=new Set(),v={x:0,y:0},giro={yaw:0,pitch:0},usa=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'],miran=new Map(),bola=palanca.firstElementChild;let anda=null,zoom=1
+    const enCampo=e=>/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName),R=()=>palanca.offsetWidth/2||58
+    const quieta=()=>{anda=null;v.x=v.y=0;bola.style.transform='';palanca.style.cssText='';palanca.classList.remove('usa')},limpiar=()=>{teclas.clear();miran.clear();quieta();giro.yaw=giro.pitch=0;zoom=1}
+    addEventListener('keydown',e=>{if(activo()&&usa.includes(e.code)&&!enCampo(e)){teclas.add(e.code);e.preventDefault()}});addEventListener('keyup',e=>teclas.delete(e.code));addEventListener('blur',limpiar);document.addEventListener('visibilitychange',()=>document.hidden&&limpiar())
+    lienzo.addEventListener('pointerdown',e=>{
+      if(!activo())return;const r=lienzo.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+      if(e.pointerType!=='mouse'&&!anda&&x<r.width*.45){anda={id:e.pointerId,x:e.clientX,y:e.clientY};const k=R();palanca.style.cssText='left:'+(x-k)+'px;top:'+(y-k)+'px;bottom:auto';palanca.classList.add('usa')}
+      else if(miran.size<2)miran.set(e.pointerId,[e.clientX,e.clientY]);else return
+      try{lienzo.setPointerCapture(e.pointerId)}catch{}
+    })
+    lienzo.addEventListener('pointermove',e=>{
+      if(anda?.id===e.pointerId){let a=(e.clientX-anda.x)/R(),b=(e.clientY-anda.y)/R();const n=Math.hypot(a,b);if(n>1){anda.x+=(a-a/n)*R();anda.y+=(b-b/n)*R();a/=n;b/=n}v.x=a;v.y=b;bola.style.transform='translate('+a*R()*.55+'px,'+b*R()*.55+'px)';return}
+      const m=miran.get(e.pointerId);if(!m)return;const dx=e.clientX-m[0],dy=e.clientY-m[1]
+      if(miran.size===2){const o=[...miran].find(([id])=>id!==e.pointerId)[1],a=Math.hypot(m[0]-o[0],m[1]-o[1]),b=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(a>20&&b>20)zoom*=b/a}
+      else{const k=prefs.sensibilidad*(e.pointerType==='mouse'?.0045:.0062);giro.yaw+=dx*k;giro.pitch+=dy*k*.85*(prefs.invertir?-1:1)}
+      m[0]=e.clientX;m[1]=e.clientY
+    })
+    for(const t of ['pointerup','pointercancel','lostpointercapture'])lienzo.addEventListener(t,e=>{if(anda?.id===e.pointerId)quieta();miran.delete(e.pointerId)})
+    lienzo.addEventListener('wheel',e=>{if(activo()){zoom*=Math.exp(-e.deltaY*.0012);e.preventDefault()}},{passive:false})
+    // Devuelve lo pedido desde la última lectura: velocidad en ejes de la persona (m/s), giro suavizado y zoom.
+    const leer=dt=>{
+      const k=c=>teclas.has(c)?1:0;let a=k('KeyD')-k('KeyA'),b=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown');const n=Math.hypot(a,b),vt=n?(k('ShiftLeft')||k('ShiftRight')?6.5:ANDAR)/n:0;a*=vt;b*=vt;const m=Math.hypot(v.x,v.y);if(m>MUERTA){const r=rapidez(m)/m;a+=v.x*r;b-=v.y*r}
+      const f=1-Math.exp(-dt/.03),y=giro.yaw*f,p=giro.pitch*f,z=zoom;giro.yaw-=y;giro.pitch-=p;zoom=1;return {lado:a,frente:b,giro:k('ArrowLeft')-k('ArrowRight'),yaw:y,pitch:p,zoom:z}}
+    leer.limpiar=limpiar;leer.dedos=()=>({anda:!!anda,miran:miran.size});return leer
   }
-  return {RADIO,OJOS,ESCALON,cajas,discos,altura,libre,mover,dentro,interiores,entradas,mandos}
+  return {RADIO,OJOS,ESCALON,cajas,discos,altura,libre,mover,dentro,interiores,entradas,mandos,rapidez,impulso,alcance}
 })()
 if(typeof module!=='undefined')module.exports=Paseo
 
@@ -9686,6 +9739,65 @@ const Salas=(()=>{
 </script>
 <script>
 'use strict'
+// Lo que rodea a la escena: menú único, cajón de datos, pantalla completa y preferencias. No toca ningún cálculo.
+const Interfaz=(()=>{
+  const $=id=>document.getElementById(id),CLAVE='genesis.preferencias.v1',INICIAL={sensibilidad:1,invertir:false,persona:1,quieto:null},sistema=matchMedia('(prefers-reduced-motion:reduce)')
+  const prefs={...INICIAL};try{const g=JSON.parse(localStorage.getItem(CLAVE)||'{}');if(g.sensibilidad>=.4&&g.sensibilidad<=2)prefs.sensibilidad=g.sensibilidad;prefs.invertir=g.invertir===true;prefs.persona=g.persona===3?3:1;if(typeof g.quieto==='boolean')prefs.quieto=g.quieto}catch{}
+  const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(prefs))}catch{}},quieto=()=>prefs.quieto??sistema.matches
+  const cuerpo=document.body,avisar=new Set();let ultima='experimento',antes=null,foco=null,reloj
+  const EXPLICA={Tiempo:'Tiempo de vuelo desde el encendido, en minutos y segundos.',Fase:'Lo que hace el cohete ahora, según el cálculo.',Altitud:'Altura sobre el suelo.',Velocidad:'Rapidez en este instante.',Aceleración:'Cuánto empuja al cohete. 1 g es el peso normal.',Distancia:'Camino recorrido sobre la Tierra desde la plataforma.',Ritmo:'Cuántas veces más deprisa que el tiempo real.',Montaje:'Tiempo de trabajo simulado.','Piezas aprobadas':'Piezas que han pasado la inspección.',Traslado:'Tiempo desde que empieza la maniobra.',Maniobra:'Paso actual del traslado.',Viento:'Racha supuesta. Decide si el cohete puede viajar.','Recorrido cargado':'Metros andados con el cohete encima.',UTC:'Hora universal, igual en todo el mundo.',Azimut:'Dirección del Sol desde el norte, hacia el este.','Ancho de la vista':'Distancia que abarca la pantalla a la altura de lo enfocado.',Referencia:'Agua del depósito de referencia, simulada.',Tarea:'Lo último que ha empezado el equipo de montaje.','Hora solar local':'El Sol está en lo más alto a las 12:00.','Altura del Sol':'Ángulo sobre el horizonte. Negativo es de noche.','Solar estimado':'Electricidad que darían las placas del campus con cielo despejado.','Fecha UTC':'Hora universal, igual en todo el mundo.','Distancia a la Luna':'Entre los centros de la Tierra y la Luna.','Distancia al Sol':'Entre los centros de la Tierra y el Sol.',Medido:'Media de los termómetros del termo real.',Calculado:'Lo que predice el modelo con la fuga medida al principio.',Diferencia:'Calculado menos medido. Positivo: el modelo se pasa.','Tiempo del ensayo':'Horas desde el comienzo.',Sala:'Temperatura medida alrededor del termo.','Sin aislar':'Agua del depósito de referencia, simulada.','De prueba':'Agua del depósito de prueba, simulada.','Pierde la prueba':'Calor que se escapa ahora del depósito de prueba.',Batería:'Energía que queda guardada.','Hora del ensayo':'Hora dentro del caso simulado.','Lo imprescindible':'Parte de la demanda imprescindible que se está atendiendo.','El resto':'Parte del resto de la demanda que se está atendiendo.',Sol:'Electricidad que dan las placas ahora.','Pide la casa':'Electricidad que la casa necesita ahora.',Falta:'Lo que la casa pide y nadie puede darle.',Agua:'Temperatura del agua caliente, simulada.','Plan propuesto':'Energía que queda con el plan, simulada.','Sin plan':'Energía que queda si todo sigue encendido.',Objeto:'A lo que apunta el telescopio.',Altura:'Ángulo sobre el horizonte.',Dirección:'Hacia dónde mira el telescopio.',Cielo:'Según la altura del Sol.','Tu tabla':'Hundimiento de la tabla medida.','La otra se hundirá':'Intervalo previsto para la segunda tabla.',Equipo:'Programas que siguen reglas. No son personas ni una IA.','Tareas hechas':'Guardadas en la memoria de este navegador.',Corte:'Duración del apagón que se ensaya.'}
+  const suelta=()=>avisar.forEach(f=>f())
+  function consejo(t,ms=7000){const c=$('consejo');clearTimeout(reloj);c.textContent=t;c.hidden=!t;if(t)reloj=setTimeout(()=>c.hidden=true,ms)}
+  // Explorar: solo escena. Experimento: mandos y resultado. Datos: gráficas, tablas, supuestos.
+  function modo(m){
+    if(!['explorar','experimento','datos'].includes(m))throw Error('Modo desconocido');cuerpo.dataset.modo=m;if(m!=='explorar')ultima=m;$('cajon').hidden=m==='explorar';$('bPanel').setAttribute('aria-expanded',m!=='explorar')
+    for(const b of document.querySelectorAll('[data-capa-de]'))b.setAttribute('aria-selected',b.dataset.capaDe===m);$('cajon').scrollTop=0;suelta()
+  }
+  function camaras(ver){$('camaras').hidden=!ver;$('bCamara').setAttribute('aria-expanded',ver)}
+  function menu(ver){
+    if(ver===!$('menu').hidden)return;camaras(false);if(ver)foco=document.activeElement;$('menu').hidden=!ver;$('escena').inert=$('cajon').inert=ver;$('bMenu').setAttribute('aria-expanded',ver);suelta();if(ver){$('menu').scrollTop=0;$('cerrarMenu').focus()}else foco?.focus?.()
+  }
+  // Pantalla completa solo por gesto. Si el navegador no la da, modo inmersivo de la propia página, y se dice.
+  const real=()=>document.fullscreenElement||document.webkitFullscreenElement,dentro=()=>!!real()||cuerpo.classList.contains('inmersivo'),vertical=()=>innerHeight>innerWidth
+  function rotular(){const d=dentro();$('bPantalla').querySelector('b').textContent=d?'Salir':'Pantalla completa';$('bPantalla').querySelector('i').textContent=d?'Salir':'Pantalla';$('bPantalla').setAttribute('aria-label',d?'Salir de pantalla completa':'Pantalla completa');$('bPantalla').setAttribute('aria-pressed',d);suelta()}
+  const volver=()=>{if(antes){modo(antes);antes=null}rotular()}
+  async function pantalla(){
+    if(dentro()){cuerpo.classList.remove('inmersivo');if(real())try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch{}volver();return 'fuera'}
+    const e=document.documentElement,pide=e.requestFullscreen||e.webkitRequestFullscreen;antes=cuerpo.dataset.modo;modo('explorar');camaras(false)
+    try{if(!pide)throw Error('sin pantalla completa');await pide.call(e,{navigationUI:'hide'});if(!real())throw Error('rechazada')}
+    catch{cuerpo.classList.add('inmersivo');rotular();consejo('Este navegador no deja ocultar sus barras.'+(vertical()?' Gira el teléfono para ver más.':''));return 'inmersivo'}
+    rotular();let girada=false;try{await screen.orientation.lock('landscape');girada=true}catch{}
+    if(!girada&&vertical())consejo('Gira el teléfono para ver más.');return 'completa'
+  }
+  for(const t of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{if(!real()){try{screen.orientation.unlock()}catch{}if(!dentro())volver()}rotular()})
+  for(const t of ['resize','orientationchange'])addEventListener(t,suelta)
+  $('bPantalla').onclick=pantalla;$('bMenu').onclick=()=>menu(true);$('cerrarMenu').onclick=()=>menu(false);$('bCamara').onclick=()=>camaras($('camaras').hidden);$('bPanel').onclick=()=>modo(cuerpo.dataset.modo==='explorar'?ultima:'explorar');$('cerrarCajon').onclick=()=>{modo('explorar');$('bPanel').focus()}
+  for(const b of document.querySelectorAll('[data-capa-de]'))b.onclick=()=>modo(b.dataset.capaDe)
+  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('menu').hidden)menu(false);else if(!$('camaras').hidden)camaras(false)}})
+  // Ajustes.
+  $('sensibilidad').value=prefs.sensibilidad;$('invertir').checked=prefs.invertir;$('reducir').checked=quieto();const marca=()=>{$('oSensibilidad').textContent='×'+prefs.sensibilidad.toLocaleString('es-ES');cuerpo.classList.toggle('quieto',quieto())}
+  $('sensibilidad').oninput=e=>{prefs.sensibilidad=+e.target.value;marca();guardar()};$('invertir').onchange=e=>{prefs.invertir=e.target.checked;guardar()};$('reducir').onchange=e=>{prefs.quieto=e.target.checked;marca();guardar()};marca()
+  // Todas las lecturas de la vista, también las que la escena no enseña.
+  function lecturas(vista){
+    const d=$('ahoraMismo'),l=document.querySelector('#hud'+(cuerpo.classList.contains('pie')?'Pie':vista[0].toUpperCase()+vista.slice(1))),n=l?[...l.children]:[];if(d.children.length!==n.length)d.replaceChildren(...n.map(()=>{const f=document.createElement('div');f.append(document.createElement('dt'),document.createElement('dd'));return f}))
+    n.forEach((x,i)=>{const [a,b]=d.children[i].children,s=x.querySelector('small').textContent,v=x.querySelector('b').textContent;if(a.textContent!==s)a.textContent=s;if(b.textContent!==v)b.textContent=v})
+  }
+  // Tablero de quien va a pie: cambia con lo que tiene delante. Cada dato llega como [nombre, valor, señal].
+  function tablero(datos){
+    const h=$('hudPie');while(h.children.length>datos.length)h.lastChild.remove();while(h.children.length<datos.length){const d=document.createElement('div');d.append(document.createElement('small'),document.createElement('b'));h.append(d)}
+    datos.forEach(([t,v,c=''],i)=>{const d=h.children[i],[a,b]=d.children;if(a.textContent!==t)a.textContent=t;if(b.textContent!==v)b.textContent=v;if(b.className!==c)b.className=c;const k=c==='texto'?'ancho':'';if(d.className!==k)d.className=k})
+  }
+  // Fallos y paradas: siempre a la vista, con o sin panel.
+  function alerta(t,bien){const a=$('alerta');if(a.textContent!==t)a.firstElementChild.textContent=t;a.hidden=!t;a.className=bien?'bien':''}
+  $('hud').addEventListener('click',e=>{const t=e.target.closest('.lectura>div')?.querySelector('small').textContent;if(t)consejo(t+'. '+(EXPLICA[t]||'Pieza y tarea en curso.'),5000)})
+  rotular()
+  return {tablero,alerta,EXPLICA,prefs,guardar,quieto,modo,menu,camaras,pantalla,consejo,lecturas,dentro,alSoltar:f=>avisar.add(f),get estado(){return cuerpo.dataset.modo}}
+})()
+
+</script>
+<script>
+'use strict'
 ;(()=>{
   const $=id=>document.getElementById(id),T=THREE,A=Ascenso,M=Montaje,{limitar,suave}=Nucleo
   const num=(v,d=0)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})
@@ -9728,24 +9840,51 @@ const Salas=(()=>{
   let pie=null,sigue=null,camActual={taller:'General',traslado:'Seguir',campus:'Sol y sombras',espacio:'Tierra y Luna'}
   function mirar(p,t){mandos.minDistance=.1;mandos.maxDistance=1e6;mandos.maxPolarAngle=3.1;camara.position.set(...p);mandos.target.set(...t);mandos.update()}
   // --- A pie: la cámara es una persona de 1,66 m de mirada con colisiones.
-  const leerMandos=Paseo.mandos($('lienzo'),$('palanca'),()=>!!pie&&!Salas.abierta)
+  const leerMandos=Paseo.mandos($('lienzo'),$('palanca'),()=>!!pie&&!Salas.abierta,Interfaz.prefs);Interfaz.alSoltar(()=>leerMandos.limpiar())
+  const yo=Personal.crear([{rol:'visita'}]);yo.grupo.visible=false;mundo.add(yo.grupo)
+  // Ángulo vertical a pie: en horizontal se limita para no deformar los bordes.
+  const anguloPie=()=>camara.aspect<1?72:Math.min(62,2*Math.atan(Math.tan(.8)/camara.aspect)*57.3)
   function andar(lugar='Nave de integración'){
     const [x,z,yaw]=Paseo.entradas[lugar]||Paseo.entradas['Nave de integración'];if(vista!=='campus')ir('campus');sigue=null
-    if(!pie){civil.ritmo(ritmoS=60);$('velocidad').value=60}pie={x,z,y:0,yaw,pitch:0,ojo:0,balanceo:0};camActual.campus=lugar;mandos.enabled=false;document.body.classList.add('pie');camara.fov=camara.aspect<1?72:62;camara.near=.08;camara.updateProjectionMatrix();marcaPie();luces()
+    if(!pie){civil.ritmo(ritmoS=60);$('velocidad').value=60}pie={x,z,y:0,yaw,pitch:0,ojo:0,balanceo:0,vl:0,vf:0,atras:0,lejos:pie?.lejos||2.9,acerca:1,rumbo:yaw};leerMandos.limpiar();camActual.campus=lugar;mandos.enabled=false;if(!document.body.classList.contains('pie')){Interfaz.alerta('');if(matchMedia('(pointer:coarse)').matches){Interfaz.modo('explorar');Interfaz.consejo('Izquierda: andar. Derecha: mirar.',5000)}}document.body.classList.add('pie');camara.fov=anguloPie();camara.near=.08;camara.updateProjectionMatrix();marcaPie();botones();luces()
   }
-  function dejarPie(){if(!pie)return;pie=null;mandos.enabled=true;document.body.classList.remove('pie');$('cerca').hidden=true;camara.fov=42;camara.near=.3;camara.updateProjectionMatrix();marcaPie()}
+  function dejarPie(){if(!pie)return;pie=null;yo.grupo.visible=false;leerMandos.limpiar();mandos.enabled=true;document.body.classList.remove('pie');$('cerca').hidden=true;camara.fov=42;camara.near=.3;camara.updateProjectionMatrix();marcaPie()}
   function marcaPie(){poner('andar',pie?'Volver a las cámaras':'Recorrer a pie');$('ayudaPie').hidden=!pie}
   $('andar').onclick=()=>{if(pie)encuadre(camActual.campus in puntos.campus?camActual.campus:'Vista general','campus');else andar()}
   const movilesPie=e=>{const c=taller.carro.position,t=recinto.camion.position,m=[...porte.discos(porteAhora()),[c.x,c.z,1.75],[t.x,t.z,2.2],[e.robot.x,M.CARRIL_ROBOT,.85],[0,0,e.plataforma.y<2.3?3.4:2.1]];for(const p of taller.gente.lista)if(p.y<1)m.push([p.x,p.z,.24]);for(const a of recinto.arboles)if(Math.abs(a[0]-pie.x)<3&&Math.abs(a[1]-pie.z)<3)m.push(a);return m}
   function pasear(dt,e){
-    const o=leerMandos();pie.yaw+=o.yaw+o.giro*dt*1.9;pie.pitch=limitar(pie.pitch+o.pitch,-1.35,1.45);let a=o.lado,b=o.frente;const n=Math.hypot(a,b);if(n>1){a/=n;b/=n}
-    const v=(o.corre?6.5:2.1)*dt,s=Math.sin(pie.yaw),c=Math.cos(pie.yaw),x=pie.x,z=pie.z;Paseo.mover(pie,(a*c-b*s)*v,(-a*s-b*c)*v,movilesPie(e))
-    pie.balanceo+=Math.hypot(pie.x-x,pie.z-z);pie.ojo+=(pie.y-pie.ojo)*Math.min(1,dt*11)
-    camara.position.set(pie.x,pie.ojo+Paseo.OJOS+Math.sin(pie.balanceo*4.2)*.022,pie.z);camara.rotation.set(pie.pitch,pie.yaw,0,'YXZ')
+    const o=leerMandos(dt),s0=Math.sin,c0=Math.cos;pie.yaw+=o.yaw+o.giro*dt*1.9;pie.pitch=limitar(pie.pitch+o.pitch,-1.35,1.45);if(pie.centra){pie.pitch*=Math.exp(-dt*9);if(Math.abs(pie.pitch)<.005)pie.centra=false}if(o.pitch)pie.centra=false
+    const tercera=Interfaz.prefs.persona===3;if(o.zoom!==1){if(tercera)pie.lejos=limitar(pie.lejos/o.zoom,1.4,6);else pie.acerca=limitar(pie.acerca*o.zoom,1,3)}
+    let a,b;[pie.vl,a]=Paseo.impulso(pie.vl,o.lado,dt);[pie.vf,b]=Paseo.impulso(pie.vf,o.frente,dt);const s=s0(pie.yaw),c=c0(pie.yaw),x=pie.x,z=pie.z;if(Math.hypot(a,b)>1e-6)Paseo.mover(pie,a*c-b*s,-a*s-b*c,movilesPie(e))
+    const paso=Math.hypot(pie.x-x,pie.z-z);pie.balanceo+=paso;pie.ojo+=(pie.y-pie.ojo)*(1-Math.exp(-dt*13));const alto=pie.ojo+Paseo.OJOS,mece=Interfaz.quieto()||tercera?0:s0(pie.balanceo*4.2)*.022
+    // Detrás de la persona, sin atravesar paredes: se acerca de golpe si hay un muro y se aleja despacio.
+    const cp=c0(pie.pitch),d=[s*cp,-s0(pie.pitch),c*cp],quiere=tercera?Paseo.alcance(pie,alto,d,pie.lejos,movilesPie(e).filter(m=>Math.hypot(m[0]-pie.x,m[1]-pie.z)>m[2]+.45)):0;pie.atras=quiere<pie.atras&&tercera?quiere:pie.atras+(quiere-pie.atras)*(Interfaz.quieto()?1:1-Math.exp(-dt*6));if(pie.atras<.02)pie.atras=0
+    camara.position.set(pie.x+d[0]*pie.atras,alto+mece+d[1]*pie.atras,pie.z+d[2]*pie.atras);camara.rotation.set(pie.pitch,pie.yaw,0,'YXZ');const g=tercera?anguloPie():anguloPie()/pie.acerca;if(Math.abs(camara.fov-g)>.01){camara.fov=g;camara.updateProjectionMatrix()}
+    yo.grupo.visible=pie.atras>.7;if(yo.grupo.visible){const q=yo.lista[0];q.x=pie.x;q.y=pie.ojo;q.z=pie.z;if(paso>1e-4){q.accion='caminar';q.paso+=paso*4.3;yo.girar(q,Math.atan2(x-pie.x,z-pie.z),dt)}else q.accion='esperar';yo.dibujar(antes)}
   }
   // Ficha de lo más cercano que se mira. Solo lee el estado del planificador y del Sol.
   let accion=null;const usar=()=>{if(pie&&!Salas.abierta&&accion)accion()};$('usar').onclick=usar;addEventListener('keydown',e=>{if(e.code==='KeyE'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))usar()})
-  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',observatorio:'Observatorio',fuga:'Laboratorio térmico',termo:'Un termo de verdad',estante:'Banco de flexión',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Salas.abrir(k)}
+  function abrirSala(k){if(!pie)andar({termica:'Laboratorio térmico',energia:'Centro de energía',reserva:'Apagón con reserva',baterias:'Centro de energía',observatorio:'Observatorio',fuga:'Laboratorio térmico',termo:'Un termo de verdad',estante:'Banco de flexión',instalacion:'Electricidad y agua caliente'}[k]||'Centro de control');Interfaz.menu(false);leerMandos.limpiar();Salas.abrir(k)}
+  // Lo esencial de lo que hay delante. Son las mismas lecturas que dibuja cada equipo.
+  function delante(e){
+    const z=Paseo.dentro(pie.x,pie.z),sala=z.f>.1?z.i||0:-1,d=p=>{const a=p[0]-pie.x,b=p[1]-pie.z,r=Math.hypot(a,b);return r/(.35+Math.max(0,(-a*Math.sin(pie.yaw)-b*Math.cos(pie.yaw))/Math.max(r,.01)))},C=v=>num(v,1)+' °C',pc=v=>num(v*100)+' %'
+    if(sala===0&&d(Flexion.LUGAR)<9){const r=Flexion.resultado;return [['Tu tabla',num(Flexion.datos.hundimiento_m*1000,1)+' mm'],['La otra se hundirá','de '+num(r.min_m*1000,1)+' a '+num(r.max_m*1000,1)+' mm','texto']]}
+    if(sala===1){
+      const a=d(TermoReal.LUGAR),b=Math.min(...Object.values(Instalacion.PUESTOS).map(d)),c=Math.min(...Laboratorio.DEPOSITOS.map(d)),m=Math.min(a,b,c),k=lab.dato?.corridas,l=instalacion.lectura
+      if(m===a){const t=termo.lectura;return [['Tiempo del ensayo',num(t.h,1)+' h'],['Medido',C(t.media)],['Calculado',t.modelo===null?'midiendo':C(t.modelo)],['Diferencia',t.modelo===null?'—':C(t.error)],['Sala',C(t.sala)]]}
+      if(m===b&&l)return [['Batería',num(l.bateria_J/3.6e6,1)+' kWh',l.bateria_J<1?'mal':''],['Sol',num(l.sol_W/1000,2)+' kW'],['Pide la casa',num(l.casa_W/1000,2)+' kW'],['Falta',num(l.falta_W/1000,2)+' kW',l.falta_W>1?'mal':''],['Agua',C(l.T_C)]]
+      if(k){const [r,p]=k.map(x=>Laboratorio.instante(x,lab.t));return [['Tiempo del ensayo',num(lab.t/3600,1)+' h'],[k[0].parametros.e_m?'Referencia':'Sin aislar',C(r.T_C)],['De prueba',C(p.T_C)],['Pierde la prueba',num(p.perdida_W)+' W']]}
+    }
+    if(sala===2){const r=sede.resumen;return [['Equipo',Sede.EQUIPO[r.estado]||'En espera','texto'],['Tareas hechas',String(r.total)]]}
+    if(sala===3){
+      const l=reserva.lectura,j=Math.min(...Energia.BANCOS.map(d)),q=energia.lecturas(),t=energia.pareja()
+      if(l&&d(Reserva.LUGAR)<=j)return [['Hora del ensayo',num(reserva.hora)+' h'],['Batería',num(l.bateria,1)+' kWh',l.bateria<.05?'mal':''],['Lo imprescindible',pc(l.imprescindible),l.imprescindible<.999?'mal':''],['El resto',pc(l.resto),l.resto<.999?'mal':'']]
+      if(q[0]&&q[1])return [['Tiempo del ensayo',num(energia.minuto/60,1)+' h'],...q.map((x,i)=>[i?'Plan propuesto':'Sin plan',x.util===null?'sin servicio':num(x.util)+' Wh',x.util===null||x.util<=0?'mal':'']),['Corte',num(Energia.informe.entrada.horas)+' h']]
+    }
+    if(sala===4){const a=observa.ahora;return a?[['Objeto',Noche.NOMBRE[Observatorio.objeto]],['Altura',num(a.altura,1)+'°',a.altura<0?'mal':''],['Dirección',Noche.rumbo(a.azimut)],['Cielo',a.sol>0?'De día':a.sol>-6?'Crepúsculo':'Oscuro']]:[['Objeto',Noche.NOMBRE[Observatorio.objeto]],['Cielo','sin cálculo']]}
+    if(sala===0){const k=e.activas.at(-1);return [['Montaje',hm(tM)],['Tarea',k?k.nombre:e.terminado?'Montaje terminado':'Preparando','texto'],['Piezas aprobadas',e.piezas.filter(q=>q.inspeccion==='aprobada').length+' de '+M.piezas.length]]}
+    return [['Hora solar local',$('cHora').textContent],['Altura del Sol',num(posSol.altura,1)+'°'],['Solar estimado',num(SolCampus.campo(posSol).potencia/1000)+' kW']]
+  }
   function cercania(e){
     const faena=k=>k.nombre+' · '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre)+' · '+num(Math.min(100,(tM-k.inicio)/(k.fin-k.inicio)*100))+' %',act=t=>e.activas.find(k=>k.tipo===t),s=Math.sin(pie.yaw),c=Math.cos(pie.yaw);let mejor=null
     const ver=(x,z,r,titulo,texto,boton,hacer)=>{const a=x-pie.x,b=z-pie.z,d=Math.hypot(a,b);if(d<r&&(-a*s-b*c)/Math.max(d,.01)>.55&&(!mejor||d<mejor[0]))mejor=[d,titulo,texto,boton,hacer]}
@@ -9755,7 +9894,7 @@ const Salas=(()=>{
     taller.gente.lista.forEach((p,i)=>{if(p.y<1&&i<M.equipo.length){const k=e.activas.find(k=>k.personal.includes(i));ver(p.x,p.z,3.2,M.equipo[i].nombre,()=>k?faena(k):'Sin tarea asignada')}})
     ver(recinto.PAD[0],recinto.PAD[2],22,'Plataforma 1',()=>'Último ensayo calculado: '+reg.estado.toLowerCase()+'. Salida '+hora(new Date(civil.ms))+' UTC');if(!Paseo.dentro(pie.x,pie.z).f)ver(-116,limitar(pie.z,-60,-6),45,'Campo solar',()=>'Estimado '+num(SolCampus.campo(posSol).potencia/1000)+' kW con el Sol a '+num(posSol.altura)+'°')
     {const q=porteAhora();ver(q.x,q.z+2,9,'Transportador',()=>q.terminado?'Traslado terminado. Vehículo en la plataforma.':tT?q.nombre+'.':'En espera delante de la nave.','Ver el traslado',()=>ir('traslado'))}
-    if(!Paseo.dentro(pie.x,pie.z).f)ver(-100,-4,15,'Baterías del campus',()=>'Génesis comprobará su modelo con 21 baterías medidas en viviendas. Todavía no hay resultado.','Ver las predicciones',()=>abrirSala('baterias'))
+    if(!Paseo.dentro(pie.x,pie.z).f)ver(-100,-4,15,'Baterías del campus',()=>'Comparadas con 21 baterías medidas en viviendas, fallan dos de las tres predicciones de Génesis. Las reales pierden capacidad con los años.','Ver el resultado',()=>abrirSala('baterias'))
     ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
     for(const [n,[x,z]] of Object.entries(Sede.PUESTOS)){const w=sede.trabajador(n);ver(x,z,4.4,n+(w?' · '+w.funcion:'')+', sigue reglas',()=>w?Sede.ESTADO[w.estado]+(w.tarea?'. '+w.tarea:'. Equipo: '+Sede.EQUIPO[sede.resumen.estado].toLowerCase()+'.'):'Memoria no disponible.',{Minerva:'Abrir el archivo científico',Sócrates:'Ver las revisiones'}[n]||'Abrir la agenda del equipo',()=>abrirSala('investigacion'))}
     if(Paseo.dentro(pie.x,pie.z).i===3){ver(...Reserva.PUESTOS.reserva,3.2,'Batería de la casa',()=>{const l=reserva.lectura,d=Reserva.datos;return (d.umbral?'Guarda el '+d.umbral+' % para lo imprescindible.':'Sin reserva.')+(l?' Quedan '+num(l.bateria,1)+' kWh.':'')},'Cambiar la reserva',()=>Reserva.siguiente('umbral',Reserva.UMBRALES));ver(Reserva.LUGAR[0]+1,Reserva.LUGAR[1],3.4,'Casa en un apagón de tres días',()=>Reserva.aviso(),'Comparar los números',()=>abrirSala('reserva'));energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
@@ -9788,9 +9927,9 @@ const Salas=(()=>{
     const c=$('camaras');c.replaceChildren()
     if(vista==='espacio'){for(const k of ['Tierra y Luna','Tierra','Luna','Sombra de la Luna','Sistema solar']){const b=nodo('button',k);b.setAttribute('aria-pressed',camActual.espacio===k);b.onclick=()=>apuntar(k);c.append(b)}return}
     const lista=vista==='vuelo'?[['seguir','Seguimiento'],['plataforma','Desde tierra'],['global','Tierra completa']]:Object.keys(puntos[vista]||{}).map(k=>[k,k])
-    if(vista==='campus')return
+    if(pie){const P=Interfaz.prefs,ver=(t,f,on)=>{const b=nodo('button',t);if(on!==undefined)b.setAttribute('aria-pressed',on);b.onclick=f;c.append(b)},persona=n=>()=>{P.persona=n;Interfaz.guardar();botones()};ver('Desde mis ojos',persona(1),P.persona===1);ver('Desde atrás',persona(3),P.persona===3);ver('Enderezar la vista',()=>{pie.centra=true;pie.acerca=1});ver('Ver desde fuera',()=>$('andar').onclick());return}
     for(const [id,t] of lista){const b=nodo('button',t);b.setAttribute('aria-pressed',vista==='vuelo'?modo===id:camActual[vista]===id);b.onclick=()=>vista==='vuelo'?cambiarModo(id):encuadre(id);c.append(b)}
-    if(vista==='taller'){const b=nodo('button','A pie');b.onclick=()=>{correM=true;andar()};c.append(b)}
+    if(vista==='taller'||vista==='campus'){const b=nodo('button','A pie');b.onclick=()=>{correM=true;andar()};c.append(b)}
   }
   function cambiarModo(m){
     modo=m;const f=limitar(1.1/camara.aspect,1,1.8),chico=reg.modelo==='vertical'
@@ -9799,11 +9938,11 @@ const Salas=(()=>{
     botones()
   }
   // --- Espacio. La cámara se acerca o se aleja por escalas; el cuerpo enfocado es siempre el origen.
-  let viaje=null,ritmoE=21600,eclipse=null;const quieto=matchMedia('(prefers-reduced-motion:reduce)')
+  let viaje=null,ritmoE=21600,eclipse=null
   function dentroDeFechas(){const a=Astros.DESDE_ms+36e5,b=Astros.HASTA_ms-36e5,m=limitar(civil.ms,a,b);if(m!==civil.ms){civil.poner(m);correS=false;play()}}
   function apuntar(nombre,desde){
     const antes=espacio.foco,p0=desde||camara.position.clone();let origen=null;if(!desde){const a=espacio.S.pos(antes,civil.ms);camActual.espacio=nombre;const fin=espacio.vista(nombre,camara.aspect),b=espacio.S.pos(espacio.foco,civil.ms);origen=[p0.add(new T.Vector3((a[0]-b[0])/1000,(a[2]-b[2])/1000,-(a[1]-b[1])/1000)),fin]}else{camActual.espacio=nombre;origen=[p0,espacio.vista(nombre,camara.aspect)]}
-    mandos.target.set(0,0,0);const [x,y]=origen;viaje=quieto.matches?null:{t:0,a:x.clone().normalize(),b:y.clone().normalize(),la:Math.log(x.length()),lb:Math.log(y.length())};camara.position.copy(viaje?x:y);textoEscala();botones()
+    mandos.target.set(0,0,0);const [x,y]=origen;viaje=Interfaz.quieto()?null:{t:0,a:x.clone().normalize(),b:y.clone().normalize(),la:Math.log(x.length()),lb:Math.log(y.length())};camara.position.copy(viaje?x:y);textoEscala();botones()
   }
   mandos.addEventListener('start',()=>{viaje=null;suelta=true})
   function textoEscala(){poner('eEscala',espacio.foco==='sol'?'Distancias a escala. Los puntos marcan dónde está cada planeta, no su tamaño. Las trayectorias cubren una vuelta, o los cuatro años calculados en Júpiter y Saturno.':espacio.aumento>1?'Distancias reales. Tierra y Luna dibujadas diez veces más grandes.':'Tamaños y distancias reales. Cada punto de la órbita de la Luna son seis horas.')}
@@ -9821,17 +9960,17 @@ const Salas=(()=>{
     if(correS)civil.avanzar(dt);dentroDeFechas();espacio.colocar(civil.ms)
     if(viaje){viaje.t=Math.min(1,viaje.t+dt/2.8);const k=viaje.t*viaje.t*(3-2*viaje.t),v=viaje.a.clone().lerp(viaje.b,k);if(v.lengthSq()<1e-4)v.set(0,1,0);camara.position.copy(v.normalize().multiplyScalar(Math.exp(viaje.la+(viaje.lb-viaje.la)*k)));if(viaje.t>=1)viaje=null}
     const r=(Astros.RADIO[espacio.foco]/1000)*(espacio.foco==='sol'?1:espacio.aumento),m=espacio.medidas(),cerca=Math.min(...[['tierra',m.tierra],['luna',m.luna]].map(([k,p])=>camara.position.distanceTo(vPos.set(...p))-Astros.RADIO[k]/1000*espacio.aumento));mandos.target.set(0,0,0);mandos.minDistance=r*1.05;mandos.maxDistance=3e6;mandos.maxPolarAngle=3.13;if(!viaje)mandos.update();else camara.lookAt(0,0,0)
-    camara.near=limitar(cerca*.3,.02,2e4);camara.far=8e6;camara.updateProjectionMatrix();render.toneMappingExposure=1;render.clear();render.render(espacio.escena,camara);const e=$('escena');espacio.rotular(camara,e.clientWidth,e.clientHeight,render.getPixelRatio());if(t-ultimoPanel>.1){ultimoPanel=t;panelEspacio()}
+    camara.near=limitar(cerca*.3,.02,2e4);camara.far=8e6;camara.updateProjectionMatrix();render.toneMappingExposure=1;render.clear();render.render(espacio.escena,camara);const e=$('escena');espacio.rotular(camara,e.clientWidth,e.clientHeight,render.getPixelRatio());if(t-ultimoPanel>.1){ultimoPanel=t;panelEspacio();if(Interfaz.estado==='datos')Interfaz.lecturas(vista)}
   }
   $('eAmpliar').onchange=e=>{espacio.aumento=e.target.checked?10:1;espacio.colocar(civil.ms);textoEscala()};$('eConos').onchange=e=>{espacio.conos=e.target.checked};$('eConstel').onchange=e=>espacio.verConstelaciones(e.target.checked);$('eVolver').onclick=()=>ir('campus')
   // --- Paneles.
   function ir(v){
     dejarPie();const deCampus=vista==='campus'
     if(vista==='espacio'&&v!=='espacio'){viaje=null;espacio.ocultar();mandos.enablePan=true;camara.near=.3;camara.far=60000;camara.updateProjectionMatrix();diaSol=null;situarSol()}
-    vista=v;civil.ritmo(v==='espacio'?ritmoE:ritmoS);document.body.dataset.vista=v
+    vista=v;civil.ritmo(v==='espacio'?ritmoE:ritmoS);document.body.dataset.vista=v;Interfaz.alerta('');$('resultado').dataset.clave=''
     document.querySelectorAll('[data-ir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ir===v));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==v)
-    document.querySelector('aside').scrollTop=0
-    const op=v==='espacio'?[[60,'×60'],[1200,'20 min/s'],[21600,'6 h/s'],[86400,'1 día/s'],[604800,'1 semana/s']]:v==='campus'?[[1,'×1'],[60,'×60'],[300,'×300'],[1800,'×1.800']]:v==='traslado'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[60,'×60']]:v==='vuelo'?[['auto','Ritmo auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Ritmo auto'],[60,'×60'],[240,'×240'],[900,'×900']]
+    $('cajon').scrollTop=0;if(v==='medidas'&&Interfaz.estado==='explorar')Interfaz.modo('datos')
+    const op=v==='espacio'?[[60,'×60'],[1200,'20 min/s'],[21600,'6 h/s'],[86400,'1 día/s'],[604800,'1 semana/s']]:v==='campus'?[[1,'×1'],[60,'×60'],[300,'×300'],[1800,'×1.800']]:v==='traslado'?[['auto','Auto'],[1,'×1'],[5,'×5'],[20,'×20'],[60,'×60']]:v==='vuelo'?[['auto','Auto'],[1,'×1'],[5,'×5'],[20,'×20'],[100,'×100']]:[['auto','Auto'],[60,'×60'],[240,'×240'],[900,'×900']]
     $('velocidad').replaceChildren(...op.map(([a,b])=>{const o=nodo('option',b);o.value=a;return o}));$('velocidad').value=v==='espacio'?ritmoE:v==='campus'?ritmoS:v==='traslado'?ritmoT:v==='vuelo'?ritmoV:ritmoM
     $('nota').textContent=v==='espacio'?'Posiciones calculadas. Nubes, relieve lunar y brillos ilustrativos':v==='vuelo'?'Fuego, humo y cielo son ilustrativos':v==='traslado'?'Maniobra calculada. Las personas y sus pasos son ilustrativos':v==='taller'?'Pared frontal retirada. Alumbrado interior fijo':'Sol calculado. Cielo y colores ilustrativos'
     if(v==='traslado'){if(!montado()){tM=plan.duracion;taller.reiniciar()}correT=tT<tras.duracion;panelTraslado(porteAhora())}
@@ -9886,7 +10025,7 @@ const Salas=(()=>{
   function registroM(){itemsM=plan.eventos;claveM='';$('oSemilla').textContent=semilla;$('semilla').value=semilla}
   let claveM=''
   function panelTaller(e){
-    poner('relojM',hm(tM));const k=e.activas.find(k=>['izado','union','correccion','inspeccion','final'].includes(k.tipo))||e.activas.at(-1)
+    poner('mPiezas',e.piezas.filter(q=>q.inspeccion==='aprobada').length+' de '+M.piezas.length);{const i=e.piezas.findIndex(q=>q.inspeccion==='rechazada');Interfaz.alerta(i<0?'':'Inspección rechazada. Se corrige: '+M.piezas[i].nombre.toLowerCase()+'.')}poner('relojM',hm(tM));const k=e.activas.find(k=>['izado','union','correccion','inspeccion','final'].includes(k.tipo))||e.activas.at(-1)
     poner('piezaAhora',k?(k.pieza===null?'Vehículo completo':M.piezas[k.pieza].nombre):'Estado');poner('tareaAhora',k?k.nombre:e.terminado?'Montaje terminado':'Preparando')
     $('linea').value=Math.round(tM/plan.duracion*10000)
     const clave=[e.hechas,e.activas.map(k=>k.id).join(),Math.floor(tM/90)].join();if(clave===claveM)return;claveM=clave
@@ -9905,7 +10044,7 @@ const Salas=(()=>{
   const frena=q=>q.cargado&&(q.fuera||q.etapa==='salir'&&q.z>10.5)&&Traslado.margen({...expuesto(q),brazos:cierres},racha/3.6)<MARGEN
   function panelTraslado(q){
     const e=expuesto(q),m=Traslado.margen({...e,brazos:cierres},racha/3.6),bien=m>=MARGEN,c=$('tEstado'),peor={suelo:Traslado.MONTICULO,rel:Traslado.ALTA}
-    poner('relojT',num(tT/60)+' min');poner('tAhora',parado?'Parado por el viento':q.nombre);poner('tVel',num(parado?0:q.v*3.6,1)+' km/h');const a=tras.etapas.find(k=>k.id==='elevar').camino;poner('tCamino',num(limitar(q.camino-a,0,tras.viaje))+' m')
+    poner('relojT',num(tT/60)+' min');poner('tAhora',parado?'Parado por el viento':q.nombre);$('tAhora').className=$('tViento').className=parado?'mal':'';poner('tViento',racha+' km/h');Interfaz.alerta(parado?'Parado. El viento podría volcar el cohete.':'');poner('tVel',num(parado?0:q.v*3.6,1)+' km/h');const a=tras.etapas.find(k=>k.id==='elevar').camino;poner('tCamino',num(limitar(q.camino-a,0,tras.viaje))+' m')
     poner('oRacha',racha+' km/h');poner('tCon',kmh(Traslado.limite({...peor,brazos:true})));poner('tSin',kmh(Traslado.limite({...peor,brazos:false})));poner('tFuerza',cierres?num(Traslado.cierres(e,racha/3.6)/1000)+' kN·m':'Nada');$('linea').value=Math.round(tT/tras.duracion*10000)
     const clave=[q.terminado,bien,num(m,1),parado,q.cargado].join();if(c.dataset.clave!==clave){c.dataset.clave=clave;const ya=tT>=tras.cargado[1];c.className='aviso '+(ya||bien?'bien':'mal');c.replaceChildren(nodo('b',ya?'Vehículo en la plataforma':bien?'Puede viajar':parado?'Parado por el viento':'No debe salir'),nodo('span',ya?'Ya descansa en la mesa. El transportador '+(q.terminado?'está fuera del recinto.':'se retira.'):'Lo que sujeta es '+num(m,1)+' veces lo que vuelca. Hace falta 1,5.'+(bien?'':cierres?' Hay que esperar a que amaine.':' Con los cierres puestos '+(Traslado.margen(e,racha/3.6)>=MARGEN?'sí podría.':'tampoco podría.'))))}
     $('tLanzar').hidden=!q.terminado;etapasT.forEach((li,i)=>li.className=tras.etapas[i].inicio<=tT?'ya':'')
@@ -9942,7 +10081,8 @@ const Salas=(()=>{
   function veredicto(){
     const fin=tV>=reg.t-1e-6||(reg.estado==='Órbita'&&reg.eventos.some(e=>e.tipo==='carga'&&tV>=e.t))||(reg.estado==='Sin despegue'&&tV>=(reg.eventos.find(e=>e.tipo==='aborto')?.t??0))
     const bien=reg.estado==='Órbita'||reg.estado==='Apogeo',box=$('resultado'),clave=fin+reg.estado+reg.motivo;if(box.dataset.clave===clave)return;box.dataset.clave=clave
-    box.className='aviso '+(fin?bien?'bien':'mal':'');const titulo={Órbita:'Órbita alcanzada',Suborbital:'No alcanza la órbita','Sin despegue':'Sin despegue',Apogeo:'Apogeo alcanzado'}[reg.estado]
+    const titulo={Órbita:'Órbita alcanzada',Suborbital:'No alcanza la órbita','Sin despegue':'Sin despegue',Apogeo:'Apogeo alcanzado'}[reg.estado]
+    box.className='aviso '+(fin?bien?'bien':'mal':'');if(vista==='vuelo')Interfaz.alerta(fin?titulo+'. '+reg.motivo+'.':'',bien)
     box.replaceChildren(nodo('b',fin?titulo:'Vuelo en curso'),nodo('span',fin?reg.motivo+(reg.orbita&&reg.estado==='Órbita'?'. Apogeo '+num(reg.orbita.apogeo/1000,1)+' km. Periodo '+num(reg.orbita.periodo/60,1)+' min.':'.'):'El resultado aparece cuando la reproducción llega a él.'))
   }
   let peor=0
@@ -9977,13 +10117,16 @@ const Salas=(()=>{
     }
   }
   // --- Campus.
-  for(const k of new Set([...Object.keys(puntos.campus),...Object.keys(Paseo.entradas)])){const b=nodo('button',k);b.onclick=()=>Paseo.entradas[k]&&(pie||!puntos.campus[k])?andar(k):encuadre(k,'campus');$('sitios').append(b)}
+  for(const k in Paseo.entradas){const b=nodo('button',k);b.onclick=()=>andar(k);$('sitios').append(b)}
   // --- Calidad: cambia resolución y sombras, nunca el cálculo.
   const niveles={alta:[2,2048],media:[1.25,1024],ligera:[.8,0]};let nivel,eleccion=params.get('calidad')||'auto'
   function calidad(n){nivel=n;const [d,s]=niveles[n];render.setPixelRatio(Math.min(d,Math.max(1,devicePixelRatio||1)*(n==='ligera'?.8:1)));sol.castShadow=s>0;if(s){sol.shadow.mapSize.set(s,s);sol.shadow.map?.dispose();sol.shadow.map=null}tamano(true)}
   $('calidad').onchange=e=>{eleccion=e.target.value;calidad(eleccion==='auto'?'media':eleccion)}
   function tamano(f){const r=$('escena'),w=r.clientWidth,h=r.clientHeight;if(!w||!h)return;const c=render.domElement,d=render.getPixelRatio();if(!f&&c.width===Math.floor(w*d)&&c.height===Math.floor(h*d))return
-    render.setSize(w,h,false);camara.aspect=w/h;camara.updateProjectionMatrix();const k=h*d/2;taller.tam(k);vuelo.tam(k)}
+    const antesA=camara.aspect;render.setSize(w,h,false);camara.aspect=w/h;camara.updateProjectionMatrix()
+    // Al girar el teléfono o abrir el cajón se conserva el encuadre: solo cambia la distancia.
+    if(!pie&&listo&&['taller','traslado','campus','vuelo'].includes(vista)&&modo!=='plataforma'){const f=a=>limitar(1.2/a,1,1.75);camara.position.sub(mandos.target).multiplyScalar(f(camara.aspect)/f(antesA)).add(mandos.target)}
+    const k=h*d/2;taller.tam(k);vuelo.tam(k)}
   // --- Medidas.
   const equipoTexto=()=>{const g=render.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'gráfica no identificada'}
   function comparar(){
@@ -10021,7 +10164,7 @@ const Salas=(()=>{
     if(eleccion==='auto'&&!Salas.abierta&&!midiendo&&listo&&!document.hidden){lentos=dt>.045?lentos+1:Math.max(0,lentos-.5);if(lentos>45&&nivel!=='ligera'){calidad(nivel==='alta'?'media':'ligera');lentos=0}}
     if(vista==='espacio'){cuadroEspacio(dt,t);return}
     if(!montado())tT=0;recinto.animar(t,tT>0&&tT<tras.duracion||vista==='traslado');if(vista!=='vuelo'||Salas.abierta)sede.actualizar(t,Salas.campus,true);if(vista==='campus'||Salas.abierta){const c=Math.hypot(camara.position.x+109,camara.position.z-14)<(pie?40:120);energia.actualizar(t,c);reserva.actualizar(t,c);flexion.actualizar(t,Math.hypot(camara.position.x+25,camara.position.z-11)<(pie?40:90)||Salas.abierta==='estante');termo.actualizar(t,Math.hypot(camara.position.x-98,camara.position.z-56)<(pie?40:90)||Salas.abierta==='termo');observa.actualizar(t,civil.ms,sitio,Math.hypot(camara.position.x+96,camara.position.z-72)<(pie?60:150)||Salas.abierta==='observatorio')}if(vista==='campus'||Salas.abierta){const a=Math.hypot(camara.position.x-92,camara.position.z-56);lab.actualizar(t,a<(pie?45:160));instalacion.actualizar(t,a<(pie?30:60))}fondo.velo.rotation.y=t*.0008
-    const panel=t-ultimoPanel>.1;if(panel)ultimoPanel=t
+    const panel=t-ultimoPanel>.1;if(panel){ultimoPanel=t;if(Interfaz.estado==='datos')Interfaz.lecturas(vista)}
     if(vista!=='vuelo'){
       if(vista==='campus'&&correS){civil.avanzar(dt);situarSol();luces()}if(vista==='campus'&&panel)panelSol()
       let e=M.estado(plan,tM);const r=ritmoMontaje(e);if(correM&&tM<plan.duracion){tM=Math.min(plan.duracion,tM+dt*r);e=M.estado(plan,tM);if(tM>=plan.duracion)play()}
@@ -10036,7 +10179,7 @@ const Salas=(()=>{
       if(sigue==='porte'){const v=q.terminado||q.t>=tras.cargado[1]?q.vehiculo:q.t<tras.cargado[0]?[0,2,0]:q.vehiculo;vPos.set(v[0],v[1]+8,v[2]).sub(mandos.target);camara.position.add(vPos);mandos.target.add(vPos);if(!suelta){const o=distancia(q),f=Math.min(1,dt*1.1);objetivo.copy(camara.position).sub(mandos.target);const L=objetivo.length(),z=Math.hypot(...o);objetivo.lerp(vPos.set(...o),f).setLength(L+(z-L)*f);camara.position.copy(mandos.target).add(objetivo)}}
       if(sigue==='robot'){const d=taller.medir().robot-.2-mandos.target.x;if(Math.abs(d)<30&&!camara.userData.libre){camara.position.x+=d;mandos.target.x+=d}}
       if(sigue==='plataforma'){const y=taller.medir().plataforma+1;camara.position.y+=y-mandos.target.y;mandos.target.y=y}
-      if(pie){pasear(dt,e);luces();if(panel)cercania(e)}else{mandos.minDistance=vista==='taller'||vista==='traslado'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
+      if(pie){pasear(dt,e);luces();if(panel){cercania(e);Interfaz.tablero(delante(e))}}else{mandos.minDistance=vista==='taller'||vista==='traslado'?3:12;mandos.maxDistance=vista==='taller'?85:520;mandos.maxPolarAngle=1.56;mandos.update()}
       vPos.copy(camara.position);recinto.opacidad(1);escena.fog.near=700;escena.fog.far=vista==='campus'&&dirSol.y<.1?9000:15000;fondo.situar(0,0);fondo.aire(0);fondo.traza.visible=fondo.marca.visible=false
       pintar(vPos);return
     }
@@ -10079,12 +10222,12 @@ const Salas=(()=>{
   // --- Arranque.
   fondo.sitio(sitio);situarSol();simular('nominal');{const k=plan.tareas.find(k=>k.tipo==='izado'&&k.pieza===2);tM=k.inicio+380}
   $('calidad').value=eleccion;calidad(eleccion==='auto'?(Math.min(screen.width,screen.height)<700?'media':'alta'):eleccion)
-  const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
+  Interfaz.modo('experimento');const pedido=location.hash.slice(1);ir(['taller','traslado','vuelo','campus','espacio','medidas'].includes(pedido)?pedido:'taller')
   requestAnimationFrame(t=>{antes=t/1000-.016;fotograma(t);requestAnimationFrame(()=>{listo=performance.now();$('espera').hidden=true})})
   window.GENESIS={version:'08',espacio:()=>({...espacio.medidas(),luna2:(m=>m.luna.map((v,i)=>v-m.tierra[i]))(espacio.medidas()),ms:espacio.ms,viaje:!!viaje,camara:camara.position.toArray(),eclipses:espacio.eclipses,luna:astro.luna(),lunaCampus:astro.malla.position.clone().sub(fondo.cam.position).normalize().toArray()}),verEclipse:i=>verEclipse(espacio.eclipses[i]),apuntar,flexion:()=>({...flexion.medir().reduce((o,f,i)=>({...o,[i?'nueva':'medida']:f}),{}),carga:flexion.carga,datos:Flexion.datos,resultado:Flexion.resultado}),termo:()=>({...termo.lectura,colores:termo.colores()}),observatorio:k=>{if(k)Observatorio.elegir(k);return {objeto:Observatorio.objeto,ahora:observa.ahora,...observa.medir()}},proyectar:(a,b)=>espacio.proyectar(a,b,camara),instalacion:()=>({caso:Instalacion.caso,cambios:Instalacion.cambios,t:instalacion.t,lectura:instalacion.lectura,estado:instalacion.estado()}),cambiar:Instalacion.cambiar,reserva:c=>{if(c)Reserva.poner(c);return {datos:Reserva.datos,hora:reserva.hora,lectura:reserva.lectura}},elegir:Instalacion.elegir,energia:()=>({informe:Energia.informe,origen:Energia.origen,minuto:energia.minuto,lecturas:energia.lecturas(),titulos:energia.pareja().map(d=>d.titulo)}),siguienteEnergia:()=>energia.siguiente(),sede:()=>({campus:sede.dato,resumen:sede.resumen,libros:sede.libros(),acciones:sede.acciones()}),laboratorio:()=>({...lab.dato,t:lab.t,escala:lab.escala,medidas:lab.medidas()}),abrir:abrirSala,cerrar:Salas.cerrar,siguiente:()=>lab.siguiente(),camara:()=>camara.position.clone().sub(mandos.target).toArray(),ir,encuadre,cambiarModo,simular,medir,contar,
     traslado:t=>{if(t!==undefined){tT=limitar(t,0,tras.duracion);correT=false;play()}return {...porteAhora(),parado,duracion:tras.duracion,cargado_s:tras.cargado,dibujo:porte.medir(),motores:vuelo.nave.visible&&vuelo.encendido(),nave:vuelo.nave.visible?vuelo.nave.position.toArray():null}},
     montaje:t=>{tM=t;correM=false;taller.reiniciar()},vuelo:t=>{tV=t;correV=false},correr:()=>{correM=correV=true},
-    andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie}},estado:()=>M.estado(plan,tM),
+    dedos:()=>leerMandos.dedos(),persona:n=>{Interfaz.prefs.persona=n;if(pie)botones()},andar,pie:p=>{if(p)Object.assign(pie,p);return pie&&{...pie,camara:camara.position.toArray()}},estado:()=>M.estado(plan,tM),
     hora:(ms,lat,lon)=>{correS=false;play();if(lat!==undefined){sitio=Geo.sitio(lat,lon);fondo.sitio(sitio)}civil.poner(ms);diaSol=null;situarSol();luces();panelSol()},sol:()=>({ms:civil.ms,sitio,...posSol,luz:sol.position.clone().sub(sol.target.position).normalize().toArray(),vuelo:dirV.toArray()}),plan:()=>plan,registro:()=>reg,
     lectura:()=>({vista,tM,tV,modo,nivel,listo,inicioCarga,peor,taller:taller.medir(),altura:vuelo.nave.position.y-mundo.position.y-vuelo.origen.y,dibujo:render.info.render.calls,triangulos:render.info.render.triangles})}
 })()

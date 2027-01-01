@@ -8,66 +8,62 @@
 <title>GÉNESIS 08 · Centro aeroespacial</title>
 <style>@@CSS@@</style>
 </head>
-<body data-vista="taller">
-<header>
-  <strong class="marca">GÉNESIS <span>08</span></strong>
-  <nav aria-label="Áreas del centro">
-    <button data-ir="taller" aria-pressed="true">Montaje</button>
-    <button data-ir="traslado" aria-pressed="false">Traslado</button>
-    <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
-    <button data-ir="campus" aria-pressed="false">Campus</button>
-    <button data-lugar="Laboratorio térmico">Laboratorio térmico</button>
-    <button data-ir="espacio" aria-pressed="false">Espacio</button>
-    <button data-abrir="investigacion">Investigación</button>
-    <button data-lugar="Centro de energía">Energía</button>
-    <button data-ir="medidas" aria-pressed="false">Medidas</button>
-  </nav>
-</header>
+<body data-vista="taller" data-modo="explorar">
 <main>
   <section id="escena" aria-label="Vista tridimensional">
     <canvas id="lienzo" tabindex="0" aria-label="Escena 3D. Arrastra para girar, pellizca o usa la rueda para acercarte."></canvas>
     <div id="espera"><p>Preparando el centro…</p></div>
-    <div id="hud">
+    <div id="barra">
+      <button id="bMenu" aria-haspopup="dialog" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b>Menú</b></button>
+      <div id="hud">
       <div class="lectura" id="hudTaller">
         <div><small>Montaje</small><b id="relojM">0 h 00 min</b></div>
         <div class="ancho"><small id="piezaAhora">Pieza</small><b id="tareaAhora">—</b></div>
-        <div><small>Ritmo</small><b id="ritmoM">×1</b></div>
+        <div><small>Piezas aprobadas</small><b id="mPiezas">0 de 7</b></div>
+        <div class="solo"><small>Ritmo</small><b id="ritmoM">×1</b></div>
       </div>
       <div class="lectura" id="hudTraslado">
         <div><small>Traslado</small><b id="relojT">0 min</b></div>
         <div class="ancho"><small>Maniobra</small><b id="tAhora">—</b></div>
         <div><small>Velocidad</small><b id="tVel">0 km/h</b></div>
+        <div><small>Viento</small><b id="tViento">—</b></div>
         <div class="extra"><small>Recorrido cargado</small><b id="tCamino">0 m</b></div>
-        <div class="extra"><small>Ritmo</small><b id="ritmoT">×1</b></div>
+        <div class="solo"><small>Ritmo</small><b id="ritmoT">×1</b></div>
       </div>
       <div class="lectura" id="hudVuelo">
-        <div><small>Vuelo</small><b id="relojV">T+00:00</b></div>
+        <div><small>Tiempo</small><b id="relojV">T+00:00</b></div>
+        <div class="ancho"><small>Fase</small><b id="fase" role="status">—</b></div>
         <div><small>Altitud</small><b id="vAltura">0 m</b></div>
         <div><small>Velocidad</small><b id="vVel">0 m/s</b></div>
         <div><small>Aceleración</small><b id="vAcel">1,00 g</b></div>
         <div class="extra"><small>Distancia</small><b id="vDist">0 km</b></div>
-        <div class="extra"><small>Ritmo</small><b id="ritmoV">×1</b></div>
+        <div class="solo"><small>Ritmo</small><b id="ritmoV">×1</b></div>
       </div>
       <div class="lectura" id="hudCampus">
         <div><small>Hora solar local</small><b id="cHora">00:00</b></div>
-        <div><small>UTC</small><b id="cUtc">00:00</b></div>
+        <div class="solo"><small>UTC</small><b id="cUtc">00:00</b></div>
         <div><small>Altura del Sol</small><b id="cAltura">0°</b></div>
-        <div class="extra"><small>Azimut</small><b id="cAzimut">0°</b></div>
-        <div><small>Campo solar, estimado</small><b id="cPotencia">0 kW</b></div>
+        <div class="solo"><small>Azimut</small><b id="cAzimut">0°</b></div>
+        <div><small>Solar estimado</small><b id="cPotencia">0 kW</b></div>
       </div>
+      <div class="lectura" id="hudPie"></div>
       <div class="lectura" id="hudEspacio">
         <div><small>Fecha UTC</small><b id="eFecha">—</b></div>
         <div><small>Distancia a la Luna</small><b id="eLuna">—</b></div>
         <div class="extra"><small>Distancia al Sol</small><b id="eSol">—</b></div>
-        <div><small>Ancho de la vista</small><b id="eAncho">—</b></div>
+        <div class="solo"><small>Ancho de la vista</small><b id="eAncho">—</b></div>
       </div>
-      <p id="fase" role="status"></p>
+      </div>
+      <button id="bCamara" aria-expanded="false" aria-controls="camaras" aria-label="Cámara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg><b>Cámara</b></button>
+      <button id="bPanel" aria-expanded="false" aria-controls="cajon" aria-label="Datos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><b>Datos</b></button>
+      <button id="bPantalla" aria-pressed="false" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><b>Pantalla completa</b><i>Pantalla</i></button>
+      <p id="alerta" role="alert" hidden><span></span></p>
     </div>
+    <p id="consejo" role="status" hidden></p>
     <div id="cerca" hidden><p role="status"></p><button id="usar" class="principal"></button></div>
     <div id="rotulos" aria-hidden="true"></div>
     <div id="palanca" aria-hidden="true"><i></i></div>
-    <div id="camaras" role="group" aria-label="Cámara"></div>
-    <p id="nota"></p>
+    <div id="camaras" role="group" aria-label="Cámara" hidden></div>
     <div id="tiempo">
       <button id="play" class="principal">Pausar</button>
       <input id="linea" type="range" min="0" max="10000" value="0" step="1" aria-label="Instante de la reproducción">
@@ -75,98 +71,92 @@
       <select id="velocidad"></select>
     </div>
   </section>
-  <aside>
+  <aside id="cajon" aria-label="Experimento y datos" hidden>
+    <div class="pestanas"><div role="tablist" aria-label="Qué ver"><button role="tab" data-capa-de="experimento" aria-selected="true">Experimento</button><button role="tab" data-capa-de="datos" aria-selected="false">Datos técnicos</button></div><button id="cerrarCajon" aria-label="Cerrar el panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div data-capa="datos"><dl id="ahoraMismo"></dl><p id="nota" class="fino"></p></div>
     <section data-panel="taller">
       <h1>Montaje del vehículo</h1>
-      <p class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
-      <ol id="piezas"></ol>
-      <div id="revision" class="aviso" hidden></div>
-      <button id="alVuelo" class="principal grande" hidden>Llevar a la plataforma</button>
-      <h2>Registro</h2>
-      <ol id="registroM" class="registro"></ol>
-      <details><summary>Cambiar el ensayo</summary>
+      <p data-capa="experimento" class="entrada">Cada movimiento de la grúa, el carro, el robot y la plataforma sale del planificador. Siete piezas, doce técnicos, inspecciones que pueden fallar.</p>
+      <ol data-capa="experimento" id="piezas"></ol>
+      <div data-capa="experimento" id="revision" class="aviso" hidden></div>
+      <button data-capa="experimento" id="alVuelo" class="principal grande" hidden>Llevar a la plataforma</button>
+      <h2 data-capa="datos">Registro</h2>
+      <ol data-capa="datos" id="registroM" class="registro"></ol>
+      <details data-capa="experimento"><summary>Cambiar el ensayo</summary>
         <label>Semilla de inspecciones <output id="oSemilla"></output><input id="semilla" type="range" min="1" max="200" step="1"></label>
         <p class="fino">La semilla fija las desviaciones simuladas. La inicial se eligió porque incluye dos rechazos.</p>
         <button id="reiniciarM">Empezar de cero</button> <button id="exportarM">Exportar plan JSON</button>
       </details>
-      <p class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
+      <p data-capa="datos" class="fino">Duraciones calculadas con recorridos y velocidades supuestos, sin datos de una fábrica real. El paseo de los trabajadores entre puestos y las chispas son ilustrativos. Siguen reglas, no hay IA.</p>
     </section>
     <section data-panel="traslado" hidden>
       <h1>Traslado a la plataforma</h1>
-      <p class="entrada">El vehículo viaja vacío y de pie, apoyado en dos brazos. Cambia el viento y mira si puede salir.</p>
-      <div id="tEstado" class="aviso" role="status"></div>
-      <button id="tLanzar" class="principal grande" hidden>Lanzar</button>
-      <label>Racha de viento <output id="oRacha"></output><input id="racha" type="range" min="0" max="150" step="5" value="30"></label>
-      <label class="casilla"><input id="tCierres" type="checkbox" checked> Cierres de los brazos puestos</label>
-      <div class="tabla"><table><tbody>
+      <p data-capa="experimento" class="entrada">El vehículo viaja vacío y de pie, apoyado en dos brazos. Cambia el viento y mira si puede salir.</p>
+      <div data-capa="experimento" id="tEstado" class="aviso" role="status"></div>
+      <button data-capa="experimento" id="tLanzar" class="principal grande" hidden>Lanzar</button>
+      <label data-capa="experimento">Racha de viento <output id="oRacha"></output><input id="racha" type="range" min="0" max="150" step="5" value="30"></label>
+      <label data-capa="experimento" class="casilla"><input id="tCierres" type="checkbox" checked> Cierres de los brazos puestos</label>
+      <div data-capa="datos" class="tabla"><table><tbody>
         <tr><th>Racha límite con cierres</th><td id="tCon"></td></tr>
         <tr><th>Racha límite sin cierres</th><td id="tSin"></td></tr>
         <tr><th>Lo que aguantan los cierres</th><td id="tFuerza"></td></tr>
       </tbody></table></div>
-      <h2>Maniobras</h2>
-      <ol id="tEtapas" class="registro"></ol>
-      <p class="fila"><button id="tReiniciar">Empezar de cero</button></p>
-      <p class="fino">Solo se calcula el vuelco, con el viento de lado, una frenada de emergencia y medio grado de inclinación. La regla pide que lo que sujeta sea 1,5 veces lo que vuelca. No se calcula si los brazos resisten, ni la vibración, ni la flexión.</p>
-      <p class="fino">Masas, velocidades y coeficiente del viento son supuestos. No sirve para autorizar un traslado real. Al abrir esta vista se da por terminado el montaje.</p>
+      <h2 data-capa="datos">Maniobras</h2>
+      <ol data-capa="datos" id="tEtapas" class="registro"></ol>
+      <p data-capa="experimento" class="fila"><button id="tReiniciar">Empezar de cero</button></p>
+      <p data-capa="datos" class="fino">Solo se calcula el vuelco, con el viento de lado, una frenada de emergencia y medio grado de inclinación. La regla pide que lo que sujeta sea 1,5 veces lo que vuelca. No se calcula si los brazos resisten, ni la vibración, ni la flexión.</p>
+      <p data-capa="datos" class="fino">Masas, velocidades y coeficiente del viento son supuestos. No sirve para autorizar un traslado real. Al abrir esta vista se da por terminado el montaje.</p>
     </section>
     <section data-panel="vuelo" hidden>
       <h1>Ensayo de vuelo</h1>
-      <div id="casos" role="group" aria-label="Ensayos"></div>
-      <div id="resultado" class="aviso"></div>
-      <div class="depositos"><label>Primera etapa<meter id="m1" min="0" max="1"></meter><output id="o1"></output></label><label>Segunda etapa<meter id="m2" min="0" max="1"></meter><output id="o2"></output></label></div>
-      <figure><figcaption>Altitud <output id="lecturaH"></output></figcaption><canvas id="grafH" aria-label="Altitud en función del tiempo"></canvas></figure>
-      <figure><figcaption>Velocidad <output id="lecturaVg"></output></figcaption><canvas id="grafV" aria-label="Velocidad en función del tiempo"></canvas></figure>
-      <h2>Sucesos</h2>
-      <ol id="sucesos" class="registro"></ol>
-      <details id="ajustes" open><summary>Cambiar parámetros</summary>
+      <div data-capa="experimento" id="casos" role="group" aria-label="Ensayos"></div>
+      <div data-capa="experimento" id="resultado" class="aviso"></div>
+      <div data-capa="datos" class="depositos"><label>Primera etapa<meter id="m1" min="0" max="1"></meter><output id="o1"></output></label><label>Segunda etapa<meter id="m2" min="0" max="1"></meter><output id="o2"></output></label></div>
+      <figure data-capa="datos"><figcaption>Altitud <output id="lecturaH"></output></figcaption><canvas id="grafH" aria-label="Altitud en función del tiempo"></canvas></figure>
+      <figure data-capa="datos"><figcaption>Velocidad <output id="lecturaVg"></output></figcaption><canvas id="grafV" aria-label="Velocidad en función del tiempo"></canvas></figure>
+      <h2 data-capa="datos">Sucesos</h2>
+      <ol data-capa="datos" id="sucesos" class="registro"></ol>
+      <details data-capa="experimento" id="ajustes"><summary>Cambiar parámetros</summary>
         <label>Carga útil <output id="oCarga"></output><input id="carga" type="range" min="50" max="4000" step="50"></label>
         <label>Empuje de la primera etapa <output id="oEmpuje"></output><input id="empuje" type="range" min="50" max="110" step="1"></label>
         <label>Órbita objetivo <output id="oAltura"></output><input id="alturaObj" type="range" min="200" max="600" step="10"></label>
         <label>Fallo de la segunda etapa <output id="oFallo"></output><input id="fallo" type="range" min="0" max="400" step="10"></label>
         <button id="buscar">Buscar la carga máxima</button><p id="busqueda" class="fino" role="status"></p>
       </details>
-      <p class="fino" id="salida"></p>
-      <button id="exportarV">Exportar telemetría JSON</button>
-      <p class="fino" id="limitesV"></p>
+      <p data-capa="datos" class="fino" id="salida"></p>
+      <button data-capa="datos" id="exportarV">Exportar telemetría JSON</button>
+      <p data-capa="datos" class="fino" id="limitesV"></p>
     </section>
     <section data-panel="campus" hidden>
       <h1>Campus</h1>
-      <p class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
-      <button id="andar" class="principal grande">Recorrer a pie</button>
-      <p class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
-      <div id="sitios" class="lista"></div>
-      <p><button data-abrir="observatorio" class="ancha">Qué se ve esta noche</button></p>
-      <p><button data-abrir="estante" class="ancha">Cuánto se hundirá un estante</button></p>
-      <p><button data-abrir="termo" class="ancha">Un termo de verdad</button></p>
-      <p><button data-abrir="fuga" class="ancha">Medir la fuga de mi depósito</button></p>
-      <p><button data-abrir="reserva" class="ancha">Cuánta batería guardar en un apagón</button></p>
-      <p><button data-abrir="baterias" class="ancha">Baterías reales: predicciones</button></p>
-      <h2>Sol y sombras</h2>
-      <p class="fino" id="resumenDia"></p>
-      <label>Emplazamiento <select id="lugar"></select></label>
-      <div class="pareja" id="propio" hidden><label>Latitud <input id="lat" type="number" min="-90" max="90" step="0.1"></label><label>Longitud <input id="lon" type="number" min="-180" max="180" step="0.1"></label></div>
-      <div class="pareja"><label>Fecha <input id="fecha" type="date" min="1950-01-01" max="2100-12-31"></label><button id="ahora">Hora actual</button></div>
-      <label class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
-      <p class="fino" id="energiaDia"></p>
-      <p class="fino" id="lunaAhora"></p>
-      <p class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
-      <details><summary>Archivo histórico</summary><p class="fino">Versiones anteriores y módulos sueltos. Se conservan para consulta. Lo vigente está dentro del campus.</p><div class="lista">@@ARCHIVO@@</div></details>
-      <p class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
+      <p data-capa="experimento" class="entrada">Nave de integración, plataforma de ensayos, control, observatorio y campo solar, en metros y en una sola escena.</p>
+      <button data-capa="experimento" id="andar" class="principal grande">Recorrer a pie</button>
+      <p data-capa="experimento" class="fino" id="ayudaPie" hidden>Arrastra para mirar. Muévete con W A S D o las flechas y corre con Mayúsculas. En el móvil, usa la palanca. Acércate a una máquina o a un técnico para leer su estado. La tecla E usa lo que tienes delante.</p>
+      <h2 data-capa="experimento">Sol y sombras</h2>
+      <p data-capa="experimento" class="fino" id="resumenDia"></p>
+      <label data-capa="experimento">Emplazamiento <select id="lugar"></select></label>
+      <div data-capa="experimento" class="pareja" id="propio" hidden><label>Latitud <input id="lat" type="number" min="-90" max="90" step="0.1"></label><label>Longitud <input id="lon" type="number" min="-180" max="180" step="0.1"></label></div>
+      <div data-capa="experimento" class="pareja"><label>Fecha <input id="fecha" type="date" min="1950-01-01" max="2100-12-31"></label><button id="ahora">Hora actual</button></div>
+      <label data-capa="experimento" class="casilla"><input id="verArco" type="checkbox" checked> Mostrar el recorrido del Sol</label>
+      <p data-capa="datos" class="fino" id="energiaDia"></p>
+      <p data-capa="datos" class="fino" id="lunaAhora"></p>
+      <p data-capa="datos" class="fino">La posición del Sol es un cálculo aproximado, contrastado con Astropy en 168 casos (diferencia máxima 0,007°). La irradiancia es una estimación con cielo despejado, no una medición. El terreno dibujado no cambia con el emplazamiento.</p>
+      <p data-capa="datos" class="fino">El camión, la antena y las banderas ambientan el campus y no representan cálculos. El punto de lanzamiento usa una costa ecuatorial pública como ejemplo (5,2° N, 52,8° O).</p>
     </section>
     <section data-panel="espacio" hidden>
       <h1>Tierra, Luna y Sol</h1>
-      <p id="eResumen" class="aviso"></p>
-      <p class="fino" id="eEscala"></p>
-      <label class="casilla"><input id="eAmpliar" type="checkbox"> Tierra y Luna diez veces más grandes</label>
-      <label class="casilla"><input id="eConos" type="checkbox" checked> Conos de sombra</label>
-      <label class="casilla"><input id="eConstel" type="checkbox" checked> Constelaciones</label>
-      <h2>Eclipses de 2025 a 2028</h2>
-      <p class="fino">Elige uno y mira cómo cae la sombra. Calculados aquí, no copiados de una lista.</p>
-      <div id="eEclipses" class="lista"></div>
-      <h2>Cuánto acierta</h2>
-      <p class="fino">Ocho cuerpos que se atraen según Newton, desde la posición de JPL (DE421) del 1 de enero de 2027. En cuatro años, la Luna se separa de la efeméride de JPL menos de 2 km y 0,006°. Salen los mismos 18 eclipses, con menos de 1 minuto de diferencia en el instante máximo.</p>
-      <p class="fino">No incluye relatividad, mareas ni el achatamiento de la Tierra. Nubes, relieve lunar y brillos son ilustrativos. Costas de Natural Earth y estrellas de Hipparcos. Los movimientos de cámara no son un vuelo.</p>
-      <p class="fila"><button id="eVolver">Volver al campus</button></p>
+      <p data-capa="experimento" id="eResumen" class="aviso"></p>
+      <p data-capa="datos" class="fino" id="eEscala"></p>
+      <label data-capa="experimento" class="casilla"><input id="eAmpliar" type="checkbox"> Tierra y Luna diez veces más grandes</label>
+      <label data-capa="experimento" class="casilla"><input id="eConos" type="checkbox" checked> Conos de sombra</label>
+      <label data-capa="experimento" class="casilla"><input id="eConstel" type="checkbox" checked> Constelaciones</label>
+      <h2 data-capa="experimento">Eclipses de 2025 a 2028</h2>
+      <p data-capa="experimento" class="fino">Elige uno y mira cómo cae la sombra. Calculados aquí, no copiados de una lista.</p>
+      <div data-capa="experimento" id="eEclipses" class="lista"></div>
+      <h2 data-capa="datos">Cuánto acierta</h2>
+      <p data-capa="datos" class="fino">Ocho cuerpos que se atraen según Newton, desde la posición de JPL (DE421) del 1 de enero de 2027. En cuatro años, la Luna se separa de la efeméride de JPL menos de 2 km y 0,006°. Salen los mismos 18 eclipses, con menos de 1 minuto de diferencia en el instante máximo.</p>
+      <p data-capa="datos" class="fino">No incluye relatividad, mareas ni el achatamiento de la Tierra. Nubes, relieve lunar y brillos son ilustrativos. Costas de Natural Earth y estrellas de Hipparcos. Los movimientos de cámara no son un vuelo.</p>
+      <p data-capa="experimento" class="fila"><button id="eVolver">Volver al campus</button></p>
     </section>
     <section data-panel="medidas" hidden>
       <h1>Versión 06 y versión 08</h1>
@@ -176,10 +166,44 @@
       <p id="equipo" class="fino"></p>
       <button id="medir" class="principal">Medir ahora (unos 10 s)</button>
       <p id="medicion" role="status"></p>
-      <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="ligera">Ligera</option></select></label>
       <p class="fino">La calidad gráfica no cambia ningún cálculo.</p>
     </section>
   </aside>
+  <div id="menu" role="dialog" aria-modal="true" aria-labelledby="tituloMenu" hidden>
+    <div class="cabeza"><h2 id="tituloMenu" class="marca">GÉNESIS <span>08</span></h2><button id="cerrarMenu" class="principal">Cerrar</button></div>
+    <nav aria-label="Áreas del centro">
+      <h3>Ver</h3>
+      <div class="rejilla">
+        <button data-ir="taller" aria-pressed="true">Montaje del cohete</button>
+        <button data-ir="traslado" aria-pressed="false">Traslado a la plataforma</button>
+        <button data-ir="vuelo" aria-pressed="false">Vuelo</button>
+        <button data-ir="campus" aria-pressed="false">Campus</button>
+        <button data-ir="espacio" aria-pressed="false">Tierra, Luna y Sol</button>
+      </div>
+      <h3>Experimentos</h3>
+      <div class="lista">
+        <button data-abrir="reserva">¿Cuánta batería guardo para un apagón?</button>
+        <button data-abrir="termo">¿Cuánto calor pierde un termo real?</button>
+        <button data-abrir="observatorio">¿Qué puedo ver esta noche?</button>
+        <button data-abrir="estante">¿Cuánto se hundirá un estante?</button>
+        <button data-abrir="fuga">¿Cuánto calor pierde mi depósito?</button>
+        <button data-abrir="energia">¿Cuánto aguantan mis aparatos sin luz?</button>
+        <button data-abrir="instalacion">¿Qué mejora una casa con placas solares?</button>
+        <button data-abrir="baterias">¿Acierta Génesis con baterías reales?</button>
+        <button data-abrir="termica">Cuaderno del laboratorio térmico</button>
+        <button data-abrir="investigacion">Equipo de investigación</button>
+      </div>
+      <h3>Ir a pie a</h3>
+      <div id="sitios" class="rejilla"></div>
+    </nav>
+    <h3>Ajustes</h3>
+    <label>Sensibilidad al mirar <output id="oSensibilidad"></output><input id="sensibilidad" type="range" min="0.4" max="2" step="0.1"></label>
+    <label class="casilla"><input id="invertir" type="checkbox"> Invertir arriba y abajo</label>
+    <label class="casilla"><input id="reducir" type="checkbox"> Reducir el movimiento</label>
+    <label>Calidad gráfica <select id="calidad"><option value="auto">Automática</option><option value="alta">Alta</option><option value="media">Media</option><option value="ligera">Ligera</option></select></label>
+    <p><button data-ir="medidas" aria-pressed="false">Medir el rendimiento</button></p>
+    <details><summary>Archivo histórico</summary><p class="fino">Versiones anteriores y módulos sueltos. Se conservan para consulta. Lo vigente está dentro del campus.</p><div class="lista">@@ARCHIVO@@</div></details>
+  </div>
   <div id="panel" role="dialog" aria-modal="true" aria-labelledby="tituloPanel" hidden><header><div><h2 id="tituloPanel"></h2><p id="lugarPanel" class="fino"></p></div><button id="cerrarPanel" class="principal">Volver al mundo</button></header><div id="marcoPanel"></div></div>
 </main>
 <script src="vendor/three.js"></script>
@@ -225,6 +249,7 @@
 <script>const MEDICIONES=@@MEDICIONES@@</script>
 <script src="../../investigacion/mundo/ciencia.js"></script>
 <script src="salas.js"></script>
+<script src="interfaz.js"></script>
 <script src="centro.js"></script>
 </body>
 </html>
