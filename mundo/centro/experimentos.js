@@ -83,7 +83,7 @@ const Experimentos=(()=>{
     if(vivos?.isConnected){while(vivos.children.length<d.length)vivos.append(el('div',{},el('small'),el('b')));d.forEach(([a,b,c=''],i)=>{const [x,y]=vivos.children[i].children;if(x.textContent!==a)x.textContent=a;if(y.textContent!==b)y.textContent=b;if(y.className!==c)y.className=c})}
   }
   function acabar(){
-    avance=1;paso='resultado';escena.avanzar(1);escena.acabar();const j=Catalogo.juzgar(f,r,v,apuesta),F=f.fuente,V=f.veredictos,T=f.tabla?.(),ancho=raiz.clientWidth-2
+    avance=1;paso='resultado';escena.avanzar(1);escena.acabar();const j=Catalogo.juzgar(f,r,v,apuesta),F=f.fuente,V=f.veredictos,T=r.tabla||f.tabla?.(),ancho=raiz.clientWidth-2
     const reg={cuando:new Date().toISOString(),ficha:f.id,pregunta:f.pregunta,valores:Object.fromEntries(f.controles.map(c=>[c.etiqueta,elegido(c,v[c.clave])])),apuesta:apuesta===null?null:f.apuesta.tipo==='opciones'?f.apuesta.opciones.find(o=>o[0]===apuesta)[1]:num(apuesta,apuesta%1?1:0)+' '+f.apuesta.unidad,juicio:j?.texto||null,frase:r.frase,numeros:r.numeros.map(n=>({etiqueta:n.etiqueta,valor:n.valor,unidad:n.unidad})),comparacion:r.comparacion,evidencia:f.evidencia,limite:f.limite};escribir([...leer(),reg])
     trazo=r.grafico?grafico(r.grafico,ancho):null
     const todo=[f.pregunta,f.importa,r.frase,r.comparacion,...r.numeros.map(n=>n.etiqueta+' '+n.unidad),r.grafico?.y?.titulo||'',f.evidencia,f.limite,f.incertidumbre].join(' '),voc=Catalogo.palabras(todo),enlace=F.doi?'https://doi.org/'+F.doi:F.url
@@ -112,7 +112,7 @@ const Experimentos=(()=>{
   // La escena con reloj propio manda sobre el ensayo; si no lo tiene, manda el ensayo.
   function cuadro(dt){
     if(!r||!abierto||paso!=='corre'&&paso!=='resultado')return;const suyo=escena.reloj();if(suyo!==null){avance=suyo;refrescar();if(paso==='corre'&&avance>=1)acabar();return}
-    if(paso!=='corre'||pausa)return;avance=Math.min(1,avance+dt/(Interfaz.quieto()?DURA_QUIETO:DURA));escena.avanzar(avance);refrescar();if(avance>=1)acabar()
+    if(paso!=='corre'||pausa)return;avance=Math.min(1,avance+dt/(Interfaz.quieto()?Math.max(DURA_QUIETO,(r.dura||0)/2):r.dura||DURA));escena.avanzar(avance);refrescar();if(avance>=1)acabar()
   }
   // Tres preguntas a la vista mientras nadie haya hecho un ensayo; después, un solo botón.
   function portada(){const n=leer().filter(x=>x.ficha).length,c=$('portada'),b=(id,t)=>el('button',{'data-ensayo':id,onclick:()=>abrir(id)},t);c.replaceChildren(...n?[el('button',{class:'ancha',id:'verExperimentos',onclick:()=>{entrar();catalogo()}},'Experimentos: ¿qué quieres saber?')]:[el('h2',{},'¿Qué quieres saber?'),el('div',{class:'lista'},b('apagon-reserva','¿Cuánto aguanta la luz en un apagón?'),b('termo-real','¿Cuánto tarda en enfriarse un termo?'),b('noche','¿Qué puedo ver esta noche?'),el('button',{class:'principal',id:'verExperimentos',onclick:()=>{entrar();catalogo()}},'Ver todas las preguntas'))])}

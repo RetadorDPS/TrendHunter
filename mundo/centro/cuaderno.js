@@ -4,6 +4,7 @@
 const Cuaderno=(()=>{
   const ESTADOS={activa:'En marcha',completa:'Terminada',inconclusa:'Sin respuesta',cancelada:'Detenida',error:'Con error',pendiente:'En espera'},EQUIPO={parada:'Parado',investigando:'Investigando',pausada:'En pausa',agotada:'Sin más preguntas que calcular'}
   const VEREDICTO={respaldada:['Se cumple',true],refutada:['No se cumple',false],resistente:['Aguanta',true],descartada:['No aguanta',false],indecisa:['Depende de los supuestos',null],'no evaluable':['No se puede evaluar',null],'sin evaluar':['Sin evaluar',null],'sin respuesta':['Sin respuesta',null]}
+  const LUGAR={madrid:'Madrid',paris:'París',berlin:'Berlín',utah:'el desierto de Utah',cantabria:'Cantabria',colonia:'Colonia'}
   const FIN=['completa','inconclusa','cancelada','error'],num=(x,d=1)=>x.toLocaleString('es-ES',{maximumFractionDigits:d}),METRICA={reduccion_pct:['Energía que deja de perderse','%',1],diferencia_final_K:['Temperatura final ganada','°C',1],temperatura_final_C:['Temperatura final','°C',1],bajo_minimo_min:['Tiempo por debajo del mínimo','min',0]}
   const lista=x=>x===undefined||x===null?[]:Array.isArray(x)?x:[x],mayus=s=>s?s[0].toUpperCase()+s.slice(1):s
   // Lo que está en marcha, lo que espera y lo terminado, de lo más reciente a lo más antiguo.
@@ -20,6 +21,7 @@ const Cuaderno=(()=>{
       let obtenido=null,duda=null
       if(azar)obtenido='Se cumple en el '+num(q.valor<=1?100*q.valor:q.valor,0)+' % de los sorteos de los supuestos'
       else if(m&&Number.isFinite(q?.valor))obtenido=(q.valor<0&&h.metrica==='reduccion_pct'?'Pierde un '+num(-q.valor,m[2])+' % más':'Salió '+num(q.valor,m[2])+' '+m[1])
+      else if(Number.isFinite(q?.valor)&&Number.isFinite(c?.criterio))obtenido='En el peor caso, '+num(100*q.valor)+'\u00a0%'+(LUGAR[q.lugar]?', en '+LUGAR[q.lugar]:'')+'. Se pedía el '+num(100*c.criterio)+'\u00a0%'
       if(m&&Number.isFinite(q?.minimo)&&Number.isFinite(q.maximo)&&q.pruebas)duda='En '+q.pruebas+' pruebas cambiando los supuestos, entre '+num(q.minimo,m[2])+' y '+num(q.maximo,m[2])+'\u00a0'+m[1]+'. '+(q.cambianCon?.length?'Deja de valer con: '+q.cambianCon.join('; ')+'.':'La respuesta no cambia.')
       return {texto:h.texto||'',regla,rotulo:r,bien,fragil:!!q?.cambianCon?.length,obtenido,duda,motivo:q?.motivo||''}})
   }

@@ -20,14 +20,17 @@ const Equipo=(()=>{
       el('details',{id:'tecnicos'},el('summary',{},'Técnicos de la nave'),el('p',{class:'fino'},'Llevan casco y chaleco. Montan el cohete según el planificador.'),el('dl',{},...tec.flatMap(t=>[el('dt',{},t.nombre),el('dd',{},t.tarea)]))))
   }
   function ficha(id){
-    const p=I.una(id);if(!p)throw Error('Persona desconocida');quien=id;const vivo=el('div',{id:'situacion','aria-live':'polite'})
+    const p=I.una(id);if(!p)throw Error('Persona desconocida');quien=id;const hizo=C.indice(RONDA.campus).hechas.filter(t=>t.responsable===id),vivo=el('div',{id:'situacion','aria-live':'polite'})
     poner('ficha',cabeza('Equipo',lista),el('div',{class:'persona'},insignia(p),el('div',{},el('h1',{},p.id),el('p',{class:'fino'},p.funcion+' · '+p.lugar))),el('p',{},p.hace),vivo,
+      hizo.length?el('div',{},el('h2',{},'Lo que propuso en la ronda del refugio'),el('p',{class:'fino'},'Terminada el '+fechaR+'. No es actividad en directo.'),el('div',{class:'lista'},...hizo.map(filaDe))):null,
       p.temas.length?el('div',{},el('h2',{},'Preguntas de su tema'),el('div',{class:'lista'},...p.temas.map(t=>el('button',{'data-tema':t,onclick:()=>Experimentos.abrir(t)},Catalogo.una(t).pregunta)))):null,
       el('p',{class:'fino'},'Personaje de GÉNESIS que sigue reglas. El nombre es un homenaje: no representa a nadie real.'),
       pie(el('button',{id:'irPersona',onclick:()=>escena.acercarse(id)},'Ir a su puesto'),el('button',{class:'principal',id:'susDatos',onclick:()=>escena.sala(p.sala)},p.boton)))
     firma='';refrescar()
   }
   // --- Cuaderno: el índice de investigaciones y la hoja de cada una. Se rehace solo cuando la memoria avanza.
+  // La ronda del hábitat la hizo el mismo equipo en la consola de la sesión B. Está terminada: se lee, no se reanuda.
+  const RONDA=RONDA_EQUIPO,deRonda=id=>Object.hasOwn(RONDA.detalles,id),fechaR=new Date(RONDA.campus.en).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
   let aviso='';const C=Cuaderno,hora=x=>new Date(x).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})
   async function ordenar(o){aviso='Un momento…';firma='';refrescar();let r;try{r=await escena.ordenar(o)}catch(e){r={ok:false,mensaje:e.message}}aviso=r?.ok?'':(r?.mensaje||'No se ha podido.');firma='';refrescar()}
   const filaDe=t=>el('button',{class:'ficha tarea','data-tarea':t.id,'data-estado':t.estado,onclick:()=>hojaEn(t.id)},el('b',{},t.titulo),el('span',{},(t.intento?'Intento '+t.intento+' · ':'')+t.rotulo+' · '+t.responsable+' · '+t.hechos+(t.hechos===1?' prueba':' pruebas')+(t.fallos?' · '+t.fallos+(t.fallos===1?' fallo':' fallos'):'')))
@@ -46,13 +49,14 @@ const Equipo=(()=>{
     const i=C.indice(c),k=i.cuenta
     return [el('p',{class:'aviso'+(i.estado==='investigando'?' bien':''),id:'estadoC'},el('b',{},i.rotulo),i.estado==='investigando'?'Trabaja una persona cada vez. Sigue aunque cierres este panel, pero no si cierras la página.':i.motivo||'Nadie investiga ahora.'),mandosRonda(c),nota,
       i.total?el('p',{class:'fino',id:'cuentaC'},i.total+(i.total===1?' pregunta':' preguntas')+': '+(k.completa||0)+' terminadas, '+((k.inconclusa||0)+(k.cancelada||0)+(k.error||0))+' sin respuesta y '+((k.pendiente||0)+(k.activa||0))+' por acabar. Fallos guardados: '+i.fallos+'.'):el('p',{},'Todavía no hay ninguna pregunta en este navegador.'),
-      grupo('Ahora mismo',i.marcha),grupo('Esperan su turno',i.espera,4),grupo('Terminadas',i.hechas)]
+      grupo('Ahora mismo',i.marcha),grupo('Esperan su turno',i.espera,4),grupo('Terminadas',i.hechas),rondaHecha()]
   }
+  const rondaHecha=()=>{const i=C.indice(RONDA.campus);return el('div',{id:'rondaHecha'},el('h2',{},'Ronda del refugio, ya terminada'),el('p',{class:'fino'},'Las hizo el mismo equipo el '+fechaR+', fuera de esta página. No es actividad en directo.'),el('div',{class:'lista'},...i.hechas.slice().reverse().map(filaDe)))}
   function unaHoja(c,nota){
-    const h=C.hoja(c,escena.detalle(hojaDe));if(!h)return [el('h1',{},'Hoja no encontrada'),el('p',{},'Esa investigación no está en la memoria de este navegador.')]
+    const vieja=deRonda(hojaDe);if(vieja)c=RONDA.campus;const h=C.hoja(c,vieja?RONDA.detalles[hojaDe]:escena.detalle(hojaDe));if(!h)return [el('h1',{},'Hoja no encontrada'),el('p',{},'Esa investigación no está en la memoria de este navegador.')]
     const par=(...x)=>x.filter(([,v])=>v).flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)]),salto=(t,x)=>el('button',{class:'ficha','data-tarea':x.id,onclick:()=>hojaEn(x.id)},el('span',{},t),el('b',{},x.titulo))
     return [el('h1',{class:'menor2'},h.pregunta),el('p',{class:'aviso'+(h.estado==='activa'&&c.estado==='investigando'?' bien':''),id:'estadoH'},el('b',{},h.rotulo),h.fin&&h.balance||h.informe||(h.ultima?h.ultima.rol+': '+h.ultima.texto:h.porque)),
-      el('div',{class:'mandosC'},!h.fin&&c.estado==='investigando'?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,c.estado==='pausada'?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null,h.fin?null:el('button',{id:'detener',onclick:()=>ordenar({tipo:'cancelar',runId:h.id})},'Detener esta pregunta')),nota,
+      vieja?el('p',{class:'fino',id:'deRonda'},'Ronda terminada el '+fechaR+', fuera de esta página. No es actividad en directo.'):null,el('div',{class:'mandosC'},!h.fin&&c.estado==='investigando'?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,c.estado==='pausada'?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null,h.fin?null:el('button',{id:'detener',onclick:()=>ordenar({tipo:'cancelar',runId:h.id})},'Detener esta pregunta')),nota,
       el('h2',{},h.hipotesis.length===1?'Lo que se apostó antes de calcular':'Lo que se apostó antes de calcular ('+h.hipotesis.length+')'),el('div',{class:'lista',id:'hipotesis'},...h.hipotesis.map(x=>el('div',{class:'ficha'},el('b',{},x.texto),x.regla?el('span',{class:'linea'},'Se cumple si · '+x.regla):null,el('span',{class:'linea veredicto'+(x.bien===true?' si':x.bien===false?' no':'')},(x.bien===true?'✓ ':x.bien===false?'✗ ':'· ')+x.rotulo+(x.fragil&&x.bien?', pero no con todos los supuestos':'')+(x.obtenido?'. '+x.obtenido:'')+'.'),x.duda?el('span',{class:'linea'},x.duda):null,x.motivo?el('span',{class:'linea'},x.motivo):null))),
       el('h2',{},'Cuánto fiarse'),el('p',{id:'evidenciaH'},el('b',{},h.evidencia[0]+'. '),h.evidencia[1]),h.incertidumbre?el('p',{class:'fino'},h.incertidumbre):null,
       el('h2',{},'Qué viene ahora'),el('p',{id:'proximaH'},h.proxima),h.hijas.length||h.madre?el('div',{class:'lista'},...h.hijas.map(x=>salto('Salió de aquí',x)),h.madre?salto('Viene de',h.madre):null):null,
