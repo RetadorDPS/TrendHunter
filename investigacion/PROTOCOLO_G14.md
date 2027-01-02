@@ -38,3 +38,17 @@ Acerté S1, H1 y que Málaga fallaría. Me equivoqué en S2.
 **Qué permite comprender.** La batería la decide la sombra más larga, no el tiempo total sin sol. La órbita que más luz recibe es la que más batería necesita, aunque la use 93 días al año. La órbita baja la usa unas 15 veces al día.
 **Qué no es legítimo concluir.** Qué órbita es mejor. El desgaste puede darle la vuelta: muchas descargas pequeñas o pocas y profundas. Tampoco nada sobre el calor.
 **Qué pregunta abre, para G15:** contando el desgaste de la batería, ¿sigue ganando la órbita baja?
+
+## Kepler y Faraday · primeros encargos propios
+
+`espacio/equipo.js`, protocolo `equipo-espacio-1.0`. Reglas escritas, sin IA. Cada hipótesis queda anotada antes de su primer ensayo. Se repite con `node investigacion/espacio/equipo.js investigar 4`.
+
+| Quién | Hipótesis | Resultado |
+|---|---|---|
+| Kepler | A 1.000 km, siguiendo el amanecer, ningún día hay sombra | **Refutada:** 59 días |
+| Kepler | El límite está a 1.400 km o menos | **Refutada:** entre 1.440 y 1.450 km |
+| Faraday | La órbita del amanecer pide la mitad de batería que la geoestacionaria, aguante lo que aguante la batería | **Refutada:** con 2.500 ciclos pide el 74 % |
+| Faraday | Bastan 5.800 ciclos para que pida la mitad | Respaldada: bastan unos 3.850 |
+
+**Contraste externo.** Un trabajo de 2026 ([arXiv 2611.19726](https://arxiv.org/pdf/2611.19726), visto solo en extracto: desde aquí no se puede abrir) da unos 1.400 km. Primera explicación mía: el plano no está en su mejor posición. **Falla:** moverlo de −8 a 8 grados no baja el límite. Segunda: la definición de sombra. A mano salen 1.391 km si solo cuenta la sombra completa y 1.442 si cuenta también la penumbra, como en el motor. Explica la diferencia, pero no sé qué sombra usa aquel trabajo.
+**Qué no es legítimo concluir.** Que esa órbita sea buena: no se cuentan la radiación, el coste de llegar ni los restos en órbita.

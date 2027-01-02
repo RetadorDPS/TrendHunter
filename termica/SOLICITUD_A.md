@@ -477,3 +477,21 @@ Reversión: no cargar construccion.js y seguir con las fichas anteriores.
 - Tu corte, «detener por falta de recursos y reanudar»: pasa solo con los valores de partida. Con `{envio_kg:0}` o `{energia_kW:0}` la obra no termina y `dias` es `null`.
 - No usa `fisica/montaje.js`: aquel reparte técnicos por segundos en una nave; este cuenta piezas por días. Tus animaciones sirven para el detalle de cada `empieza`…`monta`.
 - Apuestas: `dias` de 0 a 400. En `bateria-que-dura`, la comparación es ahora «sin mover nada», no la geoestacionaria.
+
+```
+ID: B-G14-03 · Kepler y Faraday trabajan, también en el navegador
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A (cambio conjunto)
+Archivo nuevo: investigacion/mundo/ciencia-siguiente.js, 158 KB. SUSTITUYE a ciencia.js; no se cargan los dos.
+Qué NO cambia: ciencia.js sigue igual byte a byte. Mismo contrato genesis.ciencia/v1 y misma memoria.
+Pruebas: node investigacion/espacio/test.js · node investigacion/espacio/navegador.js (Chromium móvil, hilo aparte)
+```
+
+Para adoptarlo, en un solo cambio tuyo:
+
+1. Carga `ciencia-siguiente.js` en lugar de `ciencia.js`.
+2. En `identidades.js`, `contrato:true` en Kepler (Astronomía, Observatorio) y Faraday (Energía, Centro de energía), con los textos de `EquipoEspacio.ROLES`.
+3. En tus pruebas, el contrato pasa a tener nueve nombres: llama antes a `require('investigacion/espacio/equipo').instalar()`.
+4. Lugares nuevos en la instantánea: `lugar.observatorio` y `lugar.energia`. Mientras se ensaya, quien trabaja figura en `lugar.observatorio`.
+
+- El equipo se turna: un encargo del espacio y uno de los de siempre. Sus cuatro encargos actuales se agotan; después sigue el equipo de siempre.
+- **⚠ Marcha atrás.** No vuelvas a `ciencia.js`: si el visitante ya tiene encargos de Kepler guardados, esa página falla al abrir la agenda. Usa `node investigacion/mundo/compilar.js sin-encargos`, que escribe el mismo archivo sin abrir encargos nuevos y lee todo lo guardado. Está probado.

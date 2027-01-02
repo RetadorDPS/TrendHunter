@@ -24,6 +24,14 @@ return Object.freeze({version:'1.1',montar,contrato:ServicioCiencia.FORMATO+'/'+
   validarCampus:Contrato.validarCampus,validarTelemetria:Contrato.validarTelemetria,...PanelesCiencia})
 })()
 `
+// Lo mismo con Kepler y Faraday trabajando. Aparte hasta que A lo adopte: sustituye a ciencia.js, no se carga a la vez.
+const cambiar=(t,a,b)=>{if(t.split(a).length!==2)throw Error('ciencia.js ha cambiado: '+a.slice(0,60));return t.replace(a,()=>b)}
+const siguienteCon=propone=>{let x=cambiar(js,'return {'+nombres+'}}',['../solar/modelo.js','../orbita/modelo.js','../central/modelo.js','../espacio/equipo.js'].map(leer).join('\n')+'\nEquipoEspacio.instalar('+propone+')\nreturn {'+nombres+',EquipoEspacio}}')
+x=cambiar(x,'const {'+nombres+'}=','const {'+nombres+',EquipoEspacio}=')
+return cambiar(x,leer('lugares.js'),cambiar(leer('lugares.js'),'const LugaresCiencia=','const LugaresBase=').replace(/\nif\(typeof module[^\n]*/,'')+`
+const LugaresCiencia={...LugaresBase,lugares:{...LugaresBase.lugares,...EquipoEspacio.LUGARES.lugares},agentes:{...LugaresBase.agentes,...EquipoEspacio.LUGARES.agentes},laboratorios:{...LugaresBase.laboratorios,espacio:{lugar:'lugar.observatorio',equipo:null}}}`)}
+// Marcha atrás: node compilar.js sin-encargos. Lee lo guardado por Kepler y Faraday y no abre nada nuevo.
+const cienciaSiguiente=siguienteCon(true),cienciaLectura=siguienteCon(false)
 // Electricidad y calor va aparte: cambiarlo no obliga a recompilar el mundo que ya usa ciencia.js.
 const acople=`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano. Motores de termica/ y energia/ sin modificar.
@@ -103,5 +111,5 @@ const CSS_PANEL=${estilo}
 ${leer('baterias-panel.js')}
 return {contrato:${JSON.stringify(evidencia.CONTRATO)},montar:PanelBaterias.montar}})()
 `,baterias=panelBaterias(fs.existsSync(hay)?JSON.parse(fs.readFileSync(hay)):null)
-if(require.main===module){/* preguntas.js es la versión que A tiene integrada: no se regenera aquí. */fs.writeFileSync(path.join(__dirname,'preguntas-siguiente.js'),preguntas);fs.writeFileSync(path.join(__dirname,'habitat.js'),habitat);fs.writeFileSync(path.join(__dirname,'solar.js'),solar);fs.writeFileSync(path.join(__dirname,'orbita.js'),orbita);fs.writeFileSync(path.join(__dirname,'central.js'),central);fs.writeFileSync(path.join(__dirname,'construccion.js'),construccion);fs.writeFileSync(path.join(__dirname,'conocimiento-siguiente.js'),conocimiento);fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople,fuga,apagon,termo,preguntas,habitat,solar,orbita,central,construccion,conocimiento,baterias,panelBaterias}
+if(require.main===module){/* preguntas.js es la versión que A tiene integrada: no se regenera aquí. */fs.writeFileSync(path.join(__dirname,'preguntas-siguiente.js'),preguntas);fs.writeFileSync(path.join(__dirname,'habitat.js'),habitat);fs.writeFileSync(path.join(__dirname,'solar.js'),solar);fs.writeFileSync(path.join(__dirname,'orbita.js'),orbita);fs.writeFileSync(path.join(__dirname,'central.js'),central);fs.writeFileSync(path.join(__dirname,'construccion.js'),construccion);fs.writeFileSync(path.join(__dirname,'ciencia-siguiente.js'),process.argv[2]==='sin-encargos'?cienciaLectura:cienciaSiguiente);fs.writeFileSync(path.join(__dirname,'conocimiento-siguiente.js'),conocimiento);fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,cienciaSiguiente,cienciaLectura,acople,fuga,apagon,termo,preguntas,habitat,solar,orbita,central,construccion,conocimiento,baterias,panelBaterias}

@@ -121,4 +121,5 @@ Hecho también la parte 8 de G12: el gas que vuelve explica el fallo de la caja 
 ## G15-02 y G16 · gasto al sol y obra en órbita
 
 `PROTOCOLO_G15.md`, segunda parte, y `PROTOCOLO_G16.md`. Motor `construccion/`, ficha `obra-en-orbita`. Fallan M2 y M3: los repuestos retrasan la obra.
-**Siguiente:** encargos de Faraday y Kepler en un archivo «siguiente»; B-G17-01, balances de recursos; en G16, cuánta espera hace útil un repuesto.
+Kepler y Faraday trabajan en `espacio/equipo.js`; para el navegador, `mundo/ciencia-siguiente.js`. Falta que A lo adopte.
+**Siguiente:** B-G17-01, balances de recursos; en G16, cuánta espera hace útil un repuesto.
