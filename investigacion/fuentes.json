@@ -310,6 +310,18 @@
    "url": "https://www.cdc.gov/niosh/npg/npgd0103.html",
    "condicionesDeUso": "publicación del Gobierno de EE. UU.",
    "estado": "usado"
+  },
+  {
+   "id": "nasa-power",
+   "dato": "Sol total, directo y difuso, y temperatura del aire, hora a hora",
+   "valor": "ver PROTOCOLO_G12.md",
+   "unidades": "W/m², °C",
+   "dominio": "celdas de 1° para el sol y 0,5° para la temperatura, 2001 a 2023",
+   "procedencia": "NASA POWER v10: CERES SYN1deg y MERRA-2",
+   "incertidumbre": "en 45° N, 8° E, 6 % menos de sol al año que PVGIS y 9 % menos en invierno",
+   "url": "https://power.larc.nasa.gov",
+   "condicionesDeUso": "CC BY 4.0",
+   "estado": "usado"
   }
  ]
 }

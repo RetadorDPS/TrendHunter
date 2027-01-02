@@ -1,0 +1,10 @@
+'use strict'
+// Una IA local opcional puede proponer una pregunta del hábitat. Apagada salvo que alguien ponga GENESIS_IA_URL en su propio equipo.
+// Recibe un resumen cerrado y devuelve un JSON de la lista admitida. No calcula, no ve rutas ni archivos, no manda órdenes y no toca resultados.
+const IA=require('../ia'),E=require('./equipo'),MAX=8000
+const TIPOS=['cuando','frio','barata','bomba'],LUGARES=['madrid','paris','berlin','utah','cantabria','colonia']
+const resumen=m=>Object.values(m.trabajos).filter(t=>t.lab==='habitat'&&t.campana?.veredictos.length).map(t=>({tipo:t.entrada.tipo,lugares:t.entrada.lugares,criterio:t.entrada.criterio,veredicto:t.campana.veredictos[0].estado,valor:t.campana.veredictos[0].valor}))
+function validar(texto){if(typeof texto!=='string'||texto.length>MAX)throw Error('Respuesta demasiado larga');const x=JSON.parse(texto);if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).some(k=>!['tipo','lugares','criterio','umbral_pct','motivo'].includes(k)))throw Error('Campos no admitidos');const {motivo,...e}=x;if(!TIPOS.includes(e.tipo))throw Error('Tipo no admitido');return {lab:'habitat',entrada:E.normalizar(e),motivo:String(motivo||'').replace(/[\u0000-\u001f]/g,' ').slice(0,300)}}
+async function proponer(cfg,m){const prompt='Propón UNA prueba nueva para un refugio virtual aislado. Responde solo JSON: {"tipo":"","lugares":[],"criterio":0.2,"umbral_pct":70,"motivo":""}. Tipos: '+TIPOS.join(', ')+'. Lugares: '+LUGARES.join(', ')+'. Umbrales: 30, 50, 70, 90. Ya se sabe: '+JSON.stringify(resumen(m))
+  const r=await fetch(cfg.url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(120000),headers:{'Content-Type':'application/json'},body:JSON.stringify({model:cfg.modelo,prompt,stream:false,format:'json'})});if(!r.ok)throw Error('El modelo local respondió '+r.status);let n=0;const p=[];for await(const c of r.body){n+=c.length;if(n>1e5)throw Error('Respuesta demasiado larga');p.push(c)}return validar(JSON.parse(Buffer.concat(p).toString('utf8')).response)}
+module.exports={configurar:IA.configurar,validar,proponer,resumen}

@@ -66,12 +66,26 @@ const CSS_PANEL=${estilo}
 ${leer('termo-panel.js')}
 return TermoMedido})()
 `
+// Hábitat virtual aislado: motor, seis meses de clima y contrato genesis.habitat/v1. Aparte: nadie más lo necesita.
+const mHab=require('../habitat/muestra.json'),habitat=`'use strict'
+// Generado por investigacion/mundo/compilar.js. No editar a mano. Motores de energia/ y termica/ sin modificar. Clima: NASA POWER v10, CC BY 4.0.
+const HabitatGenesis=(()=>{const module=undefined
+const EnergiaBalance=(()=>{
+${leer('../../energia/modelo.js')}
+return {simularBalance}})()
+${leer('../../termica/modelo.js')}
+${leer('../habitat/modelo.js')}
+const MUESTRA_HABITAT=${JSON.stringify(mHab)},ELEGIDO_HABITAT=${JSON.stringify(require('../habitat/resumen.json').elegido)}
+${leer('../habitat/contrato.js')}
+return ContratoHabitat})()
+`
+const ciu=require('../habitat/ciudades.json')
 // Experimentos para cualquier persona. Lleva solo los números medidos que usan las fichas.
 const gd=require('../celda-guardada/resumen.json').condiciones,gl=require('../celda-guardada-lfp/control.json').perdida,guardada=Object.fromEntries([['nmc25',gd['25/95'],gd['25/50'],95,50],['nmc45',gd['45/95'],gd['45/50'],95,50]].map(([k,a,b,x,y])=>[k,{dias:b.dias,llena:{nivel:x,pierde:a.celdas.map(c=>c.pierde)},media:{nivel:y,pierde:b.celdas.map(c=>c.pierde)}}]).concat([35,50].map(t=>['lfp'+t,{dias:850,llena:{nivel:100,pierde:gl[t+'/100']},media:{nivel:75,pierde:gl[t+'/75']}}]))),despacio=require('../celda-despacio/resumen.json').perdidas,frio=require('../celda-cero/resumen-b.json'),jb=require('../baterias/evidencia.json'),viejas=jb.sistemas.filter(s=>s.medido.capacidad.length>1).map(s=>{const a=s.medido.capacidad[0],b=s.medido.capacidad.at(-1);return {id:s.id,anios:+(b.anios-a.anios).toFixed(2),cambio:+(b.kWh/a.kWh-1).toFixed(4)}}).filter(x=>x.anios>=2)
 const preguntas=`'use strict'
 // Generado por investigacion/mundo/compilar.js. No editar a mano. Fuentes de datos en cada ficha.
 const PreguntasGenesis=(()=>{
-${fs.readFileSync(path.join(__dirname,'../aire/modelo.js'),'utf8').replace("'use strict'\n",'').replace(/if\(typeof module.*\n?$/,'')}const DATOS_PREGUNTAS=${JSON.stringify({cortes:{muestra:require('../cortes-reales/muestra.json'),sitios:Object.fromEntries(Object.entries(require('../cortes-reales/resumen.json').sitios).map(([k,x])=>[k,{cortes:x.cortes,error:x.medidas.R1,diez:x.medidas.R2}]))},inversor:(x=>({tipico:x.pso_W.mediana,bueno:x.pso_W.p10,con:x.medidas.N3,conBueno:x.medidas.N4}))(require('../inversores/resumen.json')),frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},guardada,casas:{tabla:require('../cien-casas/ayuda.json').tabla,imprescindible:(x=>[Math.min(...x),Math.max(...x)])(require('../aparatos/resumen.json').detalle.map(x=>x.imprescindible)),kWh_dia:require('../cien-casas/semanas.json').imprescindible_kWh_dia,nublado:(t=>({kWp:3,sin:t.find(x=>x.kWp===3&&!x.inversor_W).llegan,con:t.find(x=>x.kWp===3&&x.inversor_W).llegan}))(require('../cien-casas/nublado.json').tabla)},viejas,medianaViejas:jb.predicciones[1].mediana})}
+${fs.readFileSync(path.join(__dirname,'../aire/modelo.js'),'utf8').replace("'use strict'\n",'').replace(/if\(typeof module.*\n?$/,'')}const DATOS_PREGUNTAS=${JSON.stringify({ciudades:Object.fromEntries(Object.entries(ciu.tabla).filter(([k])=>k!=='italia').map(([k,t])=>[k,{nombre:ciu.sitios[k].nombre,t:Object.fromEntries(Object.entries(t).filter(([c])=>!c.endsWith('/0')).map(([c,x])=>[c,[+x.llegan.toFixed(3),+x.peor.toFixed(3),x.cual]]))}])),cortes:{muestra:require('../cortes-reales/muestra.json'),sitios:Object.fromEntries(Object.entries(require('../cortes-reales/resumen.json').sitios).map(([k,x])=>[k,{cortes:x.cortes,error:x.medidas.R1,diez:x.medidas.R2}]))},inversor:(x=>({tipico:x.pso_W.mediana,bueno:x.pso_W.p10,con:x.medidas.N3,conBueno:x.medidas.N4}))(require('../inversores/resumen.json')),frio:{despacio:{LFP_0:despacio.LFP_0.lento,LFP_10bajo:despacio.LFP_10bajo.lento,NMC_0:despacio.NMC_0.lento,NMC_10bajo:despacio.NMC_10bajo.lento},rapido:frio.pierdeEnergia},guardada,casas:{tabla:require('../cien-casas/ayuda.json').tabla,imprescindible:(x=>[Math.min(...x),Math.max(...x)])(require('../aparatos/resumen.json').detalle.map(x=>x.imprescindible)),kWh_dia:require('../cien-casas/semanas.json').imprescindible_kWh_dia,nublado:(t=>({kWp:3,sin:t.find(x=>x.kWp===3&&!x.inversor_W).llegan,con:t.find(x=>x.kWp===3&&x.inversor_W).llegan}))(require('../cien-casas/nublado.json').tabla)},viejas,medianaViejas:jb.predicciones[1].mediana})}
 ${leer('preguntas-nucleo.js')}
 return Preguntas})()
 `
@@ -87,5 +101,5 @@ const CSS_PANEL=${estilo}
 ${leer('baterias-panel.js')}
 return {contrato:${JSON.stringify(evidencia.CONTRATO)},montar:PanelBaterias.montar}})()
 `,baterias=panelBaterias(fs.existsSync(hay)?JSON.parse(fs.readFileSync(hay)):null)
-if(require.main===module){/* preguntas.js es la versión que A tiene integrada: no se regenera aquí. */fs.writeFileSync(path.join(__dirname,'preguntas-siguiente.js'),preguntas);fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
-module.exports={ciencia:js,acople,fuga,apagon,termo,preguntas,baterias,panelBaterias}
+if(require.main===module){/* preguntas.js es la versión que A tiene integrada: no se regenera aquí. */fs.writeFileSync(path.join(__dirname,'preguntas-siguiente.js'),preguntas);fs.writeFileSync(path.join(__dirname,'habitat.js'),habitat);fs.writeFileSync(path.join(__dirname,'termo-medido.js'),termo);fs.writeFileSync(path.join(__dirname,'baterias.js'),baterias);fs.writeFileSync(path.join(__dirname,'apagon.js'),apagon);fs.writeFileSync(path.join(__dirname,'medir-fuga.js'),fuga);fs.writeFileSync(path.join(__dirname,'ciencia.js'),js);fs.writeFileSync(path.join(__dirname,'electricidad-calor.js'),acople);console.log('ciencia.js · '+Math.round(js.length/1024)+' KB')}
+module.exports={ciencia:js,acople,fuga,apagon,termo,preguntas,habitat,baterias,panelBaterias}

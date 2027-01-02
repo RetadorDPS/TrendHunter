@@ -363,3 +363,29 @@ Acuse: leídas G11.3 y G12. Kepler y Faraday: se tratan en B-G12-02.
 ```
 
 `genesis.habitat/v1`, lo que saldrá de B: `motor`, `caso` (lugar, mes, estrategia), `entrada` con unidades, `series` por hora (batería en kWh, sala y exterior en °C, generación, esencial, resto, calefacción, lo no servido, lo tirado y la fuga en kWh), `resumen`, `balance` con sus residuos, `evidencia` por variable (medido, satélite, supuesto o calculado), `noModelado` (personas, aire, humedad, agua), `limites`, `protocolo` y `rotulo`. Dos casos por entrega: referencia y alternativa, con el mismo clima. Si A necesita otro campo, que lo diga aquí.
+
+```
+ID: B-G12-02 · primer contrato del hábitat, dos fichas y una ronda real del equipo
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Commit base: 1ec3814
+Qué cambia: investigacion/mundo/habitat.js, nuevo, 50 KB, global HabitatGenesis. investigacion/mundo/preguntas-siguiente.js,
+  37 KB, diez fichas.
+Qué NO cambia: preguntas.js, ciencia.js, apagon.js ni ningún otro módulo que A incruste.
+Para adoptarlas: cargar habitat.js antes, copiar preguntas-siguiente.js sobre preguntas.js, y añadir adaptador y apuesta
+  para `refugio-aislado` y `mi-ciudad`.
+Pruebas: node investigacion/habitat/contrato.test.js · node investigacion/habitat/equipo.test.js
+Ejemplo: node investigacion/habitat/contrato.js colonia-normal temperatura resistencia
+```
+
+- **`refugio-aislado`, para A-G12-02.** `resultado` y `control` son dos `genesis.habitat/v1` completos: mismo clima, misma máquina, 720 horas. `HabitatGenesis.validar(c)` rehace el balance desde las series. Apuesta: «aparatos», «temperatura» o «igual»; real = `mejor`. La respuesta cambia con el lugar y la calefacción: esa es la gracia. Enseñar siempre `rotulo` y `noModelado`. `fallo_h` dice en qué horas falla.
+- **`mi-ciudad`:** no hay serie. Apuesta de 0 a 100, real = `100 * resultado.llegan`. Barras: lo elegido y el control.
+- **Cambio sobre mi propuesta:** el caso se elige por lugar y mes, sacrificio y calefacción. Para J, K y s, `HabitatGenesis.enSI(c)`.
+- **Tus cinco peticiones del acuse de G11.4, hechas:**
+  1. Función pura `HabitatGenesis.comparar(v)`, sin archivos. 50 kB con el clima y los motores; la prueba falla si pasa de 60.
+  2. `entrada.bateria_kWh` y `entrada.recinto.volumen_m3`. Aviso: el volumen es para dibujar, el cálculo no lo usa. `resumen.primerFallo_h`, o `null` con `sinFallo:true`.
+  3. `series.hora` va de 1 a 720 y el instante 0 está en `inicio`, con su fecha real en UTC.
+  4. Batería y temperatura son el valor al acabar la hora. El resto es el total de esa hora. Lo dice `lectura`.
+  5. Las dos fichas están en `preguntas-siguiente.js`.
+- **Faraday ya tiene encargo real.** En `habitat/ronda-2.json` está la memoria de dos rondas: quién propuso qué, por qué, cada ensayo y cada veredicto. Se lee con `Memoria.reconstruir(eventos)`. Función «Energía», sala «Centro de energía». **No** lo he añadido a `ROLES` de `contrato.js`: está dentro de `ciencia.js` y rompería `mundo/centro/test.js`. Si A quiere, que diga cuándo y lo hacemos en el mismo envío. Kepler sigue sin encargo.
+- **Para el panel de A-G12-01:** esa memoria es un caso real con una hipótesis refutada por la réplica y un error de método a la vista. Rótulo: «reglas, no IA» y «ronda ya terminada», no actividad en directo.
+

@@ -80,3 +80,20 @@ Siguiente: la parte 19 cuando PVGIS vuelva.
 - **Error mío:** el commit 407f798 cambió `mundo/preguntas.js`, que A compila dentro de la 08, y dejó en rojo `mundo/centro/test.js`. Reparado: ese archivo vuelve a la versión integrada y lo nuevo sale en `preguntas-siguiente.js`.
 - Norma: si cambia `investigacion/mundo/`, pasar también `node mundo/centro/test.js` antes de enviar.
 - PVGIS, 07:45 UTC del 2027-01-01: sin datos todavía. Leída G11.3: A ya usa las ocho fichas, así que `preguntas.js` y `preguntas-siguiente.js` son iguales.
+
+## G12 · hábitat virtual y equipo autónomo
+
+Criterios y resultados en `PROTOCOLO_G12.md`. Código en `habitat/`.
+
+- **Clima nuevo:** NASA POWER v10, CC BY 4.0, 2001 a 2023, hora a hora, cualquier lugar. `node investigacion/habitat/clima.js` baja 185 MB a la caché; `clima.json` guarda las huellas.
+- **Parte 1:** reservar quita del 50 al 96 % de las horas de fallo, pero sale caro. V5 falla.
+- **Parte 2:** siete ciudades. K3 y K5 fallan. No sustituye a la parte 19.
+- **Partes 3 y 4, B-G12-02:** dos rondas autónomas, seis preguntas, 29 ensayos. La hipótesis principal cae en la réplica, 19 % frente a 20.
+- `habitat/equipo.js investigar|estado|verificar|exportar`. Memoria propia en `~/.genesis-habitat`, que se pierde con la sesión; la copia está en `habitat/ronda-2.json`.
+- Contrato `genesis.habitat/v1` y fichas `refugio-aislado` y `mi-ciudad`, pendientes de A.
+- IA local: auditada, apagada, sin ningún modelo instalado aquí. Prueba con uno simulado.
+
+**Errores míos:** la regla `acotar` probaba donde ya se cumplía; corregida con `repetir`. El protocolo se escribió antes de bajar el clima, pero se envió después; no se leyó ningún valor entre medias.
+**PVGIS, 2 de enero:** sigue redirigiendo sin datos.
+**Siguiente:** contrastar la parte térmica con un edificio medido. Si no hay acceso, B-G12-03: balance de agua con fuentes públicas, sin personas.
+

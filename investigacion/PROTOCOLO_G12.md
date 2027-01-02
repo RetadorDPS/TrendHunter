@@ -160,3 +160,19 @@ Registrada el 2027-01-02, con la ronda 1 vista. El motor pasa a `habitat-1.2`: e
 
 La bomba da siempre 3, sin perder con el frío: es un supuesto favorable. Las placas se recalculan con la misma regla.
 Mi pronóstico: la primera falla, la segunda falla en Utah y la tercera se cumple.
+
+## Resultado de la parte 4 · ronda 2
+
+Criterios en `71965ff`, antes de ejecutar. 13 ensayos. La memoria completa, con las dos rondas, en `habitat/ronda-2.json`.
+
+| Pregunta | Obtenido | |
+|---|---|---|
+| ¿Con otro umbral pasa la réplica? | 18 % con umbral del 50, 17 % con el 90 | **Refutada** |
+| ¿Sale barato bajar solo la temperatura? | Se sirve el 92 % del resto en Utah, 96 en Cantabria y 93 en Colonia; réplica, 94 | Respaldada |
+| ¿Y con una bomba de calor? | Cortar solo el resto consigue el 82 % en Madrid, 84 en París y 74 en Berlín; réplica, 70 | Respaldada |
+
+**Lo que se aprende: qué sacrificar depende de cómo se calienta el refugio.** Con estufa eléctrica, apagar aparatos consiguió entre el −1 y el 2 % de la mejora en esas tres ciudades. Con bomba de calor, entre el 74 y el 84 %.
+**Aviso que el veredicto no recoge:** en Cantabria, bajar solo la temperatura conservó el 43 % de la mejora, no el 86 o más de las otras ciudades. Con frío suave, los aparatos gastan más que la calefacción. «Basta con bajar la temperatura» no vale en todas partes.
+Qué no es legítimo concluir: consejos para una casa o para personas. Es un modelo de una sola masa, sin contrastar con un edificio.
+Qué pregunta abre, y es la que más importa: si la temperatura que calcula se parece a la de un edificio real cuando se le corta la calefacción. Los [datos medidos de las casas gemelas de Holzkirchen](https://doi.org/10.24406/fordatis/76.2) podrían decirlo. Su web no está en la red permitida de esta sesión.
+
