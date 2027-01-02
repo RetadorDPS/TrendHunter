@@ -124,4 +124,5 @@ Hecho también la parte 8 de G12: el gas que vuelve explica el fallo de la caja 
 Kepler y Faraday trabajan en `espacio/equipo.js`; para el navegador, `mundo/ciencia-siguiente.js`. Falta que A lo adopte.
 G17, `PROTOCOLO_G17.md` y `recursos/`: falla R4; lo que decide es cuántas veces se para el reciclador.
 G18, `viaje/`: el límite es cargar con la fuente de energía. G19, `enjambre/`: falla N2; el techo es material por año × duración.
-**Siguiente:** B-G20, campaña que cruce motores; en G16, cuánta espera hace útil un repuesto.
+G20, `PROTOCOLO_G20.md`: primera cadena entre campos en `espacio/equipo.js` 1.1. `auditoria.js` genera `ESTADO_CIENTIFICO.md`, con la deuda y la cola de preguntas.
+**Siguiente:** la cola de `ESTADO_CIENTIFICO.md`, por orden. Y pasar a frases las claves de criterios que aún enseñan las fichas antiguas.

@@ -2,14 +2,14 @@
 // Kepler y Faraday: lista cerrada, preguntas según el resultado, réplica, memoria y el archivo para el navegador.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),E=require('./equipo'),L=require('../laboratorios'),In=require('../investigadores'),Co=require('../coordinador'),Me=require('../memoria'),Ct=require('../contrato'),K=require('../mundo/compilar'),A=E.laboratorio,copia=x=>JSON.parse(JSON.stringify(x))
 assert.ok(!('Kepler' in Ct.ROLES)&&!L.todos.espacio,'sin instalar no cambia nada');assert.equal(E.instalar(),true);assert.equal(E.instalar(),false)
-for(const x of [null,{tipo:'otra'},{tipo:'limite'},{tipo:'limite',altura_km:100},{tipo:'bateria',anios:2.5},{tipo:'bateria',anios:10,altura_km:900},{tipo:'ciclos',anios:5,codigo:'x'},{tipo:'constructor'}])assert.throws(()=>A.normalizar(x))
+for(const x of [null,{tipo:'otra'},{tipo:'limite'},{tipo:'limite',altura_km:100},{tipo:'bateria',anios:2.5},{tipo:'bateria',anios:10,altura_km:900},{tipo:'ciclos',anios:5,codigo:'x'},{tipo:'constructor'},{tipo:'llevar',kg:100},{tipo:'minima',energia_kWh:200},{tipo:'sinbateria',anios:5}])assert.throws(()=>A.normalizar(x))
 // Contra una cuenta hecha aparte: la órbita que sigue al Sol a 800 km está a 98,6° en los libros.
 assert.ok(Math.abs(E.inclinacion(800)-98.6)<.05,E.inclinacion(800));assert.throws(()=>E.inclinacion(6000))
 // Una ronda mixta, como en el mundo: se turnan con el equipo de siempre y todo queda en la misma memoria.
-const m=Me.vacia(),todo=[],ap=b=>{const e=Me.sellar(m,b);Me.aplicar(m,e);todo.push(...e)};ap(Co.orden(m,{accion:'investigar',limite:9}));const vistos=new Set
-for(let i=0;i<400&&m.estado==='investigando';i++){ap(Co.paso(m));const c=Ct.campus(m);Ct.validarCampus(c);for(const w of c.trabajadores)if(w.estado!=='espera')vistos.add(w.nombre)}
+const m=Me.vacia(),todo=[],ap=b=>{const e=Me.sellar(m,b);Me.aplicar(m,e);todo.push(...e)};ap(Co.orden(m,{accion:'investigar',limite:14}));const vistos=new Set
+for(let i=0;i<600&&m.estado==='investigando';i++){ap(Co.paso(m));const c=Ct.campus(m);Ct.validarCampus(c);for(const w of c.trabajadores)if(w.estado!=='espera')vistos.add(w.nombre)}
 const t=Object.values(m.trabajos),e=t.filter(x=>x.lab==='espacio');assert.equal(m.estado,'parada');assert.ok(vistos.has('Kepler')&&vistos.has('Faraday')&&vistos.has('Newton'),[...vistos]);assert.deepEqual(t.slice(0,6).map(x=>x.lab==='espacio'),[true,false,true,false,true,false]);assert.equal(t.reduce((a,x)=>a+x.errores.length,0),0)
-assert.deepEqual(e.map(x=>[x.entrada.tipo,x.campana.veredictos[0].estado]),[['siempresol','refutada'],['limite','refutada'],['bateria','refutada'],['ciclos','respaldada']]);assert.equal(e[1].padre,e[0].id);assert.equal(e[3].padre,e[2].id)
+assert.deepEqual(e.map(x=>[x.entrada.tipo,x.campana.veredictos[0].estado]),[['siempresol','refutada'],['limite','refutada'],['bateria','refutada'],['ciclos','respaldada'],['sinbateria','refutada'],['minima','indecisa'],['llevar','indecisa']]);assert.equal(e[1].padre,e[0].id);assert.equal(e[3].padre,e[2].id);assert.equal(e[4].padre,e[2].id);assert.equal(e[5].padre,e[4].id);assert.equal(e[6].padre,e[5].id);assert.ok(vistos.has('Curie'))
 for(const x of e){assert.ok(x.campana.ensayos.length<=12);assert.ok(x.campana.ensayos.some(y=>y.tipo==='replica'&&y.rol==='Sócrates'));assert.ok(A.verificar(copia(x.campana)).ok);const malo=copia(x.campana);malo.ensayos[1].valor+=1;assert.equal(A.verificar(malo).ok,false)}
 // El límite está de verdad entre lo que cumple y lo que no.
 {const r=e[1].campana.resumen;assert.ok(r.cumpleDesde>r.fallaHasta&&r.cumpleDesde-r.fallaHasta<=10);assert.equal(E.anio(r.cumpleDesde,2027,1440).dias,0);assert.ok(E.anio(r.fallaHasta-20,2027,1440).dias>0)}
@@ -17,7 +17,9 @@ for(const x of e){assert.ok(x.campana.ensayos.length<=12);assert.ok(x.campana.en
 {const G=Math.PI/180,R=6378.137,libre=(h,pen)=>{const b=(180-23.44-E.inclinacion(h))*G,a=R+h;return a*Math.sin(b)>R+pen*a*Math.cos(b)*Math.tan(.2666*G)},lim=pen=>{let a=600,b=3000;while(b-a>.1){const m=(a+b)/2;libre(m,pen)?b=m:a=m}return b};const r=e[1].campana.resumen;assert.ok(lim(1)>=r.fallaHasta-5&&lim(1)<=r.cumpleDesde+5,lim(1));assert.ok(Math.abs(lim(0)-1391)<2)}
 // La pregunta siguiente cambia si cambia el veredicto.
 {const f=copia(m);f.trabajos[e[0].id].campana.veredictos[0].estado='respaldada';f.trabajos[e[2].id].campana.veredictos[0].estado='respaldada';const c=E.candidatos(f);assert.ok(c.some(x=>x.regla==='afinar'&&x.entrada.altura_km===1000));assert.ok(!c.some(x=>x.entrada.tipo==='ciclos'))}
-assert.ok(Me.reconstruir(todo));assert.equal(Object.values(m.conocimiento).filter(k=>/^espacio-/.test(k.familia)).length,4)
+assert.ok(Me.reconstruir(todo));assert.equal(Object.values(m.conocimiento).filter(k=>/^espacio-/.test(k.familia)).length,7)
+// Cortar en cada paso: cerrar, releer la memoria de un texto y seguir da lo mismo que no parar.
+{let r=Me.vacia(),texto='[]',n=0;const sigue=b=>{const ev=JSON.parse(texto);ev.push(...Me.sellar(r,b));texto=JSON.stringify(ev);r=Me.reconstruir(ev);n++};sigue(Co.orden(r,{accion:'investigar',limite:14}));while(r.estado==='investigando'&&n<600)sigue(Co.paso(r));const limpio=x=>Object.values(x.trabajos).map(y=>[y.entrada,y.estado,y.campana.ensayos.map(({en,...z})=>z),y.campana.veredictos]);assert.deepEqual(limpio(r),limpio(m))}
 // El archivo para el navegador, abierto en limpio.
 ;(async()=>{assert.equal(fs.readFileSync(path.join(__dirname,'../mundo/ciencia-siguiente.js'),'utf8'),K.cienciaSiguiente,'recompilar ciencia-siguiente.js')
   const abre=js=>new Function('module','Blob','Worker',js+';return CienciaGenesis')(),C=abre(K.cienciaSiguiente),al=C.almacenes.memoria(),sin={leer:()=>null,escribir(){}},s=await C.crear({almacen:al,borrador:sin,ritmo_ms:0});assert.equal(s.instantanea().agentes.length,9)

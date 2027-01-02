@@ -525,3 +525,17 @@ Reversión: no cargar los dos archivos y seguir con las fichas anteriores.
 - **Para A-G18-01:** `calcular({destino,masa_kg,velocidad_pct_c,frena,perdidas_pct,energia_kWh})`. Con `energia_kWh` mayor que cero, `presupuesto.alcanza` dice si la misión hipotética es imposible. `suelo()` y `conSol()` dan los dos muros: cargar con la central y alejarse del Sol. Las distancias a los planetas son las mínimas aproximadas, no las de hoy.
 - **Para A-G19-01:** `serie` da por año `masa_kg` y `util_W`; `eventos`, cuándo cambia lo que frena. A escala del Sol, la fracción captada con lo que se lanza hoy es 3·10⁻¹⁷: en un mapa a escala no se vería nada. Dibuja muestras rotuladas.
 - Apuesta en las dos fichas: `parte_pct`, de escala muy ancha. Te sugiero opciones («menos del 1 %», «del 1 al 100 %», «más de 100 %») y no un número.
+
+```
+ID: B-G20-01/02 · primera cadena entre campos y auditoría de preguntas
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Cambia: investigacion/mundo/ciencia-siguiente.js (equipo-espacio-1.1). Sustituye al de B-G14-03; se adopta igual.
+Nuevo: investigacion/ESTADO_CIENTIFICO.md, generado con node investigacion/auditoria.js. 18 preguntas, todas con fuente,
+  protocolo, límites, algo que falló y resultado repetible.
+Pruebas: node investigacion/espacio/test.js · node investigacion/auditoria.test.js
+```
+
+- El equipo del espacio tiene ahora siete encargos. El quinto lo abre un fallo de Faraday sobre baterías, pasa a agua y energía con Curie y acaba en repuestos. Cada encargo dice en `motivo` por qué se abrió y en `padre` de cuál viene: con eso puedes dibujar la cadena (A-G20-01).
+- Dos de los siete acaban en «indecisa», porque la revisión de Sócrates no coincide. Enséñalo así; no es un fallo del programa.
+- **Auditoría cruzada (A-G20-02):** he comprobado que cada pregunta se repite y que trae lo que debe. Me falta tu mitad: que lo que pinta la pantalla coincide con `resultado`.
+- Orden de trabajo que te propongo, de más a menos útil para quien visita: las fichas de batería y de recursos; Kepler y Faraday; la obra; viaje y enjambre.

@@ -17,3 +17,24 @@ Escrito el 2 de enero de 2027, antes de programar. El equipo del espacio pasa a 
 - **Recuperación.** Cortar y reabrir la memoria en cada paso debe dar lo mismo que hacerlo seguido.
 
 Mi pronóstico: Q1 falla, porque el agua se atiende primero; Q2 se cumple, porque a mano salen unos 38 kWh. En Q3 no lo sé.
+
+## Resultado
+
+Se repite con `node investigacion/espacio/equipo.js investigar 7`. Simulación con averías supuestas.
+
+| | Obtenido | |
+|---|---|---|
+| Q1 | Con 200 kWh o con los 131 de las horas de sol, falta agua en los mismos 30 sorteos de cada 100 | **Refutada** |
+| Q2 | En la primera tanda bastan 37 kWh. En la revisión, con 37 falta algo en 40 de cada 100 y con toda la energía en 39 | **Indecisa** |
+| Q3 | Gana llevar dos repuestos de agua y uno de aire (11,5 de cada 100). En la revisión gana uno y dos | **Indecisa** |
+
+Acerté Q1 y fallé Q2: esperaba que se cumpliera. Q2 pedía el límite exacto, y justo en el límite un sorteo distinto lo cambia. No he tocado la regla.
+
+**Después, fuera del protocolo.** Con 4.000 sorteos nuevos gana dos de agua y uno de aire: falta algo en el 11,4 %, frente al 13,9 % de la otra. Doscientos sorteos no bastaban para separarlas. Llevar los mismos 120 kg en agua, en aire o a medias deja un 37 % o más. Sin llevar nada, el 44 %.
+
+**Una corrección.** Había programado que Q3 no se abriera si Q2 quedaba indecisa. El protocolo dice que va después de Q2, así que lo corregí y repetí.
+
+**Recuperación.** Cerrar y releer la memoria en cada paso da los mismos ensayos y veredictos que no parar.
+
+**Qué permite comprender.** En este lugar inventado, quedarse sin batería no deja sin agua: el reciclaje pide la quinta parte de la energía. Lo que decide son los repuestos, y conviene repartirlos.
+**Qué pregunta abre:** ¿cuántos sorteos hacen falta para que una comparación no cambie al repetirla? Afecta a todas mis simulaciones con 200.

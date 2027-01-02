@@ -10,14 +10,14 @@ const RecursosGenesis=(()=>{
   // La avería número n de cada equipo no depende de lo demás: así se comparan decisiones y no suertes.
   function azar(semilla,cosa,n){let t=(Math.imul(semilla+1,2654435761)+(cosa==='agua'?7919:104729)+Math.imul(n+1,69069))>>>0;for(let i=0;i<2;i++){t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);t=(t^t>>>14)>>>0}return (t+.5)/4294967296}
   function calcular(o){const p=validar(o),c={},eventos=[],serie=[],di=(dia,tipo,x)=>eventos.push({dia,tipo,...x});let servida=0,noServida=0,generada=0,sobra=0,corto=false
-    for(const x of COSAS){const v=k=>p[x+'_'+k];c[x]={v,hay:v('reserva'),rep:v('repuestos'),n:0,vuelve:0,parado:false,proxima:0,r:{gastado_kg:0,perdidoEnMarcha_kg:0,perdidoParado_kg:0,fuga_kg:0,falta_kg:0,queda_kg:0,averias:0,diasParado:0},primerFalta:null};c[x].proxima=-Math.log(azar(p.semilla,x,0))*v('averia_dias')}
+    for(const x of COSAS){const v={};for(const k of ['uso','recicla_pct','fuga','reserva','kWh_kg','averia_dias','repuestos'])v[k]=p[x+'_'+k];c[x]={v,hay:v.reserva,rep:v.repuestos,n:0,vuelve:0,parado:false,proxima:0,r:{gastado_kg:0,perdidoEnMarcha_kg:0,perdidoParado_kg:0,fuga_kg:0,falta_kg:0,queda_kg:0,averias:0,diasParado:0},primerFalta:null};c[x].proxima=-Math.log(azar(p.semilla,x,0))*v.averia_dias}
     for(let d=0;d<p.dias;d++){let E=p.energia_kWh*(1-p.envejece_pct_ano/100*d/365);generada+=E;let pedidaNo=0
       for(const x of COSAS){const q=c[x],r=q.r
-        if(q.parado&&d>=q.vuelve){q.parado=false;q.proxima=d-Math.log(azar(p.semilla,x,q.n))*q.v('averia_dias');di(d,'vuelve',{cosa:x})}
-        if(!q.parado&&q.proxima<d+1&&q.v('recicla_pct')>0){q.n++;r.averias++;q.parado=true;if(q.rep>0){q.rep--;q.vuelve=d+p.reparar_dias;di(d,'averia',{cosa:x,repuestos:q.rep})}else{q.vuelve=Infinity;di(d,'averia',{cosa:x,repuestos:0});di(d,'sin-repuesto',{cosa:x})}if(q.vuelve<=d)q.parado=false,q.proxima=d+1-Math.log(azar(p.semilla,x,q.n))*q.v('averia_dias')}
+        if(q.parado&&d>=q.vuelve){q.parado=false;q.proxima=d-Math.log(azar(p.semilla,x,q.n))*q.v.averia_dias;di(d,'vuelve',{cosa:x})}
+        if(!q.parado&&q.proxima<d+1&&q.v.recicla_pct>0){q.n++;r.averias++;q.parado=true;if(q.rep>0){q.rep--;q.vuelve=d+p.reparar_dias;di(d,'averia',{cosa:x,repuestos:q.rep})}else{q.vuelve=Infinity;di(d,'averia',{cosa:x,repuestos:0});di(d,'sin-repuesto',{cosa:x})}if(q.vuelve<=d)q.parado=false,q.proxima=d+1-Math.log(azar(p.semilla,x,q.n))*q.v.averia_dias}
         // Primero se escapa la fuga; luego se usa lo que haya y se recupera una parte.
-        const fuga=Math.min(q.hay,q.v('fuga'));q.hay-=fuga;r.fuga_kg+=fuga;const uso=Math.min(q.hay,q.v('uso')),falta=q.v('uso')-uso;if(falta>1e-9){r.falta_kg+=falta;if(q.primerFalta===null){q.primerFalta=d;di(d,'agotado',{cosa:x})}}
-        const ideal=q.parado?0:uso*q.v('recicla_pct')/100,pide=ideal*q.v('kWh_kg'),f=pide>E?E/pide:1,vuelve=ideal*f;E-=pide*f;servida+=pide*f;pedidaNo+=pide*(1-f)
+        const fuga=Math.min(q.hay,q.v.fuga);q.hay-=fuga;r.fuga_kg+=fuga;const uso=Math.min(q.hay,q.v.uso),falta=q.v.uso-uso;if(falta>1e-9){r.falta_kg+=falta;if(q.primerFalta===null){q.primerFalta=d;di(d,'agotado',{cosa:x})}}
+        const ideal=q.parado?0:uso*q.v.recicla_pct/100,pide=ideal*q.v.kWh_kg,f=pide>E?E/pide:1,vuelve=ideal*f;E-=pide*f;servida+=pide*f;pedidaNo+=pide*(1-f)
         q.hay-=uso-vuelve;r.gastado_kg+=uso;r[q.parado?'perdidoParado_kg':'perdidoEnMarcha_kg']+=uso-vuelve;if(q.parado)r.diasParado++}
       const resto=Math.min(E,p.resto_kWh);servida+=resto;pedidaNo+=p.resto_kWh-resto;sobra+=E-resto;noServida+=pedidaNo;if(pedidaNo>1e-9&&!corto){corto=true;di(d,'sin-energia',{})}
       serie.push({agua:c.agua.hay,aire:c.aire.hay})}

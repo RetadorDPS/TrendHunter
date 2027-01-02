@@ -26,7 +26,7 @@ return Object.freeze({version:'1.1',montar,contrato:ServicioCiencia.FORMATO+'/'+
 `
 // Lo mismo con Kepler y Faraday trabajando. Aparte hasta que A lo adopte: sustituye a ciencia.js, no se carga a la vez.
 const cambiar=(t,a,b)=>{if(t.split(a).length!==2)throw Error('ciencia.js ha cambiado: '+a.slice(0,60));return t.replace(a,()=>b)}
-const siguienteCon=propone=>{let x=cambiar(js,'return {'+nombres+'}}',['../solar/modelo.js','../orbita/modelo.js','../central/modelo.js','../espacio/equipo.js'].map(leer).join('\n')+'\nEquipoEspacio.instalar('+propone+')\nreturn {'+nombres+',EquipoEspacio}}')
+const siguienteCon=propone=>{let x=cambiar(js,'return {'+nombres+'}}',['../solar/modelo.js','../orbita/modelo.js','../central/modelo.js','../recursos/modelo.js','../espacio/equipo.js'].map(leer).join('\n')+'\nEquipoEspacio.instalar('+propone+')\nreturn {'+nombres+',EquipoEspacio}}')
 x=cambiar(x,'const {'+nombres+'}=','const {'+nombres+',EquipoEspacio}=')
 return cambiar(x,leer('lugares.js'),cambiar(leer('lugares.js'),'const LugaresCiencia=','const LugaresBase=').replace(/\nif\(typeof module[^\n]*/,'')+`
 const LugaresCiencia={...LugaresBase,lugares:{...LugaresBase.lugares,...EquipoEspacio.LUGARES.lugares},agentes:{...LugaresBase.agentes,...EquipoEspacio.LUGARES.agentes},laboratorios:{...LugaresBase.laboratorios,espacio:{lugar:'lugar.observatorio',equipo:null}}}`)}
