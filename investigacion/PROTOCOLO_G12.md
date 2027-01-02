@@ -313,3 +313,18 @@ Registrada el 2027-01-02, con la parte 7 vista. **No es a ciegas:** conozco el r
 Hacen falta 20 bajadas para D1, y 4 de ajuste y 6 de juicio para D2.
 Un aviso sobre D1: el mismo aparato mide todos los puntos por turnos. Si arrastra restos de una muestra a otra, vería gas en la entrada sin haberlo. Con estos datos no puedo separar las dos cosas.
 Mi pronóstico: se cumplen los dos.
+
+## Resultado de la parte 8
+
+`habitat/dos-cajas.json`. 22 bajadas; 6 para ajustar la trampilla y 9 para juzgarla. Una se pierde porque falta el gas de la entrada.
+
+| | Obtenido | |
+|---|---|---|
+| D1 · el gas que vuelve lo explica | El ritmo medido pasa de 0,77 a 0,88 veces el calculado; el 95 % de las bajadas queda cerca, antes el 57 % | Se cumple |
+| D2 · dos cajas aciertan el reparto | El error no baja: sube un 4 %. Una caja se equivoca en un 7,4 % y dos en un 6,8 % en mediana, pero caso a caso gana la sencilla en 6 de 9 | **Falla** |
+
+Acerté D1 y me equivoqué en D2. El caudal de la trampilla sale de 117 m³/h.
+**Qué permite comprender.** La caja única no fallaba tanto por ser única como porque le faltaba una entrada: el aire «nuevo» llevaba en mediana un 16 % del gas de la casa. Con la trampilla abierta, separar las dos plantas no aporta nada una hora después de soltar el gas. Más piezas no es mejor modelo.
+**Para el hábitat:** una sola caja de aire sirve si las puertas están abiertas y se cuenta lo que entra. Sigue sin servir la primera hora ni con puertas cerradas.
+Qué no es legítimo concluir: que el aire recirculase de verdad. El aparato puede arrastrar restos de una muestra a otra, como avisé. Y todavía queda un 12 % sin explicar.
+Qué pregunta abre: si ese 12 % es el dormitorio cerrado. Aquí no había sensor de gas, así que estos datos no pueden decirlo.

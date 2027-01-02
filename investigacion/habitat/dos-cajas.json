@@ -1,0 +1,287 @@
+{
+ "formato": "genesis.contraste-dos-cajas/v1",
+ "origen": {
+  "sha256": "73183bda3bed2caa0e6099d6aa1c40edfed29e0e81678c29ab3ebea9722355e9",
+  "doi": "10.24406/fordatis/76.2",
+  "licencia": "CC BY-SA 4.0"
+ },
+ "bajadas": {
+  "total": 22,
+  "ajuste": 6,
+  "juicio": 9
+ },
+ "entra": 0.16428,
+ "razon": 0.88353,
+ "cerca": 0.95455,
+ "trampilla_m3h": 117.13,
+ "enElLimite": false,
+ "errorUna": 0.074412,
+ "errorDos": 0.067735,
+ "mejora": -0.039126,
+ "criterios": {
+  "D1": {
+   "estado": "se cumple",
+   "valor": 0.88353
+  },
+  "D2": {
+   "estado": "falla",
+   "valor": -0.039126
+  }
+ },
+ "lista": [
+  {
+   "dia": "2019-04-02",
+   "entera": true,
+   "entra": 0.31413,
+   "medida": 0.44876,
+   "antes": 0.58602,
+   "calculada": 0.44813,
+   "razon": 1.0014
+  },
+  {
+   "dia": "2019-04-08",
+   "entera": true,
+   "entra": 0.37925,
+   "medida": 0.52229,
+   "antes": 0.58922,
+   "calculada": 0.45608,
+   "razon": 1.1452
+  },
+  {
+   "dia": "2019-04-25",
+   "entera": true,
+   "entra": 0.25443,
+   "medida": 0.35453,
+   "antes": 0.57721,
+   "calculada": 0.43966,
+   "razon": 0.80638
+  },
+  {
+   "dia": "2019-05-06",
+   "entera": true,
+   "entra": 0.078333,
+   "medida": 0.484,
+   "antes": 0.56726,
+   "calculada": 0.53669,
+   "razon": 0.90183
+  },
+  {
+   "dia": "2019-05-07",
+   "entera": true,
+   "entra": 0.089723,
+   "medida": 0.45069,
+   "antes": 0.56231,
+   "calculada": 0.53332,
+   "razon": 0.84506
+  },
+  {
+   "dia": "2019-05-08",
+   "entera": true,
+   "entra": 0.11727,
+   "medida": 0.46782,
+   "antes": 0.55352,
+   "calculada": 0.51532,
+   "razon": 0.90783
+  },
+  {
+   "dia": "2019-05-10",
+   "entera": false,
+   "entra": 0.24955,
+   "medida": 0.33871,
+   "antes": 0.51074,
+   "calculada": 0.4078,
+   "razon": 0.83058
+  },
+  {
+   "dia": "2019-05-15",
+   "entera": false,
+   "entra": 0.20822,
+   "medida": 0.35299,
+   "antes": 0.51074,
+   "calculada": 0.42709,
+   "razon": 0.82649
+  },
+  {
+   "dia": "2019-05-16",
+   "entera": false,
+   "entra": 0.13998,
+   "medida": 0.4293,
+   "antes": 0.51074,
+   "calculada": 0.46587,
+   "razon": 0.92152
+  },
+  {
+   "dia": "2019-05-17",
+   "entera": false,
+   "entra": 0.060609,
+   "medida": 0.57478,
+   "antes": 0.51074,
+   "calculada": 0.50019,
+   "razon": 1.1491
+  },
+  {
+   "dia": "2019-05-20",
+   "entera": false,
+   "entra": 0.080474,
+   "medida": 0.57049,
+   "antes": 0.51074,
+   "calculada": 0.49429,
+   "razon": 1.1542
+  },
+  {
+   "dia": "2019-05-22",
+   "entera": false,
+   "entra": 0.12978,
+   "medida": 0.4113,
+   "antes": 0.51074,
+   "calculada": 0.46956,
+   "razon": 0.87593
+  },
+  {
+   "dia": "2019-05-23",
+   "entera": false,
+   "entra": 0.20324,
+   "medida": 0.34901,
+   "antes": 0.51074,
+   "calculada": 0.42867,
+   "razon": 0.81417
+  },
+  {
+   "dia": "2019-05-28",
+   "entera": true,
+   "entra": 0.10361,
+   "medida": 0.54175,
+   "antes": 0.58922,
+   "calculada": 0.5577,
+   "razon": 0.9714
+  },
+  {
+   "dia": "2019-05-29",
+   "entera": true,
+   "entra": 0.18715,
+   "medida": 0.38403,
+   "antes": 0.58922,
+   "calculada": 0.48807,
+   "razon": 0.78684
+  },
+  {
+   "dia": "2019-06-03",
+   "entera": true,
+   "entra": 0.27641,
+   "medida": 0.35474,
+   "antes": 0.58922,
+   "calculada": 0.43604,
+   "razon": 0.81356
+  },
+  {
+   "dia": "2019-06-04",
+   "entera": true,
+   "entra": 0.19781,
+   "medida": 0.32405,
+   "antes": 0.58922,
+   "calculada": 0.46342,
+   "razon": 0.69926
+  },
+  {
+   "dia": "2019-06-05",
+   "entera": true,
+   "entra": 0.12411,
+   "medida": 0.51083,
+   "antes": 0.58922,
+   "calculada": 0.55324,
+   "razon": 0.92334
+  },
+  {
+   "dia": "2019-06-06",
+   "entera": true,
+   "entra": 0.22391,
+   "medida": 0.43787,
+   "antes": 0.58922,
+   "calculada": 0.4872,
+   "razon": 0.89875
+  },
+  {
+   "dia": "2019-06-12",
+   "entera": true,
+   "entra": 0.14142,
+   "medida": 0.45408,
+   "antes": 0.58922,
+   "calculada": 0.53606,
+   "razon": 0.84708
+  },
+  {
+   "dia": "2019-06-13",
+   "entera": true,
+   "entra": 0.18772,
+   "medida": 0.39676,
+   "antes": 0.58922,
+   "calculada": 0.49975,
+   "razon": 0.79392
+  },
+  {
+   "dia": "2019-06-17",
+   "entera": true,
+   "entra": 0.12649,
+   "medida": 0.47675,
+   "antes": 0.58099,
+   "calculada": 0.535,
+   "razon": 0.89112
+  }
+ ],
+ "reparto": [
+  {
+   "dia": "2019-05-28",
+   "una": 0.081165,
+   "dos": 0.086477,
+   "razon": 1.0655
+  },
+  {
+   "dia": "2019-05-29",
+   "una": 0.042785,
+   "dos": 0.053042,
+   "razon": 1.2397
+  },
+  {
+   "dia": "2019-06-03",
+   "una": 0.062342,
+   "dos": 0.047082,
+   "razon": 0.75522
+  },
+  {
+   "dia": "2019-06-04",
+   "una": 0.062425,
+   "dos": 0.044757,
+   "razon": 0.71696
+  },
+  {
+   "dia": "2019-06-05",
+   "una": 0.074412,
+   "dos": 0.067735,
+   "razon": 0.91026
+  },
+  {
+   "dia": "2019-06-06",
+   "una": 0.052986,
+   "dos": 0.058806,
+   "razon": 1.1098
+  },
+  {
+   "dia": "2019-06-12",
+   "una": 0.10582,
+   "dos": 0.10615,
+   "razon": 1.0031
+  },
+  {
+   "dia": "2019-06-13",
+   "una": 0.076067,
+   "dos": 0.07939,
+   "razon": 1.0437
+  },
+  {
+   "dia": "2019-06-17",
+   "una": 0.097242,
+   "dos": 0.10105,
+   "razon": 1.0391
+  }
+ ]
+}
