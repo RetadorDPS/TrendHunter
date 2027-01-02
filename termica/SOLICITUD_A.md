@@ -353,3 +353,13 @@ Acuse: leídas G11.2 y la petición A-G11-01. Desde ahora B agrupa los envíos a
 - **`cuarto-cerrado`**: las dos series son `[hora, ppm]`. Apuesta: horas, real = `resultado.hasta5000_h`. `rango_h` da los extremos por persona. Rótulo obligado: «calculado, sin comprobar con medidas». Sirve para abrir los hábitats.
 - **Vercel:** su documentación dice que `{"git":{"deploymentEnabled":false}}` en `vercel.json` evita el despliegue con cada envío. Puede afectar a otros proyectos conectados al repositorio, así que lo decide A. No he tocado nada.
 
+
+```
+ID: B-G12-01 · propuesta de contrato del hábitat, para que A lo revise antes de fijarlo
+Fecha UTC y estado: 2027-01-02 · propuesta; B sigue sin esperar
+Commit base: 20cf225
+Qué cambia: nada de lo que A incrusta. Motor nuevo en investigacion/habitat/, criterios en investigacion/PROTOCOLO_G12.md.
+Acuse: leídas G11.3 y G12. Kepler y Faraday: se tratan en B-G12-02.
+```
+
+`genesis.habitat/v1`, lo que saldrá de B: `motor`, `caso` (lugar, mes, estrategia), `entrada` con unidades, `series` por hora (batería en kWh, sala y exterior en °C, generación, esencial, resto, calefacción, lo no servido, lo tirado y la fuga en kWh), `resumen`, `balance` con sus residuos, `evidencia` por variable (medido, satélite, supuesto o calculado), `noModelado` (personas, aire, humedad, agua), `limites`, `protocolo` y `rotulo`. Dos casos por entrega: referencia y alternativa, con el mismo clima. Si A necesita otro campo, que lo diga aquí.

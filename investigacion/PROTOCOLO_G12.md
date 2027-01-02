@@ -1,0 +1,72 @@
+# Protocolo G12 · hábitat virtual aislado
+
+Los criterios se escriben antes de mirar los datos reservados. Los fallos se quedan. Lo anterior está en `PROTOCOLO_G09.md`.
+
+# Parte 1 · B-G12-01: con energía limitada, ¿qué estrategia aguanta mejor 30 días?
+
+Registrada el 2027-01-02. Del clima solo he leído la descripción: variables, unidades, celdas y fechas. Ningún valor.
+
+**Es una investigación numérica.** El recinto no existe y no hay personas en él. No modela aire, humedad, agua ni calor corporal. No dice si alguien estaría seguro 30 días. 15 °C es una raya para contar horas, no un límite de salud.
+
+**Motores:** electricidad de `energia/modelo.js` y calor de `termica/modelo.js`, sin tocarlos. `habitat/modelo.js` solo los une: todo lo que se consume dentro acaba en calor dentro.
+
+| Dato | Valor | De dónde sale |
+|---|---|---|
+| Sol y temperatura | Hora a hora, 2001 a 2023 | NASA POWER v10, CC BY 4.0. Satélite y reanálisis, celdas de 1° y 0,5°. No es una estación en el suelo |
+| Batería, 95 % por sentido | 30 kWh, 5 kW, empieza al 80 % | Supuesto. Las cuentas de carga acertaron con 1 punto de error en 110 cortes reales; el momento de vaciarse no está probado |
+| Inversor | 29 W siempre | Medido: mediana de 768 modelos, parte 20 |
+| Esencial | 250 W constantes | Supuesto |
+| El resto | 250 W de media, el doble de día | Supuesto |
+| Recinto | 40 m², pierde 50 W por °C | Supuesto |
+| Inercia | 165 kJ/K por m², 6,6 MJ/K | Clase media de ISO 13790. Una sola masa: no contrastado con un edificio |
+| Calefactor | 3 kW, resistencia | Supuesto |
+| Placas | 60° hacia el ecuador, rendimiento 0,80 | Supuesto |
+
+**Lugares:** desierto de Utah, Cantabria y Colonia. Elegidos por ser distintos, sin mirar sus datos.
+**Años separados.** Con los inviernos 2001-02 a 2011-12 elijo dos cosas. El tamaño de las placas de cada lugar: 1,3 veces la demanda media. Y los umbrales, iguales para los tres: batería al 30, 50 o 70 % y techo de 22, 24 o 26 °C, los que den menos horas de fallo. Con 2012-13 a 2022-23 juzgo, una vez: 33 episodios de 30 días por lugar, desde el 1 de diciembre, enero y febrero.
+
+**Estrategias.** Mismas máquinas, mismo clima. Deciden solo con la batería, la temperatura y el sol de ese instante.
+- *Referencia:* todo encendido y 20 °C hasta que se acabe.
+- *Reserva:* con la batería bajo el umbral, corta el resto y baja a 16 °C.
+- *Calor:* gasta en calentar de más solo el sol que se iba a tirar.
+- *Ambas.*
+
+Si falta energía, en todas cae primero el resto, luego la calefacción y al final lo esencial.
+**Hora de fallo:** falta algo de lo esencial o la sala baja de 15 °C.
+
+| Predicción | Se cumple si |
+|---|---|
+| V1 · reservar ayuda mucho | Quita el 50 % de las horas de fallo o más en los tres lugares |
+| V2 · guardar calor ayuda | Quita el 10 % o más en dos lugares o más |
+| V3 · juntas suman | *Ambas* quita un 10 % más que *reserva* en dos lugares o más |
+| V4 · resiste la incertidumbre | En 100 sorteos de los supuestos, *reserva* no empeora en el 95 % y la bajada mediana es del 30 % o más, en los tres |
+| V5 · sale barato | *Reserva* deja sin servir el 15 % del resto o menos en los tres |
+| V6 · mejor aislar que almacenar | Con la *referencia*, perder un 20 % menos de calor quita más horas que un 20 % más de batería, en los tres |
+
+Sorteos, uniformes: pérdida ±30 %, inercia de 110 a 260 kJ/K·m², batería del 70 al 100 %, eficiencia de 90 a 97 %, placas del 80 al 110 %, consumos ±20 %, inversor de 18 a 51 W, carga inicial del 50 al 100 %. Los mismos para las dos estrategias.
+Si la *referencia* falla menos de 20 horas en algún lugar, sin veredicto: no hay nada que mejorar.
+
+**La campaña solo vale si** pasan los ocho controles de `habitat/test.js`: sin sol da la cuenta a mano, se enfría como la solución exacta, conserva la energía, coincide con el motor de apagones, converge al afinar el paso, no conoce el futuro, responde al estado inicial y rechaza entradas absurdas. Y si pasar de 15 a 5 minutos cambia las horas de fallo un 5 % o menos.
+
+Mi pronóstico: V1 dudosa, entre el 40 y el 70 %. V2 y V3 fallan: el calor se escapa antes de que llegue el siguiente temporal. V4 se cumple, V5 falla en Colonia y V6 se cumple.
+Decisión: la ficha para el público enseñará la estrategia que gane y lo que cuesta. Si V4 falla, dirá que no se sabe cuál es mejor.
+
+---
+# Parte 2 · dos semanas sin red en siete ciudades, con otra fuente
+
+Registrada el 2027-01-02. PVGIS sigue sin dar datos y la parte 19 queda pendiente, sin cambiar. Esto es un estudio **distinto**, con NASA POWER: sus resultados no la sustituyen.
+
+Casa, batería, consumo, cortes, inviernos y ciudades: los de la parte 19, con su mismo programa. Cambia el sol: placa a 35° al sur calculada con el directo y el difuso de NASA POWER y rendimiento 0,80. La celda es de 1°, unos 100 km: una ciudad costera mezcla mar y tierra.
+
+| Predicción | Se cumple si |
+|---|---|
+| K0 · las fuentes concuerdan | En 45° N, 8° E, los mismos doce meses que el año típico de PVGIS dan un total anual a un 10 % o menos, y de diciembre a febrero a un 20 % o menos |
+| K1 · Mediterráneo | Madrid, Sevilla y Barcelona, 3 kW: 95 % de los cortes o más en las tres |
+| K2 · el norte de España | Bilbao, 3 kW: 90 % o más |
+| K3 · más arriba no basta | París, Londres y Berlín, 3 kW: menos del 90 % en las tres |
+| K4 · el año típico es optimista | En 45° N, 8° E, 18 inviernos dan menos del 97,8 % |
+| K5 · hay inviernos malos | En Bilbao, el peor queda 15 puntos o más por debajo del mediano |
+
+K1 a K5, sin el gasto del inversor. Aparte se dan con 18 y 29 W, lo medido en la parte 20.
+Mi pronóstico: K0 se cumple. K2, 90 %, a cara o cruz.
+Decisión: si K0 falla, no habrá ficha por ciudades con esta fuente.
