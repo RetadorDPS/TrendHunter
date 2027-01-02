@@ -196,3 +196,29 @@ Cada bloque de 12 horas empieza con la temperatura medida y sigue sin volver a m
 No se juzga si falta el caudal del radiador, si quedan menos de 3 días válidos en una fase, o si hay menos de 5 cortes de calor para T2.
 T4 compara un modelo con otro: no valida el hábitat. Una celda de laboratorio no es una casa.
 Mi pronóstico: se cumplen T2, T3 y T4. T1 falla por el sol o por la ventilación.
+
+# Parte 6 · ¿se comporta el modelo como una casa de verdad?
+
+Registrada el 2027-01-02. He leído la especificación y los nombres de las columnas. **Ningún valor medido.**
+
+Datos: [casas gemelas de Holzkirchen](https://fordatis.fraunhofer.de/handle/fordatis/161.2), Fraunhofer IBP, CC BY-SA 4.0. Uso la casa N2: calefacción eléctrica, invierno de 2018-19, hora a hora. Están medidos el calor de cada habitación, el sol en cada fachada, el caudal y la temperatura de la ventilación y el aire de fuera. Nadie vive dentro: los ocupantes son estufas con horario. Cada noche, de 23:00 a 6:00, la consigna baja de 21 a 17 °C.
+
+**Modelo 1**, el del hábitat: una masa. Se ajustan tres números: inercia, pérdida y sol (fachadas sur y este; las persianas del oeste están cerradas).
+**Modelo 2:** aire y paredes por separado, cinco números.
+El calor y la ventilación entran tal como se midieron. La temperatura de la casa es la media de las habitaciones según su volumen.
+
+Ajuste: del 21 de diciembre al 14 de enero. Juicio: del 15 de enero al 1 de febrero, mismo régimen, y del 3 al 28 de febrero, con puertas y una ventana que se abren. Cada bloque empieza a las 23:00 con la temperatura medida y sigue sin volver a mirarla. El modelo 2 arranca con las paredes que dan las 48 horas anteriores.
+
+| Criterio | Se cumple si |
+|---|---|
+| G1 · sirve para un día | Error típico mediano de 1 °C o menos en bloques de 24 h, y la mitad o menos que suponer que no cambia nada |
+| G2 · esconde la caída rápida | De 23:00 a 6:00 la casa cae al menos 1,25 veces lo que dice el modelo 1, en mediana |
+| G3 · dos masas mejoran | Quitan el 30 % del error del modelo 1 o más en bloques de 24 h |
+| G4 · la pérdida es la de la casa | La del modelo 1 queda a un 15 % o menos de 107 W/K, medida aparte por la Universidad de Salford |
+| G5 · sirve para varios días | Error típico mediano de 1,5 °C o menos en bloques de 5 días |
+| G6 · lo aprendido aguanta | El hábitat con dos masas, en la proporción de esta casa y con la misma inercia total, conserva el 70 % de la mejora o más bajando solo la temperatura, en Madrid, París y Berlín |
+
+Una noche cuenta para G2 si el calor medio cae a la mitad o menos de la tarde anterior. Hacen falta 10.
+Las horas con huecos anulan su bloque. Si quedan menos de 20 bloques de un día, no se juzga.
+Mi pronóstico: se cumplen G1, G2, G3, G5 y G6. G4 falla: un ajuste corto suele dar una pérdida menor.
+G6 compara modelos, no valida el hábitat. Una casa de Baviera no es un refugio.
