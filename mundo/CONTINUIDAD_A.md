@@ -377,6 +377,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
 | G11.2 (con G11.1) | ef66da83746f435b2e7a33b0edc55c549b802f3a | dpl_x5w2wsrRuyATg8ZSux1kxjh7zn16 (version.json comprobado) |
+| G13.1 | c38b276c8099067f7c82576b44437eb597979e63 | dpl_A2dNWSAGjHDjUAndRt8kZ9AVSUGE (version.json comprobado) |
 | G12.1 | 2e90a16b7132d9bf9a8283d8a586f705c11f3b5a | dpl_FDTdb2veBizBiVikN2xk5ZQSrMie (version.json comprobado) |
 | G11.4 | c54872816740eaac165c9993ba174898fb1c12e0 | dpl_95UxW9opxPMcA7sckEybERG5N7Kd (version.json comprobado) |
 | G11.3 | 3658cada1b4dbe8b7e98f7b7bb3c6fc0e8ecb501 | dpl_4jbntT6H18i2ANtxJLBARSaRBstz (version.json comprobado) |
