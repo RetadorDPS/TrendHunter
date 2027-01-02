@@ -1,0 +1,528 @@
+{
+ "fuente": "NASA POWER v10: sol de CERES SYN1deg, temperatura de MERRA-2",
+ "licencia": "CC BY 4.0",
+ "url": "https://power.larc.nasa.gov",
+ "almacen": "https://nasa-power.s3.amazonaws.com",
+ "trozos": {
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.51.22": {
+   "bytes": 2426678,
+   "sha256": "d22d62cf4d43601fd3b1afc8d6fac9532488f81007f0a74e56bcab494a0fe044"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.51.55": {
+   "bytes": 2269696,
+   "sha256": "f8a18716552307ee00b0502dfbd4676ec44b07495e51877e9b1cf3b0993b2fb8"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.52.56": {
+   "bytes": 2340264,
+   "sha256": "059bd5e30bf672d26c2af82f6e6a348a075d122b89d9b53e103534889d390fc7"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.52.58": {
+   "bytes": 2261012,
+   "sha256": "55b42e40927fcf68143dd7a8123dad2cf36d204c81c40afba2b6b9b7f8c57127"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.53.56": {
+   "bytes": 2263634,
+   "sha256": "1d5055694c8046f27e7a84a18d4b8d631c8cafafc68bc40272a450e0fd4c9d8a"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.54.60": {
+   "bytes": 2518290,
+   "sha256": "ce4c2ef669813dc6de78994e73470cef30bf381ab1740204e3f5116e3d3c0539"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.55.58": {
+   "bytes": 2144231,
+   "sha256": "bddf3581ef5ceb963a36be97bc41a1c31ddcb526b1aa0df4a981d728040b305f"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.56.57": {
+   "bytes": 2165218,
+   "sha256": "ff8ec3cd059e5fba6b3c99e35bcde25fff64c239feb0463c65996ef7d015bc57"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.56.59": {
+   "bytes": 2186350,
+   "sha256": "d2c90454720fa11652c833a6f97256ea08644591d6726903278d5f6f89b22b07"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/2.57.61": {
+   "bytes": 2149028,
+   "sha256": "5e4ee2de13c4a3813872b464e496e6b64f331b9d7aa3a1e208fdb176d9eb6c16"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.51.22": {
+   "bytes": 2425376,
+   "sha256": "1002982d8c9c11575e11f15467e2edc630a6e3f29a051730ddbcce146c750314"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.51.55": {
+   "bytes": 2271022,
+   "sha256": "5df09a547180a96eee3cba73ea976b323ded655cf91af89add28fa2ff136730d"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.52.56": {
+   "bytes": 2339520,
+   "sha256": "d6b501b285b263986063699a42a5c0d470b3eaf779d811f1ee26825f1f60de80"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.52.58": {
+   "bytes": 2273805,
+   "sha256": "7754a9143685a5fca13a0e9df887bdb98059cb4bd36df4a28fbf280023a85bb5"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.53.56": {
+   "bytes": 2269419,
+   "sha256": "c830dcb0dc4df7fc450e7826bb026a0c61c29d8b912fdf3626af14c86dbf101a"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.54.60": {
+   "bytes": 2516101,
+   "sha256": "5b8e28c648e2945b09aef6ef6121c7bfc64b9316cad8a5aa31db2d66068be81c"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.55.58": {
+   "bytes": 2146662,
+   "sha256": "b08406e7ba437855ab243e3401c929681b0e43d82fe667e5bc5b0ec6dea5de79"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.56.57": {
+   "bytes": 2170642,
+   "sha256": "94c90750a70b6a1e9a6f704b99081cb5bbbad25ef4984e7c2b3d0d322c28634d"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.56.59": {
+   "bytes": 2194243,
+   "sha256": "f582361f39a217169bcc520c3617b6ac2fdbd0fd3bbb03b23a722dedd5e53e05"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/3.57.61": {
+   "bytes": 2144488,
+   "sha256": "cd47221df46118c7aeed2ed94916965ef717cb4c5fae06f94e3941d1a18490a3"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.51.22": {
+   "bytes": 2421364,
+   "sha256": "e2e3840bd472825653412d82b68646cad09c8622e2d830b6581dacc775a307a9"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.51.55": {
+   "bytes": 2272975,
+   "sha256": "31e1478678788cf4b28353ef9739084ceb1994b6448fcfae01aa3e172050491d"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.52.56": {
+   "bytes": 2340228,
+   "sha256": "621427a57c62c5e29cbe2f4058b4023627fd711b2be8d2e58c2626f435a1bd5e"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.52.58": {
+   "bytes": 2261382,
+   "sha256": "a3cbe87359c32ac45144f6306bfc9b0d80e3c34efc017d2cac669a401f14f8f8"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.53.56": {
+   "bytes": 2262738,
+   "sha256": "f90a083a804f4ad7b84fb6e66c4ce5fe4dced0f489ba2f6671f54c1da8a99bb0"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.54.60": {
+   "bytes": 2507205,
+   "sha256": "9e30e6ca6e2e61cef106af70fede0368580bbe2be494896950e75736652dd25b"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.55.58": {
+   "bytes": 2153270,
+   "sha256": "d053b364b5e7eafba2a171fc3db4223f610b2a1b508a9fd4900fd77c420c3cf0"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.56.57": {
+   "bytes": 2176259,
+   "sha256": "8b77a78a8fe589beec651b413e6683cfeb45fc6729b700a6f2589141774dbb72"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.56.59": {
+   "bytes": 2187683,
+   "sha256": "8cceaf7dd2c544779eef6b04f409f97209b540f6a3b6c3f1fd033224481b9b33"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/4.57.61": {
+   "bytes": 2144197,
+   "sha256": "e9527ed43ca5be2a7cc890a5f6e82445bdfff1077e3cc04b763a93460bd40b8e"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.51.22": {
+   "bytes": 1816821,
+   "sha256": "0bc862a204776f3a1f00830e249013e9c38087760b8a104b38b15897b37c2dba"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.51.55": {
+   "bytes": 1762667,
+   "sha256": "a39671b9974f499df434236d636fa90975eb609fd9cb082a553eee603c83ae00"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.52.56": {
+   "bytes": 1775124,
+   "sha256": "1387616ba7d80a316f41266b48a5ff426f1a6355f584aeb18ebcd6f86c66cc1b"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.52.58": {
+   "bytes": 1697220,
+   "sha256": "25508fde8708d2f9ab287c0701239470ec9a973ebaad4193fbc490373707f95c"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.53.56": {
+   "bytes": 1718001,
+   "sha256": "a66501def0938f8d08d79d9dbb1df7a9a3e62bca06be434aee105b3b912ff068"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.54.60": {
+   "bytes": 1826575,
+   "sha256": "ade421f8b5a9c13d0f06464bc09330bf7de891ff838c214d969da93045f323e3"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.55.58": {
+   "bytes": 1710033,
+   "sha256": "5fb9d230659b1b58f02448d72e64be7e934ee274f4836c2517d648c634152695"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.56.57": {
+   "bytes": 1693996,
+   "sha256": "c5077dc0b10b8db55496b0f1ae1cb2649161633158c91b08c31872fe071110b0"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.56.59": {
+   "bytes": 1713768,
+   "sha256": "21fba97cfcc6b31acb4c70bd4d79591bdf411e5a756cf35b4c06c320c08e6c2a"
+  },
+  "merra2/temporal/power_merra2_hourly_temporal_utc.zarr/T2M/5.57.61": {
+   "bytes": 1693674,
+   "sha256": "16e1f77f2cfb28dcb17543decea42b78d0f9715daa43881313e85ab30f92c939"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.31.43": {
+   "bytes": 1588863,
+   "sha256": "6ddce9dbce229eb0aa495d60685e19bddfe766a75d138a99e8cd7f8ad0212335"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.32.17": {
+   "bytes": 1581444,
+   "sha256": "8a720d3a0f25c5a9c3c0b3330cb4f2b6be05adb3680af431be198dc3f9746f18"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.32.44": {
+   "bytes": 1587539,
+   "sha256": "532f908cf0c191cad84ca42e80416c927f38ec310bda6e6cc185e67b3af429a0"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.32.45": {
+   "bytes": 1580400,
+   "sha256": "fc02a323a3c7cf4eefa017560a35f69ec037d006755737166df53e4a023ff442"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.33.44": {
+   "bytes": 1499078,
+   "sha256": "dd9eef3e759db4c1ff62eaf6a3f31442085d1bbe469bdadf509a1626714bbeb3"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.33.47": {
+   "bytes": 1467913,
+   "sha256": "d95e5429ca5ba1e671651eb4404119731d32c2a44d65a14832e01749e73cd638"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.34.45": {
+   "bytes": 974853,
+   "sha256": "c0e081403c2e68929e0177a4ea0de59e1893bb6962167ee20f3a3ae7bef99fbc"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.35.44": {
+   "bytes": 966582,
+   "sha256": "2e050475136b6138d1ddf99f67354c3d7641fecbd68cc4c3fb43383bd3467b4d"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.35.46": {
+   "bytes": 967061,
+   "sha256": "8ce1000bb09e1dad493c262ce18f00bfb7bafa21b04212598c280044c81849e9"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/0.35.48": {
+   "bytes": 959066,
+   "sha256": "e2e3ddf46f2ecda1ec0199be2aa3cafb0b36e88c1c53a9f27148b5534449bfbc"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.31.43": {
+   "bytes": 1584593,
+   "sha256": "9e4610167f3842e6a07e374e57649019ef430434432ec95a6cc6e63c5dfeea17"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.32.17": {
+   "bytes": 1574110,
+   "sha256": "73ea5f2b88489040f4fc73f26cef6e2b0e0987fcfbbf7aae637ccecc0b1d57be"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.32.44": {
+   "bytes": 1578241,
+   "sha256": "3fee2367b2b26134521c5cbf9d6c4439e62c6c4ee0e6b14abe423843a5650f90"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.32.45": {
+   "bytes": 1574087,
+   "sha256": "b1f6bd6e2508c127f221ff9d06104d3ef483467475381ea8588aa023118577bc"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.33.44": {
+   "bytes": 1498587,
+   "sha256": "435bc9325ac0afea81a6adb48933ee5aed4755241fb4c9a44e6d0183fcc512a0"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.33.47": {
+   "bytes": 1463262,
+   "sha256": "306d6d1b162d5cab5dee360c366c5d83ecc333cfd82fb8fe028d2940eb57ae2a"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.34.45": {
+   "bytes": 971630,
+   "sha256": "102356cc8b5a70f74c765344d000a1467770bf3cd580afdd077758ce6374a0e2"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.35.44": {
+   "bytes": 965255,
+   "sha256": "f106936ef1ad6d9c57cef4a11fc698a18c8fec843da62e3f90571f966768f56a"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.35.46": {
+   "bytes": 968267,
+   "sha256": "2e9a82ad27f90b2c82a0f24508c411d79003ccf0fe9da8072531072e117905bd"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/1.35.48": {
+   "bytes": 960833,
+   "sha256": "82ea1261d742749a7fb22b1c6a7d000c5c493a4ed190103a272abd54dc0d74a6"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.31.43": {
+   "bytes": 571263,
+   "sha256": "07b915f4bf49c7483a1eadbbd4a2741f3ee58295cc3ce2b605d6bb186dcd2c06"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.32.17": {
+   "bytes": 567368,
+   "sha256": "39cfdcc3c0e4e171409afbfdc214a2a204c04325f5350c0ac9e7648e1b7cae3a"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.32.44": {
+   "bytes": 568613,
+   "sha256": "be370474bbf73432a1e56bad595e4ab99409a1c54d81f67f053f8d32eade8d3e"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.32.45": {
+   "bytes": 566309,
+   "sha256": "b695d6f48952efc080b74d3240e9986ebcb774d7f7677bcc4049bcb337b4ceb7"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.33.44": {
+   "bytes": 540603,
+   "sha256": "085cc2ea1d33129d9afed2bad8554a2ebe7ddd7f9f3309a50465b993944c1977"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.33.47": {
+   "bytes": 526405,
+   "sha256": "2e08f56d0725cb7b52cdfca45a6f72bb780d979f311468495ff2ab5e96eb82f5"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.34.45": {
+   "bytes": 350963,
+   "sha256": "12f3c546ebb134d7a11dc3dc62de033ce96fd447a2c6ba5c76ae90f0a1dec421"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.35.44": {
+   "bytes": 348350,
+   "sha256": "fba5747b62481692e92835e01c122d85a5021d8042799d14ae29eb79a74e797a"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.35.46": {
+   "bytes": 348678,
+   "sha256": "0bfdf91f75eb8802d06a065bd15e4340b7ba7d009509baeed0099858a4d2cc09"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DIFF/2.35.48": {
+   "bytes": 345391,
+   "sha256": "523eaeba18b9daff5d581a6f8c895c929f7ec2d0e5f860729e96e9d3aa3b0252"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.31.43": {
+   "bytes": 1826500,
+   "sha256": "3ec13f364715e84c6ea9714242ec3286a2201844ef91cddf87fc0a8558bd23cd"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.32.17": {
+   "bytes": 1864438,
+   "sha256": "088e37863547b0dc2b77c97f467f2b922f11987dada14b0de007bdec685b76cc"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.32.44": {
+   "bytes": 1816080,
+   "sha256": "c9698042d5ba1d15b18796d1070a8b7fb5e30229cca76b11f167b768cc9ae950"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.32.45": {
+   "bytes": 1800671,
+   "sha256": "b5edc83cb91483942d1e5fab8075f9aaae434d86f8ffdb2b3baab1deecbc497d"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.33.44": {
+   "bytes": 1679455,
+   "sha256": "97ec42b85030cf56692a7268a1c55a55f483db481432f336931903ba29b73063"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.33.47": {
+   "bytes": 1645570,
+   "sha256": "767546ad7a7f5a1264db76496b5f1daace36b74f5e21cc95a7768d0385cec91b"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.34.45": {
+   "bytes": 1070376,
+   "sha256": "642fcccc62dd6a47026aa0e76e97322370565d39329203989632e35e8ae6d546"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.35.44": {
+   "bytes": 1065431,
+   "sha256": "6a3e11aa1cb901bcf605184e97c4f43fd38f7b07d45ac12dca8ddf866182b4ee"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.35.46": {
+   "bytes": 1053767,
+   "sha256": "81c9106f6d9210c986a91afb4426c87d7ddcf3448c4ead600a9c29bd70e447fd"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/0.35.48": {
+   "bytes": 1039786,
+   "sha256": "513fe981d3c081738d4fa2709360a2849c616ee0e149401807383cf96c2f9e71"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.31.43": {
+   "bytes": 1836695,
+   "sha256": "cdb68f119103d9f5efe692e4bbf9bd84f69f444b5da0d98163d568c2ab808cc2"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.32.17": {
+   "bytes": 1869014,
+   "sha256": "c7c9860e4e5764bf9de0dd834a6113e0982c88d82ba0d26ef0d2c940014c9543"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.32.44": {
+   "bytes": 1823497,
+   "sha256": "02e8463b4164a5f3072b56f119053d626f419dd3c8ba19e9b028ef3bda420d68"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.32.45": {
+   "bytes": 1809624,
+   "sha256": "4f005654dbb82c734f10d4159b639e3b375abe0b6183a176f8665fe90f88a332"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.33.44": {
+   "bytes": 1682153,
+   "sha256": "44ec43041e224e2052cac1a5fa0522128f4d8db3421ab131cc6da504e7d065fc"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.33.47": {
+   "bytes": 1654337,
+   "sha256": "f353da18886356ef89045136ad2c3abe432846e0156f782d9deb9e084506f067"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.34.45": {
+   "bytes": 1077071,
+   "sha256": "0380196c7b2bf67f5d97b6be15269a13b00492661c91a9f3adeae04b703c9483"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.35.44": {
+   "bytes": 1068446,
+   "sha256": "d40fc84874686a5d6e5a85944d5ef900e3f422836c08bdd6c8fcad35d09c64d4"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.35.46": {
+   "bytes": 1062510,
+   "sha256": "5d774c2641124d105bf9f25d58105e636dc4e707de79e500af5bd9cb3bf40050"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/1.35.48": {
+   "bytes": 1049566,
+   "sha256": "22723ae6e3278242bee1d1142cb8fa3a997f274b1de6f51028ff768f12c030f6"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.31.43": {
+   "bytes": 656632,
+   "sha256": "f9e517d2d0df98c4047ff72a6251e9bceb504a4e5761d894a0eea940bb54a5a9"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.32.17": {
+   "bytes": 668124,
+   "sha256": "ae6f61324d70637791a18534deb68db620cf5bb2a963804c58ca02773006d248"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.32.44": {
+   "bytes": 652617,
+   "sha256": "3165c17f6016d531a12eb2b89a5d446a75b7054ee316b4d98fbe1df68fe23785"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.32.45": {
+   "bytes": 650119,
+   "sha256": "c31bc803eb73c4723a5ddbb99e027932f2a34d0d4b44c0253c36887391adb611"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.33.44": {
+   "bytes": 604964,
+   "sha256": "a7ac4facd3f5aa4c794b7e59b2f812ede5d029f08a2dbce2a95a626a70241cfb"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.33.47": {
+   "bytes": 593672,
+   "sha256": "74316187095d3126db2cb7f806871f87621f95583730c7a62ea663230e2b37cd"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.34.45": {
+   "bytes": 387097,
+   "sha256": "d2bed22fc3f901fc7a48d57f3a8116df9ac434fd834f419687169b6fecc03ec3"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.35.44": {
+   "bytes": 385430,
+   "sha256": "d914a15facc5a6d5bfbe9dfbfba87fcca348c816dbc63c5154cac3aee1c3b49f"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.35.46": {
+   "bytes": 383001,
+   "sha256": "0df37a8893b6d8d27cda0d5b9995285f71b7c3aa88b14ab7ec3ec77e9db1e26c"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DNI/2.35.48": {
+   "bytes": 377904,
+   "sha256": "187c346ce8aa036d3e5616645668a9c634f5a82627659c2ccc61f123c1a91bc5"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.31.43": {
+   "bytes": 1703831,
+   "sha256": "b72c200ce1c18d9ec16059885fe3da367f2c5de106fbf44d37a25803127714cc"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.32.17": {
+   "bytes": 1711409,
+   "sha256": "37c5f4e7bc119a56379fcf12d833f516b25601fe30b621d2739d76c3bf9ac7ed"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.32.44": {
+   "bytes": 1690898,
+   "sha256": "936a7ddca679062c7a6c15638b0bfe547940299a2ff23bfadd04bb3bd7c6acec"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.32.45": {
+   "bytes": 1685141,
+   "sha256": "a89a8e112cfff5665d07c8cceda5693fa0627a3d9d1671c72f63093c93e1e0a9"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.33.44": {
+   "bytes": 1590447,
+   "sha256": "4a42e814a255a44ecd691de75c360e74238f0fc65687c04a57a0a537cf23be27"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.33.47": {
+   "bytes": 1561965,
+   "sha256": "552e57e9b54a1c17f8cb38eeac98b58bca2bda0dc25eb17e444aad52abf5a4c6"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.34.45": {
+   "bytes": 1025931,
+   "sha256": "e09612f7428cbf71bc7ac638e0348667b615b9f40440a8331e10edbe5cc24ca2"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.35.44": {
+   "bytes": 1018861,
+   "sha256": "77ec01800037bdb5debc31a7f3cb5d996962e58912f9fdae3b435d58f6ace2f7"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.35.46": {
+   "bytes": 1017102,
+   "sha256": "86dfc613ca47f1c6a6ccec15e177584e7f05ad8efb2f2a9a65396ce7cc61e50a"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/0.35.48": {
+   "bytes": 1009240,
+   "sha256": "10de4a6bc59b57c0ecfeb93c006ddd7eba8f21599c06f946d501c00f3189efb7"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.31.43": {
+   "bytes": 1702070,
+   "sha256": "ab03b2761b3618a6aea8e8071395a72902d94e8af815679bbdf5f511b5e067f6"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.32.17": {
+   "bytes": 1709766,
+   "sha256": "6a0393513f1ae8639e7abc0106affc8e4d8bff8dceb7d79533e49ac627fa9710"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.32.44": {
+   "bytes": 1691178,
+   "sha256": "1b827cadc95bd0d261c60303ef826f3f8638309667fbc63416913b746e69a2b6"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.32.45": {
+   "bytes": 1683642,
+   "sha256": "811bece43fd01b0065ccccf1d20baac47321c3bec97a695982b5b2c98f5b302b"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.33.44": {
+   "bytes": 1590126,
+   "sha256": "043ddf8f0cd2023783eb13e7b9eb5cd3767cb731f8dbb38f741abc6926d420b5"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.33.47": {
+   "bytes": 1561833,
+   "sha256": "5ecaaaf997714dac5f6b222cf4cc406db8e1dda7075fb3b63108a93e0bdeb89d"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.34.45": {
+   "bytes": 1025516,
+   "sha256": "1d4b30a061175651a63febb74cd1873dffb416cb55002fa5c398f5e1772441a8"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.35.44": {
+   "bytes": 1019521,
+   "sha256": "06dc086906e538aba6d28cd7ae34df4e89c22edb6f4c6cedc4ec0cdd855c57fe"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.35.46": {
+   "bytes": 1018502,
+   "sha256": "b66c741991e441260548563a826e952d19691eb346a1ddf3be56f380bd450c75"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/1.35.48": {
+   "bytes": 1011701,
+   "sha256": "86ae5a5d1dc5ea4bca0b2ebfd628911a4525c4e680f57d4721c0ec6bb2d19db9"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.31.43": {
+   "bytes": 611777,
+   "sha256": "62a8fe47d2adff4b1d4000028559a00b68877616b8e6882d41b82b9bef0e9dbd"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.32.17": {
+   "bytes": 614985,
+   "sha256": "1313882bdd13a6f277a4e3bcbdb97ab66e962f1496a6a38c5bada3530db839ca"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.32.44": {
+   "bytes": 608032,
+   "sha256": "935a43747e3c920b3f66bae28e14319a30d01ad193f2ae146e819061469ae9db"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.32.45": {
+   "bytes": 604913,
+   "sha256": "94b6876dbd0bcd8cffd0022c34ed081090ce549c6d9d0ae70fb76a5da3e458d1"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.33.44": {
+   "bytes": 572139,
+   "sha256": "d686652f104741a4fdd90b5afefb0c71946ce6b861eec81d651e9c6e1c7687c9"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.33.47": {
+   "bytes": 561609,
+   "sha256": "a659c80ada16e9f55614a092e658d2daccf89177dedd11bd381222a923a6a9e8"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.34.45": {
+   "bytes": 369574,
+   "sha256": "d7e31d0b61e35b2a50bc5cd700088456f675f733a98fa6e44cb5bcde202455fa"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.35.44": {
+   "bytes": 367799,
+   "sha256": "33742597804667c2baa8e16a8bfdcef6b9d7e861c2d18bc8e67ea3b5f5a49551"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.35.46": {
+   "bytes": 366443,
+   "sha256": "0ab71e3e8eab8bc43285e46689d076400787efc7d9b9c3a3522ab862135032ae"
+  },
+  "syn1deg/temporal/power_syn1deg_hourly_temporal_utc.zarr/ALLSKY_SFC_SW_DWN/2.35.48": {
+   "bytes": 364202,
+   "sha256": "53ed129b41d06da30afb649a732cd1a0f48d3221defadd842668cfb3fc17e519"
+  }
+ }
+}
