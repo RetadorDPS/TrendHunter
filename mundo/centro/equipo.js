@@ -38,12 +38,20 @@ const Equipo=(()=>{
   function mandosRonda(c){const o=C.ordenes(c);return el('div',{class:'mandosC'},o.investigar?el('button',{class:'principal',id:'rondaCorta',onclick:()=>ordenar({tipo:'investigar',limite:3})},'Investigar 3 preguntas'):null,o.investigar?el('button',{id:'rondaLarga',onclick:()=>ordenar({tipo:'investigar',limite:12})},'12 preguntas'):null,o.pausar?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,o.reanudar?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null)}
   function cuaderno(){quien=hojaDe=null;aviso='';poner('cuaderno',cabeza('Equipo',lista),el('h1',{},'Cuaderno del equipo'),el('p',{class:'fino'},'Cada pregunta se apunta antes de calcular. Se guardan también los fallos. Son reglas escritas, no una IA.'),el('div',{id:'vivoC'}));firma='';refrescar()}
   function hojaEn(id){quien=null;aviso='';hojaDe=id;poner('hoja',cabeza('Cuaderno',cuaderno),el('div',{id:'vivoC'}));firma='';refrescar()}
+  // Pone al día lo que hay sin cambiar los botones que siguen: si se rehicieran, se perdería el toque que cae justo entonces.
+  const clave=n=>n.nodeType===1?[n.tagName,n.id,n.dataset.tarea,n.dataset.abre].join('|'):'texto'
+  function igualar(o,n){
+    if(o.tagName==='DETAILS'&&n.open&&o.firstChild.textContent!==n.firstChild.textContent)o.open=true
+    for(const a of [...o.attributes])if(a.name!=='open'&&!n.hasAttribute(a.name))o.removeAttribute(a.name);for(const a of n.attributes)if(a.name!=='open'&&o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);o.onclick=n.onclick
+    const quedan=[...o.childNodes],l=[...n.childNodes].map(x=>{const k=clave(x),i=quedan.findIndex(y=>clave(y)===k);if(i<0)return x;const y=quedan.splice(i,1)[0];if(y.nodeType===1)igualar(y,x);else if(y.data!==x.data)y.data=x.data;return y})
+    for(const x of quedan)x.remove();let p=o.firstChild;for(const x of l)if(x===p)p=p.nextSibling;else o.insertBefore(x,p)
+  }
   function pintarCuaderno(){
     const c=escena.campus(),f=(c?c.secuencia+'|'+c.estado+'|'+c.motivo:'nada')+'|'+hojaDe+'|'+aviso;if(f===firma)return;firma=f
-    const caja=$('vivoC'),abre=new Set([...caja.querySelectorAll('details[open]')].map(d=>d.dataset.abre)),foco=caja.contains(document.activeElement)?document.activeElement.id||document.activeElement.dataset.tarea:null,nota=aviso?el('p',{class:'aviso',role:'status',id:'avisoC'},aviso):null
+    const caja=$('vivoC'),foco=caja.contains(document.activeElement)?document.activeElement.id||document.activeElement.dataset.tarea:null,nota=aviso?el('p',{class:'aviso',role:'status',id:'avisoC'},aviso):null
     const n=!c?[el('p',{class:'aviso mal'},el('b',{},'Sin memoria'),'Este navegador no deja guardar el trabajo del equipo.')]:que==='cuaderno'?indice(c,nota):unaHoja(c,nota)
-    caja.replaceChildren(...n.filter(Boolean));for(const d of caja.querySelectorAll('details'))if(abre.has(d.dataset.abre))d.open=true
-    if(foco)(caja.querySelector('#'+CSS.escape(foco))||caja.querySelector('[data-tarea="'+CSS.escape(foco)+'"]'))?.focus({preventScroll:true})
+    igualar(caja,el('div',{id:'vivoC'},...n.filter(Boolean)))
+    if(foco&&!caja.contains(document.activeElement))(caja.querySelector('#'+CSS.escape(foco))||caja.querySelector('[data-tarea="'+CSS.escape(foco)+'"]'))?.focus({preventScroll:true})
   }
   function indice(c,nota){
     const i=C.indice(c),k=i.cuenta

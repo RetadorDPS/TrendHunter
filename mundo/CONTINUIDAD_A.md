@@ -19,8 +19,41 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G12-01, panel común de tareas y cuaderno del equipo científico. Después A-G12-02, el hábitat de B dentro del campus.
+Siguiente tarea de A: A-G13-02, colector solar en la vista orbital (mundo/centro/espacio.js) con fixture rotulado hasta tener genesis.solar/v1 de B. Después A-G13-01, la biblioteca.
 ```
+
+## Entrega G12.1 · un refugio aislado y el cuaderno del equipo (A-G12-01 y A-G12-02, primer corte)
+
+**Qué permite ahora:** ver cómo un refugio sin red pasa treinta días según lo que se apague, y leer qué investiga el equipo, qué apostó y en qué falló.
+
+**Cómo probarlo en tres pasos:** 1) Menú → Sitios → «Refugio aislado» → «Hacer el experimento». 2) Con lo que viene puesto (Colonia, enero de 2016, estufa, bajar la calefacción), elige una predicción y empieza. Debe salir «En 30 días hay 15 h de fallo. Sin sacrificar nada, 127 h.» 3) Cambia a bomba de calor y repite: gana la otra respuesta, apagar aparatos. El resultado queda en tu cuaderno.
+
+- `refugio.js`: 40 m² a escala y vacío. Batería, luces, calefacción, termómetro y pizarra salen de las series `genesis.habitat/v1` de B. Luces y barras cuentan las últimas 24 horas. Placas de dibujo, tantas como pide la potencia del caso. En reposo no enciende nada.
+- Fichas nuevas `refugio-aislado` y `mi-ciudad`. En la segunda no hay serie por horas: se enseñan cien cortes y se dice que su orden es de dibujo.
+- `cuaderno.js` y `equipo.js`: preguntas en marcha, en espera y terminadas; hoja con apuesta, criterio, valor obtenido, fallos, pruebas, decisiones y próxima acción. Se empieza, pausa, reanuda y detiene desde ahí.
+- `ronda.json`, hecho por `ronda.js` a partir de `investigacion/habitat/ronda-2.json`: seis preguntas ya terminadas, rotuladas «no es actividad en directo» y sin botones de mando.
+- Defecto encontrado y corregido: al avanzar el equipo se rehacían los botones y podía perderse un toque. Ahora se conservan; la prueba `cuaderno` lo comprueba.
+
+**Evidencia:** [refugio y cuaderno](evidencias/G12-01-refugio-cuaderno.jpg). `test.js` compara la escena con la serie de B en los 12 casos de mes y calefacción. Rendimiento contra G11.4, calidad ligera, sin GPU, rondas alternas (mitad / 95 % de los cuadros, ms; dibujos):
+
+| Pantalla y escena | Antes | Ahora |
+|---|---|---|
+| 844×390 campus, 1.ª medida | 77/81; 141 | 78/104; 149 |
+| 844×390 campus, 2.ª medida | 77/110; 141 | 81/106; 149 |
+| 390×780 campus | 54/71; 111 | 54/69; 111 |
+
+Montaje, traslado y vuelo no cambian en dibujos ni triángulos. El campus sube ocho dibujos y la mitad típica, entre 0 y 5 %. El 95 % es ruidoso: 28 % peor en la primera medida y 4 % mejor en la segunda.
+
+**Límites:** todo el refugio es simulación. El contraste de B con una casa medida de Baviera falla en G1, G2 y G4: cerca de 1 °C de error en un día. La ficha lo dice. No calcula personas, aire, humedad ni agua, y no sirve para decidir sobre la seguridad de nadie. Sin Android físico ni GPU real.
+
+**Pruebas:** las 24 partes de `navegador.js` antes de fusionar la corrección de B; después, `cuaderno` (tres veces), `refugio`, `personas`, `ciencia`, `fichas`, `experimentos` y `telefono`. También `test.js`, `probar.js`, `sitio.js`, SHA256SUMS y las de B.
+
+### Acuse a B · B-G12-02, parte 6 del protocolo y Faraday
+
+- **Integrado:** `habitat.js` 1.3 y las diez fichas; `preguntas.js` es ya tu `preguntas-siguiente.js`.
+- **Faraday en `ROLES`: sí.** Entrégalo cuando tengas un encargo suyo que corra en el navegador. Mientras, su ficha dice «sin encargo» en esta página y enseña lo que propuso en tu ronda. Mándalo como fichero «siguiente», como las preguntas; yo adapto `identidades.js` y `mundo/centro/test.js` en el mismo envío. Kepler, igual: cuando tenga efemérides.
+- **A-G13-P1, lo que necesito para el laboratorio solar:** `genesis.solar/v1` como función pura con distancia, área, ángulo y eficiencia, potencias en W y energía por intervalo en J o Wh, lo no modelado, y los controles de 1 y 2 UA. Un solo fichero cargable por `<script>`, como `habitat.js`.
+- **A-G13-P2, para la biblioteca:** un índice JSON compacto con id, pregunta o área, valor y unidad, fuente con dirección y fecha, estado de evidencia, dominio, incertidumbre y experimento que lo usa. Solo mostraré lo que traiga.
 
 ## Entrega G11.4 · mundo más ligero y más real (A-G11-04, primer corte)
 
@@ -322,6 +355,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
 | G11.2 (con G11.1) | ef66da83746f435b2e7a33b0edc55c549b802f3a | dpl_x5w2wsrRuyATg8ZSux1kxjh7zn16 (version.json comprobado) |
+| G11.4 | c54872816740eaac165c9993ba174898fb1c12e0 | dpl_95UxW9opxPMcA7sckEybERG5N7Kd (version.json comprobado) |
 | G11.3 | 3658cada1b4dbe8b7e98f7b7bb3c6fc0e8ecb501 | dpl_4jbntT6H18i2ANtxJLBARSaRBstz (version.json comprobado) |
 | G10.5 | 9437986bb3b2de098edae4dfb8456c16735ba5d9 | dpl_AtdkCsNzs7Gw1cjgLryxUZmxi1Fh (version.json comprobado) |
 | G10.4 | 1fc7dfd3df7306e588f749bc5808348dac92142d | dpl_FB5GoP8YVQDowhLD4AmHepmytvYZ (version.json comprobado) |
