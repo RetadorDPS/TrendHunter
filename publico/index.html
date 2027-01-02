@@ -96,6 +96,7 @@ body:not([data-modo=explorar]) #escena{right:var(--cajon)}
 @media(max-height:520px){.vivos{display:none}.menor{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ensayo h1+.entrada{display:none}#ensayo .cabezaE{margin-bottom:8px;padding:5px 4px}.pieE{padding-top:7px;padding-bottom:calc(8px + var(--sb))}}
 /* Equipo y perfil. */
 .equipo button{min-height:44px}.persona{display:flex;align-items:center;gap:12px}.persona h1{margin:0}.persona .fino{margin:2px 0 0}.insignia{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);color:#fff;font-weight:650;font-size:17px}.ficha .quien{display:grid;min-width:0}.ficha .quien b{color:var(--texto)}.posando #cerca,.posando #tiempo,.posando #hudPie{display:none!important}#tecnicos dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}#tecnicos dt,#tecnicos dd{margin:0}#seguirAqui{margin:0 0 8px}
+.mandosC{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.mandosC:empty{display:none}.mandosC button{flex:1 1 auto}.menor2{font-size:20px;line-height:1.25}.ficha .linea{display:block;margin-top:4px}.veredicto{font-weight:650}.ficha .veredicto.si{color:#7fe0bd}.ficha .veredicto.no{color:#ffb199}.decisiones{margin:8px 0;padding-left:22px}.decisiones li{margin:7px 0;font-size:14px}.equipo summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.equipo summary::before{content:'▸';margin-right:8px;color:var(--suave)}.equipo details[open]>summary::before{content:'▾'}
 </style>
 </head>
 <body data-vista="taller" data-modo="explorar">
@@ -293,7 +294,7 @@ body:not([data-modo=explorar]) #escena{right:var(--cajon)}
         <button data-abrir="investigacion">Equipo de investigación</button>
       </div></details>
       <h3>Personas</h3>
-      <div class="rejilla"><button id="verEquipo">Equipo científico</button><button id="verPerfil">Mi perfil</button></div>
+      <div class="rejilla"><button id="verTrabajo">Cuaderno del equipo</button><button id="verEquipo">Equipo científico</button><button id="verPerfil">Mi perfil</button></div>
       <h3>Ir a pie a</h3>
       <button id="seguirAqui" class="ancha" hidden>Seguir donde lo dejé</button>
       <div id="sitios" class="rejilla"></div>
@@ -6170,11 +6171,11 @@ const Identidades=(()=>{
   // Lo que se puede decir de alguien ahora mismo. «detalle» busca las decisiones guardadas de un encargo.
   function situacion(id,campus,detalle=()=>null){
     const p=una(id);if(!p)throw Error('Persona desconocida')
-    if(!p.contrato)return {estado:'Sin encargo',texto:'El coordinador todavía no reparte trabajo de '+p.funcion.toLowerCase()+'. Está en su puesto, pero no investiga.',encargo:null,ultima:null,cuenta:null}
+    if(!p.contrato&&!campus?.trabajadores?.some(w=>w.nombre===id))return {estado:'Sin encargo',texto:'El coordinador todavía no reparte trabajo de '+p.funcion.toLowerCase()+'. Está en su puesto, pero no investiga.',encargo:null,ultima:null,cuenta:null}
     if(!campus)return {estado:'Sin datos',texto:'La memoria científica no está disponible en este navegador.',encargo:null,ultima:null,cuenta:null}
     const w=campus.trabajadores.find(w=>w.nombre===id),t=w?.encargo?campus.tareas.find(t=>t.id===w.encargo):null,suyas=campus.tareas.filter(t=>t.responsable===id),cuenta={total:suyas.length,completa:0,inconclusa:0,cancelada:0,error:0,pendiente:0,activa:0};for(const s of suyas)cuenta[s.estado]++
     let ultima=null;for(const q of campus.tareas.slice(-12).reverse()){const d=detalle(q.id)?.campana?.decisiones?.filter(d=>d.rol===id).at(-1);if(d&&(!ultima||d.en>ultima.en))ultima={en:d.en,texto:d.texto,pregunta:q.titulo}}
-    return {estado:ESTADO[w?.estado]||'En espera',trabaja:!!w&&w.estado!=='espera',texto:w?.tarea||(campus.estado==='investigando'?'Otra persona del equipo tiene el turno.':'El equipo está parado. Nadie investiga ahora.'),encargo:t?{pregunta:t.titulo,hechos:t.progreso.hechos,limite:t.progreso.limite,sala:t.sala}:null,ultima,cuenta}
+    return {estado:ESTADO[w?.estado]||'En espera',trabaja:!!w&&w.estado!=='espera',texto:w?.tarea||(campus.estado==='investigando'?'Otra persona del equipo tiene el turno.':'El equipo está parado. Nadie investiga ahora.'),encargo:t?{id:t.id,pregunta:t.titulo,hechos:t.progreso.hechos,limite:t.progreso.limite,sala:t.sala}:null,ultima,cuenta}
   }
   // Perfil de quien visita. Sin foto, sin cuenta y sin biografía: un nombre y un aspecto, guardados en el navegador.
   const INICIAL=Object.freeze({nombre:'Daniel',pelo:'casco',tinte:'castaño',piel:1,prenda:'chaqueta',ropa:'gris'})
@@ -6187,6 +6188,51 @@ const Identidades=(()=>{
   return {LISTA,PIEL,TINTE,PELO,PRENDA,ROPA,ESTADO,INICIAL,una,situacion,perfil,sitio}
 })()
 if(typeof module!=='undefined')module.exports=Identidades
+
+</script>
+<script>
+'use strict'
+// Cuaderno del equipo: cada investigación en una hoja que se entiende. Solo lee genesis.campus/v1 y el detalle de la sesión B.
+// No calcula ciencia ni rellena huecos: lo que la memoria no dice, aquí tampoco se dice.
+const Cuaderno=(()=>{
+  const ESTADOS={activa:'En marcha',completa:'Terminada',inconclusa:'Sin respuesta',cancelada:'Detenida',error:'Con error',pendiente:'En espera'},EQUIPO={parada:'Parado',investigando:'Investigando',pausada:'En pausa',agotada:'Sin más preguntas que calcular'}
+  const VEREDICTO={respaldada:['Se cumple',true],refutada:['No se cumple',false],resistente:['Aguanta',true],descartada:['No aguanta',false],indecisa:['Depende de los supuestos',null],'no evaluable':['No se puede evaluar',null],'sin evaluar':['Sin evaluar',null],'sin respuesta':['Sin respuesta',null]}
+  const FIN=['completa','inconclusa','cancelada','error'],num=(x,d=1)=>x.toLocaleString('es-ES',{maximumFractionDigits:d}),METRICA={reduccion_pct:['Energía que deja de perderse','%',1],diferencia_final_K:['Temperatura final ganada','°C',1],temperatura_final_C:['Temperatura final','°C',1],bajo_minimo_min:['Tiempo por debajo del mínimo','min',0]}
+  const lista=x=>x===undefined||x===null?[]:Array.isArray(x)?x:[x],mayus=s=>s?s[0].toUpperCase()+s.slice(1):s
+  // Lo que está en marcha, lo que espera y lo terminado, de lo más reciente a lo más antiguo.
+  function indice(c){
+    if(!c)return null;const t=c.tareas.map(t=>({id:t.id,titulo:t.titulo,estado:t.estado,rotulo:t.estado==='activa'&&c.estado!=='investigando'?'En pausa':ESTADOS[t.estado]||t.estado,responsable:t.responsable,laboratorio:t.laboratorio,hechos:t.progreso.hechos,limite:t.progreso.limite,fallos:t.fallos})),de=(...e)=>t.filter(x=>e.includes(x.estado))
+    const cuenta={};for(const x of t)cuenta[x.estado]=(cuenta[x.estado]||0)+1
+    return {estado:c.estado,rotulo:EQUIPO[c.estado]||c.estado,motivo:c.motivo||'',total:t.length,cuenta,fallos:t.reduce((a,x)=>a+x.fallos,0),marcha:de('activa'),espera:de('pendiente'),hechas:de(...FIN).reverse()}
+  }
+  function hipotesis(c,entrada){
+    const v=c?.veredictos||[],todas=lista(c?.hipotesis||entrada?.hipotesis)
+    return todas.map((h,i)=>{
+      const q=v.find(x=>x.h===i),m=METRICA[h.metrica],[r,bien]=q?VEREDICTO[q.estado]||[mayus(q.estado),null]:['Todavía sin juzgar',null],azar=q&&['resistente','descartada','indecisa'].includes(q.estado)
+      const regla=m&&Number.isFinite(h.umbral)?m[0]+': '+(h.op==='<='?'como mucho ':'al menos ')+num(h.umbral,m[2])+' '+m[1]:null
+      let obtenido=null,duda=null
+      if(azar)obtenido='Se cumple en el '+num(q.valor<=1?100*q.valor:q.valor,0)+' % de los sorteos de los supuestos'
+      else if(m&&Number.isFinite(q?.valor))obtenido=(q.valor<0&&h.metrica==='reduccion_pct'?'Pierde un '+num(-q.valor,m[2])+' % más':'Salió '+num(q.valor,m[2])+' '+m[1])
+      if(m&&Number.isFinite(q?.minimo)&&Number.isFinite(q.maximo)&&q.pruebas)duda='En '+q.pruebas+' pruebas cambiando los supuestos, entre '+num(q.minimo,m[2])+' y '+num(q.maximo,m[2])+' '+m[1]+'. '+(q.cambianCon?.length?'Deja de valer con: '+q.cambianCon.join('; ')+'.':'La respuesta no cambia.')
+      return {texto:h.texto||'',regla,rotulo:r,bien,fragil:!!q?.cambianCon?.length,obtenido,duda,motivo:q?.motivo||''}})
+  }
+  // Una hoja completa. «d» es Salas.ciencia.detalle(id).
+  function hoja(c,d){
+    const t=c?.tareas.find(t=>t.id===d?.runId);if(!t)return null
+    const k=d.campana,fin=FIN.includes(t.estado),e=k?.ensayos||[],malos=e.filter(x=>x.estado==='fallido'),hijas=c.tareas.filter(x=>x.depende===t.id),madre=c.tareas.find(x=>x.id===t.depende)||null,u=k?.decisiones?.at(-1)||null,para=c.estado!=='investigando'
+    const proxima=t.estado==='pendiente'?'Espera su turno.'+(para?' El equipo está parado.':''):t.estado==='activa'?(para?'En pausa. Seguirá por la prueba ':'Ahora toca la prueba ')+Math.min(t.progreso.hechos+1,t.progreso.limite)+' de '+t.progreso.limite+' como mucho.':t.estado==='cancelada'?'Ninguna. Se puede reabrir y sigue donde quedó.':hijas.length?'De aquí salió otra pregunta.':k?.propuesta?.pregunta?'Propone seguir con: '+k.propuesta.pregunta:k?.propuesta?.motivo||'Ninguna apuntada.'
+    return {id:t.id,pregunta:t.titulo,estado:t.estado,rotulo:t.estado==='activa'&&para?'En pausa':ESTADOS[t.estado]||t.estado,fin,responsable:t.responsable,laboratorio:t.laboratorio,sala:t.sala,porque:t.motivo||d.motivo||'',condiciones:d.condiciones||'',modelo:[k?.modelo,k?.protocolo].filter(Boolean).join(' · ')||'Se fija al empezar',
+      registrada:k?.creada||null,hechos:t.progreso.hechos,limite:t.progreso.limite,hipotesis:hipotesis(k,d.entrada),
+      pruebas:e.map(x=>({num:x.num,titulo:x.titulo,bien:x.estado==='correcto',nota:x.nota||''})),decisiones:(k?.decisiones||[]).map(x=>({en:x.en,rol:x.rol,texto:x.texto})),ultima:u,
+      fallos:[...malos.map(x=>'Prueba '+x.num+', '+x.titulo+'. '+(x.nota||'No sirve para decidir.')),...(d.errores||[]).map(x=>x.mensaje||String(x))],
+      evidencia:!k||!e.length?['Sin resultados','Todavía no hay nada calculado.']:k.validacionExterna===true?['Contrastado con medidas','Se ha comparado con medidas reales.']:['Solo calculado','Sale de un modelo con supuestos. No se ha comprobado con medidas reales.'],
+      incertidumbre:k?.resumen&&t.laboratorio==='Incertidumbre'?k.informe||'':'',informe:fin?k?.informe||'':'',proxima,hijas:hijas.map(x=>({id:x.id,titulo:x.titulo})),madre:madre&&{id:madre.id,titulo:madre.titulo}}
+  }
+  // Órdenes válidas en este momento. La memoria de B vuelve a comprobarlas.
+  const ordenes=c=>c?{investigar:!['investigando','pausada'].includes(c.estado),pausar:c.estado==='investigando',reanudar:c.estado==='pausada'}:{investigar:false,pausar:false,reanudar:false}
+  return {ESTADOS,EQUIPO,VEREDICTO,METRICA,indice,hoja,ordenes}
+})()
+if(typeof module!=='undefined')module.exports=Cuaderno
 
 </script>
 <script>
@@ -10217,7 +10263,7 @@ const Interfaz=(()=>{
   for(const t of ['resize','orientationchange'])addEventListener(t,suelta)
   $('bPantalla').onclick=pantalla;$('bMenu').onclick=()=>menu(true);$('cerrarMenu').onclick=()=>menu(false);$('bCamara').onclick=()=>camaras($('camaras').hidden);$('bPanel').onclick=()=>modo(cuerpo.dataset.modo==='explorar'?ultima:'explorar');$('cerrarCajon').onclick=()=>{modo('explorar');$('bPanel').focus()}
   for(const b of document.querySelectorAll('[data-capa-de]'))b.onclick=()=>modo(b.dataset.capaDe)
-  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,#verEquipo,#verPerfil,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
+  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,#verTrabajo,#verEquipo,#verPerfil,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('menu').hidden)menu(false);else if(!$('camaras').hidden)camaras(false)}})
   // Ajustes.
   $('sensibilidad').value=prefs.sensibilidad;$('invertir').checked=prefs.invertir;$('reducir').checked=quieto();const marca=()=>{$('oSensibilidad').textContent='×'+prefs.sensibilidad.toLocaleString('es-ES');cuerpo.classList.toggle('quieto',quieto())}
@@ -10371,7 +10417,7 @@ const Equipo=(()=>{
   const $=id=>document.getElementById(id),I=Identidades,CLAVE='genesis.perfil.v1',SITIO='genesis.sitio.v1',raiz=$('ensayo')
   const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)if(a[k]!==undefined&&a[k]!==false)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]===true?'':a[k]);e.append(...h.filter(x=>x!==null&&x!==undefined));return e}
   const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},escribir=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x));return true}catch{return false}}
-  let escena=null,hoja=null,que=null,quien=null,perfil=I.perfil(leer(CLAVE)),guardado=true,firma=''
+  let escena=null,hoja=null,que=null,quien=null,hojaDe=null,perfil=I.perfil(leer(CLAVE)),guardado=true,firma=''
   const abierto=()=>!!hoja?.isConnected
   const insignia=p=>el('span',{class:'insignia','aria-hidden':'true',style:'background:'+I.ROPA[p.aspecto.ropa]+(p.aspecto.ropa==='blanco'?';color:#14394b':'')},p.id[0])
   function poner(tipo,...n){
@@ -10382,6 +10428,7 @@ const Equipo=(()=>{
   function lista(){
     quien=null;firma='';const tec=escena.tecnicos()
     poner('lista',cabeza(),el('h1',{},'Equipo científico'),el('p',{class:'fino'},'Siguen reglas escritas. No son una IA ni personas. Aquí ves qué hace cada puesto ahora mismo.'),
+      el('button',{class:'principal',id:'verCuaderno',onclick:cuaderno},'Ver en qué trabajan'),
       el('div',{class:'lista'},...I.LISTA.map(p=>{const s=estadoDe(p.id);return el('button',{class:'ficha persona','data-persona':p.id,onclick:()=>ficha(p.id)},insignia(p),el('span',{class:'quien'},el('b',{},p.id+' · '+p.funcion),el('span',{},p.lugar+'. '+s.estado+'.')))})),
       el('details',{id:'tecnicos'},el('summary',{},'Técnicos de la nave'),el('p',{class:'fino'},'Llevan casco y chaleco. Montan el cohete según el planificador.'),el('dl',{},...tec.flatMap(t=>[el('dt',{},t.nombre),el('dd',{},t.tarea)]))))
   }
@@ -10393,11 +10440,45 @@ const Equipo=(()=>{
       pie(el('button',{id:'irPersona',onclick:()=>escena.acercarse(id)},'Ir a su puesto'),el('button',{class:'principal',id:'susDatos',onclick:()=>escena.sala(p.sala)},p.boton)))
     firma='';refrescar()
   }
+  // --- Cuaderno: el índice de investigaciones y la hoja de cada una. Se rehace solo cuando la memoria avanza.
+  let aviso='';const C=Cuaderno,hora=x=>new Date(x).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})
+  async function ordenar(o){aviso='Un momento…';firma='';refrescar();let r;try{r=await escena.ordenar(o)}catch(e){r={ok:false,mensaje:e.message}}aviso=r?.ok?'':(r?.mensaje||'No se ha podido.');firma='';refrescar()}
+  const filaDe=t=>el('button',{class:'ficha tarea','data-tarea':t.id,'data-estado':t.estado,onclick:()=>hojaEn(t.id)},el('b',{},t.titulo),el('span',{},t.rotulo+' · '+t.responsable+' · '+t.hechos+(t.hechos===1?' prueba':' pruebas')+(t.fallos?' · '+t.fallos+(t.fallos===1?' fallo':' fallos'):'')))
+  const grupo=(titulo,l,n=8)=>l.length?el('div',{},el('h2',{},titulo),el('div',{class:'lista'},...l.slice(0,n).map(filaDe)),l.length>n?el('details',{'data-abre':titulo},el('summary',{},'Ver '+(l.length-n)+' más'),el('div',{class:'lista'},...l.slice(n).map(filaDe))):null):null
+  function mandosRonda(c){const o=C.ordenes(c);return el('div',{class:'mandosC'},o.investigar?el('button',{class:'principal',id:'rondaCorta',onclick:()=>ordenar({tipo:'investigar',limite:3})},'Investigar 3 preguntas'):null,o.investigar?el('button',{id:'rondaLarga',onclick:()=>ordenar({tipo:'investigar',limite:12})},'12 preguntas'):null,o.pausar?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,o.reanudar?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null)}
+  function cuaderno(){quien=hojaDe=null;aviso='';poner('cuaderno',cabeza('Equipo',lista),el('h1',{},'Cuaderno del equipo'),el('p',{class:'fino'},'Cada pregunta se apunta antes de calcular. Se guardan también los fallos. Son reglas escritas, no una IA.'),el('div',{id:'vivoC'}));firma='';refrescar()}
+  function hojaEn(id){quien=null;aviso='';hojaDe=id;poner('hoja',cabeza('Cuaderno',cuaderno),el('div',{id:'vivoC'}));firma='';refrescar()}
+  function pintarCuaderno(){
+    const c=escena.campus(),f=(c?c.secuencia+'|'+c.estado+'|'+c.motivo:'nada')+'|'+hojaDe+'|'+aviso;if(f===firma)return;firma=f
+    const caja=$('vivoC'),abre=new Set([...caja.querySelectorAll('details[open]')].map(d=>d.dataset.abre)),foco=caja.contains(document.activeElement)?document.activeElement.id||document.activeElement.dataset.tarea:null,nota=aviso?el('p',{class:'aviso',role:'status',id:'avisoC'},aviso):null
+    const n=!c?[el('p',{class:'aviso mal'},el('b',{},'Sin memoria'),'Este navegador no deja guardar el trabajo del equipo.')]:que==='cuaderno'?indice(c,nota):unaHoja(c,nota)
+    caja.replaceChildren(...n.filter(Boolean));for(const d of caja.querySelectorAll('details'))if(abre.has(d.dataset.abre))d.open=true
+    if(foco)(caja.querySelector('#'+CSS.escape(foco))||caja.querySelector('[data-tarea="'+CSS.escape(foco)+'"]'))?.focus({preventScroll:true})
+  }
+  function indice(c,nota){
+    const i=C.indice(c),k=i.cuenta
+    return [el('p',{class:'aviso'+(i.estado==='investigando'?' bien':''),id:'estadoC'},el('b',{},i.rotulo),i.estado==='investigando'?'Trabaja una persona cada vez. Sigue aunque cierres este panel, pero no si cierras la página.':i.motivo||'Nadie investiga ahora.'),mandosRonda(c),nota,
+      i.total?el('p',{class:'fino',id:'cuentaC'},i.total+(i.total===1?' pregunta':' preguntas')+': '+(k.completa||0)+' terminadas, '+((k.inconclusa||0)+(k.cancelada||0)+(k.error||0))+' sin respuesta y '+((k.pendiente||0)+(k.activa||0))+' por acabar. Fallos guardados: '+i.fallos+'.'):el('p',{},'Todavía no hay ninguna pregunta en este navegador.'),
+      grupo('Ahora mismo',i.marcha),grupo('Esperan su turno',i.espera,4),grupo('Terminadas',i.hechas)]
+  }
+  function unaHoja(c,nota){
+    const h=C.hoja(c,escena.detalle(hojaDe));if(!h)return [el('h1',{},'Hoja no encontrada'),el('p',{},'Esa investigación no está en la memoria de este navegador.')]
+    const par=(...x)=>x.filter(([,v])=>v).flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)]),salto=(t,x)=>el('button',{class:'ficha','data-tarea':x.id,onclick:()=>hojaEn(x.id)},el('span',{},t),el('b',{},x.titulo))
+    return [el('h1',{class:'menor2'},h.pregunta),el('p',{class:'aviso'+(h.estado==='activa'&&c.estado==='investigando'?' bien':''),id:'estadoH'},el('b',{},h.rotulo),h.informe||(h.ultima?h.ultima.rol+': '+h.ultima.texto:h.porque)),
+      el('div',{class:'mandosC'},!h.fin&&c.estado==='investigando'?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,c.estado==='pausada'?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null,h.fin?null:el('button',{id:'detener',onclick:()=>ordenar({tipo:'cancelar',runId:h.id})},'Detener esta pregunta')),nota,
+      el('h2',{},h.hipotesis.length===1?'Lo que se apostó antes de calcular':'Lo que se apostó antes de calcular ('+h.hipotesis.length+')'),el('div',{class:'lista',id:'hipotesis'},...h.hipotesis.map(x=>el('div',{class:'ficha'},el('b',{},x.texto),x.regla?el('span',{class:'linea'},'Se cumple si · '+x.regla):null,el('span',{class:'linea veredicto'+(x.bien===true?' si':x.bien===false?' no':'')},(x.bien===true?'✓ ':x.bien===false?'✗ ':'· ')+x.rotulo+(x.fragil&&x.bien?', pero por poco':'')+(x.obtenido?'. '+x.obtenido:'')+'.'),x.duda?el('span',{class:'linea'},x.duda):null,x.motivo?el('span',{class:'linea'},x.motivo):null))),
+      el('h2',{},'Cuánto fiarse'),el('p',{id:'evidenciaH'},el('b',{},h.evidencia[0]+'. '),h.evidencia[1]),h.incertidumbre&&h.incertidumbre!==h.informe?el('p',{class:'fino'},h.incertidumbre):null,
+      el('h2',{},'Qué viene ahora'),el('p',{id:'proximaH'},h.proxima),h.hijas.length||h.madre?el('div',{class:'lista'},...h.hijas.map(x=>salto('Salió de aquí',x)),h.madre?salto('Viene de',h.madre):null):null,
+      el('details',{'data-abre':'fallos',open:h.fallos.length>0},el('summary',{},'Fallos guardados: '+h.fallos.length),...(h.fallos.length?h.fallos.map(x=>el('p',{class:'fino'},x)):[el('p',{class:'fino'},'Ninguna prueba ha fallado.')])),
+      h.decisiones.length?el('details',{'data-abre':'decisiones'},el('summary',{},'Quién decidió qué: '+h.decisiones.length),el('ol',{class:'decisiones'},...h.decisiones.map(x=>el('li',{},el('b',{},x.rol+'. '),x.texto)))):null,
+      h.pruebas.length?el('details',{'data-abre':'pruebas'},el('summary',{},'Pruebas: '+h.pruebas.length+' de '+h.limite+' como mucho'),el('ol',{class:'decisiones'},...h.pruebas.map(x=>el('li',{},x.titulo+(x.bien?'':'. Falló')+(x.nota?'. '+x.nota:''))))):null,
+      el('details',{'data-abre':'datos'},el('summary',{},'Datos para repetirla'),el('dl',{},...par(['Propuesta por',h.responsable],['Por qué',h.porque],['Dónde',h.sala],['Modelo',h.modelo],['Condiciones',h.condiciones],['Apuntada',h.registrada&&hora(h.registrada)],['Identificador',h.id])))]
+  }
   // La ficha abierta sigue el trabajo real mientras cambia.
   function refrescar(){
-    if(!abierto()||que!=='ficha')return;const s=estadoDe(quien),f=JSON.stringify(s);if(f===firma)return;firma=f;const k=s.cuenta
+    if(!abierto())return;if(que==='cuaderno'||que==='hoja')return pintarCuaderno();if(que!=='ficha')return;const s=estadoDe(quien),f=JSON.stringify(s);if(f===firma)return;firma=f;const k=s.cuenta
     $('situacion').replaceChildren(...[el('p',{class:'aviso'+(s.trabaja?' bien':'')},el('b',{},s.estado),s.texto),
-      s.encargo?el('div',{},el('h2',{},'Encargo en curso'),el('p',{},s.encargo.pregunta),el('p',{class:'fino'},'Ensayo '+s.encargo.hechos+' de '+s.encargo.limite+' · '+s.encargo.sala)):null,
+      s.encargo?el('div',{},el('h2',{},'Encargo en curso'),el('p',{},s.encargo.pregunta),el('p',{class:'fino'},'Ensayo '+s.encargo.hechos+' de '+s.encargo.limite+' · '+s.encargo.sala),el('button',{id:'suHoja',onclick:()=>hojaEn(s.encargo.id)},'Abrir su hoja')):null,
       s.ultima?el('div',{},el('h2',{},'Última decisión guardada'),el('p',{},s.ultima.texto),el('p',{class:'fino'},new Date(s.ultima.en).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})+(s.ultima.pregunta?' · '+s.ultima.pregunta:''))):null,
       k?el('p',{class:'fino'},k.total?'Propuso '+k.total+(k.total===1?' investigación':' investigaciones')+': '+k.completa+' con respuesta, '+(k.inconclusa+k.cancelada+k.error)+' sin ella y '+(k.pendiente+k.activa)+' por acabar.':'Todavía no ha propuesto ninguna investigación en este navegador.'):null].filter(Boolean))
   }
@@ -10410,11 +10491,11 @@ const Equipo=(()=>{
     poner('perfil',cabeza(),el('h1',{},'Mi perfil'),el('p',{class:'fino'},'Así te ves al recorrer el centro. Se guarda solo en este navegador, sin foto ni cuenta.'),el('label',{},'Nombre',nombre),sel('pelo','Cabeza',I.PELO),tinte,sel('prenda','Ropa',I.PRENDA),sel('ropa','Color de la ropa',mayus(I.ROPA)),sel('piel','Tono de piel',Object.fromEntries(I.PIEL.map((_,i)=>[i,'Tono '+(i+1)]))),
       guardado?null:el('p',{class:'aviso'},'Este navegador no deja guardar el perfil.'),pie(el('button',{id:'perfilInicial',onclick:()=>{cambiar(I.INICIAL);miPerfil()}},'Como al principio'),el('button',{class:'principal',id:'perfilListo',onclick:salir},'Listo')))
   }
-  function cerrar(){if(!abierto()){hoja=null;return false}const era=que;hoja=null;que=quien=null;raiz.replaceChildren();if(!Experimentos.abierto){raiz.hidden=true;document.body.classList.remove('ensayo')}if(era==='perfil')escena.dejarPose();return true}
+  function cerrar(){if(!abierto()){hoja=null;return false}const era=que;hoja=null;que=quien=hojaDe=null;raiz.replaceChildren();if(!Experimentos.abierto){raiz.hidden=true;document.body.classList.remove('ensayo')}if(era==='perfil')escena.dejarPose();return true}
   function salir(){const era=que;cerrar();if(era==='perfil')escena.volverPose();$('bPanel').focus()}
   // --- Último sitio a pie.
   const recordar=p=>escribir(SITIO,{x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),yaw:+p.yaw.toFixed(3)}),ultimoSitio=()=>{const s=I.sitio(leer(SITIO));return s&&Paseo.libre(s.x,s.z,s.y)?s:null}
-  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verPerfil').onclick=miPerfil},lista,ficha,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
+  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verTrabajo').onclick=cuaderno;$('verPerfil').onclick=miPerfil},lista,ficha,cuaderno,hoja:hojaEn,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
 })()
 
 </script>
@@ -10563,7 +10644,7 @@ const Equipo=(()=>{
     ver(recinto.PAD[0],recinto.PAD[2],22,'Plataforma 1',()=>'Último ensayo calculado: '+reg.estado.toLowerCase()+'. Salida '+hora(new Date(civil.ms))+' UTC');if(!Paseo.dentro(pie.x,pie.z).f)ver(-116,limitar(pie.z,-60,-6),45,'Campo solar',()=>'Estimado '+num(SolCampus.campo(posSol).potencia/1000)+' kW con el Sol a '+num(posSol.altura)+'°')
     {const q=porteAhora();ver(q.x,q.z+2,9,'Transportador',()=>q.terminado?'Traslado terminado. Vehículo en la plataforma.':tT?q.nombre+'.':'En espera delante de la nave.','Ver el traslado',()=>ir('traslado'))}
     if(!Paseo.dentro(pie.x,pie.z).f)ver(-100,-4,15,'Baterías del campus',()=>'Comparadas con 21 baterías medidas en viviendas, fallan dos de las tres predicciones de Génesis. Las reales pierden capacidad con los años.','Ver el resultado',()=>abrirSala('baterias'))
-    ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Abrir el centro de investigación',()=>abrirSala('investigacion'))
+    ver(60,92,24,'Centro de control',()=>'Montaje: '+e.hechas+' de '+plan.tareas.length+' tareas hechas, '+e.rechazos+' rechazos','Ver en qué trabaja el equipo',()=>Equipo.cuaderno())
     for(const q of Identidades.LISTA){if(q.id==='Newton')continue;const p=personaDe(q.id);ver(p.x,p.z,q.contrato?4.4:2.4,q.id+' · '+q.funcion+', sigue reglas',()=>{const s=Identidades.situacion(q.id,sede.dato);return s.estado+'. '+s.texto},'Ver su trabajo',()=>Equipo.ficha(q.id))}
     if(Paseo.dentro(pie.x,pie.z).i===3){ver(...Reserva.PUESTOS.reserva,3.2,'Batería de la casa',()=>{const l=reserva.lectura,d=Reserva.datos;return (d.umbral?'Guarda el '+d.umbral+' % para lo imprescindible.':'Sin reserva.')+(l?' Quedan '+num(l.bateria,1)+' kWh.':'')},'Cambiar la reserva',()=>Reserva.siguiente('umbral',Reserva.UMBRALES));ver(Reserva.LUGAR[0]+1,Reserva.LUGAR[1],3.4,'Casa en un apagón de tres días',()=>Reserva.aviso(),'Hacer el experimento',()=>Experimentos.abrir('apagon-reserva'));energia.pareja().forEach((d,i)=>ver(...Energia.BANCOS[i],4.2,d.titulo,()=>{const l=energia.lecturas()[i];return l?Energia.desenlace(d.caso)+'. Ahora: '+(l.util===null?'sin servicio':num(l.util)+' Wh, '+num(l.potencia)+' W'):''},i?'Ver: '+energia.proximo().toLowerCase():'Cambiar los datos',i?()=>energia.siguiente():()=>abrirSala('energia')));ver(...Energia.MESA,3.2,'Mesa de ensayo',()=>'Batería, aparatos, duración del corte y cuaderno.','Cambiar los datos',()=>abrirSala('energia'))}
     if(Paseo.dentro(pie.x,pie.z).i===1){for(const [k,c] of Object.entries(Instalacion.CAMBIOS))ver(...Instalacion.PUESTOS[k],3.4,c.nombre,()=>Instalacion.cambios[k]?c.luego:c.ahora,Instalacion.cambios[k]?'Volver a como estaba':'Probar el cambio',()=>Instalacion.cambiar(k));ver(...Instalacion.PUESTOS.casa,3.4,'Casa de referencia',()=>{const l=instalacion.lectura;return l?'Necesita '+num(l.casa_W/1000,2)+' kW. '+(l.falta_W>1?'Le faltan '+num(l.falta_W/1000,2)+' kW.':'Tiene todo lo que pide.'):''},'Cambiar el sol y comparar',()=>abrirSala('instalacion'))}
@@ -10902,7 +10983,7 @@ const Equipo=(()=>{
   Experimentos.montar({preparar:prepararEnsayo,avanzar:avanzarEnsayo,acabar:()=>{if(ens?.e.lugar==='vuelo')correV=false;play()},pausar:b=>{const l=ens?.e.lugar;if(l==='taller')correM=!b;if(l==='vuelo')correV=!b;if(l==='traslado')correT=!b;play()},
     reloj:()=>ens?.e.lugar==='taller'?tM/plan.duracion:ens?.e.lugar==='vuelo'?Math.min(1,tV/ens.e.fin):null,tablero:d=>Interfaz.tablero(d,'hudEnsayo'),avisar:t=>{if(Interfaz.estado==='explorar')Interfaz.consejo(t,9000)},sala:k=>abrirSala(k),salir:(habia,seguir)=>dejarEnsayo(!seguir)})
   Equipo.montar({campus:()=>Salas.campus(),detalle:id=>{try{return Salas.ciencia?.detalle(id)||null}catch{return null}},tecnicos:()=>{const e=M.estado(plan,tM);return M.equipo.map((q,i)=>{const k=e.activas.find(k=>k.personal.includes(i));return {nombre:q.nombre,tarea:k?k.nombre+', '+(k.pieza===null?'vehículo completo':M.piezas[k.pieza].nombre.toLowerCase()):'Sin tarea ahora'}})},
-    sala:k=>{Equipo.cerrar();abrirSala(k)},acercarse,vestir,posar,dejarPose:()=>previa=dejarPose(),volverPose})
+    ordenar:o=>Salas.ciencia?Salas.ciencia.enviar(o):{ok:false,mensaje:'La memoria no está disponible.'},sala:k=>{Equipo.cerrar();abrirSala(k)},acercarse,vestir,posar,dejarPose:()=>previa=dejarPose(),volverPose})
   {const s=Equipo.ultimoSitio(),b=$('seguirAqui');b.hidden=!s;b.onclick=()=>{const p=Equipo.ultimoSitio();b.hidden=true;Interfaz.menu(false);andar();if(p)Object.assign(pie,p,{ojo:p.y,pitch:0});luces()}}
   // Un toque corto sobre alguien abre su ficha. Solo a pie, en la misma sala y de cerca.
   {let t0=null;const L=$('lienzo'),v=new T.Vector3(),en=(w,h,r)=>{v.set(w.x,w.y+h,w.z).project(camara);return [(v.x+1)/2*r.width,(1-v.y)/2*r.height,v.z]}

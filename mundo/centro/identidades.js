@@ -21,11 +21,11 @@ const Identidades=(()=>{
   // Lo que se puede decir de alguien ahora mismo. «detalle» busca las decisiones guardadas de un encargo.
   function situacion(id,campus,detalle=()=>null){
     const p=una(id);if(!p)throw Error('Persona desconocida')
-    if(!p.contrato)return {estado:'Sin encargo',texto:'El coordinador todavía no reparte trabajo de '+p.funcion.toLowerCase()+'. Está en su puesto, pero no investiga.',encargo:null,ultima:null,cuenta:null}
+    if(!p.contrato&&!campus?.trabajadores?.some(w=>w.nombre===id))return {estado:'Sin encargo',texto:'El coordinador todavía no reparte trabajo de '+p.funcion.toLowerCase()+'. Está en su puesto, pero no investiga.',encargo:null,ultima:null,cuenta:null}
     if(!campus)return {estado:'Sin datos',texto:'La memoria científica no está disponible en este navegador.',encargo:null,ultima:null,cuenta:null}
     const w=campus.trabajadores.find(w=>w.nombre===id),t=w?.encargo?campus.tareas.find(t=>t.id===w.encargo):null,suyas=campus.tareas.filter(t=>t.responsable===id),cuenta={total:suyas.length,completa:0,inconclusa:0,cancelada:0,error:0,pendiente:0,activa:0};for(const s of suyas)cuenta[s.estado]++
     let ultima=null;for(const q of campus.tareas.slice(-12).reverse()){const d=detalle(q.id)?.campana?.decisiones?.filter(d=>d.rol===id).at(-1);if(d&&(!ultima||d.en>ultima.en))ultima={en:d.en,texto:d.texto,pregunta:q.titulo}}
-    return {estado:ESTADO[w?.estado]||'En espera',trabaja:!!w&&w.estado!=='espera',texto:w?.tarea||(campus.estado==='investigando'?'Otra persona del equipo tiene el turno.':'El equipo está parado. Nadie investiga ahora.'),encargo:t?{pregunta:t.titulo,hechos:t.progreso.hechos,limite:t.progreso.limite,sala:t.sala}:null,ultima,cuenta}
+    return {estado:ESTADO[w?.estado]||'En espera',trabaja:!!w&&w.estado!=='espera',texto:w?.tarea||(campus.estado==='investigando'?'Otra persona del equipo tiene el turno.':'El equipo está parado. Nadie investiga ahora.'),encargo:t?{id:t.id,pregunta:t.titulo,hechos:t.progreso.hechos,limite:t.progreso.limite,sala:t.sala}:null,ultima,cuenta}
   }
   // Perfil de quien visita. Sin foto, sin cuenta y sin biografía: un nombre y un aspecto, guardados en el navegador.
   const INICIAL=Object.freeze({nombre:'Daniel',pelo:'casco',tinte:'castaño',piel:1,prenda:'chaqueta',ropa:'gris'})

@@ -4,7 +4,7 @@ const Equipo=(()=>{
   const $=id=>document.getElementById(id),I=Identidades,CLAVE='genesis.perfil.v1',SITIO='genesis.sitio.v1',raiz=$('ensayo')
   const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)if(a[k]!==undefined&&a[k]!==false)k.startsWith('on')?e[k]=a[k]:e.setAttribute(k,a[k]===true?'':a[k]);e.append(...h.filter(x=>x!==null&&x!==undefined));return e}
   const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},escribir=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x));return true}catch{return false}}
-  let escena=null,hoja=null,que=null,quien=null,perfil=I.perfil(leer(CLAVE)),guardado=true,firma=''
+  let escena=null,hoja=null,que=null,quien=null,hojaDe=null,perfil=I.perfil(leer(CLAVE)),guardado=true,firma=''
   const abierto=()=>!!hoja?.isConnected
   const insignia=p=>el('span',{class:'insignia','aria-hidden':'true',style:'background:'+I.ROPA[p.aspecto.ropa]+(p.aspecto.ropa==='blanco'?';color:#14394b':'')},p.id[0])
   function poner(tipo,...n){
@@ -15,6 +15,7 @@ const Equipo=(()=>{
   function lista(){
     quien=null;firma='';const tec=escena.tecnicos()
     poner('lista',cabeza(),el('h1',{},'Equipo científico'),el('p',{class:'fino'},'Siguen reglas escritas. No son una IA ni personas. Aquí ves qué hace cada puesto ahora mismo.'),
+      el('button',{class:'principal',id:'verCuaderno',onclick:cuaderno},'Ver en qué trabajan'),
       el('div',{class:'lista'},...I.LISTA.map(p=>{const s=estadoDe(p.id);return el('button',{class:'ficha persona','data-persona':p.id,onclick:()=>ficha(p.id)},insignia(p),el('span',{class:'quien'},el('b',{},p.id+' · '+p.funcion),el('span',{},p.lugar+'. '+s.estado+'.')))})),
       el('details',{id:'tecnicos'},el('summary',{},'Técnicos de la nave'),el('p',{class:'fino'},'Llevan casco y chaleco. Montan el cohete según el planificador.'),el('dl',{},...tec.flatMap(t=>[el('dt',{},t.nombre),el('dd',{},t.tarea)]))))
   }
@@ -26,11 +27,45 @@ const Equipo=(()=>{
       pie(el('button',{id:'irPersona',onclick:()=>escena.acercarse(id)},'Ir a su puesto'),el('button',{class:'principal',id:'susDatos',onclick:()=>escena.sala(p.sala)},p.boton)))
     firma='';refrescar()
   }
+  // --- Cuaderno: el índice de investigaciones y la hoja de cada una. Se rehace solo cuando la memoria avanza.
+  let aviso='';const C=Cuaderno,hora=x=>new Date(x).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})
+  async function ordenar(o){aviso='Un momento…';firma='';refrescar();let r;try{r=await escena.ordenar(o)}catch(e){r={ok:false,mensaje:e.message}}aviso=r?.ok?'':(r?.mensaje||'No se ha podido.');firma='';refrescar()}
+  const filaDe=t=>el('button',{class:'ficha tarea','data-tarea':t.id,'data-estado':t.estado,onclick:()=>hojaEn(t.id)},el('b',{},t.titulo),el('span',{},(t.intento?'Intento '+t.intento+' · ':'')+t.rotulo+' · '+t.responsable+' · '+t.hechos+(t.hechos===1?' prueba':' pruebas')+(t.fallos?' · '+t.fallos+(t.fallos===1?' fallo':' fallos'):'')))
+  const grupo=(titulo,l,n=8)=>l.length?el('div',{},el('h2',{},titulo),el('div',{class:'lista'},...l.slice(0,n).map(filaDe)),l.length>n?el('details',{'data-abre':titulo},el('summary',{},'Ver '+(l.length-n)+' más'),el('div',{class:'lista'},...l.slice(n).map(filaDe))):null):null
+  function mandosRonda(c){const o=C.ordenes(c);return el('div',{class:'mandosC'},o.investigar?el('button',{class:'principal',id:'rondaCorta',onclick:()=>ordenar({tipo:'investigar',limite:3})},'Investigar 3 preguntas'):null,o.investigar?el('button',{id:'rondaLarga',onclick:()=>ordenar({tipo:'investigar',limite:12})},'12 preguntas'):null,o.pausar?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,o.reanudar?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null)}
+  function cuaderno(){quien=hojaDe=null;aviso='';poner('cuaderno',cabeza('Equipo',lista),el('h1',{},'Cuaderno del equipo'),el('p',{class:'fino'},'Cada pregunta se apunta antes de calcular. Se guardan también los fallos. Son reglas escritas, no una IA.'),el('div',{id:'vivoC'}));firma='';refrescar()}
+  function hojaEn(id){quien=null;aviso='';hojaDe=id;poner('hoja',cabeza('Cuaderno',cuaderno),el('div',{id:'vivoC'}));firma='';refrescar()}
+  function pintarCuaderno(){
+    const c=escena.campus(),f=(c?c.secuencia+'|'+c.estado+'|'+c.motivo:'nada')+'|'+hojaDe+'|'+aviso;if(f===firma)return;firma=f
+    const caja=$('vivoC'),abre=new Set([...caja.querySelectorAll('details[open]')].map(d=>d.dataset.abre)),foco=caja.contains(document.activeElement)?document.activeElement.id||document.activeElement.dataset.tarea:null,nota=aviso?el('p',{class:'aviso',role:'status',id:'avisoC'},aviso):null
+    const n=!c?[el('p',{class:'aviso mal'},el('b',{},'Sin memoria'),'Este navegador no deja guardar el trabajo del equipo.')]:que==='cuaderno'?indice(c,nota):unaHoja(c,nota)
+    caja.replaceChildren(...n.filter(Boolean));for(const d of caja.querySelectorAll('details'))if(abre.has(d.dataset.abre))d.open=true
+    if(foco)(caja.querySelector('#'+CSS.escape(foco))||caja.querySelector('[data-tarea="'+CSS.escape(foco)+'"]'))?.focus({preventScroll:true})
+  }
+  function indice(c,nota){
+    const i=C.indice(c),k=i.cuenta
+    return [el('p',{class:'aviso'+(i.estado==='investigando'?' bien':''),id:'estadoC'},el('b',{},i.rotulo),i.estado==='investigando'?'Trabaja una persona cada vez. Sigue aunque cierres este panel, pero no si cierras la página.':i.motivo||'Nadie investiga ahora.'),mandosRonda(c),nota,
+      i.total?el('p',{class:'fino',id:'cuentaC'},i.total+(i.total===1?' pregunta':' preguntas')+': '+(k.completa||0)+' terminadas, '+((k.inconclusa||0)+(k.cancelada||0)+(k.error||0))+' sin respuesta y '+((k.pendiente||0)+(k.activa||0))+' por acabar. Fallos guardados: '+i.fallos+'.'):el('p',{},'Todavía no hay ninguna pregunta en este navegador.'),
+      grupo('Ahora mismo',i.marcha),grupo('Esperan su turno',i.espera,4),grupo('Terminadas',i.hechas)]
+  }
+  function unaHoja(c,nota){
+    const h=C.hoja(c,escena.detalle(hojaDe));if(!h)return [el('h1',{},'Hoja no encontrada'),el('p',{},'Esa investigación no está en la memoria de este navegador.')]
+    const par=(...x)=>x.filter(([,v])=>v).flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)]),salto=(t,x)=>el('button',{class:'ficha','data-tarea':x.id,onclick:()=>hojaEn(x.id)},el('span',{},t),el('b',{},x.titulo))
+    return [el('h1',{class:'menor2'},h.pregunta),el('p',{class:'aviso'+(h.estado==='activa'&&c.estado==='investigando'?' bien':''),id:'estadoH'},el('b',{},h.rotulo),h.fin&&h.balance||h.informe||(h.ultima?h.ultima.rol+': '+h.ultima.texto:h.porque)),
+      el('div',{class:'mandosC'},!h.fin&&c.estado==='investigando'?el('button',{id:'pausarEquipo',onclick:()=>ordenar({tipo:'pausar'})},'Pausar el trabajo'):null,c.estado==='pausada'?el('button',{class:'principal',id:'reanudarEquipo',onclick:()=>ordenar({tipo:'reanudar'})},'Seguir donde estaba'):null,h.fin?null:el('button',{id:'detener',onclick:()=>ordenar({tipo:'cancelar',runId:h.id})},'Detener esta pregunta')),nota,
+      el('h2',{},h.hipotesis.length===1?'Lo que se apostó antes de calcular':'Lo que se apostó antes de calcular ('+h.hipotesis.length+')'),el('div',{class:'lista',id:'hipotesis'},...h.hipotesis.map(x=>el('div',{class:'ficha'},el('b',{},x.texto),x.regla?el('span',{class:'linea'},'Se cumple si · '+x.regla):null,el('span',{class:'linea veredicto'+(x.bien===true?' si':x.bien===false?' no':'')},(x.bien===true?'✓ ':x.bien===false?'✗ ':'· ')+x.rotulo+(x.fragil&&x.bien?', pero no con todos los supuestos':'')+(x.obtenido?'. '+x.obtenido:'')+'.'),x.duda?el('span',{class:'linea'},x.duda):null,x.motivo?el('span',{class:'linea'},x.motivo):null))),
+      el('h2',{},'Cuánto fiarse'),el('p',{id:'evidenciaH'},el('b',{},h.evidencia[0]+'. '),h.evidencia[1]),h.incertidumbre?el('p',{class:'fino'},h.incertidumbre):null,
+      el('h2',{},'Qué viene ahora'),el('p',{id:'proximaH'},h.proxima),h.hijas.length||h.madre?el('div',{class:'lista'},...h.hijas.map(x=>salto('Salió de aquí',x)),h.madre?salto('Viene de',h.madre):null):null,
+      el('details',{'data-abre':'fallos',open:h.fallos.length>0},el('summary',{},'Fallos guardados: '+h.fallos.length),...(h.fallos.length?h.fallos.map(x=>el('p',{class:'fino'},x)):[el('p',{class:'fino'},'Ninguna prueba ha fallado.')])),
+      h.decisiones.length?el('details',{'data-abre':'decisiones'},el('summary',{},'Quién decidió qué: '+h.decisiones.length),el('ol',{class:'decisiones'},...h.decisiones.map(x=>el('li',{},el('b',{},x.rol+'. '),x.texto)))):null,
+      h.pruebas.length?el('details',{'data-abre':'pruebas'},el('summary',{},'Pruebas: '+h.pruebas.length+' de '+h.limite+' como mucho'),el('ol',{class:'decisiones'},...h.pruebas.map(x=>el('li',{},x.titulo+(x.bien?'':'. Falló')+(x.nota?'. '+x.nota:''))))):null,
+      el('details',{'data-abre':'datos'},el('summary',{},'Datos para repetirla'),el('dl',{},...par(['Propuesta por',h.responsable],['Por qué',h.porque],['Dónde',h.sala],['Modelo',h.modelo],['Condiciones',h.condiciones],['Resumen guardado',h.informe],['Apuntada',h.registrada&&hora(h.registrada)],['Identificador',h.id])))]
+  }
   // La ficha abierta sigue el trabajo real mientras cambia.
   function refrescar(){
-    if(!abierto()||que!=='ficha')return;const s=estadoDe(quien),f=JSON.stringify(s);if(f===firma)return;firma=f;const k=s.cuenta
+    if(!abierto())return;if(que==='cuaderno'||que==='hoja')return pintarCuaderno();if(que!=='ficha')return;const s=estadoDe(quien),f=JSON.stringify(s);if(f===firma)return;firma=f;const k=s.cuenta
     $('situacion').replaceChildren(...[el('p',{class:'aviso'+(s.trabaja?' bien':'')},el('b',{},s.estado),s.texto),
-      s.encargo?el('div',{},el('h2',{},'Encargo en curso'),el('p',{},s.encargo.pregunta),el('p',{class:'fino'},'Ensayo '+s.encargo.hechos+' de '+s.encargo.limite+' · '+s.encargo.sala)):null,
+      s.encargo?el('div',{},el('h2',{},'Encargo en curso'),el('p',{},s.encargo.pregunta),el('p',{class:'fino'},'Ensayo '+s.encargo.hechos+' de '+s.encargo.limite+' · '+s.encargo.sala),el('button',{id:'suHoja',onclick:()=>hojaEn(s.encargo.id)},'Abrir su hoja')):null,
       s.ultima?el('div',{},el('h2',{},'Última decisión guardada'),el('p',{},s.ultima.texto),el('p',{class:'fino'},new Date(s.ultima.en).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})+(s.ultima.pregunta?' · '+s.ultima.pregunta:''))):null,
       k?el('p',{class:'fino'},k.total?'Propuso '+k.total+(k.total===1?' investigación':' investigaciones')+': '+k.completa+' con respuesta, '+(k.inconclusa+k.cancelada+k.error)+' sin ella y '+(k.pendiente+k.activa)+' por acabar.':'Todavía no ha propuesto ninguna investigación en este navegador.'):null].filter(Boolean))
   }
@@ -43,9 +78,9 @@ const Equipo=(()=>{
     poner('perfil',cabeza(),el('h1',{},'Mi perfil'),el('p',{class:'fino'},'Así te ves al recorrer el centro. Se guarda solo en este navegador, sin foto ni cuenta.'),el('label',{},'Nombre',nombre),sel('pelo','Cabeza',I.PELO),tinte,sel('prenda','Ropa',I.PRENDA),sel('ropa','Color de la ropa',mayus(I.ROPA)),sel('piel','Tono de piel',Object.fromEntries(I.PIEL.map((_,i)=>[i,'Tono '+(i+1)]))),
       guardado?null:el('p',{class:'aviso'},'Este navegador no deja guardar el perfil.'),pie(el('button',{id:'perfilInicial',onclick:()=>{cambiar(I.INICIAL);miPerfil()}},'Como al principio'),el('button',{class:'principal',id:'perfilListo',onclick:salir},'Listo')))
   }
-  function cerrar(){if(!abierto()){hoja=null;return false}const era=que;hoja=null;que=quien=null;raiz.replaceChildren();if(!Experimentos.abierto){raiz.hidden=true;document.body.classList.remove('ensayo')}if(era==='perfil')escena.dejarPose();return true}
+  function cerrar(){if(!abierto()){hoja=null;return false}const era=que;hoja=null;que=quien=hojaDe=null;raiz.replaceChildren();if(!Experimentos.abierto){raiz.hidden=true;document.body.classList.remove('ensayo')}if(era==='perfil')escena.dejarPose();return true}
   function salir(){const era=que;cerrar();if(era==='perfil')escena.volverPose();$('bPanel').focus()}
   // --- Último sitio a pie.
   const recordar=p=>escribir(SITIO,{x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),yaw:+p.yaw.toFixed(3)}),ultimoSitio=()=>{const s=I.sitio(leer(SITIO));return s&&Paseo.libre(s.x,s.z,s.y)?s:null}
-  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verPerfil').onclick=miPerfil},lista,ficha,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
+  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verTrabajo').onclick=cuaderno;$('verPerfil').onclick=miPerfil},lista,ficha,cuaderno,hoja:hojaEn,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
 })()
