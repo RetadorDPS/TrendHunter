@@ -1,0 +1,11 @@
+'use strict'
+const assert=require('node:assert/strict'),S=require('./modelo'),K=require('../mundo/compilar'),fs=require('node:fs'),path=require('node:path'),q=o=>S.calcular(o).resumen,cerca=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),a+' '+b)
+cerca(q().util,408.3);cerca(q({superficie_m2:1e6}).util,408.3e6);cerca(q({distancia_UA:2}).util,408.3/4);cerca(q({inclinacion_grados:60}).util,408.3/2);for(const o of [{superficie_m2:0},{inclinacion_grados:90},{inclinacion_grados:150},{eficiencia_pct:0},{perdidas_pct:100},{horas_luz:0}]){const r=q(o);assert.equal(r.energia_kWh,0);for(const k in r)assert.ok(r[k]>=0,k)}
+cerca(q({horas_luz:10}).energia_kWh,4.083);cerca(q().energia_J/3.6e6,q().energia_kWh)
+for(const o of [{distancia_UA:0},{distancia_UA:-1},{distancia_UA:NaN},{distancia_UA:'1'},{superficie_m2:-1},{superficie_m2:Infinity},{eficiencia_pct:101},{eficiencia_pct:60,reflejo_pct:50},{otra:1}])assert.throws(()=>S.calcular(o))
+// Una esfera entera a cualquier distancia recogería toda la luz del Sol: 3,828·10²⁶ W, el valor nominal de la IAU.
+for(const d of [.1,1,30]){const r=q({distancia_UA:d,superficie_m2:1e12});cerca(r.incidente/r.fraccionSol,3.828e26,2e-4)}
+let n=0;for(const d of [.05,.5,1,3,50])for(const i of [0,45,90])for(const e of [0,30,70])for(const f of [0,30]){assert.ok(S.comprobar(JSON.parse(JSON.stringify(S.calcular({distancia_UA:d,inclinacion_grados:i,eficiencia_pct:e,reflejo_pct:f,perdidas_pct:10})))));n++}
+const m=S.calcular();for(const f of [r=>{r.resumen.calor+=5},r=>{r.rotulo=''},r=>{r.unidades.util='kW'},r=>{r.resumen.energia_J*=2},r=>{r.contrato='v2'}]){const r=JSON.parse(JSON.stringify(m));f(r);assert.throws(()=>S.comprobar(r))}
+const c=S.contraste();assert.equal(c.length,4);for(const x of c)assert.ok(Math.abs(x.error)<=.2,x.nave+' '+x.error);assert.ok(c.every(x=>x.error<0),'lejos del Sol, la cuenta siempre se queda corta');assert.equal(fs.readFileSync(path.join(__dirname,'../mundo/solar.js'),'utf8'),K.solar,'recompilar solar.js');const G=new Function(K.solar+';return SolarGenesis')();assert.deepEqual(G.calcular({distancia_UA:2}),S.calcular({distancia_UA:2}))
+console.log('OK · colector solar: controles analíticos, '+n+' balances, entradas inválidas, luz total del Sol y cuatro comparaciones con naves')

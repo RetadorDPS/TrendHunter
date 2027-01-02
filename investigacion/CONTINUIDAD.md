@@ -100,3 +100,9 @@ Criterios y resultados en `PROTOCOLO_G12.md`. Código en `habitat/`.
 **Datos:** casas gemelas de Holzkirchen, 100 MB en la caché, CC BY-SA 4.0. `habitat/casa.js` y `habitat/aire-agua.js` comprueban la huella.
 **Parte 5, celda RICO:** registrada y sin datos. Zenodo respondió 429 porque hice doce búsquedas seguidas. Un fichero cada vez, sin insistir.
 **Siguiente:** 1) dos cajas de aire unidas por la trampilla, sin ajustar; 2) hábitat con aire y paredes como opción del contrato, si A la quiere; 3) parte 5. Las tablas de la NASA sobre agua y aire por persona siguen sin leer: `ntrs.nasa.gov` está permitido y corta la conexión.
+
+## G13 · registro y colector solar
+
+`PROTOCOLO_G13.md`. Motor `solar/`, registro `conocimiento/`, ficha `colector-solar`. La distancia sola acierta con Dawn, Psyche y Juno entre el 1 y el 16 %.
+**Siguiente:** B-G14-01, posiciones de referencia de JPL Horizons. `ssd.jpl.nasa.gov` no está en la red permitida: hay que pedirlo. Mientras, el tiempo de sombra de una órbita circular se puede resolver con geometría y comprobar sin datos.
+
