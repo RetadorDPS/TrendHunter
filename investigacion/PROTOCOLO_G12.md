@@ -176,3 +176,23 @@ Criterios en `71965ff`, antes de ejecutar. 13 ensayos. La memoria completa, con 
 Qué no es legítimo concluir: consejos para una casa o para personas. Es un modelo de una sola masa, sin contrastar con un edificio.
 Qué pregunta abre, y es la que más importa: si la temperatura que calcula se parece a la de un edificio real cuando se le corta la calefacción. Los [datos medidos de las casas gemelas de Holzkirchen](https://doi.org/10.24406/fordatis/76.2) podrían decirlo. Su web no está en la red permitida de esta sesión.
 
+
+# Parte 5 · ¿se enfría una habitación real como la del modelo?
+
+Registrada el 2027-01-02. **Sin ningún valor leído:** solo el README del conjunto. Zenodo ha limitado la descarga por ir yo demasiado rápido con las búsquedas.
+
+Datos: [RICO](https://doi.org/10.60609/tw79-4k72), de SINTEF, CC BY 4.0. Una celda de ensayo en Trondheim, minuto a minuto, con radiador de agua, ventilación, sol en la fachada y clima medidos. No hay nadie viviendo dentro.
+
+El modelo es la misma ecuación del hábitat: una sola masa. Calor del radiador, medido con el caudal y la caída de temperatura del agua. Se ajustan la inercia, la pérdida, la ventilación y el sol **solo con la fase 4**, de finales de enero. Se juzga con la **fase 3**, de otra semana. La temperatura es la media de los sensores a 60 y 110 cm.
+Cada bloque de 12 horas empieza con la temperatura medida y sigue sin volver a mirarla.
+
+| Criterio | Se cumple si |
+|---|---|
+| T1 · una masa basta | Error mediano de 1 °C o menos, y la mitad o menos que suponer que no cambia nada |
+| T2 · una masa esconde la caída rápida | En la hora siguiente a cortar la mitad del calor o más, la habitación cae al menos 1,5 veces lo que dice el modelo, en mediana |
+| T3 · dos masas, aire y paredes, mejoran | Quitan el 30 % del error o más en la fase 3 |
+| T4 · lo aprendido aguanta | Con dos masas en la proporción de la celda y la misma inercia total, bajar solo la temperatura conserva el 70 % de la mejora o más en Madrid, París y Berlín |
+
+No se juzga si falta el caudal del radiador, si quedan menos de 3 días válidos en una fase, o si hay menos de 5 cortes de calor para T2.
+T4 compara un modelo con otro: no valida el hábitat. Una celda de laboratorio no es una casa.
+Mi pronóstico: se cumplen T2, T3 y T4. T1 falla por el sol o por la ventilación.
