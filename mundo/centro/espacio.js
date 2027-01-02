@@ -25,7 +25,7 @@ const Espacio=(()=>{
   function orientar(m,haciaTierra){const x=haciaTierra.clone().normalize(),y=aEscena([0,-.39777716,.91748206],1);y.addScaledVector(x,-y.dot(x)).normalize();m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,new T.Vector3().crossVectors(x,y)))}
 
   function crear(rotulos,tierra,nubes){
-    const escena=new T.Scene(),S=Astros.crear(),eclipses=Astros.eclipses(S),api={escena,S,eclipses,foco:'tierra',aumento:1,conos:true,ms:0,colocar,enfocar,vista,direccion,medidas:()=>({tierra:tie.position.toArray(),luna:lun.position.toArray(),sol:sol.position.toArray(),foco:api.foco,aumento:api.aumento,giro:tie.quaternion.toArray()})}
+    const escena=new T.Scene(),S=Astros.crear(),eclipses=Astros.eclipses(S),api={escena,S,eclipses,foco:'tierra',aumento:1,conos:true,ms:0,colocar,enfocar,vista,direccion,pos,colector,medidas:()=>({colector:lejania?P.colector.toArray():null,tierra:tie.position.toArray(),luna:lun.position.toArray(),sol:sol.position.toArray(),foco:api.foco,aumento:api.aumento,giro:tie.quaternion.toArray()})}
     const fondo=puntos(estrellas(3e6),3.2);fondo.renderOrder=-9;escena.add(fondo)
     const constel=(()=>{const v=[];for(const l of Estrellas.lineas)for(let i=2;i<l.length;i+=2){const a=aEscena(radec(l[i-2],l[i-1]),1),b=aEscena(radec(l[i],l[i+1]),1),n=Math.max(2,Math.ceil(a.angleTo(b)*80));for(let k=1;k<n;k++){const p=a.clone().lerp(b,k/n).normalize().multiplyScalar(2.9e6);v.push(p.x,p.y,p.z)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(v),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(v.length).fill(.35),3));const p=puntos(g,1.9,.55);p.renderOrder=-10;escena.add(p);return p})()
     const un={dia:{value:tierra},nubes:{value:nubes},S:{value:new T.Vector3()},O:{value:new T.Vector3()},Rs:{value:R.sol},Ro:{value:R.luna},Rp:{value:R.tierra}}
@@ -42,8 +42,14 @@ const Espacio=(()=>{
     const senda=n=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(3*n),3));g.setAttribute('color',new T.BufferAttribute(new Float32Array(3*n).fill(.6),3));const p=puntos(g,2.4,.7);p.frustumCulled=false;escena.add(p);return p},mes=senda(110);let mesDe=NaN
     const ORBITAS={mercurio:[88,1.5],venus:[225,3],tierra:[365.25,5],marte:[687,9],jupiter:[1456,26],saturno:[1456,52]},orbitas=Object.fromEntries(Object.entries(ORBITAS).map(([k,[d,p]])=>{const n=Math.floor(d/p),s=senda(n),a=s.geometry.attributes.position.array,ini=d>1000?Astros.DESDE_ms+DIA:Date.UTC(2026,0,2);for(let i=0;i<n;i++){const t=ini+i*p*DIA,x=S.pos(k,t),y=S.pos('sol',t),v=aEscena(x.map((q,j)=>q-y[j]));a.set([v.x,v.y,v.z],3*i)}return [k,s]}))
     const textos=Object.fromEntries(Object.keys(NOMBRE).map(k=>{const b=document.createElement('span');b.textContent=NOMBRE[k];rotulos.append(b);return [k,b]}))
+    // Colector: a su distancia real del Sol, 25° por delante de la Tierra para que no se tapen. Ese lugar en la vuelta es de dibujo.
+    const nave=Colector.crear(),POLO=[0,-.39777716,.91748206];escena.add(nave.grupo);let lejania=0;const punto=uno('#ffb454',7),letrero=document.createElement('span');punto.visible=false;letrero.textContent='Colector';letrero.hidden=true;rotulos.append(letrero)
+    function pos(k,ms){
+      if(k!=='colector')return S.pos(k,ms);const s=S.pos('sol',ms),t=S.pos('tierra',ms),v=t.map((x,i)=>x-s[i]),e=v.reduce((a,x,i)=>a+x*POLO[i],0),u=v.map((x,i)=>x-e*POLO[i]),[x,y,z]=u,[a,b,c]=POLO,w=[b*z-c*y,c*x-a*z,a*y-b*x],C=Math.cos(Colector.ADELANTO),N=Math.sin(Colector.ADELANTO),r=u.map((q,i)=>q*C+w[i]*N),n=Math.hypot(...r);return r.map((q,i)=>s[i]+q/n*lejania*SolarGenesis.UA/1000)
+    }
+    function colector(r){lejania=r?r.entrada.distancia_UA:0;nave.mostrar(r);punto.visible=!!r;if(!r){letrero.hidden=true;if(api.foco==='colector')api.foco='tierra'}if(api.ms)colocar(api.ms)}api.nave=nave
     const P={};function colocar(ms){
-      api.ms=ms;const f=S.pos(api.foco,ms),rel=k=>aEscena(S.pos(k,ms).map((v,i)=>v-f[i]));for(const k in NOMBRE)P[k]=rel(k);tie.position.copy(P.tierra);lun.position.copy(P.luna);sol.position.copy(P.sol);for(const m of [tie,lun])m.scale.setScalar(api.aumento)
+      api.ms=ms;const f=pos(api.foco,ms),rel=k=>aEscena(pos(k,ms).map((v,i)=>v-f[i]));for(const k in NOMBRE)P[k]=rel(k);if(lejania){P.colector=rel('colector');punto.position.copy(P.colector);nave.grupo.position.copy(P.colector);const z=P.sol.clone().sub(P.colector).normalize(),y=aEscena(POLO,1);y.addScaledVector(z,-y.dot(z)).normalize();nave.grupo.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(y,z),y,z))}tie.position.copy(P.tierra);lun.position.copy(P.luna);sol.position.copy(P.sol);for(const m of [tie,lun])m.scale.setScalar(api.aumento)
       const G=Astros.giro(ms);tie.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(aEscena(G[0],1),aEscena(G[2],1),aEscena(G[1],1).negate()))
       // El Sol y la Luna que alumbran y tapan son los aparentes, con el retraso de la luz.
       const s=aEscena(S.aparente('sol',ms)),l=aEscena(S.aparente('luna',ms));un.S.value.copy(s);un.O.value.copy(l)
@@ -56,17 +62,19 @@ const Espacio=(()=>{
     function direccion(lat,lon){const la=lat*Math.PI/180,lo=lon*Math.PI/180;return new T.Vector3(Math.cos(la)*Math.cos(lo),Math.sin(la),-Math.cos(la)*Math.sin(lo)).applyQuaternion(tie.quaternion)}
     // Posición de cámara relativa al cuerpo enfocado para cada vista.
     function vista(n,asp){
-      const f=Math.max(1,1.2/asp),polo=aEscena([0,-.39777716,.91748206],1);if(n==='Sistema solar'){enfocar('sol');return polo.multiplyScalar(6e5*f).add(new T.Vector3(1.6e5*f,0,0))}
+      const f=Math.max(1,1.2/asp),polo=aEscena([0,-.39777716,.91748206],1);if(n==='Sistema solar'){enfocar('sol');const g=f*Math.max(1,lejania/1.15);return polo.multiplyScalar(6e5*g).add(new T.Vector3(1.6e5*g,0,0))}
+      if(n==='Colector'){enfocar('colector');const s=P.sol.clone().normalize(),l=new T.Vector3().crossVectors(polo,s).normalize();return s.multiplyScalar(4.9*f).addScaledVector(l,5.8*f).addScaledVector(polo,2.1*f)}
       if(n==='Luna'){enfocar('luna');return P.tierra.clone().sub(P.luna).normalize().multiplyScalar(6.6*f).addScaledVector(polo,.6)}enfocar('tierra');const s=P.sol.clone().normalize()
       if(n==='Tierra y Luna')return polo.multiplyScalar(960*f).addScaledVector(s,420*f)
       const l=new T.Vector3().crossVectors(polo,s).normalize();return s.multiplyScalar(n==='Sombra de la Luna'?17*f:22*f).addScaledVector(l,n==='Sombra de la Luna'?1:12*f).addScaledVector(polo,3)
     }
     const q=new T.Vector3();api.rotular=(cam,w,h,escala=1)=>{
       const d=cam.position.length(),solar=d>2e4,puestos=[],lejos=(k)=>q.copy(P[k]).distanceTo(cam.position);for(const k in NOMBRE){const r=(R[k]*(k==='tierra'||k==='luna'?api.aumento:1))/lejos(k)*h/2/Math.tan(cam.fov*Math.PI/360);marcas[k].material.uniforms.f.value=k==='luna'&&solar?0:Math.max(0,Math.min(1,2.5-r));q.copy(P[k]).project(cam);let ver=q.z<1&&Math.abs(q.x)<.97&&Math.abs(q.y)<.93&&(solar?k!=='luna':['tierra','luna'].includes(k)||k==='sol')&&r<h*.2;if(ver){const X=(q.x+1)*w/2+r+8,Y=(1-q.y)*h/2,L=NOMBRE[k].length*8.5+6;if(puestos.some(p=>X<p[0]+p[2]&&p[0]<X+L&&Math.abs(Y-p[1])<20))ver=false;else puestos.push([X,Y,L])}textos[k].hidden=!ver;if(ver)textos[k].style.transform='translate('+((q.x+1)*w/2+r+8).toFixed(1)+'px,'+((1-q.y)*h/2-9).toFixed(1)+'px)'}
+      if(lejania){const lejosC=P.colector.distanceTo(cam.position);punto.material.uniforms.f.value=lejosC>400?1:0;q.copy(P.colector).project(cam);const ver=lejosC>400&&q.z<1&&Math.abs(q.x)<.97&&Math.abs(q.y)<.93;letrero.hidden=!ver;if(ver)letrero.style.transform='translate('+((q.x+1)*w/2+12).toFixed(1)+'px,'+((1-q.y)*h/2-9).toFixed(1)+'px)'}
       sombraL.visible=sombraT.visible=api.conos&&api.aumento===1&&d>60&&!solar;fondo.material.uniforms.k.value=3.1*Math.max(1,escala);brillo.material.uniforms.k.value=Math.max(40,h*.22);brillo.material.uniforms.f.value=.8;mes.visible=!solar&&d>40;for(const o of Object.values(orbitas))o.visible=solar
     }
     api.proyectar=(lat,lon,cam)=>{const p=direccion(lat,lon).multiplyScalar(R.tierra).add(P.tierra);return p.project(cam).toArray()}
-    api.ocultar=()=>{for(const t of Object.values(textos))t.hidden=true}
+    api.ocultar=()=>{letrero.hidden=true;for(const t of Object.values(textos))t.hidden=true}
     api.verConstelaciones=v=>constel.visible=v;return api
   }
   // Luna y estrellas en el cielo del campus, con su altura, tamaño y fase calculados.

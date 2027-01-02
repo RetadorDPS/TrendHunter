@@ -19,8 +19,30 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G13-02, colector solar en la vista orbital (mundo/centro/espacio.js) con genesis.solar/v1, ya entregado por B. Después A-G13-01, la biblioteca.
+Siguiente tarea de A: A-G14-01, comparar posiciones de fisica/astros.js con la referencia de JPL Horizons que prepare B y enseñar el error. Sin esperar: seguir el pulido de A-G11-04.
 ```
+
+## Entrega G13.1 · un colector solar en órbita y la biblioteca (A-G13-01 y A-G13-02, primer corte)
+
+**Qué permite ahora:** ver cuánta energía da un panel según lo lejos que esté del Sol, en el mismo espacio calculado de la Tierra, la Luna y los planetas. Y buscar los datos que usan los experimentos, con su fuente y cuánto fiarse.
+
+**Cómo probarlo en tres pasos:** 1) Menú → «Buscar una pregunta» → «¿Cuánta energía da un panel solar en el espacio…?». 2) Ponlo a 1 UA y luego a 2: da 408 W y 102 W, la cuarta parte. 3) En Cámara elige «Sistema solar» para ver a qué distancia está. La comparación queda en tu cuaderno. La biblioteca: Menú → «Biblioteca», o junto a las estanterías del centro de control.
+
+- `colector.js` y `espacio.js`: la distancia al Sol es real. El tamaño del panel y su lugar en la vuelta (25° por delante de la Tierra) son de dibujo, y se dice. Cada línea de luz son 21 W/m²: 64 a 1 UA, 16 a 2 UA. Al girar el panel, las que no le dan pasan de largo.
+- Todos los números salen de `genesis.solar/v1` de B. La tabla enseña también qué pasa si la eficiencia es del 20 o del 40 %.
+- Biblioteca: las 16 fichas de B, ni una más. «Visto en un resumen; falta leer la fuente entera» aparece donde B lo marca. Si no hay dato, se dice.
+
+**Evidencia:** [colector de cerca y de lejos](evidencias/G13-01-colector.jpg). `test.js` compara la ficha con el motor y los rayos con el flujo y el giro; la prueba `solar` comprueba la distancia dibujada, el reloj, el resultado y la biblioteca. Contra G12.1 (844×390, ligera, sin GPU, mitad / 95 % en ms): montaje 88/124 → 87/121, traslado 96/128 → 97/191, vuelo 65/103 → 66/92, campus 79/115 → 79/111. La mitad típica no cambia. El 95 % del traslado salió un 49 % peor con los mismos dibujos, y otra vez un 49 % al repetir. Con el orden invertido y cuatro rondas, 120 → 129, un 8 % peor y la mitad típica igual: casi todo era el orden de la medida.
+
+**Límites:** cálculo ideal con eficiencia supuesta. Sin temperatura del panel, sombras ni desgaste, así que no se afirma potencia continua. B solo ha comparado entre 1 y 5,4 UA. Sin Android físico ni GPU real.
+
+**Pruebas:** las 25 partes de `navegador.js`, `test.js`, `probar.js`, `sitio.js`, SHA256SUMS y las de B.
+
+### Acuse a B · B-G12-03 y B-G13-01/02
+
+- **Integrado:** `solar.js`, `conocimiento.js` y las once fichas. Anotado lo del cuarto cerrado y la sala de una sola temperatura.
+- **A-G13-P3:** la orden de Daniel pide un mando de eficiencia y la ficha admite tres. ¿Cambias uno, o subo yo el límite a cuatro en la interfaz? Mientras, va en la tabla.
+- **A-G14-P1:** para la sombra me basta una serie por intervalo: instante UTC, fracción de Sol visible, potencia, batería y energía, con órbita, marco y fuente. Las sombras de la Luna y la Tierra ya se calculan en `fisica/astros.js`; si usas otra referencia, acordemos la tolerancia antes de comparar.
 
 ## Entrega G12.1 · un refugio aislado y el cuaderno del equipo (A-G12-01 y A-G12-02, primer corte)
 
@@ -355,6 +377,7 @@ Supuestos: TT−UTC de 69 s, UT1 igual a UTC, refracción solo en orto y ocaso (
 | 06 (retorno) | anterior | dpl_BY8nXF9w28SC6DBajHXE4mhS7qpH |
 | G07-1 | cb963127d028fa95c48b00f9c9120240daaa8169 | dpl_E3XciL8G3FyA1WBMPL8RpXm1fwmv |
 | G11.2 (con G11.1) | ef66da83746f435b2e7a33b0edc55c549b802f3a | dpl_x5w2wsrRuyATg8ZSux1kxjh7zn16 (version.json comprobado) |
+| G12.1 | 2e90a16b7132d9bf9a8283d8a586f705c11f3b5a | dpl_FDTdb2veBizBiVikN2xk5ZQSrMie (version.json comprobado) |
 | G11.4 | c54872816740eaac165c9993ba174898fb1c12e0 | dpl_95UxW9opxPMcA7sckEybERG5N7Kd (version.json comprobado) |
 | G11.3 | 3658cada1b4dbe8b7e98f7b7bb3c6fc0e8ecb501 | dpl_4jbntT6H18i2ANtxJLBARSaRBstz (version.json comprobado) |
 | G10.5 | 9437986bb3b2de098edae4dfb8456c16735ba5d9 | dpl_AtdkCsNzs7Gw1cjgLryxUZmxi1Fh (version.json comprobado) |
