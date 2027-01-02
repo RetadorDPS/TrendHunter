@@ -1,0 +1,37 @@
+{
+ "formato": "genesis.contraste-enjambre/v1",
+ "sorteos": 200,
+ "criterios": {
+  "N1": {
+   "estado": "se cumple",
+   "valor": 0.000835032
+  },
+  "N2": {
+   "estado": "falla",
+   "valor": 151
+  },
+  "N3": {
+   "estado": "se cumple",
+   "valor": 0.00823863
+  },
+  "N4": {
+   "estado": "se cumple",
+   "valor": 0.185712
+  }
+ },
+ "detalle": {
+  "util50_W": 2683950000,
+  "util1000_W": 2939280000,
+  "repone1000_pct": 100,
+  "aniosDeLanzamientosParaLaMeta": 23954.1,
+  "alUnoPorCiento_anio": 15,
+  "alDoblar": {
+   "vida_anios": 1.5449,
+   "material_kg_ano": 1.99772,
+   "W_kg": 2.00645,
+   "energia_kWh_kg": 0.991761,
+   "empieza_kg": 1.00112
+  },
+  "devuelveMenosDeLoQueCuesta": 15
+ }
+}

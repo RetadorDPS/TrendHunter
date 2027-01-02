@@ -24,3 +24,21 @@ Las fórmulas las he esbozado a mano antes de escribir esto, así que **no son p
 - **V2 · El problema es cargar con la central.** Una nave que fuera solo paneles como los de la Estación (28 kW y 331 kg), con toda la luz de la Tierra todo el camino y sin perder nada, tardaría 500 años o más. La fórmula, velocidad³ = 3·potencia por kilo·distancia, debe coincidir en un 1 % con una suma paso a paso hecha aparte.
 - **V3 · Con paneles y el Sol alejándose, peor.** Saliendo de la distancia de la Tierra, sin contar la gravedad, la luz se acaba antes de llegar a 50 km/s. Misma exigencia del 1 %.
 - **V4 · La duda no lo cambia.** Con paneles diez veces mejores, V2 sigue por encima de 300 años.
+
+## Resultado
+
+`viaje/viaje.json`. Se repite con `node investigacion/viaje/juicio.js`. Es cálculo, no simulación de un viaje.
+
+| | Obtenido | |
+|---|---|---|
+| Control | 4,49·10¹⁸ J, 142,4 años de 1 GW, 424,6 años. A un 1 % de c, la relatividad añade un 0,0075 %; a un 50 %, un 24 % | Bien |
+| V1 | 51 TWh: el 0,16 % de la electricidad mundial de un año | Se cumple |
+| V2 | 881 años como mínimo, a 2.170 km/s. La suma paso a paso da lo mismo | Se cumple |
+| V3 | Tiende a 33,6 km/s, el doble que Voyager: 37.900 años | Se cumple |
+| V4 | Con paneles diez veces mejores, 409 años | Se cumple |
+
+A las velocidades ya logradas, Próxima queda a 75.000 años con Voyager y a unos 116.000 con todo el impulso de Dawn.
+
+**Qué permite comprender.** La energía total no es el obstáculo: cabe en medio día de electricidad del mundo. El obstáculo es llevarla encima. Para llegar en 100 años haría falta una fuente con 680 veces más potencia por kilo que un ala solar de hoy, y mejorar ocho veces solo reduce el tiempo a la mitad.
+**Límites.** V2 supone una nave de masa fija, sin soltar piezas ni usar planetas. El 0,16 % supone que no se pierde nada: nadie sabe cuánto gastaría un motor real, porque no existe.
+**Qué no es legítimo concluir.** Que sea cuestión de dinero o de voluntad. Tampoco que empujar desde casa funcione: dejar la central en tierra evita este límite, pero es investigación y aquí no se ha calculado.

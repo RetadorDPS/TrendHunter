@@ -287,6 +287,117 @@
    ]
   },
   {
+   "id": "voyager-velocidad",
+   "area": "tecnología probada",
+   "titulo": "Velocidad de Voyager 1",
+   "valor": 17,
+   "unidad": "km/s",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "Medios y Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Voyager_1",
+   "dominio": "alejándose del Sol",
+   "incertidumbre": "la ganó sobre todo con la gravedad de los planetas",
+   "motores": [
+    "investigacion/viaje/modelo.js"
+   ]
+  },
+  {
+   "id": "voyager-energia",
+   "area": "tecnología probada",
+   "titulo": "Electricidad que pierde Voyager cada año",
+   "valor": 4,
+   "unidad": "W",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "NASA",
+   "url": "https://science.nasa.gov/?p=432743",
+   "dominio": "calor del plutonio convertido en electricidad",
+   "incertidumbre": "alimenta instrumentos, no la empuja",
+   "motores": []
+  },
+  {
+   "id": "dawn-impulso",
+   "area": "tecnología probada",
+   "titulo": "Cambio de velocidad de Dawn con paneles y motor de iones",
+   "valor": "más de 11",
+   "unidad": "km/s",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "JPL",
+   "url": "https://ntrs.nasa.gov/citations/20190002063",
+   "dominio": "unos 401 kg de xenón",
+   "incertidumbre": "dato de 2016, no el total final",
+   "motores": [
+    "investigacion/viaje/modelo.js"
+   ]
+  },
+  {
+   "id": "ikaros-vela",
+   "area": "tecnología probada",
+   "titulo": "Cambio de velocidad de la vela IKAROS en seis meses",
+   "valor": 100,
+   "unidad": "m/s",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "MDPI, Aerospace 10(7) 579",
+   "url": "https://mdpi.com/2226-4310/10/7/579",
+   "dominio": "310 kg y 200 m²",
+   "incertidumbre": "empuje de la luz, cerca del Sol",
+   "motores": [
+    "investigacion/viaje/modelo.js"
+   ]
+  },
+  {
+   "id": "proxima-distancia",
+   "area": "astronomía",
+   "titulo": "Distancia a Próxima Centauri",
+   "valor": 4.2465,
+   "unidad": "años luz",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "Wikipedia, con paralaje de 768,07 mas",
+   "url": "https://www.wikipedia.org/wiki/Proxima_Centauri",
+   "dominio": "hoy; se mueve muy despacio",
+   "incertidumbre": "±0,0003",
+   "motores": [
+    "investigacion/viaje/modelo.js"
+   ]
+  },
+  {
+   "id": "electricidad-mundial",
+   "area": "energía",
+   "titulo": "Electricidad que pidió el mundo en 2024",
+   "valor": 30856,
+   "unidad": "TWh",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "Ember, 2025",
+   "url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/2024-in-review/",
+   "dominio": "un año",
+   "incertidumbre": "es demanda, no generación",
+   "motores": [
+    "investigacion/viaje/modelo.js",
+    "investigacion/enjambre/modelo.js"
+   ]
+  },
+  {
+   "id": "lanzado-2024",
+   "area": "recursos",
+   "titulo": "Masa de naves lanzada en el mundo en 2024",
+   "valor": 2171391,
+   "unidad": "kg",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "BryceTech",
+   "url": "https://brycetech.com/reports/report-documents/global-space-launch-activity-2024/Bryce_Global_Space_Launch_Activity_2024.pdf",
+   "dominio": "un año",
+   "incertidumbre": "otra fuente da 1,9 millones",
+   "motores": [
+    "investigacion/enjambre/modelo.js"
+   ]
+  },
+  {
    "id": "iss-oxigeno",
    "area": "recursos",
    "titulo": "Oxígeno que recupera la Estación a partir del CO2",
@@ -474,6 +585,16 @@
    "ruta": "investigacion/recursos/modelo.js",
    "hace": "Inventarios abstractos de agua, aire y energía con averías",
    "limite": "Sin personas; averías supuestas"
+  },
+  {
+   "ruta": "investigacion/viaje/modelo.js",
+   "hace": "Energía y tiempo mínimos de un viaje",
+   "limite": "Sin motor, sin gravedad, velocidad fija"
+  },
+  {
+   "ruta": "investigacion/enjambre/modelo.js",
+   "hace": "Crecimiento de un conjunto de colectores solares",
+   "limite": "Conceptual; no describe nada que exista"
   }
  ],
  "lagunas": [

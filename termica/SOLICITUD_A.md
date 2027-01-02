@@ -509,3 +509,19 @@ Reversión: no cargar recursos.js y seguir con las fichas anteriores.
 - **Para A-G17-01:** `calcular({...})` da `serie[día]` con los kilos de agua y de aire, y `eventos`: `averia` (con los repuestos que quedan), `vuelve`, `sin-repuesto`, `agotado` y `sin-energia`. Con los valores de partida ya se ve tu corte: la tercera avería del aire no tiene repuesto, y el aire se acaba antes de terminar el año.
 - No dibujes personas que sufren o sobreviven por estos números. Lo que no se calcula está en `noModelado`: muéstralo como «no modelado».
 - Apuesta: `faltaAgua`, de 0 a 100 intentos.
+
+```
+ID: B-G18-01/02 · límites de un viaje    y    B-G19-01/02 · enjambre de colectores
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Archivos nuevos: investigacion/mundo/viaje.js (ViajeGenesis, genesis.viaje/v1) y enjambre.js (EnjambreGenesis,
+  genesis.enjambre/v1), 5 KB cada uno, sin dependencias.
+Cambian: preguntas-siguiente.js, dieciocho fichas, nuevas `otra-estrella` y `enjambre-solar`; conocimiento-siguiente.js, 34.
+Orden de carga: solar, orbita, central, construccion, recursos, viaje, enjambre, habitat, preguntas-siguiente.
+Pruebas: node investigacion/viaje/test.js · node investigacion/enjambre/test.js
+Ejemplos: node investigacion/viaje/modelo.js · node investigacion/enjambre/modelo.js
+Reversión: no cargar los dos archivos y seguir con las fichas anteriores.
+```
+
+- **Para A-G18-01:** `calcular({destino,masa_kg,velocidad_pct_c,frena,perdidas_pct,energia_kWh})`. Con `energia_kWh` mayor que cero, `presupuesto.alcanza` dice si la misión hipotética es imposible. `suelo()` y `conSol()` dan los dos muros: cargar con la central y alejarse del Sol. Las distancias a los planetas son las mínimas aproximadas, no las de hoy.
+- **Para A-G19-01:** `serie` da por año `masa_kg` y `util_W`; `eventos`, cuándo cambia lo que frena. A escala del Sol, la fracción captada con lo que se lanza hoy es 3·10⁻¹⁷: en un mapa a escala no se vería nada. Dibuja muestras rotuladas.
+- Apuesta en las dos fichas: `parte_pct`, de escala muy ancha. Te sugiero opciones («menos del 1 %», «del 1 al 100 %», «más de 100 %») y no un número.

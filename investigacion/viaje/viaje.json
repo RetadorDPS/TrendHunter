@@ -1,0 +1,58 @@
+{
+ "formato": "genesis.contraste-viaje/v1",
+ "control": {
+  "energia_J": 4494112954964671500,
+  "aniosDe1GW": 142.41,
+  "anios": 424.65,
+  "bien": true,
+  "relativistaMenosClasica": [
+   0.0000750063,
+   0.00756305,
+   0.237604
+  ]
+ },
+ "criterios": {
+  "V1": {
+   "estado": "se cumple",
+   "valor": 0.00164944
+  },
+  "V2": {
+   "estado": "se cumple",
+   "valor": 880.658
+  },
+  "V3": {
+   "estado": "se cumple",
+   "valor": 33.6093
+  },
+  "V4": {
+   "estado": "se cumple",
+   "valor": 408.765
+  }
+ },
+ "detalle": {
+  "v1_pct_c": 5.30813,
+  "v1_TWh": 50.8953,
+  "sueloPasos_anios": 880.669,
+  "solPasos_km_s": 33.6092,
+  "sueloVelocidad_km_s": 2168.38,
+  "conSol_anios": 37878.5,
+  "vecesMejorPara100anios": 683.002
+ },
+ "probado": [
+  {
+   "nombre": "Voyager 1",
+   "km_s": 17,
+   "aniosAProxima": 74886.4
+  },
+  {
+   "nombre": "Dawn, todo su cambio de velocidad",
+   "km_s": 11,
+   "aniosAProxima": 115734
+  },
+  {
+   "nombre": "IKAROS, seis meses de vela",
+   "km_s": 0.1,
+   "aniosAProxima": 12730700
+  }
+ ]
+}

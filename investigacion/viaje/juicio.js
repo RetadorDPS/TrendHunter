@@ -1,0 +1,12 @@
+'use strict'
+// Control y criterios V1 a V4 de PROTOCOLO_G18.md. Uso: node juicio.js   Escribe viaje.json.
+const fs=require('node:fs'),path=require('node:path'),V=require('./modelo')
+// Paso a paso, sin la fórmula. Variable: velocidad. Con potencia fija P por kilo, acelerar de v a v+dv cuesta v·dv/P segundos.
+function sueloPasos(d,P){const viaje=vf=>{const n=4000,dv=vf/n;let x=0,t=0;for(let i=0;i<n;i++){const v=(i+.5)*dv,dt=v*dv/P;t+=dt;x+=v*dt}return x>d?Infinity:t+(d-x)/vf};let mejor=Infinity;for(let k=0;k<2000;k++)mejor=Math.min(mejor,viaje(1e3*10**(k/2000*4.3)));return mejor/V.ANO}
+// Alejándose del Sol: pasos de distancia, con la luz que queda en cada punto.
+function solPasos(P,r0){let v=0,r=r0;const fin=1e6*r0;while(r<fin){const dr=r*2e-5,m=r+dr/2;v=Math.cbrt(v**3+3*P*(V.UA/m)**2*dr);r+=dr}return v}
+function juzgar(){const c=V.calcular({}).resumen,q=(ok,valor)=>({estado:ok?'se cumple':'falla',valor}),b80=V.DESTINOS.at(-1).m/(80*V.ANO)/V.C,v1=V.calcular({masa_kg:722,velocidad_pct_c:100*b80,frena:1}).resumen,s=V.suelo(),sp=sueloPasos(V.DESTINOS.at(-1).m,V.PANEL_W_KG),z=V.conSol(),zp=solPasos(V.PANEL_W_KG,V.UA),s10=V.suelo({W_kg:10*V.PANEL_W_KG}),cien=V.PANEL_W_KG*(s.anios/100)**3,sep=[1,10,50].map(p=>V.cinetica(1,p/100)/V.clasica(1,p/100)-1)
+  return {formato:'genesis.contraste-viaje/v1',control:{energia_J:c.cinetica_J,aniosDe1GW:c.aniosDeCentral,anios:c.anios,bien:Math.abs(c.cinetica_J/4.5e18-1)<.01&&Math.abs(c.aniosDeCentral/142-1)<.01&&Math.abs(c.anios/425-1)<.01&&sep[0]<1e-4&&sep[0]<sep[1]&&sep[1]<sep[2],relativistaMenosClasica:sep},criterios:{V1:q(v1.vecesElMundo<1,v1.vecesElMundo),V2:q(s.anios>=500&&Math.abs(s.anios/sp-1)<=.01,s.anios),V3:q(z.velocidad_m_s<5e4&&Math.abs(z.velocidad_m_s/zp-1)<=.01,z.velocidad_m_s/1000),V4:q(s10.anios>300,s10.anios)},detalle:{v1_pct_c:100*b80,v1_TWh:v1.minima_J/3.6e15,sueloPasos_anios:sp,solPasos_km_s:zp/1000,sueloVelocidad_km_s:s.velocidad_m_s/1000,conSol_anios:V.DESTINOS.at(-1).m/z.velocidad_m_s/V.ANO,vecesMejorPara100anios:cien/V.PANEL_W_KG},
+    probado:[['Voyager 1',17],['Dawn, todo su cambio de velocidad',11],['IKAROS, seis meses de vela',.1]].map(([nombre,km_s])=>({nombre,km_s,aniosAProxima:V.DESTINOS.at(-1).m/km_s/1000/V.ANO}))}}
+module.exports={juzgar,sueloPasos,solPasos}
+if(require.main===module){const r=juzgar(),c=d=>(k,v)=>typeof v==='number'&&!Number.isInteger(v)?+v.toPrecision(d):v;fs.writeFileSync(path.join(__dirname,'viaje.json'),JSON.stringify(r,c(6),1)+'\n');console.log(JSON.stringify(r,c(4),1))}

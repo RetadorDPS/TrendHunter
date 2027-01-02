@@ -28,3 +28,27 @@ Meta de comparación: la potencia eléctrica media del mundo, 3,5 millones de me
 N1 y la masa de N4 las he estimado a mano; N2 y N3 son pronósticos. Espero que se cumplan los cuatro. Si N4 se cumple, la conclusión no es que se pueda: es que el modelo sin material deja de servir.
 
 Fuera del modelo: órbitas, choques, calor, tráfico, transmisión de la energía, residuos y quién lo decide.
+
+## Resultado
+
+`enjambre/enjambre.json`. Se repite con `node investigacion/enjambre/juicio.js`. Simulación conceptual, sin contraste posible.
+
+| | Obtenido | |
+|---|---|---|
+| N1 · se queda corto | A los 1.000 años da el 0,08 % de la meta; todo lo que llega se va en reponer | Se cumple |
+| N2 · frena el material | En 151 de 200 mundos; pedía 160 | **Falla** |
+| N3 · fabricar con menos energía | Cambia el tamaño un 0,8 % | Se cumple |
+| N4 · la trampa | Un 1 % del Sol en unos 15 años, con el 19 % de la masa de la Luna | Se cumple |
+
+| Si se dobla… | Energía a los 50 años |
+|---|---|
+| El material que llega | × 2,0 |
+| La potencia por kilo | × 2,0 |
+| La duración | × 1,5 |
+| El ahorro de energía al fabricar, o el conjunto inicial | sin cambio |
+
+**Un error mío, visto por la prueba.** La primera versión avanzaba a pasos fijos y, sin límite de material, crecía un 15 % menos que la cuenta a mano. Corregido y repetido: los cuatro veredictos no cambian.
+
+**Qué permite comprender.** Juntar material para la meta pediría 24.000 años de lanzamientos como los de 2024, y los colectores duran 20. El techo es material por año × duración. En 15 mundos de 200 los colectores ni siquiera devuelven la energía que costaron.
+**Qué no es legítimo concluir.** Que N4 sea una posibilidad. Es lo contrario: un modelo que olvida de dónde sale la materia promete cualquier cosa.
+**Qué sirve en la Tierra:** en un parque que ya no crece, todo lo que se fabrica va a reponer. Hacer que los equipos duren más vale tanto como fabricar más deprisa.
