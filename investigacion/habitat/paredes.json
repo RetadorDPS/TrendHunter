@@ -1,0 +1,114 @@
+{
+ "formato": "genesis.paredes/v1",
+ "motor": "habitat-1.3",
+ "G6": {
+  "estado": "se cumple",
+  "valor": 0.78449
+ },
+ "una": {
+  "parametros": {},
+  "madrid": {
+   "referencia_h": 2768.42,
+   "completa_h": 501.583,
+   "soloFrio_h": 814.917,
+   "conserva": 0.861775,
+   "soloResto": 0.017756
+  },
+  "paris": {
+   "referencia_h": 4469.67,
+   "completa_h": 1298.67,
+   "soloFrio_h": 1688.83,
+   "conserva": 0.876958,
+   "soloResto": 0.0228897
+  },
+  "berlin": {
+   "referencia_h": 6626.42,
+   "completa_h": 3379,
+   "soloFrio_h": 3545,
+   "conserva": 0.948882,
+   "soloResto": -0.00828864
+  }
+ },
+ "tiempo": {
+  "parametros": {
+   "masa_pct": 95.816,
+   "acople_W_K": 50.28
+  },
+  "madrid": {
+   "referencia_h": 1943.33,
+   "completa_h": 319.667,
+   "soloFrio_h": 669.583,
+   "conserva": 0.78449,
+   "soloResto": 0.042753
+  },
+  "paris": {
+   "referencia_h": 3195.5,
+   "completa_h": 917.75,
+   "soloFrio_h": 1239.92,
+   "conserva": 0.858559,
+   "soloResto": 0.0293052
+  },
+  "berlin": {
+   "referencia_h": 4777.92,
+   "completa_h": 2371.08,
+   "soloFrio_h": 2437.33,
+   "conserva": 0.972474,
+   "soloResto": 0.00301226
+  }
+ },
+ "superficie": {
+  "parametros": {
+   "masa_pct": 95.816,
+   "acople_W_K": 373.196
+  },
+  "madrid": {
+   "referencia_h": 2531.5,
+   "completa_h": 415.333,
+   "soloFrio_h": 688.417,
+   "conserva": 0.870954,
+   "soloResto": 0.0116957
+  },
+  "paris": {
+   "referencia_h": 4071.75,
+   "completa_h": 1124.92,
+   "soloFrio_h": 1454.92,
+   "conserva": 0.888015,
+   "soloResto": 0.0188338
+  },
+  "berlin": {
+   "referencia_h": 6100.33,
+   "completa_h": 3051.33,
+   "soloFrio_h": 3137.33,
+   "conserva": 0.971794,
+   "soloResto": -0.000956598
+  }
+ },
+ "ladrillo": {
+  "parametros": {
+   "masa_pct": 95.816,
+   "acople_W_K": 373.196,
+   "C_J_K": 48987500
+  },
+  "madrid": {
+   "referencia_h": 2387.75,
+   "completa_h": 17.9167,
+   "soloFrio_h": 333.917,
+   "conserva": 0.866657,
+   "soloResto": 0.0130811
+  },
+  "paris": {
+   "referencia_h": 4281,
+   "completa_h": 225.333,
+   "soloFrio_h": 531.917,
+   "conserva": 0.924406,
+   "soloResto": 0.0078491
+  },
+  "berlin": {
+   "referencia_h": 6243.25,
+   "completa_h": 1674.92,
+   "soloFrio_h": 1765.92,
+   "conserva": 0.98008,
+   "soloResto": 0.00326523
+  }
+ }
+}

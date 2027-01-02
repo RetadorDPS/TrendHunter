@@ -222,3 +222,52 @@ Una noche cuenta para G2 si el calor medio cae a la mitad o menos de la tarde an
 Las horas con huecos anulan su bloque. Si quedan menos de 20 bloques de un día, no se juzga.
 Mi pronóstico: se cumplen G1, G2, G3, G5 y G6. G4 falla: un ajuste corto suele dar una pérdida menor.
 G6 compara modelos, no valida el hábitat. Una casa de Baviera no es un refugio.
+
+## Resultado de la parte 6
+
+42 días y 22 noches juzgados. `habitat/casa.json` y `habitat/paredes.json`.
+
+**Un fallo mío, corregido después de ver el resultado.** El primer programa estimaba la temperatura de las 23:00 y de las 6:00 con la media de las dos horas vecinas. Ahí la casa cambia de golpe y el inicio salía medio grado bajo. Ahora usa la lectura de 10 minutos de ese instante, que es lo que pedía el protocolo. Los dos resultados se conservan; el primero, en `habitat/casa-primera.json`. **Un criterio cambia: G5.**
+
+| | Primero | Corregido | |
+|---|---|---|---|
+| G1 · sirve para un día | 1,02 °C | 0,96 °C; quedarse quieto, 0,74 | **Falla** |
+| G2 · esconde la caída rápida | 0,64 | 1,20 veces; pedía 1,25 | **Falla**, por poco |
+| G3 · dos masas mejoran | 47 % | 43 %: de 0,96 a 0,55 °C | Se cumple |
+| G4 · la pérdida es la de la casa | 125 W/K | 126 W/K, un 18 % más que 107 | **Falla** |
+| G5 · sirve para varios días | 1,51 °C | 1,44 °C; pedía 1,5 | Se cumple, **en duda** |
+| G6 · lo aprendido aguanta | | 78 % como mínimo | Se cumple |
+
+**Qué permite comprender.** Una sola masa no describe bien una casa. Tiene que inventarse una inercia intermedia: 38 MJ por grado, cuando aire y paredes juntos dan 203. De noche, la casa bajó 2,6 °C y el modelo dijo 2,0. Con aire y paredes acierta la caída: 1,02 veces.
+En enero, el modelo ganó a quedarse quieto. En febrero perdió: la calefacción mantiene la temperatura, y «no cambia nada» ya acierta.
+**Para el hábitat:** las horas de fallo de las partes 1 a 4 dependen de un recinto muy ligero, 165 kJ por grado y m². Esta casa da unas siete veces más. La comparación entre estrategias aguanta con paredes: bajar solo la temperatura conserva entre el 78 y el 97 % de la mejora. Los números absolutos no aguantan: en Madrid, las horas de fallo de la referencia pasan de 2.768 a entre 1.943 y 2.531.
+Qué no es legítimo concluir: que el hábitat esté validado. Es una casa, un invierno y datos ajustados en ella misma. G4 falla hacia el lado contrario al que dije: pierde más, no menos. No sé por qué; aquella medida se hizo con la ventilación apagada y el desván abierto, y estos días no.
+Qué pregunta abre: si dos masas ajustadas en una casa sirven en otra.
+La parte 5, con la celda de Noruega, sigue registrada y sin datos: Zenodo mantiene el límite.
+
+# Parte 7 · B-G12-03: el aire y el agua, en la misma casa
+
+Registrada el 2027-01-02. He leído la especificación, los nombres de las columnas y los **mandos**: ventana, trampilla, caudales y avisos de inyección. Ninguna concentración ni humedad.
+
+La casa O5, de marzo a junio de 2019, tuvo un gas trazador (SF₆), y vapor de agua añadido por la ventilación del salón. Su gemela N2 pasó lo mismo sin vapor: es el control. Nadie vive dentro.
+
+**Aire, una sola caja y nada que ajustar.** El ritmo al que baja el gas debería ser el caudal medido entre el volumen de la tabla 12, más 0,04 por hora de filtración, medida aparte con la ventilación apagada. Con la trampilla abierta, la caja es la casa entera; cerrada, solo la planta baja. Cada bajada se mide desde 3 horas después del máximo hasta la siguiente subida, con 5 horas o más.
+
+| Criterio | Se cumple si |
+|---|---|
+| A1 · la caja acierta | Con la ventana cerrada, lo medido entre lo calculado da de 0,85 a 1,15 en mediana, y el 80 % de las bajadas queda a un 25 % o menos |
+| A2 · se nota la ventana | Con ella abierta, el gas baja al menos 1,3 veces más deprisa, en mediana |
+| A3 · la caja esconde habitaciones | Una hora después del máximo, la habitación con más gas tiene al menos el doble que la que menos, en mediana |
+
+**Agua.** Entra el vapor medido en el aire de la ventilación y sale con el caudal medido. Solo con la ventana cerrada, del 26 de abril al 17 de junio.
+
+| Criterio | Se cumple si |
+|---|---|
+| W1 · el balance cierra | La humedad media de cada semana sale a un 10 % o menos, en mediana, sin ajustar nada |
+| W2 · las paredes beben | Contando solo el aire, los altibajos de cada día salen al menos 1,5 veces mayores que los medidos |
+| W3 · contarlas mejora | Con un depósito en las paredes, dos números ajustados hasta el 13 de mayo, el error desde el 14 baja un 30 % o más |
+| W4 · el vapor añadido aparece | La diferencia media entre las dos casas sale a un 15 % o menos de la calculada |
+
+Hacen falta 20 bajadas con la ventana cerrada, 8 abierta y 5 semanas de humedad. Si no, no se juzga.
+Mi pronóstico: se cumplen A1, A3, W1, W2 y W3. A2 también. W4 falla por diferencias entre las casas.
+No dice si el aire sería bueno para alguien, ni cuánta agua necesita una persona.

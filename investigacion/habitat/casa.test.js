@@ -1,0 +1,12 @@
+'use strict'
+// Una casa inventada de respuesta conocida. No hay ningún dato medido en esta prueba.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),K=require('./casa')
+const real={C:5e7,UA:95,sol:2.5,masa:.85,H:900},t0=Date.UTC(2018,11,18)/36e5
+function casa(p){let T=21,Tp=21;const o=[];for(let i=0;i<24*75;i++){const k=t0+i,hora=k%24,sol=hora>8&&hora<16?300*Math.abs(Math.sin(i/37)):0,f={t:k,hora,dia:new Date(k*36e5).toISOString().slice(0,10),Gv:50,fuera:2+5*Math.sin(i/90)+3*Math.sin(hora/24*2*Math.PI),sol};f.QTv=50*(f.fuera+4);const meta=hora>=23||hora<6?17:21;f.Q=Math.max(0,Math.min(6000,4000*(meta-T)+1500));const r=K.correr(p,[f],T,Tp);f.T=r.media[0];f.Tfin=T=r.T;Tp=r.Tp;o.push(f)}return o}
+const c=casa(real),b=K.bloques(c,...K.AJUSTE,5);assert.ok(b.length>=4);assert.ok(b.every(x=>x.f[0].hora===23&&x.f.length===120&&x.f.at(-1).dia<=K.AJUSTE[1]));const a=K.ajustar(b,true);assert.ok(a.rms<.05,'rms '+a.rms);for(const k of ['C','UA','H','sol'])assert.ok(Math.abs(a.p[k]/real[k]-1)<.15,k+' '+a.p[k])
+const una={C:5e7,UA:95,sol:2.5},q=K.ajustar(K.bloques(casa(una),...K.AJUSTE,5),false);for(const k of ['C','UA','sol'])assert.ok(Math.abs(q.p[k]/una[k]-1)<1e-3,k+' '+q.p[k]) // Con el inicio medido, la recupera exacta.
+const j=K.juzgar(c);assert.ok(j.dias>=35);assert.ok(j.error2<j.error1);assert.equal(j.criterios.G3.estado,'se cumple');const h=c.map(x=>({...x}));h[24*40].T=NaN;assert.ok(K.juzgar(h).dias<j.dias,'un hueco anula su bloque')
+// Un solo juez, y el ajuste nunca ve las fechas del juicio.
+assert.ok(K.AJUSTE[1]<K.JUICIO[0][0]);const r=path.join(__dirname,'casa.json');let dice='sin resultado todavía';if(fs.existsSync(r)){const x=JSON.parse(fs.readFileSync(r));assert.equal(x.origen.sha256,K.ORIGEN.sha256);assert.equal(x.criterios.G1.estado==='se cumple',x.error1<=1&&x.error1<=x.quieto/2);assert.equal(x.criterios.G5.estado==='se cumple',x.error1_5d<=1.5);dice='resultado coherente'}
+console.log('OK · casa medida: recupera una casa de respuesta conocida, huecos y fechas separadas · '+dice)
+{const p=JSON.parse(fs.readFileSync(path.join(__dirname,'paredes.json'))),v=['tiempo','superficie'].flatMap(q=>['madrid','paris','berlin'].map(k=>p[q][k].conserva));assert.equal(p.G6.valor,Math.min(...v));assert.equal(p.G6.estado==='se cumple',v.every(x=>x>=.7));const a=JSON.parse(fs.readFileSync(path.join(__dirname,'casa-primera.json')));assert.equal(a.criterios.G5.estado,'falla','el primer resultado se conserva')}

@@ -4,8 +4,8 @@
 // Se registra al arrancar, sin cambiar los archivos que A tiene incrustados en el mundo.
 const os=require('node:os'),path=require('node:path'),L=require('../laboratorios'),In=require('../investigadores'),Co=require('../coordinador'),Me=require('../memoria'),Ct=require('../contrato'),Hu=require('../../termica/huella'),H=require('./modelo'),K=require('./campana'),C=require('./clima')
 const SINTETICO=process.env.GENESIS_CLIMA==='sintetico',PROTOCOLO='equipo-habitat-1.0'+(SINTETICO?'-sintetico':''),PRESUPUESTO=12,MIN_FALLO=20,DESAJUSTE=.1,VUELTAS=9
-// habitat-1.2 añade la bomba de calor y da lo mismo que la 1.1 con cop = 1: lo archivado se puede reproducir.
-const COMPATIBLES=['habitat-1.1','habitat-1.2']
+// 1.2 añade la bomba de calor y 1.3 las paredes. Sin usarlas dan lo mismo que la 1.1: lo archivado se puede reproducir.
+const COMPATIBLES=['habitat-1.1','habitat-1.2','habitat-1.3']
 const ahora=()=>new Date().toISOString(),pct=x=>Math.round(100*x)+' %',LUGARES=['madrid','paris','berlin','utah','cantabria','colonia'],nombre=k=>C.SITIOS[k][0],baja=(a,b)=>a?1-b/a:0
 const A=K.DISENO,B=K.RESERVA,guardado=new Map
 // El clima inventado solo sirve para probar el programa. Cambia la versión del protocolo para que nunca se confunda con un resultado.
@@ -84,4 +84,4 @@ if(require.main===module){instalar();const fs=require('node:fs'),[orden='estado'
   else if(orden==='exportar'&&x)fs.writeFileSync(x,JSON.stringify({formato:'genesis.memoria',version:1,eventos:a.leer()})+'\n')
   else if(orden!=='estado'){console.error('Órdenes: investigar [n], estado, verificar, exportar archivo.json');process.exitCode=2}
   console.log('\n'+m.estado+'. '+m.motivo);for(const t of Object.values(m.trabajos))console.log('  '+t.id+' '+t.estado+' · '+(t.errores.at(-1)?.mensaje||t.campana?.informe||t.entrada.pregunta));a.cerrar()}
-module.exports={instalar,laboratorio,candidatos,normalizar,SINTETICO}
+module.exports={partes,placas,instalar,laboratorio,candidatos,normalizar,SINTETICO}

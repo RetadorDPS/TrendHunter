@@ -4,7 +4,7 @@
   "archivo": "investigacion/PROTOCOLO_G12.md, parte 1",
   "commit": "3fa56fc"
  },
- "motor": "habitat-1.2",
+ "motor": "habitat-1.3",
  "supuestos": {
   "bateria_kWh": 30,
   "potencia_kW": 5,
@@ -18,6 +18,8 @@
   "cop": 1,
   "UA_W_K": 50,
   "C_J_K": 6600000,
+  "masa_pct": 0,
+  "acople_W_K": 0,
   "T0_C": 20,
   "consigna_C": 20,
   "consignaBaja_C": 16,

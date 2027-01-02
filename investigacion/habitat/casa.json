@@ -1,0 +1,95 @@
+{
+ "formato": "genesis.contraste-casa/v1",
+ "origen": {
+  "url": "https://fordatis.fraunhofer.de/bitstream/fordatis/161.2/4/03_Data_Main_Experiment.zip",
+  "sha256": "832754489e0c513c8cb09b7e43d61a9f5249ff5502a781a672cae6d588a876a1",
+  "bytes": 46262744,
+  "doi": "10.24406/fordatis/76.2",
+  "licencia": "CC BY-SA 4.0",
+  "casa": "N2"
+ },
+ "motor": "habitat-1.3",
+ "criteriosEn": "b48712c",
+ "ajuste": {
+  "bloques": 4,
+  "uno": {
+   "p": {
+    "C": 38107900,
+    "UA": 126.49,
+    "sol": 4.85925
+   },
+   "rms": 0.867106,
+   "arranques": [
+    0.867106,
+    0.867106,
+    0.867106
+   ]
+  },
+  "dos": {
+   "p": {
+    "C": 202992000,
+    "UA": 120.001,
+    "sol": 2.98903,
+    "masa": 0.95816,
+    "H": 1546.43
+   },
+   "rms": 0.379912,
+   "arranques": [
+    0.379912,
+    0.379958,
+    0.379958
+   ]
+  }
+ },
+ "dias": 42,
+ "bloques5": 8,
+ "error1": 0.959789,
+ "error2": 0.547036,
+ "quieto": 0.735138,
+ "porRegimen": [
+  {
+   "de": "2019-01-15 a 2019-02-01",
+   "n": 17,
+   "error1": 0.913241,
+   "error2": 0.39668,
+   "quieto": 1.21656
+  },
+  {
+   "de": "2019-02-03 a 2019-02-28",
+   "n": 25,
+   "error1": 1.17706,
+   "error2": 0.604757,
+   "quieto": 0.548796
+  }
+ ],
+ "error1_5d": 1.43852,
+ "error2_5d": 0.59849,
+ "quieto_5d": 0.753994,
+ "noches": 22,
+ "razon1": 1.20233,
+ "razon2": 1.02218,
+ "caidaMedida_C": 2.62681,
+ "caidaModelo1_C": 1.99162,
+ "criterios": {
+  "G1": {
+   "estado": "falla",
+   "valor": 0.959789
+  },
+  "G2": {
+   "estado": "falla",
+   "valor": 1.20233
+  },
+  "G3": {
+   "estado": "se cumple",
+   "valor": 0.430045
+  },
+  "G4": {
+   "estado": "falla",
+   "valor": 126.49
+  },
+  "G5": {
+   "estado": "se cumple",
+   "valor": 1.43852
+  }
+ }
+}

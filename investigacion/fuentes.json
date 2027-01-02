@@ -322,6 +322,18 @@
    "url": "https://power.larc.nasa.gov",
    "condicionesDeUso": "CC BY 4.0",
    "estado": "usado"
+  },
+  {
+   "id": "casas-gemelas",
+   "dato": "Calor, sol, ventilación, temperatura, humedad y gases trazadores de dos casas iguales, invierno y primavera de 2018-19",
+   "valor": "ver PROTOCOLO_G12.md, parte 6",
+   "unidades": "W, W/m², m³/h, °C",
+   "dominio": "dos casas de ensayo en Holzkirchen, Baviera, sin habitantes",
+   "procedencia": "Kersken y Strachan, Fraunhofer IBP, IEA EBC Annex 71",
+   "incertidumbre": "las dos casas gastan un 4,25 % distinto en las mismas condiciones",
+   "url": "https://fordatis.fraunhofer.de/handle/fordatis/161.2",
+   "condicionesDeUso": "CC BY-SA 4.0",
+   "estado": "usado"
   }
  ]
 }
