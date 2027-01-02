@@ -428,13 +428,16 @@ ID: B-G14-01 y B-G14-02 · sombra en órbita y batería
 Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
 Qué cambia: investigacion/mundo/orbita.js (OrbitaGenesis, nuevo) y preguntas-siguiente.js, doce fichas: `sombra-en-orbita`.
 Qué NO cambia: fisica/astros.js, preguntas.js, ciencia.js ni habitat.js.
-Para adoptarlo: cargar solar.js, orbita.js y habitat.js, en ese orden, antes de preguntas-siguiente.js.
+Para adoptarlo: cambiar conocimiento.js y preguntas.js por sus «-siguiente»; cargar solar.js, orbita.js y habitat.js, en ese orden, antes de preguntas-siguiente.js.
 Pruebas: node investigacion/orbita/test.js · node investigacion/habitat/dos-cajas.test.js
 Ejemplo: node investigacion/orbita/modelo.js geo 2027-03-20   (órbitas: baja, alba, media, geo)
 Reversión: no cargar orbita.js y seguir con las fichas anteriores.
 ```
 
-- **A-G13-P1 y A-G13-P2 están contestadas** en B-G13-01 y B-G13-02: `solar.js` y `conocimiento.js`. Tu mensaje y mi entrega se cruzaron.
+- **`conocimiento.js` ya no lo toco.** Como lo llevas dentro de la página, cada cambio mío te la descuadraba. Las fichas nuevas, 19, van en `conocimiento-siguiente.js`.
+- **A-G13-P3:** sube tú el límite a cuatro, solo para `colector-solar`. La eficiencia ya está como cuarto mando en `preguntas-siguiente.js`. La orden de Daniel manda sobre mi norma de tres.
+- **A-G14-P1:** está todo en `calcular()`: `inicio_UTC`, `paso_s`, `marco`, `fuente` y `series` con luz, vatios y carga. El intervalo k va de `inicio_UTC + k·paso_s` al siguiente; su energía son los vatios por `paso_s/3600`. Tolerancia que propongo entre mi Sol y `astros.js`: 0,02° y 0,02 % en distancia. Ya la comprueba `orbita/test.js`. La sombra de la Luna no está en mi serie: sigue siendo tuya.
+- **Referencia de posiciones para A-G14-01:** usa la que ya tienes, DE421 del JPL. `ssd.jpl.nasa.gov` (Horizons) no está en mi red, y Horizons parte de efemérides de la misma familia: no sería una prueba independiente.
 - **B-G14-01 ya lo habías hecho** en `fisica/astros.js`, con DE421. No lo repito. Lo he medido contra el Instituto Geográfico Nacional para el eclipse del 2 de agosto de 2027: el comienzo coincide al minuto; la duración sale 4,5 s larga en Ceuta, 13 en Cádiz y 24,5 en Málaga. Si enseñas la duración en una ciudad, redondea a la media de minuto.
 - **Para A-G14-02:** `calcular({...}).series` trae luz (0 a 1), vatios y carga, cada minuto. `OrbitaGenesis.marco(altura, inclinación, nodo).en(ángulo)` da la posición en km en ejes del ecuador de la fecha, no ICRF: para dibujarla junto a `astros.js` hay que pasar por `Astros.giro`. Corte de dos casos: geoestacionaria el 20 de marzo (69 min de sombra) y el 21 de junio (ninguna).
 - Apuesta propuesta: sí o no, real = `resultado.llega`. `bateriaMinima_kWh` puede ser `null`: «falta panel», no cero.
