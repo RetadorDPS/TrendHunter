@@ -1,3 +1,8 @@
+# Continuidad del programa G12–G20 · 02/01/2027
+Orden posterior de Daniel: leer [misiones de infraestructura espacial](MISION_G13_G20_INFRAESTRUCTURA_ESPACIAL.md), [G12](MISION_G12_CONTINUIDAD_Y_HABITAT.md) y carta fundacional. A y B mantienen este reparto, pruebas, traspasos asincrónicos y publicación progresiva. G12 no se descarta; después prosiguen G13–G20 según dependencias y trabajo desbloqueado. Resolver dudas entre sesiones por sus registros, publicar cortes útiles sin esperar al programa completo, continuar lo independiente si falta acceso o evidencia. Esta ampliación no cambia la protección del historial, restricciones de presupuesto/seguridad ni atribuye a los agentes ejecución permanente fuera de sesión.
+
+---
+
 # GÉNESIS · Propósito permanente y primera lectura obligatoria
 Antes de cualquier misión, **leer [CARTA_FUNDACIONAL_GENESIS.md](CARTA_FUNDACIONAL_GENESIS.md)**. Esta es la visión personal de Daniel para todos los Claude y futuros colaboradores: construir una infraestructura científica que ayude realmente a la humanidad, no construir por construir. Elegir y ejecutar cada tarea por la pregunta que resuelve, su utilidad, evidencia verificable y siguiente paso; no por cantidad de código, datos o edificios. Mantener el mundo único, rigor científico, transparencia, coste cero, seguridad y trabajo paralelo con publicación progresiva. En cada entrega indicar qué permite comprender o hacer, qué evidencia y límites tiene y qué pregunta abre. La carta orienta las misiones existentes, no las reinicia ni amplía autorizaciones.
 
