@@ -1,0 +1,88 @@
+{
+ "formato": "genesis.contraste-recursos/v1",
+ "sorteos": 200,
+ "criterios": {
+  "R1": {
+   "estado": "se cumple",
+   "valor": 0.66
+  },
+  "R2": {
+   "estado": "se cumple",
+   "valor": 0.89
+  },
+  "R3": {
+   "estado": "se cumple",
+   "valor": -363.82
+  },
+  "R4": {
+   "estado": "falla",
+   "valor": 0.635
+  }
+ },
+ "faltaAgua_kg": {
+  "paradas": 0.66,
+  "falta": 537,
+  "repuesto": 161.18,
+  "agua": 525
+ },
+ "prueba30": {
+  "extrapola_kg": 109.5,
+  "real_kg": 256.5
+ },
+ "horizontes": [
+  {
+   "dias": 30,
+   "que": "agua",
+   "pierde_kg": 9,
+   "peor10_kg": 82.5,
+   "falta_pct": 0
+  },
+  {
+   "dias": 30,
+   "que": "aire",
+   "pierde_kg": 48,
+   "peor10_kg": 54,
+   "falta_pct": 0
+  },
+  {
+   "dias": 180,
+   "que": "agua",
+   "pierde_kg": 127.5,
+   "peor10_kg": 201,
+   "falta_pct": 6.5
+  },
+  {
+   "dias": 180,
+   "que": "aire",
+   "pierde_kg": 295.5,
+   "peor10_kg": 303,
+   "falta_pct": 0
+  },
+  {
+   "dias": 365,
+   "que": "agua",
+   "pierde_kg": 256.5,
+   "peor10_kg": 500,
+   "falta_pct": 30
+  },
+  {
+   "dias": 365,
+   "que": "aire",
+   "pierde_kg": 599,
+   "peor10_kg": 700,
+   "falta_pct": 21.5
+  }
+ ],
+ "energia": {
+  "generada_kWh": 71908,
+  "servida_kWh": 46331,
+  "sobra_kWh": 25577,
+  "noServida_kWh": 0
+ },
+ "duda": {
+  "R1igual": 0.635,
+  "R3igual": 0.725,
+  "sinFaltaNunca": 0.015,
+  "aguaMejor": 0.26
+ }
+}

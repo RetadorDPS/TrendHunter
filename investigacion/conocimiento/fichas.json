@@ -287,6 +287,36 @@
    ]
   },
   {
+   "id": "iss-oxigeno",
+   "area": "recursos",
+   "titulo": "Oxígeno que recupera la Estación a partir del CO2",
+   "valor": "alrededor del 50 % como máximo",
+   "unidad": "%",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "NASA, ICES 2024-156",
+   "url": "https://ntrs.nasa.gov/api/citations/20240004053/downloads/ICES-2024-156-Final.pdf",
+   "dominio": "límite del proceso que usa hoy",
+   "incertidumbre": "otro texto da hasta 54 %",
+   "motores": [
+    "investigacion/recursos/modelo.js"
+   ]
+  },
+  {
+   "id": "moxie-total",
+   "area": "tecnología probada",
+   "titulo": "Oxígeno hecho en Marte por MOXIE en toda su misión",
+   "valor": 122,
+   "unidad": "g",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "NASA, 2023",
+   "url": "https://www.nasa.gov/missions/mars-2020-perseverance/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/",
+   "dominio": "16 pruebas",
+   "incertidumbre": "es una demostración, no un suministro",
+   "motores": []
+  },
+  {
    "id": "iss-agua",
    "area": "recursos",
    "titulo": "Agua recuperada en la Estación Espacial",
@@ -439,6 +469,11 @@
    "ruta": "investigacion/construccion/modelo.js",
    "hace": "Piezas, kilos, salidas y energía de una obra modular",
    "limite": "Casi todo supuesto; no dice cómo construir"
+  },
+  {
+   "ruta": "investigacion/recursos/modelo.js",
+   "hace": "Inventarios abstractos de agua, aire y energía con averías",
+   "limite": "Sin personas; averías supuestas"
   }
  ],
  "lagunas": [

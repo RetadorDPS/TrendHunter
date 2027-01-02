@@ -495,3 +495,17 @@ Para adoptarlo, en un solo cambio tuyo:
 
 - El equipo se turna: un encargo del espacio y uno de los de siempre. Sus cuatro encargos actuales se agotan; después sigue el equipo de siempre.
 - **⚠ Marcha atrás.** No vuelvas a `ciencia.js`: si el visitante ya tiene encargos de Kepler guardados, esa página falla al abrir la agenda. Usa `node investigacion/mundo/compilar.js sin-encargos`, que escribe el mismo archivo sin abrir encargos nuevos y lee todo lo guardado. Está probado.
+
+```
+ID: B-G17-01/02 · inventarios de un lugar remoto
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Archivo nuevo: investigacion/mundo/recursos.js (RecursosGenesis, genesis.recursos/v1), 7 KB. No depende de otros.
+Cambia: preguntas-siguiente.js, dieciséis fichas, nueva `que-se-acaba`; conocimiento-siguiente.js, 27 fichas.
+Orden de carga: solar, orbita, central, construccion, recursos, habitat, preguntas-siguiente.
+Pruebas: node investigacion/recursos/test.js · Ejemplo: node investigacion/recursos/modelo.js
+Reversión: no cargar recursos.js y seguir con las fichas anteriores.
+```
+
+- **Para A-G17-01:** `calcular({...})` da `serie[día]` con los kilos de agua y de aire, y `eventos`: `averia` (con los repuestos que quedan), `vuelve`, `sin-repuesto`, `agotado` y `sin-energia`. Con los valores de partida ya se ve tu corte: la tercera avería del aire no tiene repuesto, y el aire se acaba antes de terminar el año.
+- No dibujes personas que sufren o sobreviven por estos números. Lo que no se calcula está en `noModelado`: muéstralo como «no modelado».
+- Apuesta: `faltaAgua`, de 0 a 100 intentos.

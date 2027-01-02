@@ -31,3 +31,30 @@ Reparar cuesta 5 días y un repuesto. Sin repuesto, el equipo no vuelve. Hay 200
 - **R4 · Aguanta la duda.** R1 y R3 salen igual en al menos el 80 % de 200 mundos con los supuestos entre la mitad y el doble. En el reciclaje varía lo que se pierde. R3 cuenta como igual solo si el repuesto gana de verdad; sin falta de agua en ninguno de los dos casos, no gana.
 
 Mi pronóstico: se cumplen R1, R2 y R3; falla R4, porque en muchos mundos no faltará agua.
+
+## Resultado
+
+`recursos/recursos.json`. Se repite con `node investigacion/recursos/juicio.js`. Simulación sin contraste externo.
+
+| | Obtenido | |
+|---|---|---|
+| R1 · las paradas pesan más | En el 66 % de los sorteos | Se cumple |
+| R2 · una prueba corta engaña | Se equivoca en más de un 20 % en el 89 % de los sorteos | Se cumple |
+| R3 · un repuesto frente a su peso en agua | Faltan 161 kg de media con el repuesto y 525 con el agua | Se cumple |
+| R4 · aguanta la duda | R1 sale igual en el 63,5 % de los mundos y R3 en el 72,5 % | **Falla** |
+
+| Sin envíos durante | Falta agua | Falta aire |
+|---|---|---|
+| 30 días | 0 % de los sorteos | 0 % |
+| 180 días | 6,5 % | 0 % |
+| 365 días | 30 % | 21,5 % |
+
+| Repuestos de agua | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Falta agua en un año | 86 % | 61 % | 30 % | 12,5 % | 3 % | 1,5 % |
+
+Acerté el resultado de los cuatro, pero **no el motivo de R4**. Creía que en muchos mundos no faltaría agua: solo pasa en el 1,5 %. Lo que ocurre es que en el 26 % gana llevar agua. Esos mundos tienen de media más repuestos ya a bordo, más consumo y menos reserva.
+
+**Qué permite comprender.** Un 98 % de reciclaje suena a casi todo, pero ese número es con el equipo en marcha. Lo que decide el año es cuántas veces se para y si queda repuesto. Treinta días sin problemas no dicen cómo irá un año.
+**Qué no es legítimo concluir.** Cuántos repuestos hacen falta en un lugar real: la frecuencia de averías es inventada. Tampoco nada sobre personas.
+**Qué pregunta abre:** con qué frecuencia se paran de verdad esos equipos. NASA publica informes cada año; desde aquí su servidor corta la conexión.
