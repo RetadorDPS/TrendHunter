@@ -1,0 +1,10 @@
+'use strict'
+// Criterios T1, T2 y B1 de PROTOCOLO_G15.md. Uso: node juicio.js   Escribe central.json.
+const fs=require('node:fs'),path=require('node:path'),C=require('./modelo')
+// Busca la distancia, en pasos de 0,001 UA, donde la condición se cumple por primera vez al acercarse.
+const primera=f=>{for(let k=1200;k>=300;k--)if(f(k/1000))return k/1000;return null}
+function juzgar(){const t=[.8,.85,.9].map(e=>{const p=d=>C.panel({distancia_UA:d,emiteDetras:e}),d10=primera(d=>p(d).dentro&&p(d).resumen.pierde_pct>10),lejos=primera(d=>p(d).dentro);let cerca=lejos;while(p(+(cerca-.001).toFixed(3)).dentro)cerca=+(cerca-.001).toFixed(3);let baja=false,a=0;for(let k=Math.round(lejos*1000);k>=Math.round(cerca*1000);k--){const w=p(k/1000).resumen.potencia_W;if(w<a)baja=true;a=w}const u=p(1).resumen,v=p(cerca).resumen;return {emiteDetras:e,pierde10_UA:d10,valeDesde_UA:cerca,valeHasta_UA:lejos,potenciaBaja:baja,a1UA_C:u.temperatura_C,masCerca:{veces:v.potencia_W/u.potencia_W,conEficienciaFija:v.fija_W/u.fija_W,pierde_pct:v.pierde_pct}}})
+  const b=Object.entries(C.CICLOS).map(([id,ciclos])=>{const n=(orbita,anios)=>C.bateria({orbita,anios,ciclos}).resumen.necesaria_kWh;let cruce=null;for(let m=1;m<=150&&cruce===null;m++)if(n('baja',m/10)>n('geo',m/10))cruce=m/10;return {id,ciclos,baja_kWh:n('baja',10),geo_kWh:n('geo',10),cruce_anios:cruce}}),q=(ok,valor)=>({estado:ok?'se cumple':'falla',valor})
+  return {formato:'genesis.contraste-central/v1',criterios:{T1:q(t.every(x=>x.pierde10_UA>.7),Math.min(...t.map(x=>x.pierde10_UA))),T2:q(t.every(x=>!x.potenciaBaja),Math.min(...t.map(x=>x.masCerca.veces))),B1:q(b.every(x=>x.baja_kWh>x.geo_kWh),Math.min(...b.map(x=>x.baja_kWh/x.geo_kWh)))},panel:t,bateria:b}}
+module.exports={juzgar}
+if(require.main===module){const r=juzgar();fs.writeFileSync(path.join(__dirname,'central.json'),JSON.stringify(r,(k,v)=>typeof v==='number'&&!Number.isInteger(v)?+v.toPrecision(5):v,1)+'\n');console.log(JSON.stringify(r,(k,v)=>typeof v==='number'?+v.toPrecision(4):v,1))}

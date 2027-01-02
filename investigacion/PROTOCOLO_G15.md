@@ -35,3 +35,19 @@ Estudio de Sandia, Preger y otros, 2020, leído. Celdas comerciales de litio-fer
 B1 **no es a ciegas**: ya he hecho la cuenta a mano y me sale que sí.
 Mi pronóstico: se cumplen los tres.
 No cuenta el envejecimiento por el simple paso del tiempo, ni vacío, radiación o frío. Son celdas de tierra: no son una previsión de una batería espacial.
+
+## Resultado
+
+`central/central.json`. Se repite con `node investigacion/central/juicio.js`. **Sin contraste externo**: no tengo temperaturas ni baterías medidas en vuelo.
+
+| | Obtenido | |
+|---|---|---|
+| T1 · la hipótesis de G13 | Pierde el 10 % entre 0,77 y 0,79 UA, según la emisividad de detrás | Se cumple |
+| T2 · acercarse compensa | De 1 a 0,6 UA la potencia siempre sube: 2,1 veces. Con eficiencia fija habrían sido 2,8 | Se cumple |
+| B1 · el desgaste da la vuelta | En diez años, 53 kWh la órbita baja y 12 la geoestacionaria. Con 2.500 ciclos, 124; con 9.000, 34 | Se cumple |
+
+**Qué permite comprender.** Junto a la Tierra, la eficiencia fija de G13 vale: el panel se queda a unos 27 °C, casi como en la prueba de fábrica. A 0,7 UA ya está a 92 °C y pierde un 15 %. La respuesta a «¿dónde deja de valer?» es: por debajo de 0,8 UA.
+El primer día, la órbita baja pide la mitad de batería. Pero pasa por ella 37 veces más energía al año. La ventaja se pierde entre el primer año y los tres y medio, según los ciclos.
+**Qué no es legítimo concluir.** Nada por debajo de 0,6 UA ni por encima de 1,07: la ficha de la célula no llega. Por eso tampoco explica las naves lejanas de G13. Tampoco cuál es la mejor órbita, ni cuánto duraría una batería espacial: la edad también la gasta, y eso favorece a la órbita baja, no a la geoestacionaria.
+**Un límite de la cuenta:** en órbita baja casi toda la batería de más es para no gastarla, no para dar luz.
+**Qué pregunta abre, para B-G15-02:** ¿qué sale mejor en órbita baja, más batería o gastar menos durante la sombra?

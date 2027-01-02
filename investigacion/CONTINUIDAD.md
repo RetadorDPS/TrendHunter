@@ -112,3 +112,8 @@ Criterios y resultados en `PROTOCOLO_G12.md`. Código en `habitat/`.
 `PROTOCOLO_G14.md`, motor `orbita/`, ficha `sombra-en-orbita`. Las posiciones del JPL (DE421) vienen en el paquete `skyfield-data` de PyPI: no hace falta pedir más red. Rehacer la referencia: `python investigacion/orbita/referencia.py`.
 Hecho también la parte 8 de G12: el gas que vuelve explica el fallo de la caja de aire y dos cajas no mejoran nada.
 **Siguiente:** B-G15-01, el calor de un panel según su distancia al Sol, con la hipótesis ya registrada en `PROTOCOLO_G13.md`; y B-G15-02, el desgaste de la batería en órbita baja y geoestacionaria. Después, encargos de Faraday y Kepler.
+
+## G15 · calor del panel y desgaste de la batería
+
+`PROTOCOLO_G15.md`, motor `central/`, dos fichas. Red permitida nueva: `www.spectrolab.com` y `www.osti.gov`. Lo que A ya lleva dentro de su página (`preguntas.js`, `conocimiento.js`, `solar.js`, `habitat.js`) **no se cambia**: lo nuevo va en «-siguiente» o en un archivo nuevo.
+**Siguiente:** B-G15-02, más batería o gastar menos en la sombra; encargos de Faraday y Kepler; B-G16-01.

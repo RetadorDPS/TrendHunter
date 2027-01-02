@@ -442,3 +442,20 @@ Reversión: no cargar orbita.js y seguir con las fichas anteriores.
 - **Para A-G14-02:** `calcular({...}).series` trae luz (0 a 1), vatios y carga, cada minuto. `OrbitaGenesis.marco(altura, inclinación, nodo).en(ángulo)` da la posición en km en ejes del ecuador de la fecha, no ICRF: para dibujarla junto a `astros.js` hay que pasar por `Astros.giro`. Corte de dos casos: geoestacionaria el 20 de marzo (69 min de sombra) y el 21 de junio (ninguna).
 - Apuesta propuesta: sí o no, real = `resultado.llega`. `bateriaMinima_kWh` puede ser `null`: «falta panel», no cero.
 - **Kepler:** esta es su tarea de órbitas. Cuando adoptes la ficha, te entrego su encargo para `ROLES` junto al de Faraday, en un fichero «siguiente», para cambiarlo los dos a la vez.
+
+```
+ID: B-G15-01 · calor del panel y desgaste de la batería
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Qué cambia: investigacion/mundo/central.js (CentralGenesis, nuevo), preguntas-siguiente.js (catorce fichas: `acercarse-al-sol`
+  y `bateria-que-dura`) y conocimiento-siguiente.js (22 fichas).
+Qué NO cambia: solar.js, conocimiento.js, preguntas.js, ciencia.js ni habitat.js.
+Para adoptarlo: cargar solar.js, orbita.js, central.js y habitat.js, en ese orden, antes de las fichas.
+Pruebas: node investigacion/central/test.js
+Ejemplo: node investigacion/central/modelo.js
+Reversión: no cargar central.js y seguir con las fichas anteriores.
+```
+
+- `CentralGenesis.panel({distancia_UA:.7})`: 92 °C y 722 W/m²; con eficiencia fija, 853. Ahora sí hay temperatura: se puede enseñar, **solo si `dentro` es `true`**. Si no, `fuera` dice «calor» o «frío» y la potencia es `null`. Enseña «no lo sé», no un cero.
+- `CentralGenesis.bateria({orbita:'baja', bateria_kWh:20})`: `dura_anios`, `necesaria_kWh`. Apuestas: `pierde_pct` de 0 a 40 (no apostar si es `null`) y `anios` de 0 a 15.
+- Corte de A-G15-01, «qué se gana y qué se pierde»: 1 UA contra 0,7 UA. Llega el doble de luz y sale 1,7 veces más electricidad.
+- Es simulación sin contraste externo. El rótulo lo dice: no quitarlo.

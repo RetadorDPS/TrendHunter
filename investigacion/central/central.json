@@ -1,0 +1,81 @@
+{
+ "formato": "genesis.contraste-central/v1",
+ "criterios": {
+  "T1": {
+   "estado": "se cumple",
+   "valor": 0.771
+  },
+  "T2": {
+   "estado": "se cumple",
+   "valor": 2.0594
+  },
+  "B1": {
+   "estado": "se cumple",
+   "valor": 2.8431
+  }
+ },
+ "panel": [
+  {
+   "emiteDetras": 0.8,
+   "pierde10_UA": 0.794,
+   "valeDesde_UA": 0.611,
+   "valeHasta_UA": 1.09,
+   "potenciaBaja": false,
+   "a1UA_C": 29.109,
+   "masCerca": {
+    "veces": 2.0594,
+    "conEficienciaFija": 2.6787,
+    "pierde_pct": 23.319
+   }
+  },
+  {
+   "emiteDetras": 0.85,
+   "pierde10_UA": 0.782,
+   "valeDesde_UA": 0.602,
+   "valeHasta_UA": 1.074,
+   "potenciaBaja": false,
+   "a1UA_C": 26.63,
+   "masCerca": {
+    "veces": 2.1093,
+    "conEficienciaFija": 2.7594,
+    "pierde_pct": 23.314
+   }
+  },
+  {
+   "emiteDetras": 0.9,
+   "pierde10_UA": 0.771,
+   "valeDesde_UA": 0.594,
+   "valeHasta_UA": 1.059,
+   "potenciaBaja": false,
+   "a1UA_C": 24.243,
+   "masCerca": {
+    "veces": 2.1563,
+    "conEficienciaFija": 2.8342,
+    "pierde_pct": 23.252
+   }
+  }
+ ],
+ "bateria": [
+  {
+   "id": "bajo",
+   "ciclos": 2500,
+   "baja_kWh": 123.59,
+   "geo_kWh": 12.563,
+   "cruce_anios": 1
+  },
+  {
+   "id": "medio",
+   "ciclos": 5800,
+   "baja_kWh": 53.272,
+   "geo_kWh": 12.179,
+   "cruce_anios": 2.3
+  },
+  {
+   "id": "alto",
+   "ciclos": 9000,
+   "baja_kWh": 34.331,
+   "geo_kWh": 12.075,
+   "cruce_anios": 3.5
+  }
+ ]
+}

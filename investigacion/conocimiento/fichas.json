@@ -191,6 +191,54 @@
    ]
   },
   {
+   "id": "celda-xtj",
+   "area": "tecnología probada",
+   "titulo": "Célula solar espacial de tres capas",
+   "valor": "30,7 % a 28 °C; −6,3 mV/°C y +5,0 µA/cm²/°C",
+   "unidad": "%",
+   "clase": "publicado",
+   "visto": "leido",
+   "fuente": "Spectrolab, ficha XTJ Prime del 16-07-2018",
+   "url": "https://www.spectrolab.com/photovoltaics/XTJ-Prime_Data_Sheet.pdf",
+   "dominio": "de 15 a 125 °C, célula nueva",
+   "incertidumbre": "media de más de 100.000 células; es del fabricante",
+   "motores": [
+    "investigacion/central/modelo.js"
+   ]
+  },
+  {
+   "id": "celda-calor",
+   "area": "calor",
+   "titulo": "Luz que absorbe y calor que emite esa célula",
+   "valor": "absorbe 0,88; emite 0,85",
+   "unidad": "1",
+   "clase": "publicado",
+   "visto": "leido",
+   "fuente": "Spectrolab, ficha XTJ Prime del 28-07-2016",
+   "url": "https://www.spectrolab.com/DataSheets/cells/XTJ_Prime_Data_Sheet_7-28-2016.pdf",
+   "dominio": "cara delantera",
+   "incertidumbre": "sin margen indicado",
+   "motores": [
+    "investigacion/central/modelo.js"
+   ]
+  },
+  {
+   "id": "lfp-ciclos",
+   "area": "energía",
+   "titulo": "Ciclos completos hasta el 80 % en litio-ferrofosfato",
+   "valor": "de 2.500 a 9.000; uso 5.800",
+   "unidad": "ciclos",
+   "clase": "publicado",
+   "visto": "leido",
+   "fuente": "Preger y otros, Sandia, 2020",
+   "url": "https://www.osti.gov/pages/biblio/1650174",
+   "dominio": "celdas comerciales de tierra, 15 a 35 °C",
+   "incertidumbre": "casi todas extrapoladas: no habían llegado al 80 %; 5.800 lo leo a ojo en la figura 3d",
+   "motores": [
+    "investigacion/central/modelo.js"
+   ]
+  },
+  {
    "id": "iss-agua",
    "area": "recursos",
    "titulo": "Agua recuperada en la Estación Espacial",
@@ -333,13 +381,23 @@
    "ruta": "investigacion/orbita/modelo.js",
    "hace": "Sombra de una órbita circular y su batería",
    "limite": "Sin calor, desgaste ni sombra de la Luna"
+  },
+  {
+   "ruta": "investigacion/central/modelo.js",
+   "hace": "Panel que se calienta y batería que se gasta",
+   "limite": "Solo de 15 a 125 °C; celdas de tierra"
   }
  ],
  "lagunas": [
   {
    "mision": "G15",
-   "pregunta": "¿Hasta qué distancia del Sol vale una eficiencia fija?",
-   "falta": "Coeficiente de temperatura y emisividad de un panel espacial, con fuente"
+   "pregunta": "¿A qué temperatura trabaja de verdad un panel en órbita?",
+   "falta": "Temperaturas medidas en vuelo, con su distancia y orientación"
+  },
+  {
+   "mision": "G15",
+   "pregunta": "¿Cuánto envejece una batería espacial por la edad?",
+   "falta": "Ensayos largos de celdas espaciales, con pocas descargas"
   },
   {
    "mision": "G17",

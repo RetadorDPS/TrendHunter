@@ -1,0 +1,17 @@
+'use strict'
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),C=require('./modelo'),O=require('../orbita/modelo'),J=require('./juicio'),K=require('../mundo/compilar'),cerca=(a,b,t,m='')=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),m+' '+a+' '+b)
+cerca(C.eficiencia(28),.307,1e-12);cerca(C.eficiencia(128)/.307,(1-.63/2.406)*(1+.5/17.5),1e-12)
+// La temperatura depende solo de la luz que llega de frente: girar 60° a una distancia equivale a alejarse √2.
+cerca(C.panel({distancia_UA:.7,inclinacion_grados:60}).resumen.temperatura_C,C.panel({distancia_UA:.7*Math.SQRT2}).resumen.temperatura_C,1e-9);cerca(C.panel({superficie_m2:50}).resumen.potencia_W,50*C.panel().resumen.potencia_W,1e-12)
+assert.ok(C.panel({emiteDetras:.3,distancia_UA:.9}).resumen.temperatura_C>C.panel({distancia_UA:.9}).resumen.temperatura_C+15,'sin radiar por detrás se calienta más')
+for(const [d,l] of [[.3,'calor'],[2,'frío']]){const r=C.panel({distancia_UA:d});assert.equal(r.fuera,l);assert.equal(r.resumen.potencia_W,null);assert.ok(C.comprobar(r))}assert.equal(C.panel({inclinacion_grados:90}).fuera,'frío')
+// La batería mínima coincide con la que sale minuto a minuto el peor día.
+for(const id of ['baja','geo']){const o=O.ORBITAS.find(x=>x.id===id),a=O.anual(o),dia=new Date(a.masLarga_ms).toISOString().slice(0,10),n=((O.deriva(o.altura_km,o.inclinacion_grados)*(a.masLarga_ms-Date.UTC(2027,0,1)-432e5)/1000)%360+360)%360;cerca(C.bateria({orbita:id}).resumen.minima_kWh,O.calcular({altura_km:o.altura_km,inclinacion_grados:o.inclinacion_grados,nodo_grados:n,fecha:dia}).resumen.bateriaMinima_kWh,.03,id)}
+// Con la batería necesaria se llega justo; con un 1 % menos, no.
+for(const orbita of ['baja','media','geo'])for(const anios of [1,5,15])for(const ciclos of [2500,9000]){const n=C.bateria({orbita,anios,ciclos}).resumen.necesaria_kWh,d=c=>C.bateria({orbita,anios,ciclos,bateria_kWh:c}).resumen.dura_anios;assert.ok(d(n*1.0001)>=anios&&d(n*.99)<anios,orbita+anios)}
+{const r=C.bateria({demanda_W:0});assert.equal(r.resumen.dura_anios,null);assert.equal(r.resumen.necesaria_kWh,0);assert.equal(C.bateria({bateria_kWh:0}).resumen.dura_anios,0);assert.equal(C.bateria({bateria_kWh:8}).resumen.capacidadFinal_pct,null,'más allá del 80 % no se inventa')}
+for(const o of [{distancia_UA:0},{inclinacion_grados:91},{emiteDetras:0},{x:1},{superficie_m2:NaN}])assert.throws(()=>C.panel(o));for(const o of [{orbita:'luna'},{anios:30},{ciclos:0},{bateria_kWh:-1}])assert.throws(()=>C.bateria(o))
+for(const [r,f] of [[C.panel(),r=>{r.resumen.calor_W+=5}],[C.panel({distancia_UA:.3}),r=>{r.resumen.potencia_W=900}],[C.bateria(),r=>{r.unidades.necesaria_kWh='Wh'}],[C.bateria(),r=>{r.rotulo=''}]]){const x=JSON.parse(JSON.stringify(r));assert.ok(C.comprobar(x));f(x);assert.throws(()=>C.comprobar(x))}
+const j=JSON.parse(fs.readFileSync(path.join(__dirname,'central.json'))),v=J.juzgar();for(const k in j.criterios){assert.equal(v.criterios[k].estado,j.criterios[k].estado,k);cerca(v.criterios[k].valor,j.criterios[k].valor,1e-4,k)}
+if(K.central){assert.equal(fs.readFileSync(path.join(__dirname,'../mundo/central.js'),'utf8'),K.central,'recompilar central.js');const G=new Function(K.solar+K.orbita+K.central+';return CentralGenesis')();assert.deepEqual(G.panel(),C.panel())}
+console.log('OK · central: calor del panel cerrado, batería mínima contra el cálculo por minutos, duración, límites de dominio y contraste reproducido')
