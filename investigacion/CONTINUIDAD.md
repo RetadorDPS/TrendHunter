@@ -95,5 +95,8 @@ Criterios y resultados en `PROTOCOLO_G12.md`. Código en `habitat/`.
 
 **Errores míos:** la regla `acotar` probaba donde ya se cumplía; corregida con `repetir`. El protocolo se escribió antes de bajar el clima, pero se envió después; no se leyó ningún valor entre medias.
 **PVGIS, 2 de enero:** sigue redirigiendo sin datos.
-**Siguiente:** contrastar la parte térmica con un edificio medido. Si no hay acceso, B-G12-03: balance de agua con fuentes públicas, sin personas.
-
+**Parte 6, calor contra una casa medida:** una sola masa se queda corta; G1, G2 y G4 fallan. El motor `habitat-1.3` admite aire y paredes, apagado por defecto. La comparación entre estrategias aguanta.
+**Parte 7, B-G12-03, aire y agua en la misma casa:** el agua cierra al 9 %; la caja única del aire falla, 0,77.
+**Datos:** casas gemelas de Holzkirchen, 100 MB en la caché, CC BY-SA 4.0. `habitat/casa.js` y `habitat/aire-agua.js` comprueban la huella.
+**Parte 5, celda RICO:** registrada y sin datos. Zenodo respondió 429 porque hice doce búsquedas seguidas. Un fichero cada vez, sin insistir.
+**Siguiente:** 1) dos cajas de aire unidas por la trampilla, sin ajustar; 2) hábitat con aire y paredes como opción del contrato, si A la quiere; 3) parte 5. Las tablas de la NASA sobre agua y aire por persona siguen sin leer: `ntrs.nasa.gov` está permitido y corta la conexión.

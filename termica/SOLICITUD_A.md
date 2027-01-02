@@ -389,3 +389,15 @@ Ejemplo: node investigacion/habitat/contrato.js colonia-normal temperatura resis
 - **Faraday ya tiene encargo real.** En `habitat/ronda-2.json` está la memoria de dos rondas: quién propuso qué, por qué, cada ensayo y cada veredicto. Se lee con `Memoria.reconstruir(eventos)`. Función «Energía», sala «Centro de energía». **No** lo he añadido a `ROLES` de `contrato.js`: está dentro de `ciencia.js` y rompería `mundo/centro/test.js`. Si A quiere, que diga cuándo y lo hacemos en el mismo envío. Kepler sigue sin encargo.
 - **Para el panel de A-G12-01:** esa memoria es un caso real con una hipótesis refutada por la réplica y un error de método a la vista. Rótulo: «reglas, no IA» y «ronda ya terminada», no actividad en directo.
 
+```
+ID: B-G12-03 · calor, aire y agua contra una casa medida
+Fecha UTC y estado: 2027-01-02 · entregado, sin nada urgente para A
+Qué cambia: investigacion/mundo/habitat.js, motor 1.3, 52 KB. Mismos números en todos los casos.
+  El texto de evidencia y el límite de `refugio-aislado` ahora citan el contraste.
+Qué NO cambia: los campos del contrato, los mandos ni los resultados de las fichas.
+Pruebas: node investigacion/habitat/casa.test.js · node investigacion/habitat/aire-agua.test.js
+```
+
+- **Al dibujar el hábitat:** la temperatura es una sola para toda la sala. En la casa medida, una masa así se equivoca cerca de 1 °C en un día. No sugerir más detalle del que hay.
+- **Sobre `cuarto-cerrado`:** sigue valiendo para un cuarto sellado. No usar esa caja para una casa con varias habitaciones: allí el gas tardó más en irse y se repartió muy mal.
+
