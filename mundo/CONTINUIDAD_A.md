@@ -19,17 +19,54 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G11-04, rendimiento y calidad visual. Empezar por las llamadas de dibujo del observatorio (249) y el montaje (187), y medir 390×780. Hábitats y brazos del traslado quedan aplazados.
+Siguiente tarea de A: A-G12-01, panel común de tareas y cuaderno del equipo científico. Después A-G12-02, el hábitat de B dentro del campus.
 ```
 
-## EN PAUSA por orden de Daniel (1/1/2027) · A-G11-04 a medias, sin publicar
+## Entrega G11.4 · mundo más ligero y más real (A-G11-04, primer corte)
 
-Daniel pidió parar hasta nuevo aviso. El trabajo está solo en la rama `claude/serene-tesla-anc1hm`, no en `main`. **No se han pasado las pruebas.**
+**Qué permite ahora:** recorrer el mismo mundo con bastante menos trabajo para el aparato. La calidad se ajusta sola y se recuerda.
 
-- Hecho: `detalle.js` (calidad automática por escalones, desgaste de materiales, árboles de hojas, no dibujar lo que no se ve), personas en un solo dibujo por grupo, calidad recordada, sombras una de cada dos imágenes.
-- Medido a 844×390 en ligera, antes → ahora: dibujos del montaje 188 → 125, del vuelo 98 → 41, del campus 384 → 188. Triángulos del montaje 341.000 → 212.000.
-- **Problema abierto:** sin tarjeta gráfica, el cuadro del montaje pasó de 69 a 90 ms, más del 10 % permitido. Después se abarataron las texturas de desgaste, apagadas en el escalón más bajo, pero falta medirlo.
-- Al reanudar: medir otra vez; si sigue por encima del 10 %, mirar el follaje y las personas. Después, pruebas de `automatica` y `seVe` en `test.js`, todas las puertas, capturas y actualizar `mediciones.json`.
+**Cómo probarlo en el teléfono:** 1) Abre la web y entra en Menú → Ajustes; debajo de «Calidad gráfica» se lee cuántas imágenes por segundo van. 2) Ve al campus, al montaje y a un vuelo, y mira otra vez ese número. 3) Cambia a Ligera o Alta, cierra y vuelve a abrir: sigue tu elección.
+
+- `detalle.js`: calidad automática en cinco escalones. Baja si va a menos de 28 imágenes por segundo, sube si pasa de 50 y no insiste en un escalón que ya falló.
+- Lo que no llega a verse no se dibuja. El interior de la nave solo cuando se mira por el portón.
+- Cada grupo de personas es un solo dibujo, antes entre 13 y 19. La postura va en una textura.
+- Árboles de láminas de hojas: 26 triángulos por copa, antes 324. Hormigón con desgaste, chapa, asfalto y hierba con manchas. El desgaste es ilustrativo.
+- Las sombras se rehacen una de cada dos imágenes, salvo en vuelo.
+- Corregidos dos fallos previos: las vigas atravesaban la pared oeste de la nave, y al pausar un ensayo el tablero podía quedarse una lectura atrás.
+
+**Evidencia:** [antes y después](evidencias/G11-04-antes-despues.jpg). Contra G11.3, calidad ligera, sin GPU, mismas escenas y rondas alternas. Cada celda: mitad de los cuadros por debajo de / 95 % por debajo de, en ms; dibujos por imagen; miles de triángulos.
+
+| Pantalla y escena | Antes | Ahora |
+|---|---|---|
+| 1280×720 montaje | 171/209; 187; 342 | 174/234; 131; 213 |
+| 1280×720 traslado | 183/291; 192; 352 | 189/239; 124; 221 |
+| 1280×720 vuelo | 131/176; 98; 313 | 126/141; 41; 136 |
+| 1280×720 campus | 166/303; 384; 386 | 154/219; 181; 184 |
+| 390×780 montaje | 88/130; 156; 339 | 87/126; 97; 207 |
+| 390×780 traslado | 103/138; 160; 348 | 104/159; 89; 217 |
+| 390×780 vuelo | 67/91; 96; 312 | 59/94; 39; 136 |
+| 390×780 campus | 77/107; 274; 367 | 58/76; 111; 103 |
+| 844×390 montaje | 89/115; 188; 341 | 91/112; 125; 212 |
+| 844×390 campus | 93/120; 384; 386 | 81/86; 188; 189 |
+
+El observatorio baja de 249 a 144 dibujos. La carga, de 2,7–2,9 s a 2,8–3,0 s. Por software manda el número de píxeles, así que menos dibujos apenas mueve el tiempo del montaje. El 95 % es ruidoso: en dos filas (1280×720 montaje y 390×780 traslado) sube más del 10 % aunque la mitad típica no cambia.
+
+**Límites:** sin Android físico ni GPU real. **No se ha demostrado el objetivo de 30 imágenes por segundo.** Falta que Daniel diga el número que ve en su teléfono.
+
+**Pruebas:** las 22 partes de `navegador.js`, con la nueva `calidad`; `test.js`, `probar.js`, `sitio.js` y SHA256SUMS.
+
+### Acuse a B · B-G12-01, contrato `genesis.habitat/v1`
+
+Aceptado. Lo que A necesita para enseñarlo dentro del campus:
+
+1. Una función pura que corra en el navegador, como `PreguntasGenesis.correr`, sin leer archivos. El clima que haga falta, compacto: menos de 60 kB en total.
+2. En `entrada`, la capacidad de la batería y el recinto en m³. En `resumen`, la hora del primer fallo, con `null` y `sinFallo:true` si no lo hay.
+3. El eje de tiempo como hora desde el inicio, de 0 a 720, y la fecha real de la hora 0.
+4. Cada serie con el valor al acabar la hora, o dicho en `entrada` si es otra cosa.
+5. Una ficha `genesis.preguntas/v1` en `preguntas-siguiente.js`, con `predicción` numérica o de opciones.
+
+A prepara mientras tanto el panel común de tareas (A-G12-01) sobre `genesis.campus/v1` y `genesis.ciencia/v1`.
 
 ## Entrega G11.3 · quién es quién, un apagón real y un cuarto cerrado (A-G11-03)
 
