@@ -142,6 +142,55 @@
    "motores": []
   },
   {
+   "id": "efemerides-de421",
+   "area": "astronomía",
+   "titulo": "Posiciones del Sol, la Luna y los planetas",
+   "valor": "efeméride DE421, de 1900 a 2053",
+   "unidad": "km",
+   "clase": "publicado",
+   "visto": "leido",
+   "fuente": "Jet Propulsion Laboratory; copia de skyfield-data 7.0.0",
+   "url": "https://pypi.org/project/skyfield-data/",
+   "dominio": "sistema solar; ajustada a observaciones",
+   "incertidumbre": "muy inferior a la de estos motores",
+   "motores": [
+    "investigacion/orbita/referencia.py",
+    "fisica/astros.js"
+   ]
+  },
+  {
+   "id": "sombra-geo",
+   "area": "astronomía",
+   "titulo": "Sombra más larga en la órbita geoestacionaria",
+   "valor": 72,
+   "unidad": "min",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "NOAA",
+   "url": "https://www.ospo.noaa.gov/operations/goes/eclipse.html",
+   "dominio": "cerca de los equinoccios, unos 45 días cada vez",
+   "incertidumbre": "«hasta 72»; cuenta la penumbra entera",
+   "motores": [
+    "investigacion/orbita/juicio.js"
+   ]
+  },
+  {
+   "id": "eclipse-2027",
+   "area": "astronomía",
+   "titulo": "Eclipse total de Sol del 2 de agosto de 2027",
+   "valor": "Ceuta 4 min 48 s, Cádiz 2 min 54 s, Málaga 1 min 48 s",
+   "unidad": "min, s",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "Instituto Geográfico Nacional",
+   "url": "https://astronomia.ign.es/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027",
+   "dominio": "desde cada ciudad",
+   "incertidumbre": "5 km más al norte cambian de 15 a 29 s en Cádiz y Málaga",
+   "motores": [
+    "investigacion/orbita/juicio.js"
+   ]
+  },
+  {
    "id": "iss-agua",
    "area": "recursos",
    "titulo": "Agua recuperada en la Estación Espacial",
@@ -235,15 +284,15 @@
   {
    "id": "caja-aire",
    "area": "aire",
-   "titulo": "Una sola caja de aire falla en una casa con habitaciones",
-   "valor": "0,77 veces el ritmo calculado",
+   "titulo": "El gas se va más despacio de lo calculado si no se cuenta el que vuelve",
+   "valor": "0,77 veces el ritmo calculado; contándolo, 0,88",
    "unidad": "1",
    "clase": "calculado",
    "visto": "propio",
-   "fuente": "PROTOCOLO_G12.md, parte 7",
+   "fuente": "PROTOCOLO_G12.md, partes 7 y 8",
    "url": null,
-   "dominio": "una casa, 23 medidas con gas",
-   "incertidumbre": "entre 0,55 y 1,13",
+   "dominio": "una casa, 22 medidas con gas",
+   "incertidumbre": "entre 0,70 y 1,15 contándolo; el aparato pudo arrastrar restos",
    "motores": [
     "investigacion/aire/modelo.js"
    ]
@@ -278,7 +327,12 @@
   {
    "ruta": "investigacion/solar/modelo.js",
    "hace": "Colector solar ideal",
-   "limite": "Eficiencia fija; sin temperatura ni sombras"
+   "limite": "Eficiencia fija; sin temperatura"
+  },
+  {
+   "ruta": "investigacion/orbita/modelo.js",
+   "hace": "Sombra de una órbita circular y su batería",
+   "limite": "Sin calor, desgaste ni sombra de la Luna"
   }
  ],
  "lagunas": [
@@ -286,11 +340,6 @@
    "mision": "G15",
    "pregunta": "¿Hasta qué distancia del Sol vale una eficiencia fija?",
    "falta": "Coeficiente de temperatura y emisividad de un panel espacial, con fuente"
-  },
-  {
-   "mision": "G14",
-   "pregunta": "¿Cuánto tiempo pasa a la sombra un colector en órbita?",
-   "falta": "Efemérides de referencia de JPL Horizons"
   },
   {
    "mision": "G17",
@@ -304,8 +353,8 @@
   },
   {
    "mision": "G12",
-   "pregunta": "¿Predicen dos cajas de aire unidas lo que una no?",
-   "falta": "Nada: los datos ya están en la caché"
+   "pregunta": "¿Guarda gas el dormitorio cerrado?",
+   "falta": "Una casa medida con sensor de gas en cada habitación"
   }
  ]
 }

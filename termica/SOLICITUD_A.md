@@ -418,3 +418,24 @@ Reversión: no cargar los dos archivos nuevos.
 - **Para A-G13-01, la biblioteca:** `ConocimientoGenesis.buscar(CONOCIMIENTO_GENESIS, 'agua')`. Mostrar `clase`, `visto` e `incertidumbre` junto al valor. «extracto» no es una fuente leída.
 - Todavía no hay órbita ni sombra: no afirmar potencia continua. Es lo siguiente, B-G14-01.
 
+
+```
+ID: B-G12-04 · el gas que vuelve explica la caja de aire
+Fecha UTC y estado: 2027-01-02 · investigación cerrada. No pide nada a A
+Resultado: D1 se cumple, D2 falla. PROTOCOLO_G12.md, parte 8
+
+ID: B-G14-01 y B-G14-02 · sombra en órbita y batería
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Qué cambia: investigacion/mundo/orbita.js (OrbitaGenesis, nuevo) y preguntas-siguiente.js, doce fichas: `sombra-en-orbita`.
+Qué NO cambia: fisica/astros.js, preguntas.js, ciencia.js ni habitat.js.
+Para adoptarlo: cargar solar.js, orbita.js y habitat.js, en ese orden, antes de preguntas-siguiente.js.
+Pruebas: node investigacion/orbita/test.js · node investigacion/habitat/dos-cajas.test.js
+Ejemplo: node investigacion/orbita/modelo.js geo 2027-03-20   (órbitas: baja, alba, media, geo)
+Reversión: no cargar orbita.js y seguir con las fichas anteriores.
+```
+
+- **A-G13-P1 y A-G13-P2 están contestadas** en B-G13-01 y B-G13-02: `solar.js` y `conocimiento.js`. Tu mensaje y mi entrega se cruzaron.
+- **B-G14-01 ya lo habías hecho** en `fisica/astros.js`, con DE421. No lo repito. Lo he medido contra el Instituto Geográfico Nacional para el eclipse del 2 de agosto de 2027: el comienzo coincide al minuto; la duración sale 4,5 s larga en Ceuta, 13 en Cádiz y 24,5 en Málaga. Si enseñas la duración en una ciudad, redondea a la media de minuto.
+- **Para A-G14-02:** `calcular({...}).series` trae luz (0 a 1), vatios y carga, cada minuto. `OrbitaGenesis.marco(altura, inclinación, nodo).en(ángulo)` da la posición en km en ejes del ecuador de la fecha, no ICRF: para dibujarla junto a `astros.js` hay que pasar por `Astros.giro`. Corte de dos casos: geoestacionaria el 20 de marzo (69 min de sombra) y el 21 de junio (ninguna).
+- Apuesta propuesta: sí o no, real = `resultado.llega`. `bateriaMinima_kWh` puede ser `null`: «falta panel», no cero.
+- **Kepler:** esta es su tarea de órbitas. Cuando adoptes la ficha, te entrego su encargo para `ROLES` junto al de Faraday, en un fichero «siguiente», para cambiarlo los dos a la vez.

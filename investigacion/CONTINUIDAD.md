@@ -106,3 +106,9 @@ Criterios y resultados en `PROTOCOLO_G12.md`. Código en `habitat/`.
 `PROTOCOLO_G13.md`. Motor `solar/`, registro `conocimiento/`, ficha `colector-solar`. La distancia sola acierta con Dawn, Psyche y Juno entre el 1 y el 16 %.
 **Siguiente:** B-G14-01, posiciones de referencia de JPL Horizons. `ssd.jpl.nasa.gov` no está en la red permitida: hay que pedirlo. Mientras, el tiempo de sombra de una órbita circular se puede resolver con geometría y comprobar sin datos.
 
+
+## G14 · sombra en órbita
+
+`PROTOCOLO_G14.md`, motor `orbita/`, ficha `sombra-en-orbita`. Las posiciones del JPL (DE421) vienen en el paquete `skyfield-data` de PyPI: no hace falta pedir más red. Rehacer la referencia: `python investigacion/orbita/referencia.py`.
+Hecho también la parte 8 de G12: el gas que vuelve explica el fallo de la caja de aire y dos cajas no mejoran nada.
+**Siguiente:** B-G15-01, el calor de un panel según su distancia al Sol, con la hipótesis ya registrada en `PROTOCOLO_G13.md`; y B-G15-02, el desgaste de la batería en órbita baja y geoestacionaria. Después, encargos de Faraday y Kepler.

@@ -1,0 +1,435 @@
+{
+ "formato": "genesis.contraste-orbita/v1",
+ "referencia": "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc",
+ "criterios": {
+  "S1": {
+   "estado": "se cumple",
+   "valor": 0.00924554
+  },
+  "S2": {
+   "estado": "falla",
+   "valor": 2.48255
+  },
+  "S2toques": {
+   "estado": "se cumple",
+   "valor": 0.412085
+  },
+  "S3": {
+   "estado": "falla",
+   "valor": 24.5
+  },
+  "H1": {
+   "estado": "se cumple",
+   "valor": 1.8693
+  }
+ },
+ "s1": {
+  "casos": 48,
+  "conSombra": 14,
+  "peor_min": 0.00924554,
+  "filas": [
+   {
+    "orbita": "baja",
+    "fecha": "2027-01-20",
+    "referencia_min": 34.263,
+    "motor_min": 34.2621,
+    "error_min": -0.000906241
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-01-20",
+    "referencia_min": 9.657,
+    "motor_min": 9.65119,
+    "error_min": -0.00581484
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-01-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-01-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-02-20",
+    "referencia_min": 32.673,
+    "motor_min": 32.6733,
+    "error_min": 0.000306045
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-02-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-02-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-02-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-03-20",
+    "referencia_min": 29.364,
+    "motor_min": 29.3646,
+    "error_min": 0.000597915
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-03-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-03-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-03-20",
+    "referencia_min": 69.416,
+    "motor_min": 69.4215,
+    "error_min": 0.00545717
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-04-20",
+    "referencia_min": 21.401,
+    "motor_min": 21.403,
+    "error_min": 0.00204316
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-04-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-04-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-04-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-05-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-05-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-05-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-05-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-06-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-06-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-06-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-06-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-07-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-07-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-07-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-07-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-08-20",
+    "referencia_min": 20.274,
+    "motor_min": 20.2744,
+    "error_min": 0.000419849
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-08-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-08-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-08-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-09-20",
+    "referencia_min": 28.868,
+    "motor_min": 28.868,
+    "error_min": 0.0000324507
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-09-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-09-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-09-20",
+    "referencia_min": 68.902,
+    "motor_min": 68.8953,
+    "error_min": -0.00674884
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-10-20",
+    "referencia_min": 32.578,
+    "motor_min": 32.5785,
+    "error_min": 0.000485871
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-10-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-10-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-10-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-11-20",
+    "referencia_min": 34.22,
+    "motor_min": 34.2187,
+    "error_min": -0.0012635
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-11-20",
+    "referencia_min": 8.159,
+    "motor_min": 8.14975,
+    "error_min": -0.00924554
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-11-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-11-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "baja",
+    "fecha": "2027-12-20",
+    "referencia_min": 34.674,
+    "motor_min": 34.6721,
+    "error_min": -0.00191944
+   },
+   {
+    "orbita": "alba",
+    "fecha": "2027-12-20",
+    "referencia_min": 16.874,
+    "motor_min": 16.8708,
+    "error_min": -0.00319879
+   },
+   {
+    "orbita": "media",
+    "fecha": "2027-12-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   },
+   {
+    "orbita": "geo",
+    "fecha": "2027-12-20",
+    "referencia_min": 0,
+    "motor_min": 0,
+    "error_min": 0
+   }
+  ]
+ },
+ "s2": [
+  {
+   "orbita": "baja",
+   "publicada_min": 36,
+   "luzQueFalta_min": 36.1127,
+   "deToqueAToque_min": 36.242,
+   "fecha": "2027-06-10",
+   "diasConSombra": 357,
+   "pierde_pct": 34.3549
+  },
+  {
+   "orbita": "geo",
+   "publicada_min": 72,
+   "luzQueFalta_min": 69.5174,
+   "deToqueAToque_min": 71.5879,
+   "fecha": "2027-03-20",
+   "diasConSombra": 93,
+   "pierde_pct": 0.939348
+  }
+ ],
+ "s3": [
+  {
+   "lugar": "Ceuta",
+   "lat": 35.8894,
+   "lon": -5.3198,
+   "publicada_s": 288,
+   "calculada_s": 292.5,
+   "error_s": 4.5,
+   "empieza_UTC": "08:45:33",
+   "publicadaEmpieza_UTC": null
+  },
+  {
+   "lugar": "Cádiz",
+   "lat": 36.5271,
+   "lon": -6.2886,
+   "publicada_s": 174,
+   "calculada_s": 187,
+   "error_s": 13,
+   "empieza_UTC": "08:45:33",
+   "publicadaEmpieza_UTC": "08:45"
+  },
+  {
+   "lugar": "Málaga",
+   "lat": 36.7213,
+   "lon": -4.4214,
+   "publicada_s": 108,
+   "calculada_s": 132.5,
+   "error_s": 24.5,
+   "empieza_UTC": "08:48:13",
+   "publicadaEmpieza_UTC": "08:48"
+  }
+ ],
+ "h1": {
+  "baja": {
+   "orbita": "baja",
+   "bateriaMinima_kWh": 6.25983,
+   "pierde_pct": 34.3549
+  },
+  "geo": {
+   "orbita": "geo",
+   "bateriaMinima_kWh": 11.7015,
+   "pierde_pct": 0.939348
+  },
+  "bateria": 1.8693,
+  "luz": 36.5731
+ }
+}
