@@ -4,9 +4,9 @@
 // No modela personas, aire, humedad ni agua. 15 °C es una referencia numérica, no un límite de seguridad.
 const Habitat=(()=>{
 const nodo=typeof module==='object',M=nodo?require('../../termica/modelo'):Termica,{simularBalance}=nodo?require('../../energia/modelo'):EnergiaBalance
-const VERSION='habitat-1.0',ESTRATEGIAS=Object.freeze(['referencia','reserva','calor','ambas'])
-const BASE=Object.freeze({bateria_kWh:30,potencia_kW:5,inicial_pct:80,eficiencia_pct:95,placas_kW:10,esencial_W:250,resto_W:250,inversor_W:29,calefactor_W:3000,UA_W_K:50,C_J_K:6.6e6,T0_C:20,consigna_C:20,consignaBaja_C:16,techo_C:24,umbral_pct:50,referencia_C:15})
-const LIMITES=Object.freeze({bateria_kWh:[0,1000],potencia_kW:[.1,1000],inicial_pct:[0,100],eficiencia_pct:[50,100],placas_kW:[0,1000],esencial_W:[0,1e5],resto_W:[0,1e5],inversor_W:[0,1000],calefactor_W:[0,1e5],UA_W_K:[0,5000],C_J_K:[1e5,1e10],T0_C:[-40,60],consigna_C:[0,40],consignaBaja_C:[0,40],techo_C:[0,40],umbral_pct:[0,100],referencia_C:[-40,40]})
+const VERSION='habitat-1.1',ESTRATEGIAS=Object.freeze(['referencia','reserva','calor','ambas'])
+const BASE=Object.freeze({bateria_kWh:30,potencia_kW:5,inicial_pct:80,eficiencia_pct:95,placas_kW:10,esencial_W:250,resto_W:250,inversor_W:29,calefactor_W:3000,UA_W_K:50,C_J_K:6.6e6,T0_C:20,consigna_C:20,consignaBaja_C:16,techo_C:24,umbral_pct:50,cortaResto_pct:100,referencia_C:15})
+const LIMITES=Object.freeze({bateria_kWh:[0,1000],potencia_kW:[.1,1000],inicial_pct:[0,100],eficiencia_pct:[50,100],placas_kW:[0,1000],esencial_W:[0,1e5],resto_W:[0,1e5],inversor_W:[0,1000],calefactor_W:[0,1e5],UA_W_K:[0,5000],C_J_K:[1e5,1e10],T0_C:[-40,60],consigna_C:[0,40],consignaBaja_C:[0,40],techo_C:[0,40],umbral_pct:[0,100],cortaResto_pct:[0,100],referencia_C:[-40,40]})
 function validar(o={}){for(const k in o)if(!Object.hasOwn(BASE,k))throw Error('Parámetro desconocido: '+k);const p={...BASE,...o};for(const [k,[a,b]] of Object.entries(LIMITES))if(typeof p[k]!=='number'||!(p[k]>=a&&p[k]<=b))throw Error(k+' fuera de intervalo ['+a+', '+b+']');if(!(p.consignaBaja_C<=p.consigna_C&&p.consigna_C<=p.techo_C))throw Error('Consignas incoherentes');return p}
 // Consumo no esencial: el doble de 8 a 20 h solares que de noche, con la media pedida.
 const reparto=h=>h%24>=8&&h%24<20?4/3:2/3
@@ -21,7 +21,7 @@ function simular(datos,clima,{estrategia='referencia',dt_s=900,hora0=0,guardar=f
     const g=clima[h][0]*p.placas_kW*d,Ta=clima[h][1],es=(p.esencial_W+p.inversor_W)/1000*d,re=p.resto_W*reparto(h+hora0)/1000*d,bajo=raciona&&B<cap*p.umbral_pct/100,Ti=T,Bi=B
     // Electricidad de la calefacción para acabar el paso a una temperatura, contando el calor del propio consumo.
     const hasta=(t,otros)=>Math.max(0,Math.min(p.calefactor_W/1000*d,(C*(t-T)/phi+UA*(T-Ta)*dt_s)/K-otros))
-    const reP=bajo?0:re;let ca=hasta(bajo?p.consignaBaja_C:p.consigna_C,es+reP)
+    const reP=bajo?re*(1-p.cortaResto_pct/100):re;let ca=hasta(bajo?p.consignaBaja_C:p.consigna_C,es+reP)
     if(guarda){const cabe=Math.min(p.potencia_kW*d,Math.max(0,cap-B)/eta),sobra=g-es-reP-ca-cabe;if(sobra>0)ca=Math.max(ca,Math.min(ca+sobra,hasta(p.techo_C,es+reP)))}
     const e=simularBalance({capacidad:cap,potencia:p.potencia_kW*d,inicial:cap?Math.min(100,100*B/cap):0,eficiencia:p.eficiencia_pct,fuente:'habitat',horas:[[g,es+reP+ca]]},1,false)
     // Si falta, primero se queda sin servicio el resto, luego la calefacción y al final lo esencial. Igual en todas las estrategias.

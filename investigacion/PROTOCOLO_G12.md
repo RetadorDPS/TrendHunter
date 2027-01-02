@@ -51,6 +51,35 @@ Si la *referencia* falla menos de 20 horas en algún lugar, sin veredicto: no ha
 Mi pronóstico: V1 dudosa, entre el 40 y el 70 %. V2 y V3 fallan: el calor se escapa antes de que llegue el siguiente temporal. V4 se cumple, V5 falla en Colonia y V6 se cumple.
 Decisión: la ficha para el público enseñará la estrategia que gane y lo que cuesta. Si V4 falla, dirá que no se sabe cuál es mejor.
 
+
+## Resultado de la parte 1
+
+Programa en `3fa56fc`, enviado antes de leer un valor del clima. Comprobado antes de juzgar, solo con los años de diseño: totales creíbles, hora alineada, y placa inclinada a menos del 0,1 % de `pvlib` en total. El lector da lo mismo que `numcodecs` en los 130 trozos. Pasar a 5 minutos cambia las horas un 1,2 % como mucho. `habitat/resumen.json`.
+
+Elegido con los años de diseño: umbral del 70 % y techo de 26 °C. Los dos están en el borde de lo que probé: quizá haya algo mejor más allá.
+Horas de fallo, de 23.760 por lugar:
+
+| | Utah, 8,3 kW | Cantabria, 8,4 kW | Colonia, 21 kW |
+|---|---|---|---|
+| Referencia | 4.305 | 1.787 | 4.853 |
+| Reserva | 2.131 | 71 | 1.655 |
+| Calor | 3.806 | 1.717 | 4.089 |
+| Ambas | 1.857 | 71 | 1.437 |
+
+| | Utah | Cantabria | Colonia | |
+|---|---|---|---|---|
+| V1 · reservar quita la mitad | 50,5 % | 96 % | 66 % | Se cumple, en Utah por los pelos |
+| V2 · guardar calor, 10 % | 12 % | 4 % | 16 % | Se cumple |
+| V3 · juntas, 10 % más | 13 % | 0 % | 13 % | Se cumple |
+| V4 · resiste los supuestos | 44 % | 91 % | 57 % | Se cumple: nunca empeora en 100 sorteos |
+| V5 · sale barato, 15 % | 52 % | 34 % | 57 % | **Falla** |
+| V6 · aislar o almacenar | 55 y 11 % | 40 y 22 % | 60 y 11 % | Se cumple |
+
+Me equivoqué en V2 y V3, que daba por perdidas.
+Qué permite comprender: en este recinto manda el calor, no la batería. Perder un 20 % menos de calor ayuda entre 1,8 y 5,4 veces más que un 20 % más de batería.
+Qué no es legítimo concluir: que alguien pudiera vivir ahí. Con la mejor estrategia, la sala llegó a 1,8 °C en Utah. Ninguna estrategia aguanta todos los meses. Y V1 no dice por qué gana la reserva: también gasta menos.
+Qué pregunta abre: si gana por saber cuándo recortar, o solo por recortar. Es la parte 3.
+
 ---
 # Parte 2 · dos semanas sin red en siete ciudades, con otra fuente
 
@@ -70,3 +99,39 @@ Casa, batería, consumo, cortes, inviernos y ciudades: los de la parte 19, con s
 K1 a K5, sin el gasto del inversor. Aparte se dan con 18 y 29 W, lo medido en la parte 20.
 Mi pronóstico: K0 se cumple. K2, 90 %, a cara o cruz.
 Decisión: si K0 falla, no habrá ficha por ciudades con esta fuente.
+
+## Resultado de la parte 2
+
+`habitat/ciudades.json`. NASA POWER da menos sol que PVGIS en los mismos meses: 6 % menos al año y 9 % menos en invierno.
+
+| | Obtenido | |
+|---|---|---|
+| K0 · las fuentes concuerdan | −6 % y −9 % | Se cumple |
+| K1 · Mediterráneo | 100 % en las tres | Se cumple |
+| K2 · Bilbao | 99,6 % | Se cumple |
+| K3 · París, Londres y Berlín, menos del 90 % | 99, 96 y 75 % | **Falla**: solo Berlín |
+| K4 · el año típico es optimista | 94 %, frente a 97,8 | Se cumple, **pero no lo demuestra**: esta fuente ya da menos sol |
+| K5 · en Bilbao hay inviernos malos | El peor, 98 % | **Falla** |
+
+Con el inversor típico, 29 W: Madrid, Sevilla y Barcelona 100 %, Bilbao 97, París 85, Londres 81 y Berlín 42.
+Qué permite hacer: la ficha «¿y en mi ciudad?», que es la pregunta de una familia.
+Qué no es legítimo concluir: que valga para tu tejado. Son celdas de 100 km, sin sombras, nieve ni niebla de valle. Consumo de 2 kWh al día: nevera, luz y router, sin calefacción.
+Qué pregunta abre: por qué Berlín es tan distinta de Londres con casi el mismo sol al año.
+
+---
+# Parte 3 · B-G12-02: el equipo investiga solo
+
+Registrada el 2027-01-02, con las partes 1 y 2 ya vistas. La primera ronda la hace el coordinador de siempre: memoria de solo añadir, cola y huellas. Nadie elige las pruebas. **Son reglas escritas, no una IA.**
+
+`habitat/equipo.js`. Atlas registra la pregunta y el criterio antes del primer ensayo. Newton comprueba el motor contra la cuenta a mano. Faraday calibra y calcula. Euler hace los sorteos. Sócrates repite el resultado más ajustado con los años cambiados y un paso tres veces más fino. Minerva archiva. Máximo 12 ensayos por pregunta y 3 preguntas por ronda.
+
+**Lugares nuevos:** Madrid, París y Berlín. El hábitat no se ha calculado nunca ahí. Calibra con 2001-02 a 2011-12 y juzga con 2012-13 a 2022-23.
+
+**Pregunta 1, sale de la duda sobre V1.** Una versión *constante* gasta lo mismo que la reserva, pero sin mirar la batería: recorta siempre la misma parte del resto y mantiene siempre la misma temperatura, más baja. Hipótesis: decidir según la batería quita un 20 % de las horas de fallo o más frente a la constante, en los tres lugares y en la réplica. Si las dos gastan distinto en más de un 10 %, ese lugar no sirve.
+**Pregunta 2, sale del fallo de V5.** Hipótesis: bajar solo la temperatura, sin cortar el resto, conserva el 70 % de la mejora o más en los tres y en la réplica.
+**La tercera depende de la primera.** Si se cumple, Sócrates intenta tumbarla en el lugar más justo con sorteos de los supuestos: debe aguantar en el 80 %. Si falla, Faraday prueba umbrales del 50 y el 90 % donde falló.
+
+Mi pronóstico: la 1 falla en algún lugar; la 2 se cumple.
+Ya probado con un clima inventado, rotulado en la versión del protocolo: tres cortes de verdad en mitad de la ronda dan el mismo resultado que sin cortes.
+Cierre: los errores se archivan igual que los aciertos. Cerrar el programa detiene el cálculo.
+
