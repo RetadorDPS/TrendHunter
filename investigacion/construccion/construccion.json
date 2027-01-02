@@ -1,0 +1,74 @@
+{
+ "formato": "genesis.contraste-construccion/v1",
+ "sorteos": 200,
+ "criterios": {
+  "M1": {
+   "estado": "se cumple",
+   "valor": 0.013393
+  },
+  "M2": {
+   "estado": "falla",
+   "valor": 0.116
+  },
+  "M3": {
+   "estado": "falla",
+   "valor": 15
+  },
+  "M4": {
+   "estado": "se cumple",
+   "valor": 0.83
+  }
+ },
+ "obras": {
+  "base": {
+   "dias": 214,
+   "kg": 12931,
+   "servicio_kWh": 1346400,
+   "rotas": 2
+  },
+  "dosEquipos": {
+   "dias": 214,
+   "kg": 12931,
+   "servicio_kWh": 1364500,
+   "rotas": 2
+  },
+  "reutiliza": {
+   "dias": 182,
+   "kg": 11431,
+   "servicio_kWh": 1426700,
+   "rotas": 2
+  },
+  "repuestos": {
+   "dias": 217,
+   "kg": 13325,
+   "servicio_kWh": 1330800,
+   "rotas": 2
+  },
+  "enviosSeguidos": {
+   "dias": 144,
+   "kg": 12931,
+   "servicio_kWh": 1525300,
+   "rotas": 2
+  }
+ },
+ "repuestos": {
+  "antes": 15,
+  "igual": 59,
+  "despues": 126
+ },
+ "duda": {
+  "terminan": 200,
+  "M1igual": 0.83,
+  "M2igual": 0.905,
+  "M1": [
+   0,
+   0.016304,
+   0.5
+  ],
+  "M2": [
+   0,
+   0.10263,
+   0.31876
+  ]
+ }
+}

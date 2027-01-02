@@ -68,3 +68,18 @@ Registrada el 2027-01-02, antes de programar. Órbita de 400 km, 10 kW de media 
 
 E1 **no es a ciegas**: lo he visto en la fórmula antes de escribirlo. Lo que se juzga es si aguanta al calcularlo por minutos.
 Qué no dice: qué tareas se pueden mover de hora. Eso es lo difícil y aquí no está.
+
+## Resultado de la segunda parte
+
+| Salida, con 10 kWh de partida | Dura | Batería gastada en 10 años | Panel | Energía servida |
+|---|---|---|---|---|
+| Como está | 1,9 años | 53 kWh | 16,7 kW | 100 % |
+| Doblar la batería | 3,8 años | 53 kWh | 16,7 kW | 100 % |
+| Mover la mitad al sol | 3,8 años | 27 kWh | 16,6 kW | 100 % |
+| Renunciar a la mitad | 3,8 años | 27 kWh | 14,0 kW | 83 % |
+
+E1 se cumple: la diferencia es del 0,02 %. E2 se cumple: un 1 % menos de panel. E3 se cumple: la fórmula corta se aparta un 0,5 % como mucho de la suma minuto a minuto.
+
+**Un error mío, visto a tiempo.** E2 salió «cumplido» la primera vez porque la búsqueda del panel tocaba su tope en los dos casos. Ahora el programa se detiene si eso pasa.
+**Qué permite comprender.** Comprar más batería no reduce la batería que se gasta: la reparte. En este modelo, 10 años gastan 53 kWh de celdas con una grande o con varias pequeñas. Solo baja si pasa menos energía por ella.
+**Qué no es legítimo concluir.** Que se pueda mover la mitad del gasto: muchas cosas no esperan. Ni que dure eso de verdad: la edad no está contada.

@@ -239,6 +239,54 @@
    ]
   },
   {
+   "id": "ala-enrollable",
+   "area": "tecnología probada",
+   "titulo": "Ala solar enrollable de clase parecida a las de la Estación",
+   "valor": "331 kg y 28 kW al empezar",
+   "unidad": "kg, kW",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "Redwire, tabla de modelos ROSA",
+   "url": "https://rdw.com/product-archive/power/rosa/",
+   "dominio": "potencia al sol, recién estrenada",
+   "incertidumbre": "la tabla no dice que sea la de la Estación; otra fuente da 325 kg",
+   "motores": [
+    "investigacion/construccion/modelo.js"
+   ]
+  },
+  {
+   "id": "iss-bateria-masa",
+   "area": "recursos",
+   "titulo": "Masa de una batería de la Estación Espacial",
+   "valor": 197,
+   "unidad": "kg",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "Spaceflight101",
+   "url": "https://spaceflight101.com/?p=26582",
+   "dominio": "unidad de litio de recambio",
+   "incertidumbre": "otras fuentes dan 170 y 250",
+   "motores": [
+    "investigacion/construccion/modelo.js"
+   ]
+  },
+  {
+   "id": "iss-salidas",
+   "area": "recursos",
+   "titulo": "Salidas al espacio para cambiar la energía de la Estación",
+   "valor": "un ala, 6 h 28 min; 24 baterías, 14 salidas",
+   "unidad": "salidas",
+   "clase": "publicado",
+   "visto": "extracto",
+   "fuente": "NASA y prensa, 2021",
+   "url": "https://blogs.nasa.gov/spacestation/tag/roscosmos/page/111",
+   "dominio": "dos personas por salida",
+   "incertidumbre": "esas salidas hicieron también otras tareas",
+   "motores": [
+    "investigacion/construccion/modelo.js"
+   ]
+  },
+  {
    "id": "iss-agua",
    "area": "recursos",
    "titulo": "Agua recuperada en la Estación Espacial",
@@ -386,6 +434,11 @@
    "ruta": "investigacion/central/modelo.js",
    "hace": "Panel que se calienta y batería que se gasta",
    "limite": "Solo de 15 a 125 °C; celdas de tierra"
+  },
+  {
+   "ruta": "investigacion/construccion/modelo.js",
+   "hace": "Piezas, kilos, salidas y energía de una obra modular",
+   "limite": "Casi todo supuesto; no dice cómo construir"
   }
  ],
  "lagunas": [
@@ -406,8 +459,8 @@
   },
   {
    "mision": "G16",
-   "pregunta": "¿Cuánta masa hace falta por kilovatio?",
-   "falta": "Masas publicadas de paneles completos, no solo de células"
+   "pregunta": "¿Qué parte de un material se puede aprovechar en órbita?",
+   "falta": "Ensayos de fabricación en órbita con masa de entrada y de salida"
   },
   {
    "mision": "G12",

@@ -12,6 +12,70 @@
   "B1": {
    "estado": "se cumple",
    "valor": 2.8431
+  },
+  "E1": {
+   "estado": "se cumple",
+   "valor": -0.00018976
+  },
+  "E2": {
+   "estado": "se cumple",
+   "valor": 0.98995
+  },
+  "E3": {
+   "estado": "se cumple",
+   "valor": 0.0051437
+  }
+ },
+ "salidas": [
+  {
+   "nombre": "Como está",
+   "bateria_kWh": 10,
+   "dura_anios": 1.8772,
+   "gastadaEn10_kWh": 53.272,
+   "panelMinimo_W": 16734,
+   "sirve_pct": 100
+  },
+  {
+   "nombre": "Doblar la batería",
+   "bateria_kWh": 20,
+   "dura_anios": 3.7543,
+   "gastadaEn10_kWh": 53.272,
+   "panelMinimo_W": 16734,
+   "sirve_pct": 100
+  },
+  {
+   "nombre": "Mover la mitad al sol",
+   "bateria_kWh": 10,
+   "dura_anios": 3.7543,
+   "gastadaEn10_kWh": 26.636,
+   "panelMinimo_W": 16566,
+   "sirve_pct": 100
+  },
+  {
+   "nombre": "Renunciar a la mitad",
+   "bateria_kWh": 10,
+   "dura_anios": 3.7543,
+   "gastadaEn10_kWh": 26.636,
+   "panelMinimo_W": 13949,
+   "sirve_pct": 82.823
+  }
+ ],
+ "porMinutos": {
+  "sinMover": {
+   "minima_kWh": 6.2069,
+   "pasaPorDia_kWh": 95.96,
+   "panel_W": 16739,
+   "luz": 0.60966,
+   "servido_kWh": 231.67,
+   "pedido_kWh": 231.67
+  },
+  "mitad": {
+   "minima_kWh": 3.103,
+   "pasaPorDia_kWh": 47.971,
+   "panel_W": 16571,
+   "luz": 0.60966,
+   "servido_kWh": 231.67,
+   "pedido_kWh": 231.67
   }
  },
  "panel": [

@@ -459,3 +459,21 @@ Reversión: no cargar central.js y seguir con las fichas anteriores.
 - `CentralGenesis.bateria({orbita:'baja', bateria_kWh:20})`: `dura_anios`, `necesaria_kWh`. Apuestas: `pierde_pct` de 0 a 40 (no apostar si es `null`) y `anios` de 0 a 15.
 - Corte de A-G15-01, «qué se gana y qué se pierde»: 1 UA contra 0,7 UA. Llega el doble de luz y sale 1,7 veces más electricidad.
 - Es simulación sin contraste externo. El rótulo lo dice: no quitarlo.
+
+```
+ID: B-G15-02 · mover gasto al sol    y    B-G16-01/02 · obra modular en órbita
+Fecha UTC y estado: 2027-01-02 · entregado, pendiente de A
+Qué cambia: investigacion/mundo/construccion.js (ConstruccionGenesis, nuevo, genesis.construccion/v1); central.js pasa a 1.1
+  (`mueve_pct`, 0 si no se pone: mismos resultados que 1.0); preguntas-siguiente.js, quince fichas, nueva `obra-en-orbita`;
+  conocimiento-siguiente.js, 25 fichas.
+Qué NO cambia: solar.js, orbita.js, conocimiento.js, preguntas.js, ciencia.js ni habitat.js.
+Para adoptarlo: cargar solar.js, orbita.js, central.js, construccion.js y habitat.js, en ese orden, antes de las fichas.
+Pruebas: node investigacion/construccion/test.js · node investigacion/central/test.js
+Ejemplo: node investigacion/construccion/modelo.js
+Reversión: no cargar construccion.js y seguir con las fichas anteriores.
+```
+
+- **Para A-G16-01:** `calcular({...}).eventos` es la obra entera, por días: `envio` (kilos y piezas), `fabrica`, `empieza`, `monta`, `rompe`, `modulo`, `parada` (con `falta`: la pieza o `energia`) y `sigue`. `serie[d]` son los módulos enteros al acabar el día. Dibuja solo lo que digan los eventos: nada aparece por un temporizador.
+- Tu corte, «detener por falta de recursos y reanudar»: pasa solo con los valores de partida. Con `{envio_kg:0}` o `{energia_kW:0}` la obra no termina y `dias` es `null`.
+- No usa `fisica/montaje.js`: aquel reparte técnicos por segundos en una nave; este cuenta piezas por días. Tus animaciones sirven para el detalle de cada `empieza`…`monta`.
+- Apuestas: `dias` de 0 a 400. En `bateria-que-dura`, la comparación es ahora «sin mover nada», no la geoestacionaria.

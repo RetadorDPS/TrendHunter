@@ -117,3 +117,8 @@ Hecho también la parte 8 de G12: el gas que vuelve explica el fallo de la caja 
 
 `PROTOCOLO_G15.md`, motor `central/`, dos fichas. Red permitida nueva: `www.spectrolab.com` y `www.osti.gov`. Lo que A ya lleva dentro de su página (`preguntas.js`, `conocimiento.js`, `solar.js`, `habitat.js`) **no se cambia**: lo nuevo va en «-siguiente» o en un archivo nuevo.
 **Siguiente:** B-G15-02, más batería o gastar menos en la sombra; encargos de Faraday y Kepler; B-G16-01.
+
+## G15-02 y G16 · gasto al sol y obra en órbita
+
+`PROTOCOLO_G15.md`, segunda parte, y `PROTOCOLO_G16.md`. Motor `construccion/`, ficha `obra-en-orbita`. Fallan M2 y M3: los repuestos retrasan la obra.
+**Siguiente:** encargos de Faraday y Kepler en un archivo «siguiente»; B-G17-01, balances de recursos; en G16, cuánta espera hace útil un repuesto.
