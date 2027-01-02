@@ -4,7 +4,7 @@
   "archivo": "investigacion/PROTOCOLO_G12.md, parte 1",
   "commit": "3fa56fc"
  },
- "motor": "habitat-1.1",
+ "motor": "habitat-1.2",
  "supuestos": {
   "bateria_kWh": 30,
   "potencia_kW": 5,
@@ -15,6 +15,7 @@
   "resto_W": 250,
   "inversor_W": 29,
   "calefactor_W": 3000,
+  "cop": 1,
   "UA_W_K": 50,
   "C_J_K": 6600000,
   "T0_C": 20,

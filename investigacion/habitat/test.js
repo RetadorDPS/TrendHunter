@@ -6,7 +6,7 @@ const iso={UA_W_K:0,T0_C:20,resto_W:0,inversor_W:0,esencial_W:250},a=H.simular(i
 // 2. Sin electricidad: la sala se enfría como la solución exacta.
 const b=H.simular({bateria_kWh:0,placas_kW:0},rep(48,()=>[0,0]),{guardar:true}),tau=6.6e6/50/3600;for(const s of b.serie)cerca(s.T_C,20*Math.exp(-(s.hora+1)/tau),1e-9);assert.equal(b.horasFallo,48)
 // 3. Equilibrio: con potencia de sobra, mantiene 20 °C gastando UA·ΔT.
-const c=H.simular({bateria_kWh:1000,inicial_pct:100,placas_kW:0},rep(24,()=>[0,0]));cerca(c.T_final_C,20,1e-9);cerca(c.calefactor_kWh+.279*24+c.resto_kWh,24,1e-9)
+const c=H.simular({bateria_kWh:1000,inicial_pct:100,placas_kW:0},rep(24,()=>[0,0]));cerca(c.T_final_C,20,1e-9);cerca(c.calefactor_kWh+.279*24+c.resto_kWh,24,1e-9);const c3=H.simular({bateria_kWh:1000,inicial_pct:100,placas_kW:0,cop:3},rep(24,()=>[0,0]));cerca(c3.calefactor_kWh*3,c.calefactor_kWh,1e-9);cerca(c3.T_final_C,20,1e-9)
 // 4. Sin calefacción ni racionamiento coincide con el motor de apagones, hora a hora.
 const horas=rep(240,h=>[h%24>8&&h%24<16?.35:0,5]),d=H.simular({calefactor_W:0,placas_kW:6,referencia_C:-40},horas,{dt_s:3600,guardar:true}),z=R.corte({...R.BASE,capacidad:30,potencia:5,inicial:80,umbral:0,imprescindible:1},horas.map((x,h)=>[x[0]*6,.279+.25*H.reparto(h)]),true);d.serie.forEach((s,i)=>cerca(s.bateria_kWh,z.serie[i].bateria_kWh,1e-9))
 // 5. Conservación, que también comprueba el motor, y convergencia al afinar el paso.
