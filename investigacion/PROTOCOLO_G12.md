@@ -271,3 +271,29 @@ La casa O5, de marzo a junio de 2019, tuvo un gas trazador (SF₆), y vapor de a
 Hacen falta 20 bajadas con la ventana cerrada, 8 abierta y 5 semanas de humedad. Si no, no se juzga.
 Mi pronóstico: se cumplen A1, A3, W1, W2 y W3. A2 también. W4 falla por diferencias entre las casas.
 No dice si el aire sería bueno para alguien, ni cuánta agua necesita una persona.
+
+## Resultado de la parte 7
+
+`habitat/aire-agua.json`. 23 bajadas de gas con la ventana cerrada, 53 días de humedad.
+
+**Dos fallos míos, corregidos después de ver el primer resultado**, que se conserva en `habitat/aire-agua-primera.json`:
+- El aparato nunca baja de 0,04 o 0,05 ppm. Tomé su ruido por inyecciones y su fondo por gas. Ahora una inyección es una subida de 1 ppm o más, y se resta el fondo de las 6 horas anteriores.
+- N2 no tiene sensor de humedad en el recibidor. Ahora uso las mismas habitaciones en las dos casas.
+
+A1 falla antes y después. La humedad no llegó a juzgarse la primera vez.
+
+| | Obtenido | |
+|---|---|---|
+| A1 · la caja acierta | El gas se va a 0,77 veces el ritmo calculado; el 57 % de las bajadas está cerca | **Falla** |
+| A2 · se nota la ventana | Solo 2 bajadas con ella abierta | Sin juzgar |
+| A3 · la caja esconde habitaciones | 2,8 veces más gas en una habitación que en otra; con la trampilla cerrada, entre 10 y 23 | Se cumple |
+| W1 · el balance de agua cierra | 9 % de error semanal, siempre por encima | Se cumple |
+| W2 · las paredes beben | Altibajos 1,52 veces mayores sin ellas; pedía 1,5 | Se cumple, **por poco** |
+| W3 · contarlas mejora | 23 %; pedía 30 | **Falla** |
+| W4 · el vapor añadido aparece | 1,74 g/kg medidos y 1,69 calculados | Se cumple |
+
+Me equivoqué en A1, W3 y W4.
+**Qué permite comprender.** El agua y el aire no se portan igual. El vapor que se añadió aparece casi entero: un 3 % de diferencia entre las dos casas. Pero un gas soltado en una habitación tarda más en irse de lo que dice el caudal del ventilador, y mientras tanto se reparte muy mal. Es el segundo lugar donde la caja única del aire falla con datos medidos, después de las aulas.
+**Para el hábitat:** el balance de agua puede construirse sobre esto. El del aire, no: hacen falta varias habitaciones conectadas.
+Qué no es legítimo concluir: nada sobre respirar ahí. Tampoco por qué el gas va más despacio. El dormitorio cerrado puede guardar gas, y el aire que entraba llevaba algo de él; no lo he separado.
+Qué pregunta abre: si dos cajas unidas por el caudal de la trampilla predicen el reparto sin ajustar nada.

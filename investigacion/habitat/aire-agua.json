@@ -1,0 +1,392 @@
+{
+ "formato": "genesis.contraste-aire-agua/v1",
+ "origen": {
+  "url": "https://fordatis.fraunhofer.de/bitstream/fordatis/161.2/5/04_Data_Extended_Experiment.zip",
+  "sha256": "73183bda3bed2caa0e6099d6aa1c40edfed29e0e81678c29ab3ebea9722355e9",
+  "bytes": 53674589,
+  "doi": "10.24406/fordatis/76.2",
+  "licencia": "CC BY-SA 4.0",
+  "casas": [
+   "O5",
+   "N2"
+  ]
+ },
+ "bajadas": {
+  "cerrada": 23,
+  "abierta": 2,
+  "casaEntera": 16,
+  "plantaBaja": 7
+ },
+ "razon": 0.77065,
+ "razonCasa": 0.76821,
+ "razonPlanta": 0.8053,
+ "cerca": 0.56522,
+ "ventana": 0.69184,
+ "reparto": 2.7921,
+ "lista": [
+  {
+   "dia": "2019-04-02",
+   "horas": 6,
+   "fondo_ppm": 0.015878,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.44876,
+   "calculada": 0.58602,
+   "razon": 0.76577,
+   "reparto": 3.8454
+  },
+  {
+   "dia": "2019-04-05",
+   "horas": 8,
+   "fondo_ppm": 0.015959,
+   "entera": true,
+   "ventana": "abierta",
+   "medida": 0.24227,
+   "calculada": 0.58957,
+   "razon": 0.41094,
+   "reparto": 2.5309
+  },
+  {
+   "dia": "2019-04-08",
+   "horas": 5,
+   "fondo_ppm": 0.051118,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.52229,
+   "calculada": 0.58922,
+   "razon": 0.88641,
+   "reparto": 3.2651
+  },
+  {
+   "dia": "2019-04-23",
+   "horas": 5,
+   "fondo_ppm": 0.041484,
+   "entera": true,
+   "ventana": "abierta",
+   "medida": 0.37308,
+   "calculada": 0.5722,
+   "razon": 0.65202,
+   "reparto": 1.9288
+  },
+  {
+   "dia": "2019-04-25",
+   "horas": 8,
+   "fondo_ppm": 0.056075,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.35453,
+   "calculada": 0.57721,
+   "razon": 0.61422,
+   "reparto": 2.4102
+  },
+  {
+   "dia": "2019-05-06",
+   "horas": 5,
+   "fondo_ppm": 0.064717,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.484,
+   "calculada": 0.56726,
+   "razon": 0.85323,
+   "reparto": 2.3258
+  },
+  {
+   "dia": "2019-05-07",
+   "horas": 5,
+   "fondo_ppm": 0.073088,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.45069,
+   "calculada": 0.56231,
+   "razon": 0.8015,
+   "reparto": 1.5271
+  },
+  {
+   "dia": "2019-05-08",
+   "horas": 5,
+   "fondo_ppm": 0.071116,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.46782,
+   "calculada": 0.55352,
+   "razon": 0.84517,
+   "reparto": 1.3949
+  },
+  {
+   "dia": "2019-05-10",
+   "horas": 9,
+   "fondo_ppm": 0.045675,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.33871,
+   "calculada": 0.51074,
+   "razon": 0.66317,
+   "reparto": 10.102
+  },
+  {
+   "dia": "2019-05-15",
+   "horas": 9,
+   "fondo_ppm": 0.046012,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.35299,
+   "calculada": 0.51074,
+   "razon": 0.69112,
+   "reparto": 15.955
+  },
+  {
+   "dia": "2019-05-16",
+   "horas": 7,
+   "fondo_ppm": 0.056918,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.4293,
+   "calculada": 0.51074,
+   "razon": 0.84055,
+   "reparto": 16.29
+  },
+  {
+   "dia": "2019-05-17",
+   "horas": 5,
+   "fondo_ppm": 0.055874,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.57478,
+   "calculada": 0.51074,
+   "razon": 1.1254,
+   "reparto": 14.124
+  },
+  {
+   "dia": "2019-05-20",
+   "horas": 5,
+   "fondo_ppm": 0.042374,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.57049,
+   "calculada": 0.51074,
+   "razon": 1.117,
+   "reparto": 13.827
+  },
+  {
+   "dia": "2019-05-22",
+   "horas": 8,
+   "fondo_ppm": 0.044358,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.4113,
+   "calculada": 0.51074,
+   "razon": 0.8053,
+   "reparto": 22.672
+  },
+  {
+   "dia": "2019-05-23",
+   "horas": 8,
+   "fondo_ppm": 0.053493,
+   "entera": false,
+   "ventana": "cerrada",
+   "medida": 0.34901,
+   "calculada": 0.51074,
+   "razon": 0.68334,
+   "reparto": 11.57
+  },
+  {
+   "dia": "2019-05-28",
+   "horas": 5,
+   "fondo_ppm": 0.049611,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.54175,
+   "calculada": 0.58922,
+   "razon": 0.91942,
+   "reparto": 1.7573
+  },
+  {
+   "dia": "2019-05-29",
+   "horas": 6,
+   "fondo_ppm": 0.044279,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.38403,
+   "calculada": 0.58922,
+   "razon": 0.65176,
+   "reparto": 1.3073
+  },
+  {
+   "dia": "2019-06-03",
+   "horas": 7,
+   "fondo_ppm": 0.036779,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.35474,
+   "calculada": 0.58922,
+   "razon": 0.60205,
+   "reparto": 3.4307
+  },
+  {
+   "dia": "2019-06-04",
+   "horas": 8,
+   "fondo_ppm": 0.042189,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.32405,
+   "calculada": 0.58922,
+   "razon": 0.54997,
+   "reparto": 2.7921
+  },
+  {
+   "dia": "2019-06-05",
+   "horas": 5,
+   "fondo_ppm": 0.064479,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.51083,
+   "calculada": 0.58922,
+   "razon": 0.86695,
+   "reparto": 2.415
+  },
+  {
+   "dia": "2019-06-06",
+   "horas": 5,
+   "fondo_ppm": 0.040634,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.43787,
+   "calculada": 0.58922,
+   "razon": 0.74312,
+   "reparto": 1.5205
+  },
+  {
+   "dia": "2019-06-12",
+   "horas": 5,
+   "fondo_ppm": 0.03958,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.45408,
+   "calculada": 0.58922,
+   "razon": 0.77065,
+   "reparto": 3.2337
+  },
+  {
+   "dia": "2019-06-13",
+   "horas": 6,
+   "fondo_ppm": 0.044094,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.39676,
+   "calculada": 0.58922,
+   "razon": 0.67336,
+   "reparto": 2.1336
+  },
+  {
+   "dia": "2019-06-17",
+   "horas": 6,
+   "fondo_ppm": 0.034423,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.47675,
+   "calculada": 0.58099,
+   "razon": 0.82058,
+   "reparto": 2.9956
+  },
+  {
+   "dia": "2019-06-18",
+   "horas": 21,
+   "fondo_ppm": 0.047086,
+   "entera": true,
+   "ventana": "cerrada",
+   "medida": 0.03026,
+   "calculada": 0.045492,
+   "razon": 0.66518,
+   "reparto": 1.203
+  }
+ ],
+ "huecos": 0,
+ "horas": 1272,
+ "semanas": [
+  {
+   "dia": "2019-04-26",
+   "medida": 5.8931,
+   "calculada": 6.2731,
+   "error": 0.064487
+  },
+  {
+   "dia": "2019-05-03",
+   "medida": 5.7722,
+   "calculada": 6.2845,
+   "error": 0.088749
+  },
+  {
+   "dia": "2019-05-10",
+   "medida": 6.1986,
+   "calculada": 6.7635,
+   "error": 0.091128
+  },
+  {
+   "dia": "2019-05-17",
+   "medida": 7.3716,
+   "calculada": 8.1246,
+   "error": 0.10215
+  },
+  {
+   "dia": "2019-05-24",
+   "medida": 7.8504,
+   "calculada": 8.6643,
+   "error": 0.10368
+  },
+  {
+   "dia": "2019-05-31",
+   "medida": 9.6712,
+   "calculada": 10.648,
+   "error": 0.10102
+  },
+  {
+   "dia": "2019-06-07",
+   "medida": 9.9252,
+   "calculada": 10.577,
+   "error": 0.06562
+  }
+ ],
+ "altibajos": 1.5206,
+ "pared": {
+  "k": 0.57876,
+  "b": 10.502,
+  "rms": 0.54419
+ },
+ "errorAire": 1.06,
+ "errorPared": 0.81617,
+ "vapor": {
+  "medido": 1.742,
+  "calculado": 1.6873
+ },
+ "errorSemanal": 0.091128,
+ "criterios": {
+  "A1": {
+   "estado": "falla",
+   "valor": 0.77065
+  },
+  "A2": {
+   "estado": "sin juzgar",
+   "valor": 0.69184
+  },
+  "A3": {
+   "estado": "se cumple",
+   "valor": 2.7921
+  },
+  "W1": {
+   "estado": "se cumple",
+   "valor": 0.091128
+  },
+  "W2": {
+   "estado": "se cumple",
+   "valor": 1.5206
+  },
+  "W3": {
+   "estado": "falla",
+   "valor": 0.23001
+  },
+  "W4": {
+   "estado": "se cumple",
+   "valor": 1.0324
+  }
+ }
+}
