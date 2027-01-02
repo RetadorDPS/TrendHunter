@@ -297,3 +297,19 @@ Me equivoqué en A1, W3 y W4.
 **Para el hábitat:** el balance de agua puede construirse sobre esto. El del aire, no: hacen falta varias habitaciones conectadas.
 Qué no es legítimo concluir: nada sobre respirar ahí. Tampoco por qué el gas va más despacio. El dormitorio cerrado puede guardar gas, y el aire que entraba llevaba algo de él; no lo he separado.
 Qué pregunta abre: si dos cajas unidas por el caudal de la trampilla predicen el reparto sin ajustar nada.
+
+# Parte 8 · ¿por qué se va el gas más despacio?
+
+Registrada el 2027-01-02, con la parte 7 vista. **No es a ciegas:** conozco el ritmo de cada bajada y he visto las horas de una, la del 15 de mayo. No he calculado nada de lo que sigue.
+
+**Explicación 1, sin ajustar nada.** El aire que entraba por la ventilación llevaba algo de gas, y está medido. La misma caja, con ese gas dentro de la cuenta.
+**Explicación 2, con un número ajustado.** Dos cajas, planta baja y desván, que se cambian aire por la trampilla. Ese caudal no se midió: lo ajusto con las bajadas hasta el 9 de mayo y lo juzgo con las posteriores al 26, todas con la trampilla y la ventana como antes. Cada curva empieza una hora después del máximo, con lo medido en cada planta, y sigue 6 horas sola.
+
+| Criterio | Se cumple si |
+|---|---|
+| D1 · el gas que vuelve lo explica | Lo medido entre lo calculado da de 0,85 a 1,15 en mediana, y el 80 % de las bajadas queda a un 25 % o menos |
+| D2 · dos cajas aciertan el reparto | Su error en las dos plantas es al menos un 30 % menor que el de una sola caja, en mediana |
+
+Hacen falta 20 bajadas para D1, y 4 de ajuste y 6 de juicio para D2.
+Un aviso sobre D1: el mismo aparato mide todos los puntos por turnos. Si arrastra restos de una muestra a otra, vería gas en la entrada sin haberlo. Con estos datos no puedo separar las dos cosas.
+Mi pronóstico: se cumplen los dos.
