@@ -81,6 +81,16 @@ const Equipo=(()=>{
       s.ultima?el('div',{},el('h2',{},'Última decisión guardada'),el('p',{},s.ultima.texto),el('p',{class:'fino'},new Date(s.ultima.en).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})+(s.ultima.pregunta?' · '+s.ultima.pregunta:''))):null,
       k?el('p',{class:'fino'},k.total?'Propuso '+k.total+(k.total===1?' investigación':' investigaciones')+': '+k.completa+' con respuesta, '+(k.inconclusa+k.cancelada+k.error)+' sin ella y '+(k.pendiente+k.activa)+' por acabar.':'Todavía no ha propuesto ninguna investigación en este navegador.'):null].filter(Boolean))
   }
+  // --- Biblioteca: el registro de conocimiento de B. Solo se enseña lo que trae, con cuánto fiarse de cada dato.
+  const MOTOR={'investigacion/solar/modelo.js':'colector-solar','investigacion/habitat/modelo.js':'refugio-aislado','investigacion/aire/modelo.js':'cuarto-cerrado','investigacion/reserva.js':'apagon-reserva'},VISTO={leido:'Fuente leída por el equipo',extracto:'Visto en un resumen; falta leer la fuente entera',definicion:'Definición o valor de convenio',propio:'Cuenta hecha por Génesis'}
+  const unidadDe=f=>f.unidad==='1'||typeof f.valor==='string'&&/[a-z%]/i.test(f.valor)?'':' '+f.unidad,valorDe=f=>(typeof f.valor==='number'?f.valor>=1e12?f.valor.toExponential(3).replace('.',',').replace('e+',' × 10^'):f.valor.toLocaleString('es-ES'):/e-\d+$/.test(f.valor)?f.valor.replace('.',',').replace('e-',' × 10^−'):f.valor)+unidadDe(f)
+  const potencia=t=>t.split(/\^(−?\d+)/).map((x,i)=>i%2?el('sup',{},x):x)
+  function biblioteca(){
+    quien=null;const B=ConocimientoGenesis,R=CONOCIMIENTO_GENESIS,areas=[...new Set(R.fichas.map(f=>f.area))],texto=el('input',{type:'search',name:'dato',placeholder:'Sol, agua, calor…',autocomplete:'off','aria-label':'Buscar un dato'}),area=el('select',{name:'area'},el('option',{value:''},'Todas las áreas'),...areas.map(a=>el('option',{value:a},a[0].toUpperCase()+a.slice(1)))),n=el('p',{class:'fino','aria-live':'polite',id:'cuantosDatos'}),caja=el('div',{class:'lista',id:'datosB'})
+    const dibuja=()=>{const l=B.buscar(R,texto.value).filter(f=>!area.value||f.area===area.value);n.textContent=l.length?l.length+(l.length===1?' dato':' datos'):'No hay ningún dato con eso. No lo inventamos.';caja.replaceChildren(...l.map(f=>{const q=[...new Set(f.motores.map(m=>MOTOR[m]).filter(Boolean))];return el('details',{class:'ficha dato','data-dato':f.id},el('summary',{},el('b',{},f.titulo),el('span',{class:'valor'},...potencia(valorDe(f))),el('span',{class:'linea'},f.clase[0].toUpperCase()+f.clase.slice(1)+' · '+f.area)),
+      el('dl',{},el('dt',{},'Cuánto fiarse'),el('dd',{},VISTO[f.visto]+'. Margen: '+f.incertidumbre+'.'),el('dt',{},'Vale para'),el('dd',{},f.dominio),el('dt',{},'Fuente'),el('dd',{},f.url?el('a',{href:f.url,target:'_blank',rel:'noopener noreferrer'},f.fuente):f.fuente)),...q.map(id=>el('button',{'data-usa':id,onclick:()=>Experimentos.abrir(id)},'Probarlo: '+Catalogo.una(id).pregunta)))}))}
+    texto.oninput=dibuja;area.onchange=dibuja;poner('biblioteca',cabeza(),el('h1',{},'Biblioteca'),el('p',{class:'fino'},'Los datos que usan los experimentos, con su fuente. Toca uno para saber cuánto fiarte.'),texto,area,n,caja);dibuja()
+  }
   // --- Perfil.
   const rotular=()=>{$('verPerfil').textContent='Mi perfil: '+perfil.nombre}
   const cambiar=x=>{perfil=I.perfil({...perfil,...x});guardado=escribir(CLAVE,perfil);rotular();escena.vestir(perfil)}
@@ -94,5 +104,5 @@ const Equipo=(()=>{
   function salir(){const era=que;cerrar();if(era==='perfil')escena.volverPose();$('bPanel').focus()}
   // --- Último sitio a pie.
   const recordar=p=>escribir(SITIO,{x:+p.x.toFixed(2),y:+p.y.toFixed(2),z:+p.z.toFixed(2),yaw:+p.yaw.toFixed(3)}),ultimoSitio=()=>{const s=I.sitio(leer(SITIO));return s&&Paseo.libre(s.x,s.z,s.y)?s:null}
-  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verTrabajo').onclick=cuaderno;$('verPerfil').onclick=miPerfil},lista,ficha,cuaderno,hoja:hojaEn,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
+  return {montar(e){escena=e;rotular();escena.vestir(perfil);$('verEquipo').onclick=lista;$('verTrabajo').onclick=cuaderno;$('verBiblioteca').onclick=biblioteca;$('verPerfil').onclick=miPerfil},lista,ficha,cuaderno,biblioteca,hoja:hojaEn,miPerfil,cerrar,refrescar,recordar,ultimoSitio,CLAVE,SITIO,get perfil(){return perfil},get abierto(){return abierto()?que:null}}
 })()

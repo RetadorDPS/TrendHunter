@@ -33,7 +33,7 @@ const Interfaz=(()=>{
   for(const t of ['resize','orientationchange'])addEventListener(t,suelta)
   $('bPantalla').onclick=pantalla;$('bMenu').onclick=()=>menu(true);$('cerrarMenu').onclick=()=>menu(false);$('bCamara').onclick=()=>camaras($('camaras').hidden);$('bPanel').onclick=()=>modo(cuerpo.dataset.modo==='explorar'?ultima:'explorar');$('cerrarCajon').onclick=()=>{modo('explorar');$('bPanel').focus()}
   for(const b of document.querySelectorAll('[data-capa-de]'))b.onclick=()=>modo(b.dataset.capaDe)
-  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,#verTrabajo,#verEquipo,#verPerfil,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
+  $('menu').addEventListener('click',e=>{if(e.target.closest('[data-ir],[data-abrir],[data-ensayo],#catalogo,#verBiblioteca,#verTrabajo,#verEquipo,#verPerfil,[data-lugar],#sitios button'))menu(false)},true);$('camaras').addEventListener('click',()=>camaras(false));$('lienzo').addEventListener('pointerdown',()=>camaras(false))
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('menu').hidden)menu(false);else if(!$('camaras').hidden)camaras(false)}})
   // Ajustes.
   $('sensibilidad').value=prefs.sensibilidad;$('invertir').checked=prefs.invertir;$('reducir').checked=quieto();const marca=()=>{$('oSensibilidad').textContent='×'+prefs.sensibilidad.toLocaleString('es-ES');cuerpo.classList.toggle('quieto',quieto())}
