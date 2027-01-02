@@ -206,8 +206,8 @@ const Taller=(()=>{
     const panel=(a,b,y0,y1,z,ry)=>{x.plano('pintura',chapa,(a+b)/2,(y0+y1)/2,z,Math.abs(b-a),y1-y0,0,ry||0);for(let u=Math.min(a,b)+1;u<Math.max(a,b);u+=1.5)x.caja('pintura','#cfd8dc',u,y0,z,.1,y1-y0,.09)}
     panel(-36,-11,0,13,13.2);panel(-11,-7.5,0,36,13.2);panel(9.5,13,0,36,13.2);panel(-7.5,9.5,31,36,13.2)
     panel(-36,-11,0,13,-13.2,Math.PI);panel(-11,13,0,36,-13.2,Math.PI)
-    x.plano('pintura',chapa,-36.2,6.5,0,26.4,13,0,-Math.PI/2).plano('pintura',chapa,13.2,18,0,26.4,36,0,Math.PI/2).plano('pintura',chapa,-11.2,24.5,0,26.4,23,0,-Math.PI/2)
-    for(let z=-12.5;z<13;z+=1.5){x.caja('pintura','#cfd8dc',-36.2,0,z,.09,13,.1).caja('pintura','#cfd8dc',13.2,0,z,.09,36,.1).caja('pintura','#cfd8dc',-11.2,13,z,.09,23,.1)}
+    for(const z of [-13.2,13.2])x.caja('pintura',azul,-36.2,0,z,.42,13,.42);x.plano('pintura',chapa,-36.32,6.5,0,26.4,13,0,-Math.PI/2).plano('pintura',chapa,13.2,18,0,26.4,36,0,Math.PI/2).plano('pintura',chapa,-11.2,24.5,0,26.4,23,0,-Math.PI/2)
+    for(let z=-12.5;z<13;z+=1.5){x.caja('pintura','#cfd8dc',-36.34,0,z,.09,13,.1).caja('pintura','#cfd8dc',13.2,0,z,.09,36,.1).caja('pintura','#cfd8dc',-11.2,13,z,.09,23,.1)}
     x.caja('pintura',azul,-23.6,13,0,25.6,.6,27.2).caja('pintura',azul,1,36,0,25.2,.8,27.4).caja('pintura',naranja,1,35.5,13.3,25,.45,.2).caja('pintura',naranja,-23.6,12.5,13.3,25,.4,.2)
     for(let i=0;i<5;i++)x.caja('pintura',i%2?'#d3dbdf':'#dbe2e5',-6.9+i*.28,0,13.5+i*.16,1.2,31,.12)
     for(const a of [-7.7,9.7])x.caja('pintura',azul,a,0,13.4,.5,31.3,.5);x.caja('pintura',azul,1,31,13.4,17.8,.6,.5)
@@ -216,6 +216,8 @@ const Taller=(()=>{
     for(let i=0;i<4;i++)x.caja('metal','#9aa6ad',-31+i*5.2,13.6,-4+(i%2)*7,2.2,1.3,2.2).cil('metal','#7d8a92',-31+i*5.2,14.9,-4+(i%2)*7,.6,.4,.6,16)
     casco.add(x.grupo());const c1=cartel(13,3.2,'GÉNESIS',{fondo:null,color:'#14394b',alto:.85});c1.position.set(13.5,26,0);c1.rotation.y=Math.PI/2;casco.add(c1)
     const c2=cartel(14,2.4,'GÉNESIS  ·  CENTRO AEROESPACIAL',{fondo:null,color:'#14394b',alto:.5});c2.position.set(-25,11,13.45);casco.add(c2)
+    // Desde fuera, el interior solo se ve por el portón, que mira al sur. De lejos, sin las piezas menudas.
+    interior.userData.sala=en=>{if(!casco.visible)return 1;const m=interior.matrixWorld.elements,x=en.x-m[12],y=en.y-m[13],z=en.z-m[14];if(x>-36.5&&x<13.5&&z>-13.5&&z<13.5&&y<37)return 1;return z<13.2?Infinity:Math.hypot(x-1,z-13)>60?2.5:1}
     return {grupo,interior,casco,actualizar,piezas,gente,reiniciar(){primera=true;ultimo=''},vaciar(v){piezas.forEach((p,i)=>{if(v)p.visible=false;else if(i!==5)p.visible=true})},tam(k){chispas.material.uniforms.k.value=k},carro,puente,medir:()=>({piezas:piezas.map(p=>p.position.toArray()),grua:puente.position.x,gancho:gancho.position.y,plataforma:plataforma.position.y,robot:robot.position.x})}
   }
   return {crear}
