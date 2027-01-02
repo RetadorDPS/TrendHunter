@@ -109,6 +109,6 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias.replaceAll(
   a=D.automatica(2);for(let i=0;i<200;i++)assert.equal(a.anota(4),null,'Una pausa larga no es lentitud')
   // Un aparato que va bien en el escalón 2 y mal en el 3: prueba pocas veces, cada vez más espaciadas.
   a=D.automatica(2);let cambios=0;for(let t=0;t<600;){const dt=a.escalon>2?1/20:1/60;t+=dt;if(a.anota(dt)!==null)cambios++}assert(cambios<=8,'Oscila: '+cambios)
-  assert(D.seVe(5,3,500,1.6)&&D.seVe(1,300,500,1.6)&&!D.seVe(.5,300,500,1.6))
+  assert(D.seVe(5,3,500,1.6)&&D.seVe(1,300,500,1.6)&&!D.seVe(.5,300,500,1.6)&&!D.seVe(5,3,500,Infinity))
   D.ESCALONES.forEach((e,i)=>assert(!i||e.densidad>D.ESCALONES[i-1].densidad&&e.sombra>=D.ESCALONES[i-1].sombra))}
 console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, electricidad y agua con la serie de B, 06 y 07 intactas, '+ENSAYOS+' ensayos del catálogo iguales a sus motores, transportador a '+HOLGURA.toFixed(2)+' m o más de lo fijo')

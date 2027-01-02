@@ -107,7 +107,7 @@ const Experimentos=(()=>{
   function entrar(){if(typeof Equipo!=='undefined')Equipo.cerrar();abierto=true;document.body.classList.add('ensayo');raiz.hidden=false;if(Interfaz.estado==='explorar')Interfaz.modo('experimento')}
   function cerrar(){if(!abierto)return;abierto=false;f=r=trazo=null;paso='catalogo';document.body.classList.remove('ensayo');raiz.hidden=true;raiz.replaceChildren();portada()}
   function salir(seguir){const habia=!!f;cerrar();escena.salir(habia,seguir===true)}
-  function alternar(){if(paso==='resultado'){const a=apuesta;correr();apuesta=a;return}if(paso==='elegir')return correr();if(paso!=='corre')return;pausa=!pausa;escena.pausar(pausa);const b=$('pausarEnsayo');if(b)b.textContent=pausa?'Seguir':'Pausar'}
+  function alternar(){if(paso==='resultado'){const a=apuesta;correr();apuesta=a;return}if(paso==='elegir')return correr();if(paso!=='corre')return;pausa=!pausa;escena.pausar(pausa);if(pausa)refrescar(true);const b=$('pausarEnsayo');if(b)b.textContent=pausa?'Seguir':'Pausar'}
   function ir(k){if(!r)return;avance=Math.max(0,Math.min(1,k));escena.avanzar(avance);refrescar(true)}
   // La escena con reloj propio manda sobre el ensayo; si no lo tiene, manda el ensayo.
   function cuadro(dt){

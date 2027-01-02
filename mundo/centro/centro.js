@@ -466,6 +466,7 @@
     // La luz sigue al vehículo para conservar sus sombras.
     const p=vuelo.nave.position;sol.target.position.copy(p);sol.position.set(p.x+dirV.x*220,p.y+dirV.y*220,p.z+dirV.z*220);pintar(vPos,q.h)
   }
+  flexion.grupo.userData.sala=taller.interior.userData.sala
   const criba=Detalle.criba([taller.grupo,recinto.grupo,porte.grupo]);let ocultas=0
   function pintar(pos,altura=0){
     fondo.globo.visible=fondo.halo.visible=vista==='vuelo'&&reg.modelo==='orbital'&&altura>2500;recinto.grupo.visible=vista!=='vuelo'||recinto.grupo.visible;if(vista!=='vuelo')porte.grupo.visible=taller.grupo.visible=true

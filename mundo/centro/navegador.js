@@ -284,12 +284,13 @@ const A=require('../../fisica/ascenso'),G=require('../../fisica/geo'),salida=pro
   }
   // Calidad: se recuerda, cambia resolución y sombras sin tocar el cálculo, y lo que no se ve no se dibuja.
   async function calidad(){
-    const {p,e}=await abrir({width:844,height:390},{hasTouch:true,isMobile:true}),L=()=>p.evaluate(()=>GENESIS.lectura());await p.evaluate(()=>Interfaz.modo('explorar'));assert.equal((await L()).escalon,0)
+    const [p,e]=await abrir({viewport:{width:844,height:390},hasTouch:true,isMobile:true}),L=()=>p.evaluate(()=>GENESIS.lectura());await p.evaluate(()=>Interfaz.modo('explorar'));assert.equal((await L()).escalon,0)
     const cuenta={};for(const v of ['taller','traslado','campus']){await p.evaluate(v=>GENESIS.ir(v),v);await p.waitForTimeout(600);const l=await L();cuenta[v]=[l.dibujo,l.triangulos]}assert((await L()).ocultas>40,'La criba no oculta nada de lejos')
     const TOPES={taller:[150,260e3],traslado:[150,270e3],campus:[230,240e3]};for(const v in TOPES)cuenta[v].forEach((n,i)=>assert(n<=TOPES[v][i],v+': '+n+' supera '+TOPES[v][i]))
     await p.evaluate(()=>{GENESIS.ir('vuelo');GENESIS.vuelo(40)});const antes=await p.evaluate(()=>[GENESIS.lectura().tV,JSON.stringify(GENESIS.registro().serie.at(-1)),JSON.stringify(GENESIS.estado())])
     await p.tap('#bMenu');await p.selectOption('#calidad','media');await p.waitForTimeout(900);{const l=await L();assert.deepEqual([l.escalon,l.nivel],[2,'media'])}assert.match(await p.locator('#calidadAhora').innerText(),/media, con sombras, \d+ imágenes/)
     assert.deepEqual(await p.evaluate(()=>[GENESIS.lectura().tV,JSON.stringify(GENESIS.registro().serie.at(-1)),JSON.stringify(GENESIS.estado())]),antes,'La calidad no puede cambiar el cálculo')
+    for(const q of ['ligera','media'])await p.evaluate(async q=>{const c=document.getElementById('calidad');c.value=q;c.onchange({target:c});GENESIS.ir('campus');await new Promise(r=>setTimeout(r,500))},q);await foto(p,'calidad-media')
     await p.goto(url);await p.waitForFunction(()=>window.GENESIS&&document.getElementById('espera').hidden,null,{timeout:60000});assert.equal((await L()).escalon,2,'No recuerda la calidad');assert.equal(await p.locator('#calidad').inputValue(),'media')
     await p.evaluate(()=>{const c=document.getElementById('calidad');c.value='auto';c.onchange({target:c})});await p.waitForFunction(()=>GENESIS.lectura().escalon<2,null,{timeout:40000});assert.deepEqual(e,[]);await p.close()
   }
