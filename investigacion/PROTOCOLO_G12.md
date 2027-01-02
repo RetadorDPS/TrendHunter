@@ -108,7 +108,7 @@ Decisión: si K0 falla, no habrá ficha por ciudades con esta fuente.
 |---|---|---|
 | K0 · las fuentes concuerdan | −6 % y −9 % | Se cumple |
 | K1 · Mediterráneo | 100 % en las tres | Se cumple |
-| K2 · Bilbao | 99,6 % | Se cumple |
+| K2 · Bilbao | 99,9 % | Se cumple |
 | K3 · París, Londres y Berlín, menos del 90 % | 99, 96 y 75 % | **Falla**: solo Berlín |
 | K4 · el año típico es optimista | 94 %, frente a 97,8 | Se cumple, **pero no lo demuestra**: esta fuente ya da menos sol |
 | K5 · en Bilbao hay inviernos malos | El peor, 98 % | **Falla** |
@@ -135,3 +135,28 @@ Mi pronóstico: la 1 falla en algún lugar; la 2 se cumple.
 Ya probado con un clima inventado, rotulado en la versión del protocolo: tres cortes de verdad en mitad de la ronda dan el mismo resultado que sin cortes.
 Cierre: los errores se archivan igual que los aciertos. Cerrar el programa detiene el cálculo.
 
+
+## Resultado de la parte 3 · ronda 1
+
+16 ensayos, 24 eventos encadenados, 3 de 3 investigaciones reproducidas. Ningún ensayo lo eligió una persona. `habitat/ronda-1.json`.
+
+**1 · Saber cuándo: refutada, por un punto.** Gastando lo mismo (como mucho un 6 % de diferencia), decidir según la batería quita el 71 % de las horas de fallo en Madrid, el 54 % en París y el 30 % en Berlín. Pero la réplica de Sócrates en Berlín, con los años cambiados, dio el 19 %, y pedía 20.
+Saber cuándo ayuda en todos los casos probados, y cada vez menos cuanto más dura es la escasez: 503 horas de fallo en Madrid, 6.277 en esa réplica.
+**2 · Otro umbral: «respaldada», pero no responde.** Error mío en la regla: probó el 50 y el 90 % en los años en que el 70 % ya pasaba, no donde falló. El veredicto se queda archivado y no se usa.
+**3 · Bajar solo la temperatura: respaldada.** Conserva el 86 % de la mejora en Madrid, el 88 en París y el 95 en Berlín. En la réplica, el 87.
+
+**Lo que no buscaba.** Cortar solo los aparatos no sirvió: de 2.757 a 2.717 horas en Madrid, y en Berlín fue un poco peor. Lo explica el propio modelo: dentro de un recinto con calefacción por resistencia, lo que gasta un aparato acaba en calor. Al apagarlo, el calefactor lo repone.
+Qué no es legítimo concluir: que apagar aparatos no sirva en una casa. Con gas, con bomba de calor o sin calefacción encendida, la cuenta es otra.
+
+# Parte 4 · ronda 2, con lo que falló
+
+Registrada el 2027-01-02, con la ronda 1 vista. El motor pasa a `habitat-1.2`: el calefactor puede dar más calor que la electricidad que gasta. Con resistencia da lo mismo que antes, comprobado con la parte 1 entera.
+
+| Pregunta | De dónde sale | Se cumple si |
+|---|---|---|
+| ¿Con otro umbral pasa la réplica que falló? | Del error de la regla | En Berlín, años cambiados y paso de 5 minutos, el 50 o el 90 % quita el 20 % de las horas o más |
+| ¿Sale barato bajar solo la temperatura? | Del fallo de V5 | En Utah, Cantabria, Colonia y la réplica se sirve el 85 % del resto o más |
+| ¿Y con una bomba de calor? | De la sorpresa | Con 3 kWh de calor por kWh eléctrico, cortar solo el resto consigue el 20 % de la mejora o más en Madrid, París, Berlín y la réplica. Con resistencia fue entre el −1 y el 2 % |
+
+La bomba da siempre 3, sin perder con el frío: es un supuesto favorable. Las placas se recalculan con la misma regla.
+Mi pronóstico: la primera falla, la segunda falla en Utah y la tercera se cumple.
