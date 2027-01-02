@@ -51,3 +51,20 @@ El primer día, la órbita baja pide la mitad de batería. Pero pasa por ella 37
 **Qué no es legítimo concluir.** Nada por debajo de 0,6 UA ni por encima de 1,07: la ficha de la célula no llega. Por eso tampoco explica las naves lejanas de G13. Tampoco cuál es la mejor órbita, ni cuánto duraría una batería espacial: la edad también la gasta, y eso favorece a la órbita baja, no a la geoestacionaria.
 **Un límite de la cuenta:** en órbita baja casi toda la batería de más es para no gastarla, no para dar luz.
 **Qué pregunta abre, para B-G15-02:** ¿qué sale mejor en órbita baja, más batería o gastar menos durante la sombra?
+
+# Segunda parte · B-G15-02: más batería o gastar cuando hay sol
+
+Registrada el 2027-01-02, antes de programar. Órbita de 400 km, 10 kW de media y 10 años. Tres salidas para la sombra:
+
+- **Doblar** la batería.
+- **Mover**: hacer en las horas de sol la mitad de lo que se haría en la sombra. Se gasta la misma energía.
+- **Renunciar**: no hacer esa mitad.
+
+| Criterio | Se cumple si |
+|---|---|
+| E1 · mover equivale a doblar | Con la misma batería de partida, 10 kWh, mover la mitad dura lo mismo que doblarla, con un 2 % de margen |
+| E2 · y no pide más panel | Mover necesita la misma superficie de panel que doblar, o menos |
+| E3 · la cuenta corta vale | El desgaste y la batería mínima salen igual, a un 3 % o menos, sumando minuto a minuto el peor día |
+
+E1 **no es a ciegas**: lo he visto en la fórmula antes de escribirlo. Lo que se juzga es si aguanta al calcularlo por minutos.
+Qué no dice: qué tareas se pueden mover de hora. Eso es lo difícil y aquí no está.
