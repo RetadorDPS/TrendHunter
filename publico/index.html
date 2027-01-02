@@ -6027,21 +6027,21 @@ const Detalle=(()=>{
   const mancha={value:ruido()},rico={value:1}
   // Manchas y chorretones en paredes, cemento y pintura. Van pegados a la pieza, no al mundo.
   function gastar(m,fuerza,chorro){
-    m.onBeforeCompile=sh=>{sh.uniforms.mancha=mancha;sh.uniforms.rico=rico
+    m.onBeforeCompile=sh=>{sh.uniforms.mancha=mancha;sh.uniforms.rico=rico;sh.uniforms.gasto={value:[fuerza,chorro]}
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSitio;varying vec3 vCara;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSitio=position;vCara=abs(normal);')
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSitio;varying vec3 vCara;uniform sampler2D mancha;uniform float rico;').replace('#include <color_fragment>',`#include <color_fragment>
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSitio;varying vec3 vCara;uniform sampler2D mancha;uniform float rico;uniform vec2 gasto;').replace('#include <color_fragment>',`#include <color_fragment>
 if(rico>0.){bool plana=vCara.y>max(vCara.x,vCara.z);vec2 u=plana?vSitio.xz:vCara.x>vCara.z?vSitio.zy:vSitio.xy;
 float a=texture2D(mancha,u*.06).r;float c=plana?.5:texture2D(mancha,vec2(u.x*.21,u.y*.012)).r;
-diffuseColor.rgb*=1.+${fuerza.toFixed(3)}*(a-.5)*2.-${chorro.toFixed(3)}*max(0.,c-.5)*2.;}`)}
-    m.customProgramCacheKey=()=>'gastado'+fuerza+'/'+chorro
+diffuseColor.rgb*=1.+gasto.x*(a-.5)*2.-gasto.y*max(0.,c-.5)*2.;}`)}
+    m.customProgramCacheKey=()=>'gastado'
   }
   gastar(mat.mate,.17,.16);gastar(mat.pintura,.06,.09)
   // Suelos con textura propia: la mancha grande rompe la repetición. La hierba además se seca a ratos.
   function suelo(m,escala,fuerza,seco){
-    m.onBeforeCompile=sh=>{sh.uniforms.mancha=mancha;sh.uniforms.rico=rico;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D mancha;uniform float rico;').replace('#include <map_fragment>',`#include <map_fragment>
-if(rico>0.){float a=texture2D(mancha,vMapUv*${escala.toFixed(4)}).r,b=a;${seco?'a=a*.5+.5*texture2D(mancha,mat2(.8,.6,-.6,.8)*vMapUv*'+(escala*.283).toFixed(5)+').r;':''}float k=a*.6+b*.4;
-diffuseColor.rgb*=1.+${fuerza.toFixed(3)}*(k-.5)*2.;${seco?'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.27,.13),smoothstep(.47,.78,a*.6+b*.4)*'+seco.toFixed(2)+');':''}}`)}
-    m.customProgramCacheKey=()=>'suelo'+[escala,fuerza,seco||0]
+    m.onBeforeCompile=sh=>{sh.uniforms.mancha=mancha;sh.uniforms.rico=rico;sh.uniforms.ajuste={value:[escala,fuerza,seco||0]};sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D mancha;uniform float rico;uniform vec3 ajuste;').replace('#include <map_fragment>',`#include <map_fragment>
+if(rico>0.){float a=texture2D(mancha,vMapUv*ajuste.x).r,b=a;if(ajuste.z>0.)a=a*.5+.5*texture2D(mancha,mat2(.8,.6,-.6,.8)*vMapUv*ajuste.x*.283).r;float k=a*.6+b*.4;
+diffuseColor.rgb*=1.+ajuste.y*(k-.5)*2.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.27,.13),smoothstep(.47,.78,a*.6+b*.4)*ajuste.z);}`)}
+    m.customProgramCacheKey=()=>'suelo'
   }
   // --- Árbol: láminas de hojas alrededor de la copa. Las normales salen del centro para que la luz la redondee.
   function arbol(){

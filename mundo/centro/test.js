@@ -101,4 +101,14 @@ assert(!/https?:\/\/|fetch\(|XMLHttpRequest|sendBeacon/.test(propias.replaceAll(
   const au=JSON.parse(leer('investigacion/aire/resumen-aulas.json')),txt=leer('investigacion/PROTOCOLO_G09.md');assert(/55 sesiones, 51 distintas, 40 válidas/.test(txt)&&/Y1 · mejor que la media \| 58 %/.test(txt)&&au)
   const w=l.find(f=>f.id==='viento').correr({racha:130,cierres:'si'});assert(Math.abs(Tr.margen({suelo:Tr.MONTICULO,rel:Tr.ALTA},w.limite/3.6)-1.5)<1e-9);const t0=Date.UTC(2027,0,1,12),N=l.find(f=>f.id==='noche').correr({astro:'luna',lugar:'madrid',dias:0},t0),Z=No.noche(Ast.crear(),t0,Ge.sitio(40.4,-3.7)).astros[0];assert.deepEqual(N.a.ventana,Z.ventana);assert.equal(C.buscar({texto:'bateria frio'}).length,1);assert.equal(C.buscar({estado:'abierto'}).length,2);globalThis.ENSAYOS=n
 }
+// --- Calidad automática: baja si va lento, sube si sobra, no oscila y no cuenta las pausas.
+{const D=require('./detalle'),corre=(a,dt,seg)=>{let n=0;for(let t=0;t<seg;t+=dt)if(a.anota(dt)!==null)n++;return n}
+  let a=D.automatica(2);corre(a,1/12,30);assert.equal(a.escalon,0,'Un aparato lento acaba en el escalón más ligero')
+  a=D.automatica(2);corre(a,1/60,60);assert.equal(a.escalon,D.ESCALONES.length-1,'Un aparato rápido sube hasta el último')
+  a=D.automatica(2);assert.equal(corre(a,1/40,60),0,'Entre 28 y 50 imágenes por segundo no se toca nada')
+  a=D.automatica(2);for(let i=0;i<200;i++)assert.equal(a.anota(4),null,'Una pausa larga no es lentitud')
+  // Un aparato que va bien en el escalón 2 y mal en el 3: prueba pocas veces, cada vez más espaciadas.
+  a=D.automatica(2);let cambios=0;for(let t=0;t<600;){const dt=a.escalon>2?1/20:1/60;t+=dt;if(a.anota(dt)!==null)cambios++}assert(cambios<=8,'Oscila: '+cambios)
+  assert(D.seVe(5,3,500,1.6)&&D.seVe(1,300,500,1.6)&&!D.seVe(.5,300,500,1.6))
+  D.ESCALONES.forEach((e,i)=>assert(!i||e.densidad>D.ESCALONES[i-1].densidad&&e.sombra>=D.ESCALONES[i-1].sombra))}
 console.log('OK · Genesis-08 reproducible desde fuentes, sin red externa, identificadores y sintaxis, recorrido a pie con colisiones, laboratorio térmico igual al motor, centro de control fiel al contrato de B, energía con el motor y el cuaderno de la 06, electricidad y agua con la serie de B, 06 y 07 intactas, '+ENSAYOS+' ensayos del catálogo iguales a sus motores, transportador a '+HOLGURA.toFixed(2)+' m o más de lo fijo')
