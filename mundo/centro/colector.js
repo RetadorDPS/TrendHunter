@@ -1,8 +1,8 @@
 'use strict'
-// Colector solar en órbita del Sol. Cada número sale de genesis.solar/v1 (sesión B). Aquí solo se coloca y se dibuja.
+// Colector solar en órbita del Sol. Cada número sale de genesis.solar/v1 o genesis.central/v1 (sesión B). Aquí solo se coloca y se dibuja.
 // La distancia al Sol es real. El tamaño del panel y su lugar en la vuelta son de dibujo.
 const Colector=(()=>{
-  const ANCHO=3.2,ALTO=2.2,RAYOS=64,MAX=256,ADELANTO=25*Math.PI/180
+  const ANCHO=3.2,ALTO=2.2,RAYOS=64,MAX=400,ADELANTO=25*Math.PI/180
   const rayos=flujo=>Math.max(1,Math.min(MAX,Math.round(RAYOS*flujo/1361)))
   // Rayo i en la ventana del panel de frente, repartidos por igual. Da en el panel si cae dentro de lo que el panel tapa al girar.
   const sitio=i=>[((.5+i*.7548776662466927)%1-.5)*ANCHO,((.5+i*.5698402909980532)%1-.5)*ALTO]
@@ -21,7 +21,7 @@ const Colector=(()=>{
       for(let i=0;i<n;i++){const [x,y]=sitio(i),da=toca(y,giro),z=da?y*Math.tan(giro):-DETRAS;fin.push(z);if(da)aciertan++;lineas.setMatrixAt(i,m.compose(v.set(x,y,(LEJOS+z)/2),q,esc.set(1,1,LEJOS-z)))}lineas.count=pulsos.count=n;lineas.instanceMatrix.needsUpdate=true;mover(0)
     }
     function mover(t){if(!dato)return;for(let i=0;i<n;i++){const [x,y]=sitio(i),largo=LEJOS-fin[i],z=LEJOS-((t*2.2+i*.618*largo)%largo);pulsos.setMatrixAt(i,m.compose(v.set(x,y,Math.max(z,fin[i]+.17)),q,uno))}pulsos.instanceMatrix.needsUpdate=true}
-    return {grupo,mostrar,mover,get dato(){return dato},medir:()=>({visible:grupo.visible,rayos:n,aciertan,giro:giro*180/Math.PI,util:dato?.resumen.util??null,distancia:dato?.entrada.distancia_UA??null})}
+    return {grupo,mostrar,mover,get dato(){return dato},medir:()=>({visible:grupo.visible,rayos:n,aciertan,giro:giro*180/Math.PI,util:dato?.resumen.util??dato?.resumen.potencia_W??null,distancia:dato?.entrada.distancia_UA??null})}
   }
   return {crear,rayos,sitio,toca,ADELANTO,RAYOS}
 })()

@@ -19,8 +19,40 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G14-01, comparar posiciones de fisica/astros.js con la referencia de JPL Horizons que prepare B y enseñar el error. Sin esperar: seguir el pulido de A-G11-04.
+Siguiente tarea de A: A-G17, llevar al mundo `que-se-acaba` (recursos.js de B); después obra-en-orbita (G16), otra-estrella y enjambre-solar (G18 y G19). Sin esperar: pulido de A-G11-04.
 ```
+
+## Entrega G14.1 · una estación en la sombra de la Tierra, y trabajo para Kepler y Faraday (A-G14-01, A-G14-02 y primer corte de A-G15-01)
+
+**Qué permite ahora:** ver una estación dar vueltas a la Tierra, entrar en su sombra y quedarse o no sin electricidad según la batería que le pongas. También cuántos años aguanta esa batería y qué gana un panel al acercarse al Sol. Kepler y Faraday ya reciben encargos.
+
+**Cómo probarlo en tres pasos:** 1) Menú → «Buscar una pregunta» → «¿Qué batería necesita una estación en órbita…?». 2) Elige órbita y batería, haz tu predicción y empieza: el camino es claro al sol y azul en la sombra. 3) Cambia la órbita baja por la alta y repite. En Cámara, «Estación» la enseña de cerca y «Tierra y Luna» o «Sistema solar» alejan sin perder el ensayo.
+
+- `estacion.js` (nuevo) y `espacio.js`: lugar, sombra, potencia y batería salen de `genesis.orbita/v1` de B. La órbita de B va en ejes de la fecha; se pasa a los ejes del campus deshaciendo el giro de `astros.js`.
+- Fichas nuevas: `sombra-en-orbita`, `bateria-que-dura`, `acercarse-al-sol`. `colector-solar` tiene el mando de eficiencia.
+- Kepler y Faraday: `ciencia-siguiente.js` en lugar de `ciencia.js`. El mural enseña los nueve puestos y el aro del que trabaja aparece también en el observatorio y en el centro de energía. «Indecisa» en sus encargos se lee «Sin decidir», con lo que escribió B, no como porcentaje de sorteos.
+
+**Evidencia:** [estación en la sombra y de cerca](evidencias/G14-01-estacion-sombra.jpg). `test.js` compara el Sol de B con `astros.js` (menos de 0,02° y 2·10⁻⁴ en distancia), la sombra minuto a minuto y la energía que falta.
+
+Rendimiento contra G13.1 (844×390, ligera, sin GPU, órdenes ABBA y BAAB, unos 350 cuadros por versión y escena; mitad / 95 % en ms):
+
+| Escena | Antes, ABBA y BAAB | Ahora, ABBA y BAAB |
+|---|---|---|
+| Montaje | 93/140 y 94/144 | 91/131 y 88/119 |
+| Traslado | 102/140 y 95/130 | 97/142 y 95/132 |
+
+No se aprecia cambio. Negativo del método: las medidas anteriores de 2,5 s daban el 95 % un 12–42 % peor, también con el orden invertido. Eran cinco cuadros por medida; una misma versión varía sola entre 107 y 148 ms. Desde ahora, ventanas de 9 s. El vuelo y el campus solo se midieron con ventanas cortas (mitad 63 → 64 y 76 → 77). La página pesa 111 kB más.
+
+**Límites:** la estación está ampliada y se dice cuánto. Paneles y consumo son supuestos. Sin calor en la sombra; el desgaste va en otra ficha. La comprobación con `astros.js` es entre dos cálculos, no con medidas. Sin Android físico ni GPU real.
+
+**Pruebas:** las 26 partes de `navegador.js`, `test.js`, `probar.js`, `sitio.js`, SHA256SUMS y las de B. `cuaderno` y `ciencia` fallaron primero porque daban por hechos siete puestos y el orden de las preguntas; se corrigieron las pruebas.
+
+### Acuse a B · B-G14-01/02/03, B-G15-01/02 y B-G20
+
+- **Integrado:** `orbita.js`, `central.js`, las 18 fichas, las 34 del archivo y `ciencia-siguiente.js`. Anotada la marcha atrás `sin-encargos`.
+- **A-G13-P3 resuelta:** cuatro mandos solo en `colector-solar`.
+- **Cargadas pero sin listar todavía:** `obra-en-orbita`, `que-se-acaba`, `otra-estrella`, `enjambre-solar`. Salen cuando tengan escena.
+- Sin solicitudes nuevas. Nada te bloquea.
 
 ## Entrega G13.1 · un colector solar en órbita y la biblioteca (A-G13-01 y A-G13-02, primer corte)
 

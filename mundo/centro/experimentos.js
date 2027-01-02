@@ -75,7 +75,7 @@ const Experimentos=(()=>{
   }
   function correr(){
     r=f.correr(v);paso='corre';avance=0;pausa=false;ultimo=0;vivos=el('div',{class:'vivos'});const ancho=raiz.clientWidth-2;trazo=r.grafico?grafico(r.grafico,ancho):null
-    const pausar=el('button',{id:'pausarEnsayo',onclick:alternar},'Pausar');pintar(cabeza('Preguntas',catalogo),el('h1',{class:'menor'},f.pregunta),vivos,trazo?.nodo,pie(pausar,el('button',{class:'principal',id:'alResultado',onclick:()=>acabar()},'Ver el resultado')))
+    const pausar=el('button',{id:'pausarEnsayo',onclick:alternar},'Pausar');pintar(cabeza('Preguntas',catalogo),el('h1',{class:'menor'},f.pregunta),vivos,trazo?.nodo,r.nota?el('p',{class:'fino',id:'notaEnsayo'},r.nota):null,pie(pausar,el('button',{class:'principal',id:'alResultado',onclick:()=>acabar()},'Ver el resultado')))
     escena.preparar(r);escena.avanzar(0);escena.pausar(false);refrescar(true);if(!r.grafico)acabar()
   }
   function refrescar(ya){

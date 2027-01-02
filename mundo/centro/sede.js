@@ -56,7 +56,7 @@ const Sede=(()=>{
       if(!c){texto(g,'Memoria científica no disponible en este navegador.',24,120,36,'#ffb454',650);mural.t.needsUpdate=true}
       else{
         texto(g,EQUIPO[r.estado]||r.estado,24,98,46,r.estado==='investigando'?'#5fe3ba':'#fff',700);texto(g,c.motivo||'',24,136,22,'#a5bfc7',500,610,2)
-        c.trabajadores.forEach((w,i)=>{const y=196+i*25,a=w.estado!=='espera';g.fillStyle=a?'#5fe3ba':'#3a525c';g.beginPath();g.arc(32,y-7,6,0,7);g.fill();texto(g,w.nombre+' · '+w.sala,50,y,20,a?'#fff':'#a5bfc7',a?700:500);texto(g,ESTADO[w.estado],430,y,20,a?'#5fe3ba':'#7f979f',600)})
+        c.trabajadores.forEach((w,i)=>{const y=190+i*Math.min(25,168/(c.trabajadores.length-1)),a=w.estado!=='espera';g.fillStyle=a?'#5fe3ba':'#3a525c';g.beginPath();g.arc(32,y-7,6,0,7);g.fill();texto(g,w.nombre+' · '+w.sala,50,y,20,a?'#fff':'#a5bfc7',a?700:500);texto(g,ESTADO[w.estado],430,y,20,a?'#5fe3ba':'#7f979f',600)})
         g.fillStyle='#1c3b47';g.fillRect(668,66,2,290);const e=r.encargo;texto(g,'Encargo en curso',694,92,22,'#a5bfc7',600)
         if(e){const n=texto(g,e.titulo,694,126,28,'#fff',650,780,2);const y=126+n*35;texto(g,e.responsable+' · '+e.laboratorio+' · '+e.sala,694,y,21,'#a5bfc7');g.fillStyle='#1c3b47';g.fillRect(694,y+14,780,14);g.fillStyle='#5fe3ba';g.fillRect(694,y+14,780*e.progreso.hechos/e.progreso.limite,14);texto(g,'Ensayo '+e.progreso.hechos+' de '+e.progreso.limite,694,y+54,21);if(r.activo?.tarea)texto(g,r.activo.nombre+': '+r.activo.tarea,694,y+86,21,'#e9f2f4',500,780,2)}
         else texto(g,'Ninguno. Abre la agenda para empezar.',694,126,28,'#fff',650)
@@ -71,7 +71,7 @@ const Sede=(()=>{
       if(t-revisado>.5||t<revisado){revisado=t;const c=leer(),f=c?c.secuencia+'|'+c.motivo:'nada';if(f!==firma){firma=f;dato=c;const antes=resumen.volumenes;resumen=resumir(c);pintar(c,resumen);if(antes.length!==resumen.volumenes.length||antes.at(-1)?.id!==resumen.volumenes.at(-1)?.id)ordenar(resumen.volumenes)}}
       gente.grupo.visible=aro.visible=cerca;if(!cerca)return
       nombres.forEach((n,i)=>{const a=resumen.activo?.nombre===n;gente.lista[i].accion=a?{Atlas:'teclear',Euler:'teclear',Sócrates:'senalar'}[n]||'tableta':'esperar'});gente.dibujar(t)
-      const p=PUESTOS[resumen.activo?.nombre];aro.visible=!!p;if(p)aro.position.set(p[0],.09,p[1])
+      const k=nombres.indexOf(resumen.activo?.nombre),w=gente.lista[k];aro.visible=!!w;if(w)aro.position.set(w.x,(w.y||0)+.09,w.z)
     }
     return {grupo,actualizar,persona:n=>gente.lista[nombres.indexOf(n)]||null,gente,get dato(){return dato},get resumen(){return resumen},libros:()=>libros.count,acciones:()=>Object.fromEntries(nombres.map((n,i)=>[n,gente.lista[i].accion])),trabajador:n=>dato?.trabajadores.find(w=>w.nombre===n)||null}
   }

@@ -16,12 +16,14 @@ const Cuaderno=(()=>{
   function hipotesis(c,entrada){
     const v=c?.veredictos||[],todas=lista(c?.hipotesis||entrada?.hipotesis)
     return todas.map((h,i)=>{
-      const q=v.find(x=>x.h===i),m=METRICA[h.metrica],[r,bien]=q?VEREDICTO[q.estado]||[mayus(q.estado),null]:['Todavía sin juzgar',null],azar=q&&['resistente','descartada','indecisa'].includes(q.estado)
+      const q=v.find(x=>x.h===i),m=METRICA[h.metrica],espacio=/^equipo-espacio/.test(c?.protocolo||''),[r,bien]=q&&espacio&&q.estado==='indecisa'?['Sin decidir',null]:q?VEREDICTO[q.estado]||[mayus(q.estado),null]:['Todavía sin juzgar',null],azar=q&&!espacio&&['resistente','descartada','indecisa'].includes(q.estado)
       const regla=m&&Number.isFinite(h.umbral)?m[0]+': '+(h.op==='<='?'como mucho ':'al menos ')+num(h.umbral,m[2])+'\u00a0'+m[1]:null
       let obtenido=null,duda=null
       if(azar)obtenido='Se cumple en el '+num(q.valor<=1?100*q.valor:q.valor,0)+' % de los sorteos de los supuestos'
       else if(m&&Number.isFinite(q?.valor))obtenido=(q.valor<0&&h.metrica==='reduccion_pct'?'Pierde un '+num(-q.valor,m[2])+' % más':'Salió '+num(q.valor,m[2])+' '+m[1])
       else if(Number.isFinite(q?.valor)&&Number.isFinite(c?.criterio))obtenido='En el peor caso, '+num(100*q.valor)+'\u00a0%'+(LUGAR[q.lugar]?', en '+LUGAR[q.lugar]:'')+'. Se pedía el '+num(100*c.criterio)+'\u00a0%'
+      // El equipo del espacio escribe el resultado en su informe: se copia lo que va detrás del veredicto.
+      if(espacio&&q&&c.informe?.includes(' → '+q.estado+', '))obtenido=mayus(c.informe.split(' → '+q.estado+', ').at(-1).replace(/\.$/,''))
       if(m&&Number.isFinite(q?.minimo)&&Number.isFinite(q.maximo)&&q.pruebas)duda='En '+q.pruebas+' pruebas cambiando los supuestos, entre '+num(q.minimo,m[2])+' y '+num(q.maximo,m[2])+'\u00a0'+m[1]+'. '+(q.cambianCon?.length?'Deja de valer con: '+q.cambianCon.join('; ')+'.':'La respuesta no cambia.')
       return {texto:h.texto||'',regla,rotulo:r,bien,fragil:!!q?.cambianCon?.length,obtenido,duda,motivo:q?.motivo||''}})
   }
