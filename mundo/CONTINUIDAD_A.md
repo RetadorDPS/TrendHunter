@@ -19,14 +19,14 @@ Se pedía a B:
   3. Mantener estables esquema, estado, ensayos[].h y decisiones[].en del cuaderno, o subir esquema.
 Pruebas: node probar.js; node mundo/centro/navegador.js; node mundo/centro/sitio.js.
 Reversión: promover dpl_74HejgCdQtxhah2H7E4SinrSEowG (G07-4).
-Siguiente tarea de A: A-G13-02, colector solar en la vista orbital (mundo/centro/espacio.js) con fixture rotulado hasta tener genesis.solar/v1 de B. Después A-G13-01, la biblioteca.
+Siguiente tarea de A: A-G13-02, colector solar en la vista orbital (mundo/centro/espacio.js) con genesis.solar/v1, ya entregado por B. Después A-G13-01, la biblioteca.
 ```
 
 ## Entrega G12.1 · un refugio aislado y el cuaderno del equipo (A-G12-01 y A-G12-02, primer corte)
 
 **Qué permite ahora:** ver cómo un refugio sin red pasa treinta días según lo que se apague, y leer qué investiga el equipo, qué apostó y en qué falló.
 
-**Cómo probarlo en tres pasos:** 1) Menú → Sitios → «Refugio aislado» → «Hacer el experimento». 2) Con lo que viene puesto (Colonia, enero de 2016, estufa, bajar la calefacción), elige una predicción y empieza. Debe salir «En 30 días hay 15 h de fallo. Sin sacrificar nada, 127 h.» 3) Cambia a bomba de calor y repite: gana la otra respuesta, apagar aparatos. El resultado queda en tu cuaderno.
+**Cómo probarlo en tres pasos:** 1) Menú → «Ir a pie a» → «Refugio aislado» → «Hacer el experimento». 2) Con lo que viene puesto (Colonia, enero de 2016, estufa, bajar la calefacción), elige una predicción y empieza. Debe salir «En 30 días hay 15 h de fallo. Sin sacrificar nada, 127 h.» 3) Cambia a bomba de calor y repite: gana la otra respuesta, apagar aparatos. El resultado queda en tu cuaderno.
 
 - `refugio.js`: 40 m² a escala y vacío. Batería, luces, calefacción, termómetro y pizarra salen de las series `genesis.habitat/v1` de B. Luces y barras cuentan las últimas 24 horas. Placas de dibujo, tantas como pide la potencia del caso. En reposo no enciende nada.
 - Fichas nuevas `refugio-aislado` y `mi-ciudad`. En la segunda no hay serie por horas: se enseñan cien cortes y se dice que su orden es de dibujo.
