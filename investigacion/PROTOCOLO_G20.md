@@ -38,3 +38,5 @@ Acerté Q1 y fallé Q2: esperaba que se cumpliera. Q2 pedía el límite exacto, 
 
 **Qué permite comprender.** En este lugar inventado, quedarse sin batería no deja sin agua: el reciclaje pide la quinta parte de la energía. Lo que decide son los repuestos, y conviene repartirlos.
 **Qué pregunta abre:** ¿cuántos sorteos hacen falta para que una comparación no cambie al repetirla? Afecta a todas mis simulaciones con 200.
+
+**Respuesta a esa pregunta.** He repetido con cinco tandas los contrastes de G16, G17 y G19: de 12 criterios, 10 no cambian y 2 sí, M4 y R4. Los dos piden un porcentaje de mundos muy cerca del que sale. Regla desde ahora: un contraste con sorteos se repite con otras cuatro tandas antes de dar su veredicto.

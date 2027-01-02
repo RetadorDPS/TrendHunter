@@ -1,0 +1,170 @@
+[
+ {
+  "que": "construccion",
+  "criterio": "M1",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   0.01339,
+   0.01382,
+   0.01339,
+   0.01339,
+   0.01531
+  ]
+ },
+ {
+  "que": "construccion",
+  "criterio": "M2",
+  "registrado": "falla",
+  "seCumple": 0,
+  "tandas": 5,
+  "valores": [
+   0.116,
+   0.1164,
+   0.1169,
+   0.1157,
+   0.1163
+  ]
+ },
+ {
+  "que": "construccion",
+  "criterio": "M3",
+  "registrado": "falla",
+  "seCumple": 0,
+  "tandas": 5,
+  "valores": [
+   15,
+   13,
+   11,
+   8,
+   12
+  ]
+ },
+ {
+  "que": "construccion",
+  "criterio": "M4",
+  "registrado": "se cumple",
+  "seCumple": 2,
+  "tandas": 5,
+  "valores": [
+   0.83,
+   0.76,
+   0.785,
+   0.835,
+   0.78
+  ]
+ },
+ {
+  "que": "recursos",
+  "criterio": "R1",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   0.66,
+   0.58,
+   0.57,
+   0.64,
+   0.62
+  ]
+ },
+ {
+  "que": "recursos",
+  "criterio": "R2",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   0.89,
+   0.89,
+   0.85,
+   0.905,
+   0.885
+  ]
+ },
+ {
+  "que": "recursos",
+  "criterio": "R3",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   -363.8,
+   -288,
+   -281.1,
+   -378.8,
+   -276.9
+  ]
+ },
+ {
+  "que": "recursos",
+  "criterio": "R4",
+  "registrado": "falla",
+  "seCumple": 1,
+  "tandas": 5,
+  "valores": [
+   0.635,
+   0.725,
+   0.66,
+   0.81,
+   0.635
+  ]
+ },
+ {
+  "que": "enjambre",
+  "criterio": "N1",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   0.000835,
+   0.000835,
+   0.000835,
+   0.000835,
+   0.000835
+  ]
+ },
+ {
+  "que": "enjambre",
+  "criterio": "N2",
+  "registrado": "falla",
+  "seCumple": 0,
+  "tandas": 5,
+  "valores": [
+   151,
+   151,
+   150,
+   153,
+   150
+  ]
+ },
+ {
+  "que": "enjambre",
+  "criterio": "N3",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   0.008239,
+   0.008239,
+   0.008239,
+   0.008239,
+   0.008239
+  ]
+ },
+ {
+  "que": "enjambre",
+  "criterio": "N4",
+  "registrado": "se cumple",
+  "seCumple": 5,
+  "tandas": 5,
+  "valores": [
+   0.1857,
+   0.1857,
+   0.1857,
+   0.1857,
+   0.1857
+  ]
+ }
+]

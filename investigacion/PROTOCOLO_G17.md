@@ -58,3 +58,7 @@ Acerté el resultado de los cuatro, pero **no el motivo de R4**. Creía que en m
 **Qué permite comprender.** Un 98 % de reciclaje suena a casi todo, pero ese número es con el equipo en marcha. Lo que decide el año es cuántas veces se para y si queda repuesto. Treinta días sin problemas no dicen cómo irá un año.
 **Qué no es legítimo concluir.** Cuántos repuestos hacen falta en un lugar real: la frecuencia de averías es inventada. Tampoco nada sobre personas.
 **Qué pregunta abre:** con qué frecuencia se paran de verdad esos equipos. NASA publica informes cada año; desde aquí su servidor corta la conexión.
+
+## Repetición: R4 depende del sorteo
+
+Con cinco tandas (`node investigacion/repetir.js`), R1, R2 y R3 se cumplen siempre. **R4 depende del sorteo:** falla en cuatro y se cumple en una, con valores del 63,5 al 81 %. Lo más probable es que falle, pero 200 mundos con 40 sorteos cada uno no lo fijan.

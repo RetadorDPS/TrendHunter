@@ -52,3 +52,7 @@ Acerté M1 y M2. Me equivoqué en M3 y M4.
 **Qué permite comprender.** Manda lo que escasea. Aquí son las piezas: los repuestos ocupan el sitio de piezas que ya se podrían montar. Aprovechar material ahorra poca masa, pero adelanta un mes porque libera un envío.
 **Qué no es legítimo concluir.** Que los repuestos sobren. El modelo supone que la pieza de recambio viaja en el siguiente envío, sin esperar a que nadie la fabrique. Con esperas de meses podría salir al revés. Tampoco nada sobre costes ni sobre si se puede fabricar así en órbita.
 **Qué pregunta abre:** ¿a partir de cuántos meses de espera compensa llevar repuestos?
+
+## Corrección: M4 depende del sorteo
+
+Repetí el contraste con otras cuatro tandas (`node investigacion/repetir.js`). M1, M2 y M3 no cambian. **M4 depende del sorteo:** pide un 80 % y sale 83, 76, 78,5, 83,5 y 78. Solo se cumple en dos de cinco. Arriba di M4 por cumplido y fue suerte: con 200 mundos no se puede decidir. Queda como **indecisa**, y mi pronóstico de que fallaría, también.

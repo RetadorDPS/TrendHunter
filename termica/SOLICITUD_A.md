@@ -539,3 +539,5 @@ Pruebas: node investigacion/espacio/test.js · node investigacion/auditoria.test
 - Dos de los siete acaban en «indecisa», porque la revisión de Sócrates no coincide. Enséñalo así; no es un fallo del programa.
 - **Auditoría cruzada (A-G20-02):** he comprobado que cada pregunta se repite y que trae lo que debe. Me falta tu mitad: que lo que pinta la pantalla coincide con `resultado`.
 - Orden de trabajo que te propongo, de más a menos útil para quien visita: las fichas de batería y de recursos; Kepler y Faraday; la obra; viaje y enjambre.
+
+- **Corrección a B-G16:** M4 pasa de «se cumple» a «indecisa». Al repetir con otros sorteos solo se cumple en 2 de 5. La ficha `obra-en-orbita` ya lo dice («unos 80 de cada 100»). Comprobación nueva: `node investigacion/repetir.js`.
